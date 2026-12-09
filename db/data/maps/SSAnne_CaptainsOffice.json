@@ -1,0 +1,127 @@
+{
+  "id": "MAP_SSANNE_CAPTAINS_OFFICE",
+  "name": "SSAnne_CaptainsOffice",
+  "layout": "LAYOUT_SSANNE_CAPTAINS_OFFICE",
+  "music": "MUS_SS_ANNE",
+  "region_map_section": "MAPSEC_S_S_ANNE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_SS_ANNE_CAPTAIN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAPTAIN",
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SSAnne_CaptainsOffice_EventScript_Captain",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_CaptainsOffice_Text_SSAnneWillSetSailSoon",
+          "text": "CAPTAIN: …Whew!\n\nNow that I'm not sick anymore,\nI guess it's time.\n\nThe S.S. ANNE will set sail soon!\n\nFarewell, until our return to\nVERMILION CITY!"
+        },
+        {
+          "label": "SSAnne_CaptainsOffice_Text_CaptainIFeelSeasick",
+          "text": "CAPTAIN: Ooargh…\nI feel hideous…\nUrrp! Seasick…"
+        },
+        {
+          "label": "SSAnne_CaptainsOffice_Text_RubbedCaptainsBack",
+          "text": "{PLAYER} rubbed the CAPTAIN's\nback!\n\nRub-rub…\nRub-rub…"
+        },
+        {
+          "label": "SSAnne_CaptainsOffice_Text_ThankYouHaveHMForCut",
+          "text": "CAPTAIN: Whew! Thank you!\nI'm feeling much better now.\n\nYou want to see my hidden CUT\ntechnique?\n\nI could show you my prized CUT\ntechnique if I weren't so ill…\n\nI know! You can have this!\nThis HIDDEN MACHINE!\n\nTeach CUT to your POKéMON, and\nyou can see it CUT anytime!"
+        },
+        {
+          "label": "SSAnne_CaptainsOffice_Text_ObtainedHM01FromCaptain",
+          "text": "{PLAYER} obtained HM01\nfrom the CAPTAIN!"
+        },
+        {
+          "label": "SSAnne_CaptainsOffice_Text_ExplainCut",
+          "text": "Using CUT, you can chop down\nsmall trees.\n\nWhy not try it with the trees\naround VERMILION CITY?"
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_HM01"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SSANNE_2F_CORRIDOR",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SSAnne_CaptainsOffice_EventScript_Book",
+      "text": [
+        "How to Conquer Seasickness…\nThe CAPTAIN's reading this!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SSAnne_CaptainsOffice_EventScript_TrashCan",
+      "text": [
+        "Yuck!\nShouldn't have looked!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SSAnne_CaptainsOffice_EventScript_Book",
+      "text": [
+        "How to Conquer Seasickness…\nThe CAPTAIN's reading this!"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 9,
+    "height": 10,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SSAnne"
+  },
+  "image": "assets/images/maps/SSAnne_CaptainsOffice.png",
+  "texts": {
+    "SSAnne_CaptainsOffice_Text_CaptainIFeelSeasick": "CAPTAIN: Ooargh…\nI feel hideous…\nUrrp! Seasick…",
+    "SSAnne_CaptainsOffice_Text_RubbedCaptainsBack": "{PLAYER} rubbed the CAPTAIN's\nback!\n\nRub-rub…\nRub-rub…",
+    "SSAnne_CaptainsOffice_Text_ThankYouHaveHMForCut": "CAPTAIN: Whew! Thank you!\nI'm feeling much better now.\n\nYou want to see my hidden CUT\ntechnique?\n\nI could show you my prized CUT\ntechnique if I weren't so ill…\n\nI know! You can have this!\nThis HIDDEN MACHINE!\n\nTeach CUT to your POKéMON, and\nyou can see it CUT anytime!",
+    "SSAnne_CaptainsOffice_Text_ObtainedHM01FromCaptain": "{PLAYER} obtained HM01\nfrom the CAPTAIN!",
+    "SSAnne_CaptainsOffice_Text_ExplainCut": "Using CUT, you can chop down\nsmall trees.\n\nWhy not try it with the trees\naround VERMILION CITY?",
+    "SSAnne_CaptainsOffice_Text_SSAnneWillSetSailSoon": "CAPTAIN: …Whew!\n\nNow that I'm not sick anymore,\nI guess it's time.\n\nThe S.S. ANNE will set sail soon!\n\nFarewell, until our return to\nVERMILION CITY!",
+    "SSAnne_CaptainsOffice_Text_YouHaveNoRoomForThis": "Oh, no!\nYou have no room for this!",
+    "SSAnne_CaptainsOffice_Text_YuckShouldntHaveLooked": "Yuck!\nShouldn't have looked!",
+    "SSAnne_CaptainsOffice_Text_HowToConquerSeasickness": "How to Conquer Seasickness…\nThe CAPTAIN's reading this!"
+  }
+}

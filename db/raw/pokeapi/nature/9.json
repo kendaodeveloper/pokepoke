@@ -1,0 +1,141 @@
+{
+  "id": 9,
+  "name": "gentle",
+  "decreased_stat": {
+    "name": "defense",
+    "url": "https://pokeapi.co/api/v2/stat/3/"
+  },
+  "increased_stat": {
+    "name": "special-defense",
+    "url": "https://pokeapi.co/api/v2/stat/5/"
+  },
+  "likes_flavor": {
+    "name": "bitter",
+    "url": "https://pokeapi.co/api/v2/berry-flavor/4/"
+  },
+  "hates_flavor": {
+    "name": "sour",
+    "url": "https://pokeapi.co/api/v2/berry-flavor/5/"
+  },
+  "pokeathlon_stat_changes": [
+    {
+      "max_change": 2,
+      "pokeathlon_stat": {
+        "name": "speed",
+        "url": "https://pokeapi.co/api/v2/pokeathlon-stat/1/"
+      }
+    },
+    {
+      "max_change": -2,
+      "pokeathlon_stat": {
+        "name": "skill",
+        "url": "https://pokeapi.co/api/v2/pokeathlon-stat/3/"
+      }
+    }
+  ],
+  "move_battle_style_preferences": [
+    {
+      "low_hp_preference": 90,
+      "high_hp_preference": 18,
+      "move_battle_style": {
+        "name": "attack",
+        "url": "https://pokeapi.co/api/v2/move-battle-style/1/"
+      }
+    },
+    {
+      "low_hp_preference": 5,
+      "high_hp_preference": 70,
+      "move_battle_style": {
+        "name": "defense",
+        "url": "https://pokeapi.co/api/v2/move-battle-style/2/"
+      }
+    },
+    {
+      "low_hp_preference": 5,
+      "high_hp_preference": 12,
+      "move_battle_style": {
+        "name": "support",
+        "url": "https://pokeapi.co/api/v2/move-battle-style/3/"
+      }
+    }
+  ],
+  "names": [
+    {
+      "name": "おとなしい",
+      "language": {
+        "name": "ja-hrkt",
+        "url": "https://pokeapi.co/api/v2/language/1/"
+      }
+    },
+    {
+      "name": "얌전",
+      "language": {
+        "name": "ko",
+        "url": "https://pokeapi.co/api/v2/language/3/"
+      }
+    },
+    {
+      "name": "溫順",
+      "language": {
+        "name": "zh-hant",
+        "url": "https://pokeapi.co/api/v2/language/4/"
+      }
+    },
+    {
+      "name": "Gentil",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "Zart",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Amable",
+      "language": {
+        "name": "es",
+        "url": "https://pokeapi.co/api/v2/language/7/"
+      }
+    },
+    {
+      "name": "Gentile",
+      "language": {
+        "name": "it",
+        "url": "https://pokeapi.co/api/v2/language/8/"
+      }
+    },
+    {
+      "name": "Gentle",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    },
+    {
+      "name": "おとなしい",
+      "language": {
+        "name": "ja",
+        "url": "https://pokeapi.co/api/v2/language/11/"
+      }
+    },
+    {
+      "name": "温顺",
+      "language": {
+        "name": "zh-hans",
+        "url": "https://pokeapi.co/api/v2/language/12/"
+      }
+    },
+    {
+      "name": "Amable",
+      "language": {
+        "name": "es-419",
+        "url": "https://pokeapi.co/api/v2/language/14/"
+      }
+    }
+  ]
+}

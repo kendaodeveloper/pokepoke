@@ -1,0 +1,114 @@
+{
+  "id": "MAP_SIX_ISLAND_WATER_PATH_HOUSE1",
+  "name": "SixIsland_WaterPath_House1",
+  "layout": "LAYOUT_HOUSE4",
+  "music": "MUS_FUCHSIA",
+  "region_map_section": "MAPSEC_WATER_PATH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 3,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_WaterPath_House1_EventScript_Beauty",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_WaterPath_House1_Text_LoveItNeedItHeracross",
+          "text": "Hera, hera, HERACROSS!\nBig and shiny, it's the bug boss!\nLove it, need it, HERACROSS!"
+        },
+        {
+          "label": "SixIsland_WaterPath_House1_Text_MayIMeasureHeracross",
+          "text": "Eeeeek!\nThat's a HERACROSS!\n\nPlease, please, may I measure how\nbig it is?"
+        },
+        {
+          "label": "SixIsland_WaterPath_House1_Text_ThisWontDo",
+          "text": "Oh, no! This won't do!\n\nHERACROSS looks much more macho\nand cool, and has a lovely horn!"
+        },
+        {
+          "label": "SixIsland_WaterPath_House1_Text_ItsXInchesDeserveReward",
+          "text": "Eeeek, it's {STR_VAR_2} inches!\nI've never seen anything like this!\nYou deserve a reward!"
+        },
+        {
+          "label": "SixIsland_WaterPath_House1_Text_YourBagIsFull",
+          "text": "Your BAG is full.\nMy reward won't fit."
+        },
+        {
+          "label": "SixIsland_WaterPath_House1_Text_WantToSeeBiggerOne",
+          "text": "I want to see a much, much bigger\nHERACROSS than that one.\n\nOh, how I adore them, big\nHERACROSS!"
+        },
+        {
+          "label": "SixIsland_WaterPath_House1_Text_ItsXInchesYInchesWasBiggest",
+          "text": "Oh, it's just {STR_VAR_2} inches.\nThe HERACROSS before was bigger.\n\nIt was {STR_VAR_3} inches, the biggest\nHERACROSS you've brought me."
+        },
+        {
+          "label": "SixIsland_WaterPath_House1_Text_ItsXInchesSameAsBefore",
+          "text": "Huh? This {STR_VAR_2}-inch measurement…\nOh, boo! It's the same as before."
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_NEST_BALL"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SIX_ISLAND_WATER_PATH",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SixIsland_WaterPath_House1_EventScript_SizeRecord",
+      "text": [
+        "The biggest HERACROSS that I have\never seen measured so far is:\n\n{STR_VAR_3} inches!",
+        "It's a blank chart of some sort.\n\nIt has spaces for writing in\nrecords of some kind."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding2"
+  },
+  "image": "assets/images/maps/SixIsland_WaterPath_House1.png",
+  "texts": {
+    "SixIsland_WaterPath_House1_Text_LoveItNeedItHeracross": "Hera, hera, HERACROSS!\nBig and shiny, it's the bug boss!\nLove it, need it, HERACROSS!",
+    "SixIsland_WaterPath_House1_Text_MayIMeasureHeracross": "Eeeeek!\nThat's a HERACROSS!\n\nPlease, please, may I measure how\nbig it is?",
+    "SixIsland_WaterPath_House1_Text_ItsXInchesDeserveReward": "Eeeek, it's {STR_VAR_2} inches!\nI've never seen anything like this!\nYou deserve a reward!",
+    "SixIsland_WaterPath_House1_Text_WantToSeeBiggerOne": "I want to see a much, much bigger\nHERACROSS than that one.\n\nOh, how I adore them, big\nHERACROSS!",
+    "SixIsland_WaterPath_House1_Text_ItsXInchesSameAsBefore": "Huh? This {STR_VAR_2}-inch measurement…\nOh, boo! It's the same as before.",
+    "SixIsland_WaterPath_House1_Text_ItsXInchesYInchesWasBiggest": "Oh, it's just {STR_VAR_2} inches.\nThe HERACROSS before was bigger.\n\nIt was {STR_VAR_3} inches, the biggest\nHERACROSS you've brought me.",
+    "SixIsland_WaterPath_House1_Text_ThisWontDo": "Oh, no! This won't do!\n\nHERACROSS looks much more macho\nand cool, and has a lovely horn!",
+    "SixIsland_WaterPath_House1_Text_YourBagIsFull": "Your BAG is full.\nMy reward won't fit.",
+    "SixIsland_WaterPath_House1_Text_BiggestHeracrossIsXInches": "The biggest HERACROSS that I have\never seen measured so far is:\n\n{STR_VAR_3} inches!",
+    "SixIsland_WaterPath_House1_Text_BlankChartOfSomeSort": "It's a blank chart of some sort.\n\nIt has spaces for writing in\nrecords of some kind."
+  }
+}

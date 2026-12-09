@@ -1,0 +1,265 @@
+{
+  "id": "MAP_SSANNE_KITCHEN",
+  "name": "SSAnne_Kitchen",
+  "layout": "LAYOUT_SSANNE_KITCHEN",
+  "music": "MUS_SS_ANNE",
+  "region_map_section": "MAPSEC_S_S_ANNE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "x": 1,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SSAnne_Kitchen_EventScript_Chef1",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_Kitchen_Text_BusyOutOfTheWay",
+          "text": "You, mon petit!\nWe're busy here!\nOut of the way!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "x": 6,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SSAnne_Kitchen_EventScript_Chef2",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_Kitchen_Text_SawOddBerryInTrash",
+          "text": "I saw an odd BERRY in the trash.\nI wonder what that was?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "x": 10,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SSAnne_Kitchen_EventScript_Chef3",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_Kitchen_Text_SoBusyImDizzy",
+          "text": "I'm so busy I'm getting dizzy!\nYou have to give me room here!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "x": 8,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SSAnne_Kitchen_EventScript_Chef4",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_Kitchen_Text_IAmLeChefMainCourseIs",
+          "text": "Er-hem!\nIndeed I am le CHEF!\n\nLe main course is"
+        },
+        {
+          "label": "SSAnne_Kitchen_Text_SalmonDuSalad",
+          "text": "Salmon du Salad!\n\nLes guests may gripe it's fish\nagain, however!"
+        },
+        {
+          "label": "SSAnne_Kitchen_Text_EelsAuBarbecue",
+          "text": "Eels au Barbecue!\n\nLes guests will mutiny, I fear."
+        },
+        {
+          "label": "SSAnne_Kitchen_Text_PrimeBeefsteak",
+          "text": "Prime Beefsteak!\n\nBut, have I enough fillets du\nbeef?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "x": 14,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SSAnne_Kitchen_EventScript_Chef5",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_Kitchen_Text_PeelSpudsEveryDay",
+          "text": "Hum-de-hum-de-ho…\n\nI peel spuds every day!\nHum-hum…"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "x": 14,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SSAnne_Kitchen_EventScript_Chef6",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_Kitchen_Text_HearAboutSnorlaxItsAGlutton",
+          "text": "Did you hear about SNORLAX?\nIt's a glutton.\n\nNo other POKéMON eats and sleeps\nthe way SNORLAX can and does!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "x": 14,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SSAnne_Kitchen_EventScript_Chef7",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_Kitchen_Text_OnlyGetToPeelOnions",
+          "text": "Snivel… Sniff…\n\nI only get to peel onions…\nSnivel…"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 1,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SSAnne_Kitchen_EventScript_ItemGreatBall",
+      "flag": "FLAG_HIDE_SSANNE_KITCHEN_GREAT_BALL",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_GREAT_BALL"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_SSANNE_1F_CORRIDOR",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 14,
+      "y": 8,
+      "elevation": 0,
+      "item": "ITEM_CHESTO_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_SSANNE_KITCHEN_CHESTO_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 14,
+      "y": 4,
+      "elevation": 0,
+      "item": "ITEM_PECHA_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_SSANNE_KITCHEN_PECHA_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 14,
+      "y": 6,
+      "elevation": 0,
+      "item": "ITEM_CHERI_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_SSANNE_KITCHEN_CHERI_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 16,
+    "height": 14,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SSAnne"
+  },
+  "image": "assets/images/maps/SSAnne_Kitchen.png",
+  "texts": {
+    "SSAnne_Kitchen_Text_BusyOutOfTheWay": "You, mon petit!\nWe're busy here!\nOut of the way!",
+    "SSAnne_Kitchen_Text_SawOddBerryInTrash": "I saw an odd BERRY in the trash.\nI wonder what that was?",
+    "SSAnne_Kitchen_Text_SoBusyImDizzy": "I'm so busy I'm getting dizzy!\nYou have to give me room here!",
+    "SSAnne_Kitchen_Text_PeelSpudsEveryDay": "Hum-de-hum-de-ho…\n\nI peel spuds every day!\nHum-hum…",
+    "SSAnne_Kitchen_Text_HearAboutSnorlaxItsAGlutton": "Did you hear about SNORLAX?\nIt's a glutton.\n\nNo other POKéMON eats and sleeps\nthe way SNORLAX can and does!",
+    "SSAnne_Kitchen_Text_OnlyGetToPeelOnions": "Snivel… Sniff…\n\nI only get to peel onions…\nSnivel…",
+    "SSAnne_Kitchen_Text_IAmLeChefMainCourseIs": "Er-hem!\nIndeed I am le CHEF!\n\nLe main course is",
+    "SSAnne_Kitchen_Text_SalmonDuSalad": "Salmon du Salad!\n\nLes guests may gripe it's fish\nagain, however!",
+    "SSAnne_Kitchen_Text_EelsAuBarbecue": "Eels au Barbecue!\n\nLes guests will mutiny, I fear.",
+    "SSAnne_Kitchen_Text_PrimeBeefsteak": "Prime Beefsteak!\n\nBut, have I enough fillets du\nbeef?"
+  }
+}

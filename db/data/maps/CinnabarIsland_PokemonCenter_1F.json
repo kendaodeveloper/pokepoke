@@ -1,0 +1,225 @@
+{
+  "id": "MAP_CINNABAR_ISLAND_POKEMON_CENTER_1F",
+  "name": "CinnabarIsland_PokemonCenter_1F",
+  "layout": "LAYOUT_POKEMON_CENTER_1F",
+  "music": "MUS_POKE_CENTER",
+  "region_map_section": "MAPSEC_CINNABAR_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_CINNABAR_NURSE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_NURSE",
+      "x": 7,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_PokemonCenter_1F_EventScript_Nurse",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 2,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_PokemonCenter_1F_EventScript_CooltrainerF",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_PokemonCenter_1F_Text_CinnabarGymLocked",
+          "text": "I came to visit the CINNABAR GYM,\nbut the door is locked tight.\n\nThere should be a key for it\nsomewhere.\n\nCould it be in that burned-out\nmansion?\n\nThe GYM LEADER's friend used to\nlive there, they say."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 9,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_PokemonCenter_1F_EventScript_Gentleman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_PokemonCenter_1F_Text_VisitUnionRoom",
+          "text": "Do you have lots of friends?\n\nLinking up with the usual friends\nis fun, of course.\n\nBut how about visiting the\nUNION ROOM every so often?\n\nWho knows, you may end up making\nnew friends.\n\nI think it would be worth your time\nto check the UNION ROOM."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 14,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_PokemonCenter_1F_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_PokemonCenter_1F_Text_EvolutionCanWaitForNewMoves",
+          "text": "POKéMON can still learn techniques\nafter canceling evolution.\n\nEvolution can wait until new moves\nhave been learned."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "0",
+      "x": 2,
+      "y": 1,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_PokemonCenter_1F_EventScript_PokemonJournalMrFuji",
+      "flag": "FLAG_HIDE_POSTGAME_GOSSIPERS",
+      "dialog": [
+        {
+          "label": "PokemonJournal_Text_SpecialFeatureMrFuji",
+          "text": "POKéMON JOURNAL\n\nSpecial Feature:\nMR. FUJI of POKéMON HOUSE!\n\nEditor: The shy MR. FUJI turned\ndown our interview requests.\n\nHe is a kindly man who is adored\nand respected in LAVENDER TOWN."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "0",
+      "x": 3,
+      "y": 1,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_PokemonCenter_1F_EventScript_PokemonJournalMrFuji",
+      "flag": "FLAG_HIDE_POSTGAME_GOSSIPERS",
+      "dialog": [
+        {
+          "label": "PokemonJournal_Text_SpecialFeatureMrFuji",
+          "text": "POKéMON JOURNAL\n\nSpecial Feature:\nMR. FUJI of POKéMON HOUSE!\n\nEditor: The shy MR. FUJI turned\ndown our interview requests.\n\nHe is a kindly man who is adored\nand respected in LAVENDER TOWN."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_CINNABAR_POKEMON_CENTER_BILL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BILL",
+      "x": 11,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_PokemonCenter_1F_EventScript_Bill",
+      "flag": "FLAG_HIDE_CINNABAR_POKECENTER_BILL",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_PokemonCenter_1F_Text_ReadyToSailToOneIsland",
+          "text": "BILL: Hey, you kept me waiting!\nReady to set sail to ONE ISLAND?"
+        },
+        {
+          "label": "CinnabarIsland_PokemonCenter_1F_Text_OhNotDoneYet",
+          "text": "Oh, you're still not done yet?"
+        },
+        {
+          "label": "CinnabarIsland_PokemonCenter_1F_Text_LetsGo",
+          "text": "Well, that's it.\nLet's go!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_CINNABAR_ISLAND",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_CINNABAR_ISLAND",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_CINNABAR_ISLAND",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "elevation": 4,
+      "dest_map": "MAP_CINNABAR_ISLAND_POKEMON_CENTER_2F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 15,
+    "height": 10,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonCenter"
+  },
+  "image": "assets/images/maps/CinnabarIsland_PokemonCenter_1F.png",
+  "texts": {
+    "CinnabarIsland_PokemonCenter_1F_Text_CinnabarGymLocked": "I came to visit the CINNABAR GYM,\nbut the door is locked tight.\n\nThere should be a key for it\nsomewhere.\n\nCould it be in that burned-out\nmansion?\n\nThe GYM LEADER's friend used to\nlive there, they say.",
+    "CinnabarIsland_PokemonCenter_1F_Text_VisitUnionRoom": "Do you have lots of friends?\n\nLinking up with the usual friends\nis fun, of course.\n\nBut how about visiting the\nUNION ROOM every so often?\n\nWho knows, you may end up making\nnew friends.\n\nI think it would be worth your time\nto check the UNION ROOM.",
+    "CinnabarIsland_PokemonCenter_1F_Text_EvolutionCanWaitForNewMoves": "POKéMON can still learn techniques\nafter canceling evolution.\n\nEvolution can wait until new moves\nhave been learned.",
+    "CinnabarIsland_PokemonCenter_1F_Text_ReadyToSailToOneIsland": "BILL: Hey, you kept me waiting!\nReady to set sail to ONE ISLAND?",
+    "CinnabarIsland_PokemonCenter_1F_Text_OhNotDoneYet": "Oh, you're still not done yet?",
+    "CinnabarIsland_PokemonCenter_1F_Text_LetsGo": "Well, that's it.\nLet's go!"
+  }
+}

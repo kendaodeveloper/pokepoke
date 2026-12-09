@@ -1,0 +1,230 @@
+{
+  "id": "MAP_CERULEAN_CITY_GYM",
+  "name": "CeruleanCity_Gym",
+  "layout": "LAYOUT_CERULEAN_CITY_GYM",
+  "music": "MUS_GYM",
+  "region_map_section": "MAPSEC_CERULEAN_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_GYM",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 10,
+      "y": 12,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "CeruleanCity_Gym_EventScript_Luis",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Gym_Text_LuisIntro",
+          "text": "Splash!\n\nI'm first up!\nLet's do it!"
+        },
+        {
+          "label": "CeruleanCity_Gym_Text_LuisDefeat",
+          "text": "That can't be!"
+        },
+        {
+          "label": "CeruleanCity_Gym_Text_LuisPostBattle",
+          "text": "MISTY is a TRAINER who's going to\nkeep improving.\n\nShe won't lose to someone like you!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_LUIS"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "CeruleanCity_Gym_EventScript_Diana",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Gym_Text_DianaIntro",
+          "text": "What? You?\nI'm more than good enough for you!\n\nMISTY won't have to be bothered."
+        },
+        {
+          "label": "CeruleanCity_Gym_Text_DianaDefeat",
+          "text": "You overwhelmed me!"
+        },
+        {
+          "label": "CeruleanCity_Gym_Text_DianaPostBattle",
+          "text": "You have to face other TRAINERS\nto see how good you really are."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_DIANA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MISTY",
+      "x": 8,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_Gym_EventScript_Misty",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Gym_Text_MistyIntro",
+          "text": "Hi, you're a new face!\n\nOnly those TRAINERS who have a\npolicy about POKéMON can turn pro.\n\nWhat is your approach when you\ncatch and train POKéMON?\n\nMy policy is an all-out offensive\nwith WATER-type POKéMON!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+        },
+        {
+          "label": "CeruleanCity_Gym_Text_MistyDefeat",
+          "text": "Wow!\nYou're too much!\n\nAll right!\n\nYou can have the CASCADEBADGE to\nshow you beat me."
+        },
+        {
+          "label": "CeruleanCity_Gym_Text_ExplainCascadeBadge",
+          "text": "The CASCADEBADGE makes all\nPOKéMON up to Lv. 30 obey.\n\nThat includes even outsiders you\ngot in trades.\n\nThere's more. You can now use CUT\nanytime, even out of battle.\n\nYou can CUT down small trees to\nopen new pathways.\n\nYou can also have my favorite TM."
+        },
+        {
+          "label": "CeruleanCity_Gym_Text_BetterMakeRoomForThis",
+          "text": "You better make room for this!"
+        },
+        {
+          "label": "CeruleanCity_Gym_Text_ReceivedTM03FromMisty",
+          "text": "{PLAYER} received TM03\nfrom MISTY."
+        },
+        {
+          "label": "CeruleanCity_Gym_Text_ExplainTM03",
+          "text": "TM03 teaches WATER PULSE.\n\nUse it on an aquatic POKéMON!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_LEADER_MISTY"
+      ],
+      "items_given": [
+        "ITEM_TM03"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "x": 7,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_Gym_EventScript_GymGuy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Gym_Text_WeMakePrettyGoodTeam",
+          "text": "You beat MISTY!\nSee, what'd I tell ya?\n\nYou and me, kid, we make a pretty\ndarn-good team!"
+        },
+        {
+          "label": "CeruleanCity_Gym_Text_GymGuyAdvice",
+          "text": "Yo!\nChamp in the making!\n\nLet me give you some advice!\n\nThe LEADER, MISTY, is a pro who\nuses WATER-type POKéMON.\n\nYou can drain all their water with\nGRASS-type POKéMON.\n\nOr, you might use ELECTRIC-type\nPOKéMON and zap them!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 8,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 9,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_Gym_EventScript_GymStatue",
+      "text": [
+        "CERULEAN POKéMON GYM\nLEADER: MISTY\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "CERULEAN POKéMON GYM\nLEADER: MISTY\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_Gym_EventScript_GymStatue",
+      "text": [
+        "CERULEAN POKéMON GYM\nLEADER: MISTY\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "CERULEAN POKéMON GYM\nLEADER: MISTY\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 17,
+    "height": 20,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_CeruleanGym"
+  },
+  "image": "assets/images/maps/CeruleanCity_Gym.png",
+  "texts": {
+    "CeruleanCity_Gym_Text_MistyIntro": "Hi, you're a new face!\n\nOnly those TRAINERS who have a\npolicy about POKéMON can turn pro.\n\nWhat is your approach when you\ncatch and train POKéMON?\n\nMy policy is an all-out offensive\nwith WATER-type POKéMON!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}",
+    "CeruleanCity_Gym_Text_ExplainTM03": "TM03 teaches WATER PULSE.\n\nUse it on an aquatic POKéMON!",
+    "CeruleanCity_Gym_Text_ExplainCascadeBadge": "The CASCADEBADGE makes all\nPOKéMON up to Lv. 30 obey.\n\nThat includes even outsiders you\ngot in trades.\n\nThere's more. You can now use CUT\nanytime, even out of battle.\n\nYou can CUT down small trees to\nopen new pathways.\n\nYou can also have my favorite TM.",
+    "CeruleanCity_Gym_Text_ReceivedTM03FromMisty": "{PLAYER} received TM03\nfrom MISTY.",
+    "CeruleanCity_Gym_Text_BetterMakeRoomForThis": "You better make room for this!",
+    "CeruleanCity_Gym_Text_MistyDefeat": "Wow!\nYou're too much!\n\nAll right!\n\nYou can have the CASCADEBADGE to\nshow you beat me.",
+    "CeruleanCity_Gym_Text_DianaIntro": "What? You?\nI'm more than good enough for you!\n\nMISTY won't have to be bothered.",
+    "CeruleanCity_Gym_Text_DianaDefeat": "You overwhelmed me!",
+    "CeruleanCity_Gym_Text_DianaPostBattle": "You have to face other TRAINERS\nto see how good you really are.",
+    "CeruleanCity_Gym_Text_LuisIntro": "Splash!\n\nI'm first up!\nLet's do it!",
+    "CeruleanCity_Gym_Text_LuisDefeat": "That can't be!",
+    "CeruleanCity_Gym_Text_LuisPostBattle": "MISTY is a TRAINER who's going to\nkeep improving.\n\nShe won't lose to someone like you!",
+    "CeruleanCity_Gym_Text_GymGuyAdvice": "Yo!\nChamp in the making!\n\nLet me give you some advice!\n\nThe LEADER, MISTY, is a pro who\nuses WATER-type POKéMON.\n\nYou can drain all their water with\nGRASS-type POKéMON.\n\nOr, you might use ELECTRIC-type\nPOKéMON and zap them!",
+    "CeruleanCity_Gym_Text_WeMakePrettyGoodTeam": "You beat MISTY!\nSee, what'd I tell ya?\n\nYou and me, kid, we make a pretty\ndarn-good team!",
+    "CeruleanCity_Gym_Text_GymStatue": "CERULEAN POKéMON GYM\nLEADER: MISTY\n\nWINNING TRAINERS:\n{RIVAL}",
+    "CeruleanCity_Gym_Text_GymStatuePlayerWon": "CERULEAN POKéMON GYM\nLEADER: MISTY\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}"
+  }
+}

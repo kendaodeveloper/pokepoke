@@ -1,0 +1,151 @@
+{
+  "id": "MAP_CELADON_CITY_CONDOMINIUMS_ROOF_ROOM",
+  "name": "CeladonCity_Condominiums_RoofRoom",
+  "layout": "LAYOUT_CELADON_CITY_CONDOMINIUMS_ROOF_ROOM",
+  "music": "MUS_CELADON",
+  "region_map_section": "MAPSEC_CELADON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 3,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_Condominiums_RoofRoom_EventScript_BlackBelt",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Condominiums_RoofRoom_Text_TheresNothingIDontKnow",
+          "text": "There is nothing that I don't know,\nlike I wrote on the blackboard.\n\nI know about the world of POKéMON\nin your GAME BOY ADVANCE!\n\nGet together with your friends and\nenjoy trading POKéMON!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_EEVEE_POKEBALL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 7,
+      "y": 3,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_Condominiums_RoofRoom_EventScript_EeveeBall",
+      "flag": "FLAG_HIDE_EEVEE_BALL",
+      "dialog": [
+        {
+          "label": "CeladonCity_Condominiums_RoofRoom_Text_ObtainedAnEevee",
+          "text": "{PLAYER} obtained an EEVEE!"
+        },
+        {
+          "label": "Text_MonSentToBoxInSomeonesPC",
+          "text": "{STR_VAR_2} was transferred to\nSomeone's PC.\n\nIt was placed in \nBOX “{STR_VAR_1}.”"
+        },
+        {
+          "label": "Text_MonSentToBoxInBillsPC",
+          "text": "{STR_VAR_2} was transferred to\nBILL'S PC.\n\nIt was placed in \nBOX “{STR_VAR_1}.”"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_CONDOMINIUMS_ROOF",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_CELADON_CITY_CONDOMINIUMS_ROOF",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_CONDOMINIUMS_ROOF",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_Condominiums_RoofRoom_EventScript_Blackboard",
+      "text": [
+        "POKéMON Lecture\n\nPlaying with the Wireless Adapter",
+        "Which heading do you want to read?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_Condominiums_RoofRoom_EventScript_Blackboard",
+      "text": [
+        "POKéMON Lecture\n\nPlaying with the Wireless Adapter",
+        "Which heading do you want to read?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_Condominiums_RoofRoom_EventScript_TMsPamphlet",
+      "text": [
+        "It's a pamphlet on TMs.\n\n… …\n\nThere are fifty TMs in all.\n\nThere are also seven HMs that\ncan be used repeatedly.\n\nSILPH CO."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 10,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_School"
+  },
+  "image": "assets/images/maps/CeladonCity_Condominiums_RoofRoom.png",
+  "texts": {
+    "CeladonCity_Condominiums_RoofRoom_Text_TheresNothingIDontKnow": "There is nothing that I don't know,\nlike I wrote on the blackboard.\n\nI know about the world of POKéMON\nin your GAME BOY ADVANCE!\n\nGet together with your friends and\nenjoy trading POKéMON!",
+    "CeladonCity_Condominiums_RoofRoom_Text_ObtainedAnEevee": "{PLAYER} obtained an EEVEE!",
+    "CeladonCity_Condominiums_RoofRoom_Text_BoxIsFull": "ポケモンが　いっぱいだ\nボックスを　かえて　きなさい",
+    "CeladonCity_Condominiums_RoofRoom_Text_WirelessAdapterLecture": "POKéMON Lecture\n\nPlaying with the Wireless Adapter",
+    "CeladonCity_Condominiums_RoofRoom_Text_ReadWhichHeading": "Which heading do you want to read?",
+    "CeladonCity_Condominiums_RoofRoom_Text_ExplainWirelessClub": "The POKéMON WIRELESS CLUB is\nupstairs at any POKéMON CENTER.\n\nVisit one to link up with friend(s)\nusing your Wireless Adapter.",
+    "CeladonCity_Condominiums_RoofRoom_Text_ExplainDirectCorner": "To link only with a friend, go to\nthe DIRECT CORNER.\n\nIt is the right counter at the\nPOKéMON WIRELESS CLUB.\n\nGo into the TRADE CORNER or the\nCOLOSSEUM with your friend.",
+    "CeladonCity_Condominiums_RoofRoom_Text_ExplainUnionRoom": "To link and communicate with\nanyone, go to the UNION ROOM.\n\nIt is the left counter at the\nPOKéMON WIRELESS CLUB.\n\nGo to the UNION ROOM and enjoy\nmeeting other TRAINERS.",
+    "CeladonCity_Condominiums_RoofRoom_Text_PamphletOnTMs": "It's a pamphlet on TMs.\n\n… …\n\nThere are fifty TMs in all.\n\nThere are also seven HMs that\ncan be used repeatedly.\n\nSILPH CO."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM",
+  "name": "PokemonLeague_ChampionsRoom",
+  "layout": "LAYOUT_POKEMON_LEAGUE_CHAMPIONS_ROOM",
+  "music": "MUS_VICTORY_ROAD",
+  "region_map_section": "MAPSEC_POKEMON_LEAGUE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_CHAMPIONS_ROOM_RIVAL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_CHAMPIONS_ROOM_PROF_OAK",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_OAK",
+      "x": 6,
+      "y": 15,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_OAK_IN_CHAMP_ROOM",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_LEAGUE_LANCES_ROOM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_LEAGUE_HALL_OF_FAME",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 13,
+    "height": 20,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonLeague"
+  },
+  "image": "assets/images/maps/PokemonLeague_ChampionsRoom.png",
+  "texts": {
+    "PokemonLeague_ChampionsRoom_Text_Intro": "{RIVAL}: Hey, {PLAYER}!\n\nI was looking forward to seeing\nyou, {PLAYER}.\n\nMy rival should be strong to keep\nme sharp.\n\nWhile working on my POKéDEX, I\nlooked all over for POKéMON.\n\nNot only that, I assembled teams\nthat would beat any POKéMON type.\n\nAnd now…\n\nI'm the POKéMON LEAGUE CHAMPION!\n\n{PLAYER}!\nDo you know what that means?\n\nI'll tell you.\n\nI am the most powerful TRAINER in\nthe world!",
+    "PokemonLeague_ChampionsRoom_Text_RematchIntro": "{RIVAL}: Hey, {PLAYER}!\n\nYou came back, {PLAYER}!\nHahah, that is so great!\n\nMy rival should be strong to keep\nme sharp.\n\nWhile working on my POKéDEX, I\nlooked all over for POKéMON.\n\nNot only that, I assembled teams\nthat would beat any POKéMON type.\n\nAnd now…\n\nI'm the POKéMON LEAGUE CHAMPION!\n\n{PLAYER}!\nDo you know what that means?\n\nI'll tell you.\n\nI am the most powerful TRAINER in\nthe world!",
+    "PokemonLeague_ChampionsRoom_Text_Defeat": "NO!\nThat can't be!\nYou beat me at my best!\n\nAfter all that work to become\nthe LEAGUE CHAMP?\n\nMy reign is over already?\nIt's not fair!",
+    "PokemonLeague_ChampionsRoom_Text_Victory": "はーはッ！\nかった！　かった！　かった！\n\n{PLAYER}に　まける　ような\nおれさま　では　なーい！\n\nま！　ポケモンの\nてんさい　{RIVAL}さま　あいてに\nここまで　よく　がんばった！\n\nほめて　つかわす！\nはーッ！　はーはッはッ！",
+    "PokemonLeague_ChampionsRoom_Text_PostBattle": "Why?\nWhy did I lose?\n\nI never made any mistakes raising\nmy POKéMON…\n\nDarn it! You're the new POKéMON\nLEAGUE CHAMPION!\n\nAlthough I don't like to admit it…",
+    "PokemonLeague_ChampionsRoom_Text_OakPlayer": "OAK: {PLAYER}!",
+    "PokemonLeague_ChampionsRoom_Text_OakCongratulations": "OAK: So, you've won!\nSincerely, congratulations!\n\nYou're the new POKéMON LEAGUE\nCHAMPION!\n\nYou've grown up so much since you\nfirst left with {STR_VAR_1} to work\non the POKéDEX.\n\n{PLAYER}, you have come of age!",
+    "PokemonLeague_ChampionsRoom_Text_OakImDisappointedRival": "OAK: {RIVAL}…\nI'm disappointed in you.\n\nI came when I heard you'd beaten\nthe ELITE FOUR.\n\nBut, when I got here, you had\nalready lost!\n\n{RIVAL}, do you understand why\nyou lost?\n\nYou have forgotten to treat your\nPOKéMON with love and trust.\n\nWithout them, you will never\nbecome a CHAMP again!",
+    "PokemonLeague_ChampionsRoom_Text_OakPlayerComeWithMe": "OAK: {PLAYER}.\n\nYou understand that your victory\nwas not just your own doing.\n\nThe bond you share with your\nPOKéMON is marvelous.\n\n{PLAYER}!\nCome with me!"
+  }
+}

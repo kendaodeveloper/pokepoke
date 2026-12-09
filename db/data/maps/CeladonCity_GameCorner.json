@@ -1,0 +1,806 @@
+{
+  "id": "MAP_CELADON_CITY_GAME_CORNER",
+  "name": "CeladonCity_GameCorner",
+  "layout": "LAYOUT_CELADON_CITY_GAME_CORNER",
+  "music": "MUS_GAME_CORNER",
+  "region_map_section": "MAPSEC_CELADON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_F",
+      "x": 4,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_GameCorner_EventScript_InfoClerk",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_GameCorner_Text_CanExchangeCoinsNextDoor",
+          "text": "Welcome!\n\nYou can exchange your COINS for\nfabulous prizes next door."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
+      "x": 6,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_GameCorner_EventScript_CoinsClerk",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_GameCorner_Text_WelcomeBuySomeCoins",
+          "text": "Welcome to ROCKET GAME CORNER!\n\nDo you need some game COINS?\nWould you like to buy some?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 1,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_GameCorner_EventScript_BaldingMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_GameCorner_Text_RumoredTeamRocketRunsThisPlace",
+          "text": "Keep this quiet.\n\nIt's rumored that this place is run\nby TEAM ROCKET."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 1,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_GameCorner_EventScript_Woman1",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_GameCorner_Text_ThinkMachinesHaveDifferentOdds",
+          "text": "I think these machines have\ndifferent odds."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_GameCorner_EventScript_Fisher",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_GameCorner_Text_WinsComeAndGo",
+          "text": "Wins seem to come and go.\nNothing's a sure thing."
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_DoYouWantToPlay",
+          "text": "Kid, do you want to play?"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_DontHaveCoinCase",
+          "text": "Oops!\nDon't have the COIN CASE!"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_DontNeedMyCoins",
+          "text": "You don't need my COINS!"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_Received10CoinsFromMan",
+          "text": "{PLAYER} received 10 COINS\nfrom the man."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "x": 7,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_GameCorner_EventScript_GymGuy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_GameCorner_Text_RareMonsForCoins",
+          "text": "They offer rare POKéMON that can\nbe exchanged for your COINS.\n\nBut, I just can't seem to win!"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_GymGuyAdvice",
+          "text": "Hey!\n\nYou have better things to do,\nchamp in the making!\n\nCELADON GYM's LEADER is ERIKA.\n\nShe is a user of GRASS-type\nPOKéMON, and at one with nature.\n\nShe might appear docile because of\nher flower arranging…\n\nBut she's not one to be taken\nlightly!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_GameCorner_EventScript_Woman2",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_GameCorner_Text_WinOrLoseItsOnlyLuck",
+          "text": "These slot games…\nWin or lose, it's only by luck."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_2",
+      "x": 10,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_GameCorner_EventScript_OldMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_GameCorner_Text_SoEasyToGetHooked",
+          "text": "Games are scary!\nIt's so easy to get hooked!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 13,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_GameCorner_EventScript_Scientist",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_GameCorner_Text_NeedMoreCoinsForMonIWant",
+          "text": "Darn! I need more COINS for the\nPOKéMON I want!"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_WantSomeCoins",
+          "text": "What's up?\nWant some COINS?"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_DontHaveCoinCase",
+          "text": "Oops!\nDon't have the COIN CASE!"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_YouHaveLotsOfCoins",
+          "text": "You have lots of COINS!"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_Received20CoinsFromNiceGuy",
+          "text": "{PLAYER} received 20 COINS\nfrom the nice guy."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 16,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_GameCorner_EventScript_Gentleman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_GameCorner_Text_WatchReelsClosely",
+          "text": "The trick is to watch the reels\nclosely."
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_HereAreSomeCoinsShoo",
+          "text": "Hey, what? You're throwing me off!\nHere are some COINS, so shoo!"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_DontHaveCoinCase",
+          "text": "Oops!\nDon't have the COIN CASE!"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_YouveGotPlentyCoins",
+          "text": "You've got plenty of your own\nCOINS!"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_Received20CoinsFromMan",
+          "text": "{PLAYER} received 20 COINS\nfrom the man."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_GAME_CORNER_GRUNT",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 11,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_GameCorner_EventScript_RocketGrunt",
+      "flag": "FLAG_HIDE_GAME_CORNER_ROCKET",
+      "dialog": [
+        {
+          "label": "CeladonCity_GameCorner_Text_GruntIntro",
+          "text": "I'm guarding this poster!\nGo away, or else!"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_GruntDefeat",
+          "text": "Dang!"
+        },
+        {
+          "label": "CeladonCity_GameCorner_Text_GruntPostBattle",
+          "text": "The TEAM ROCKET HIDEOUT might\nbe discovered!\n\nI better tell BOSS!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_7"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 9,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_ROCKET_HIDEOUT_B1F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 2,
+      "y": 4,
+      "elevation": 3,
+      "item": "ITEM_NONE",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS",
+      "quantity": 10,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 3,
+      "y": 8,
+      "elevation": 3,
+      "item": "ITEM_NONE",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_2",
+      "quantity": 10,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 2,
+      "y": 11,
+      "elevation": 3,
+      "item": "ITEM_NONE",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_3",
+      "quantity": 20,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 6,
+      "y": 12,
+      "elevation": 3,
+      "item": "ITEM_NONE",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_4",
+      "quantity": 10,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 9,
+      "y": 9,
+      "elevation": 3,
+      "item": "ITEM_NONE",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_5",
+      "quantity": 10,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 8,
+      "y": 5,
+      "elevation": 3,
+      "item": "ITEM_NONE",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_6",
+      "quantity": 20,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 10,
+      "y": 4,
+      "elevation": 3,
+      "item": "ITEM_NONE",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_7",
+      "quantity": 10,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 13,
+      "y": 3,
+      "elevation": 3,
+      "item": "ITEM_NONE",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_8",
+      "quantity": 10,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 15,
+      "y": 5,
+      "elevation": 3,
+      "item": "ITEM_NONE",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_9",
+      "quantity": 10,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 17,
+      "y": 5,
+      "elevation": 3,
+      "item": "ITEM_NONE",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_10",
+      "quantity": 40,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 15,
+      "y": 13,
+      "elevation": 3,
+      "item": "ITEM_NONE",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_11",
+      "quantity": 100,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 12,
+      "y": 12,
+      "elevation": 3,
+      "item": "ITEM_NONE",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_12",
+      "quantity": 10,
+      "underfoot": false
+    },
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine0",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine1",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine2",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine3",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_UnusableSlotMachine1",
+      "text": [
+        "OUT OF ORDER\nThis is broken."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine5",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine6",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine7",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine8",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine9",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine10",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine11",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine12",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine13",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine14",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "CeladonCity_GameCorner_EventScript_UnusableSlotMachine2",
+      "text": [
+        "OUT TO LUNCH\nThis is reserved."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine16",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine17",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_UnusableSlotMachine3",
+      "text": [
+        "Someone's keys!\nThey'll be back."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine19",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine20",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_SlotMachine21",
+      "text": [
+        "A COIN CASE is required…",
+        "A slot machine!\nWant to play?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_GameCorner_EventScript_Poster",
+      "text": [
+        "Hey!\n\nA switch behind the poster!?\nLet's push it!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "CeladonCity_GameCorner_EventScript_PhotoPrinter",
+      "text": [
+        "It's a POKéMON PRINTER!\n\nIt can put a print of your POKéMON\non the back of your TRAINER CARD.\n\nIt costs only ¥50.\nWould you like to try it?",
+        "You don't have enough money.",
+        "Please choose the print type."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 18,
+    "height": 15,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GameCorner"
+  },
+  "image": "assets/images/maps/CeladonCity_GameCorner.png",
+  "texts": {
+    "CeladonCity_GameCorner_Text_CanExchangeCoinsNextDoor": "Welcome!\n\nYou can exchange your COINS for\nfabulous prizes next door.",
+    "CeladonCity_GameCorner_Text_WelcomeBuySomeCoins": "Welcome to ROCKET GAME CORNER!\n\nDo you need some game COINS?\nWould you like to buy some?",
+    "CeladonCity_GameCorner_Text_ComePlaySometime": "No?\nPlease come play sometime!",
+    "CeladonCity_GameCorner_Text_SorryDontHaveCoinCase": "Oh, I'm sorry.\nYou don't have a COIN CASE.",
+    "CeladonCity_GameCorner_Text_CoinCaseIsFull": "Whoops!\nYour COIN CASE is full.",
+    "CeladonCity_GameCorner_Text_CantAffordCoins": "You can't afford the COINS.",
+    "CeladonCity_GameCorner_Text_HereAreYourCoins": "Thank you.\nHere are your COINS!",
+    "CeladonCity_GameCorner_Text_RumoredTeamRocketRunsThisPlace": "Keep this quiet.\n\nIt's rumored that this place is run\nby TEAM ROCKET.",
+    "CeladonCity_GameCorner_Text_ThinkMachinesHaveDifferentOdds": "I think these machines have\ndifferent odds.",
+    "CeladonCity_GameCorner_Text_DoYouWantToPlay": "Kid, do you want to play?",
+    "CeladonCity_GameCorner_Text_Received10CoinsFromMan": "{PLAYER} received 10 COINS\nfrom the man.",
+    "CeladonCity_GameCorner_Text_DontNeedMyCoins": "You don't need my COINS!",
+    "CeladonCity_GameCorner_Text_WinsComeAndGo": "Wins seem to come and go.\nNothing's a sure thing.",
+    "CeladonCity_GameCorner_Text_WinOrLoseItsOnlyLuck": "These slot games…\nWin or lose, it's only by luck.",
+    "CeladonCity_GameCorner_Text_GymGuyAdvice": "Hey!\n\nYou have better things to do,\nchamp in the making!\n\nCELADON GYM's LEADER is ERIKA.\n\nShe is a user of GRASS-type\nPOKéMON, and at one with nature.\n\nShe might appear docile because of\nher flower arranging…\n\nBut she's not one to be taken\nlightly!",
+    "CeladonCity_GameCorner_Text_RareMonsForCoins": "They offer rare POKéMON that can\nbe exchanged for your COINS.\n\nBut, I just can't seem to win!",
+    "CeladonCity_GameCorner_Text_SoEasyToGetHooked": "Games are scary!\nIt's so easy to get hooked!",
+    "CeladonCity_GameCorner_Text_WantSomeCoins": "What's up?\nWant some COINS?",
+    "CeladonCity_GameCorner_Text_Received20CoinsFromNiceGuy": "{PLAYER} received 20 COINS\nfrom the nice guy.",
+    "CeladonCity_GameCorner_Text_YouHaveLotsOfCoins": "You have lots of COINS!",
+    "CeladonCity_GameCorner_Text_NeedMoreCoinsForMonIWant": "Darn! I need more COINS for the\nPOKéMON I want!",
+    "CeladonCity_GameCorner_Text_HereAreSomeCoinsShoo": "Hey, what? You're throwing me off!\nHere are some COINS, so shoo!",
+    "CeladonCity_GameCorner_Text_Received20CoinsFromMan": "{PLAYER} received 20 COINS\nfrom the man.",
+    "CeladonCity_GameCorner_Text_YouveGotPlentyCoins": "You've got plenty of your own\nCOINS!",
+    "CeladonCity_GameCorner_Text_WatchReelsClosely": "The trick is to watch the reels\nclosely.",
+    "CeladonCity_GameCorner_Text_GruntIntro": "I'm guarding this poster!\nGo away, or else!",
+    "CeladonCity_GameCorner_Text_GruntDefeat": "Dang!",
+    "CeladonCity_GameCorner_Text_GruntPostBattle": "The TEAM ROCKET HIDEOUT might\nbe discovered!\n\nI better tell BOSS!",
+    "CeladonCity_GameCorner_Text_SwitchBehindPosterPushIt": "Hey!\n\nA switch behind the poster!?\nLet's push it!",
+    "CeladonCity_GameCorner_Text_CoinCaseIsRequired": "A COIN CASE is required…",
+    "CeladonCity_GameCorner_Text_DontHaveCoinCase": "Oops!\nDon't have the COIN CASE!",
+    "CeladonCity_GameCorner_Text_SlotMachineWantToPlay": "A slot machine!\nWant to play?",
+    "CeladonCity_GameCorner_Text_OutOfOrder": "OUT OF ORDER\nThis is broken.",
+    "CeladonCity_GameCorner_Text_OutToLunch": "OUT TO LUNCH\nThis is reserved.",
+    "CeladonCity_GameCorner_Text_SomeonesKeys": "Someone's keys!\nThey'll be back."
+  }
+}

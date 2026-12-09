@@ -1,0 +1,116 @@
+{
+  "id": "MAP_PALLET_TOWN_PLAYERS_HOUSE_1F",
+  "name": "PalletTown_PlayersHouse_1F",
+  "layout": "LAYOUT_PALLET_TOWN_PLAYERS_HOUSE_1F",
+  "music": "MUS_PALLET",
+  "region_map_section": "MAPSEC_PALLET_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_MOM",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MOM",
+      "x": 8,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_PlayersHouse_1F_EventScript_Mom",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PalletTown_PlayersHouse_1F_Text_YouShouldTakeQuickRest",
+          "text": "MOM: {PLAYER}!\nYou should take a quick rest."
+        },
+        {
+          "label": "PalletTown_PlayersHouse_1F_Text_LookingGreatTakeCare",
+          "text": "MOM: Oh, good! You and your\nPOKéMON are looking great.\nTake care now!"
+        },
+        {
+          "label": "PalletTown_PlayersHouse_1F_Text_AllBoysLeaveOakLookingForYou",
+          "text": "MOM: …Right.\nAll boys leave home someday.\nIt said so on TV.\n\nOh, yes. PROF. OAK, next door, was\nlooking for you."
+        },
+        {
+          "label": "PalletTown_PlayersHouse_1F_Text_AllGirlsLeaveOakLookingForYou",
+          "text": "MOM: …Right.\nAll girls dream of traveling.\nIt said so on TV.\n\nOh, yes. PROF. OAK, next door, was\nlooking for you."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_PALLET_TOWN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_PALLET_TOWN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_PALLET_TOWN_PLAYERS_HOUSE_2F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 3,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_PALLET_TOWN",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PalletTown_PlayersHouse_1F_EventScript_TV",
+      "text": [
+        "There's a movie on TV.\nFour boys are walking on railroad\ntracks.\n\n…I better go, too.",
+        "There's a movie on TV.\nA girl with her hair in pigtails is\nwalking up a brick road.\n\n…I better go, too.",
+        "Oops, wrong side…"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 13,
+    "height": 10,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding1"
+  },
+  "image": "assets/images/maps/PalletTown_PlayersHouse_1F.png",
+  "texts": {
+    "PalletTown_PlayersHouse_1F_Text_AllBoysLeaveOakLookingForYou": "MOM: …Right.\nAll boys leave home someday.\nIt said so on TV.\n\nOh, yes. PROF. OAK, next door, was\nlooking for you.",
+    "PalletTown_PlayersHouse_1F_Text_AllGirlsLeaveOakLookingForYou": "MOM: …Right.\nAll girls dream of traveling.\nIt said so on TV.\n\nOh, yes. PROF. OAK, next door, was\nlooking for you.",
+    "PalletTown_PlayersHouse_1F_Text_YouShouldTakeQuickRest": "MOM: {PLAYER}!\nYou should take a quick rest.",
+    "PalletTown_PlayersHouse_1F_Text_LookingGreatTakeCare": "MOM: Oh, good! You and your\nPOKéMON are looking great.\nTake care now!",
+    "PalletTown_PlayersHouse_1F_Text_MovieOnTVFourBoysOnRailroad": "There's a movie on TV.\nFour boys are walking on railroad\ntracks.\n\n…I better go, too.",
+    "PalletTown_PlayersHouse_1F_Text_MovieOnTVGirlOnBrickRoad": "There's a movie on TV.\nA girl with her hair in pigtails is\nwalking up a brick road.\n\n…I better go, too.",
+    "PalletTown_PlayersHouse_1F_Text_OopsWrongSide": "Oops, wrong side…"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "MAP_SEVEN_ISLAND_HOUSE_ROOM1",
+  "name": "SevenIsland_House_Room1",
+  "layout": "LAYOUT_SEVEN_ISLAND_HOUSE_ROOM1",
+  "music": "MUS_SEVII_67",
+  "region_map_section": "MAPSEC_SEVEN_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_GYM",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_SEVEN_ISLAND_HOUSE_OLD_WOMAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SevenIsland_House_Room1_EventScript_OldWoman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SevenIsland_House_Room1_Text_OnlyEnjoymentWatchingBattles",
+          "text": "I may not look like much now,\nbut when I was younger…\n\nI flew everywhere, challenging\nTRAINERS wherever I found them.\n\nNow, my only source of enjoyment\nis reminiscing about the past while\nwatching battles."
+        },
+        {
+          "label": "SevenIsland_House_Room1_Text_ChallengeVisitingTrainer",
+          "text": "Ah!\nWelcome, my friend!\n\nLet me tell you something. There's\na hidden room in the basement.\n\nA TRAINER named {STR_VAR_1} is\nwaiting there now.\n\nTell me, you did come to challenge\n{STR_VAR_1}, am I right?"
+        },
+        {
+          "label": "SevenIsland_House_Room1_Text_OhYouWontBattle",
+          "text": "Oh…\nYou won't battle…\n\nI see, I see.\n… …\n\nWell, perhaps if you change your\nmind, do come back."
+        },
+        {
+          "label": "SevenIsland_House_Room1_Text_LimitThreeMonsPerSide",
+          "text": "Ah!\nYou will battle for me?\n\nIt was worth my time moving the\nbox aside, then.\n\n… …\nBut there is one slight problem.\n\nThis hidden room is not built very\nsturdy.\n\nCan I get you to limit it to\nbattles of three POKéMON per side?"
+        },
+        {
+          "label": "SevenIsland_House_Room1_Text_SaveProgressBeforeBattle",
+          "text": "Fine! Before your battle, would\nyou like to save your game?"
+        },
+        {
+          "label": "SevenIsland_House_Room1_Text_DontHoldAnythingBack",
+          "text": "All right.\nDon't hold anything back!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SEVEN_ISLAND",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_SEVEN_ISLAND_HOUSE_ROOM2",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SevenIsland_House_Room1_EventScript_Box",
+      "text": [
+        "There is a slight breeze blowing\naround the box."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_SeafoamIslands"
+  },
+  "image": "assets/images/maps/SevenIsland_House_Room1.png",
+  "texts": {
+    "SevenIsland_House_Room1_Text_OnlyEnjoymentWatchingBattles": "I may not look like much now,\nbut when I was younger…\n\nI flew everywhere, challenging\nTRAINERS wherever I found them.\n\nNow, my only source of enjoyment\nis reminiscing about the past while\nwatching battles.",
+    "SevenIsland_House_Room1_Text_SlightBreezeAroundBox": "There is a slight breeze blowing\naround the box.",
+    "SevenIsland_House_Room1_Text_ChallengeVisitingTrainer": "Ah!\nWelcome, my friend!\n\nLet me tell you something. There's\na hidden room in the basement.\n\nA TRAINER named {STR_VAR_1} is\nwaiting there now.\n\nTell me, you did come to challenge\n{STR_VAR_1}, am I right?",
+    "SevenIsland_House_Room1_Text_OhYouWontBattle": "Oh…\nYou won't battle…\n\nI see, I see.\n… …\n\nWell, perhaps if you change your\nmind, do come back.",
+    "SevenIsland_House_Room1_Text_LimitThreeMonsPerSide": "Ah!\nYou will battle for me?\n\nIt was worth my time moving the\nbox aside, then.\n\n… …\nBut there is one slight problem.\n\nThis hidden room is not built very\nsturdy.\n\nCan I get you to limit it to\nbattles of three POKéMON per side?",
+    "SevenIsland_House_Room1_Text_SaveProgressBeforeBattle": "Fine! Before your battle, would\nyou like to save your game?",
+    "SevenIsland_House_Room1_Text_DontHoldAnythingBack": "All right.\nDon't hold anything back!",
+    "SevenIsland_House_Room1_Text_StrVar1_1": "{STR_VAR_1}",
+    "SevenIsland_House_Room2_Text_MatchEndedUpDraw": "The match ended up a draw.",
+    "SevenIsland_House_Room1_Text_DrawWasIt": "A draw, was it?\n\nHowever, let me say that it was\na worthy spectacle.\n\nI'd say it was a wonderful battle\nwith a real sense of depth!",
+    "SevenIsland_House_Room1_Text_StrVar1_2": "{STR_VAR_1}",
+    "SevenIsland_House_Room1_Text_AstoundingBattle": "Bravo!\n\nBravo, indeed!\nWhat an astounding battle!\n\nIt was so astounding, why, it keeps\nfilling my eyes with tears!\n\nThe thrust and parry of expertly\nused techniques!\n\nThe clash of power upon power!\n\nYes!\nIt was sheer magnificence!",
+    "SevenIsland_House_Room1_Text_StrVar1_3": "{STR_VAR_1}",
+    "SevenIsland_House_Room1_Text_FeelYourDisappointment": "Too bad!\nI feel your disappointment.\n\nHowever, that disappointment is\nwhat will make you better.\n\nUse it, learn from it, and make it\nmotivate you to seek greatness.\n\nForget not this disappointment\nand redouble your training!"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "MAP_VERMILION_CITY_HOUSE1",
+  "name": "VermilionCity_House1",
+  "layout": "LAYOUT_HOUSE1",
+  "music": "MUS_FUCHSIA",
+  "region_map_section": "MAPSEC_VERMILION_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 4,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_House1_EventScript_FishingGuru",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_House1_Text_HowAreTheFishBiting",
+          "text": "Hello there, {PLAYER}!\n\nHow are the fish biting?"
+        },
+        {
+          "label": "VermilionCity_House1_Text_ImFishingGuruDoYouLikeToFish",
+          "text": "I'm the FISHING GURU!\n\nI simply looove fishing!\nI can't bear to go without.\n\nTell me, do you like to fish?"
+        },
+        {
+          "label": "VermilionCity_House1_Text_NoRoomForNiceGift",
+          "text": "Oh, no!\n\nI had a nice gift for you, but you\nhave no room for it!"
+        },
+        {
+          "label": "VermilionCity_House1_Text_TakeThisAndFish",
+          "text": "Grand! I like your style.\nI think we can be friends.\n\nTake this and fish, young friend!"
+        },
+        {
+          "label": "VermilionCity_House1_Text_ReceivedOldRodFromFishingGuru",
+          "text": "{PLAYER} received an OLD ROD from\nthe FISHING GURU."
+        },
+        {
+          "label": "VermilionCity_House1_Text_FishingIsAWayOfLife",
+          "text": "Fishing is a way of life!\nIt is like the finest poetry.\n\nFrom the seas to rivers, go out\nand land the big one, my friend."
+        },
+        {
+          "label": "VermilionCity_House1_Text_OhThatsSoDisappointing",
+          "text": "Oh…\nThat's so disappointing…"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding1"
+  },
+  "image": "assets/images/maps/VermilionCity_House1.png",
+  "texts": {
+    "VermilionCity_House1_Text_ImFishingGuruDoYouLikeToFish": "I'm the FISHING GURU!\n\nI simply looove fishing!\nI can't bear to go without.\n\nTell me, do you like to fish?",
+    "VermilionCity_House1_Text_TakeThisAndFish": "Grand! I like your style.\nI think we can be friends.\n\nTake this and fish, young friend!",
+    "VermilionCity_House1_Text_ReceivedOldRodFromFishingGuru": "{PLAYER} received an OLD ROD from\nthe FISHING GURU.",
+    "VermilionCity_House1_Text_FishingIsAWayOfLife": "Fishing is a way of life!\nIt is like the finest poetry.\n\nFrom the seas to rivers, go out\nand land the big one, my friend.",
+    "VermilionCity_House1_Text_OhThatsSoDisappointing": "Oh…\nThat's so disappointing…",
+    "VermilionCity_House1_Text_HowAreTheFishBiting": "Hello there, {PLAYER}!\n\nHow are the fish biting?",
+    "VermilionCity_House1_Text_NoRoomForNiceGift": "Oh, no!\n\nI had a nice gift for you, but you\nhave no room for it!"
+  }
+}

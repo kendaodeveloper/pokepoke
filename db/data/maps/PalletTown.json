@@ -1,0 +1,248 @@
+{
+  "id": "MAP_PALLET_TOWN",
+  "name": "PalletTown",
+  "layout": "LAYOUT_PALLET_TOWN",
+  "music": "MUS_PALLET",
+  "region_map_section": "MAPSEC_PALLET_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE1",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE21_NORTH",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_PALLET_SIGN_LADY",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 3,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_EventScript_SignLady",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PalletTown_Text_RaisingMonsToo",
+          "text": "I'm raising POKéMON, too.\n\nWhen they get strong, they can\nprotect me."
+        },
+        {
+          "label": "PalletTown_Text_SignsAreUsefulArentThey",
+          "text": "Signs are useful, aren't they?"
+        },
+        {
+          "label": "PalletTown_Text_LookCopiedTrainerTipsSign",
+          "text": "Look, look!\n\nI copied what it said on one of\nthose TRAINER TIPS signs!"
+        },
+        {
+          "label": "PalletTown_Text_PressStartToOpenMenuCopy",
+          "text": "TRAINER TIPS!\n\nPress START to open the MENU!"
+        },
+        {
+          "label": "PalletTown_Text_ReadItReadIt",
+          "text": "Read it, read it!"
+        },
+        {
+          "label": "PalletTown_Text_HmmIsThatRight",
+          "text": "Hmm…\nIs that right…"
+        },
+        {
+          "label": "PalletTown_Text_OhLookLook",
+          "text": "Oh!\nLook, look!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_PALLET_FAT_MAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 13,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 6,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_EventScript_FatMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PalletTown_Text_CanStoreItemsAndMonsInPC",
+          "text": "Technology is incredible!\n\nYou can now store and recall items\nand POKéMON as data via PC."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_PALLET_PROF_OAK",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_OAK",
+      "x": 10,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_OAK_IN_PALLET_TOWN",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_PALLET_TOWN_PLAYERS_HOUSE_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 15,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_PALLET_TOWN_RIVALS_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PALLET_TOWN_OAK",
+      "var_value": "0",
+      "script": "PalletTown_EventScript_OakTriggerLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PALLET_TOWN_OAK",
+      "var_value": "0",
+      "script": "PalletTown_EventScript_OakTriggerRight"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "PalletTown_EventScript_SignLadyTrigger"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PalletTown_EventScript_OaksLabSign",
+      "text": [
+        "OAK POKéMON RESEARCH LAB"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PalletTown_EventScript_PlayersHouseSign",
+      "text": [
+        "{PLAYER}'s house"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PalletTown_EventScript_RivalsHouseSign",
+      "text": [
+        "{RIVAL}'s house"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PalletTown_EventScript_TownSign",
+      "text": [
+        "PALLET TOWN\nShades of your journey await!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PalletTown_EventScript_TrainerTips",
+      "text": [
+        "TRAINER TIPS\n\nPress START to open the MENU!"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_PalletTown"
+  },
+  "image": "assets/images/maps/PalletTown.png",
+  "texts": {
+    "PalletTown_Text_OakDontGoOut": "OAK: Hey! Wait!\nDon't go out!",
+    "PalletTown_Text_OakGrassUnsafeNeedMon": "OAK: It's unsafe!\nWild POKéMON live in tall grass!\n\nYou need your own POKéMON for\nyour protection.\n\nI know!\nHere, come with me!",
+    "PalletTown_Text_RaisingMonsToo": "I'm raising POKéMON, too.\n\nWhen they get strong, they can\nprotect me.",
+    "PalletTown_Text_CanStoreItemsAndMonsInPC": "Technology is incredible!\n\nYou can now store and recall items\nand POKéMON as data via PC.",
+    "PalletTown_Text_OakPokemonResearchLab": "OAK POKéMON RESEARCH LAB",
+    "PalletTown_Text_PlayersHouse": "{PLAYER}'s house",
+    "PalletTown_Text_RivalsHouse": "{RIVAL}'s house",
+    "PalletTown_Text_TownSign": "PALLET TOWN\nShades of your journey await!",
+    "PalletTown_Text_OakLetMeSeePokedex": "OAK: Ah, {PLAYER}!\nYou're back, are you?\n\nHow much have you filled in your\nPOKéDEX?\n\nMay I see it?\n\nLet's see…",
+    "PalletTown_Text_CaughtXPuttingInHonestEffort": "You've caught {STR_VAR_2}…\n\nHm, it looks as if you're putting\nin an honest effort.\n\nWhen you manage to fill it some\nmore, come show me, please.",
+    "PalletTown_Text_CaughtXImpressiveFollowMe": "You've caught… {STR_VAR_2}!?\nNow, this is impressive!\n\nThere's something I wanted to ask\nof you, {PLAYER}.\n\nCome.\nFollow me.",
+    "PalletTown_Text_OakYouEnjoyingTraveling": "OAK: Ah, {PLAYER}!\nYou seem to be enjoying traveling.\n\nKnowing you, {PLAYER}, I can easily\nimagine you going out to even more\nexotic locales.\n\nGood for you, good for you.\nHohoho."
+  }
+}

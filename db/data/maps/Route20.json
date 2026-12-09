@@ -1,0 +1,504 @@
+{
+  "id": "MAP_ROUTE20",
+  "name": "Route20",
+  "layout": "LAYOUT_ROUTE20",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_ROUTE_20",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_CINNABAR_ISLAND",
+      "offset": 0,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE19",
+      "offset": -40,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 8,
+      "y": 11,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route20_EventScript_Melissa",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route20_Text_MelissaIntro",
+          "text": "CINNABAR, in the west, has a LAB\nfor POKéMON.\n\nMy daddy works there."
+        },
+        {
+          "label": "Route20_Text_MelissaDefeat",
+          "text": "Wait!\nYou're supposed to wait!"
+        },
+        {
+          "label": "Route20_Text_MelissaRematchIntro",
+          "text": "CINNABAR, in the west, has a LAB\nfor POKéMON.\n\nMy daddy works there."
+        },
+        {
+          "label": "Route20_Text_MelissaPostBattle",
+          "text": "CINNABAR is a volcanic island.\n\nI heard it rose out of the sea\nwhen a volcano erupted."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_FEMALE_MELISSA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 16,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route20_EventScript_Missy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route20_Text_MissyIntro",
+          "text": "I swam here from CINNABAR ISLAND.\nIt wasn't easy, I tell you."
+        },
+        {
+          "label": "Route20_Text_MissyDefeat",
+          "text": "I'm so disappointed!"
+        },
+        {
+          "label": "Route20_Text_MissyRematchIntro",
+          "text": "I swam here from CINNABAR ISLAND.\nIt wasn't easy, like I said."
+        },
+        {
+          "label": "Route20_Text_MissyPostBattle",
+          "text": "POKéMON have taken over an\nabandoned mansion on CINNABAR.\n\nThey call it the POKéMON MANSION\nnow."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_MISSY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 34,
+      "y": 7,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route20_EventScript_Nora",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route20_Text_NoraIntro",
+          "text": "My boyfriend gave me big pearls."
+        },
+        {
+          "label": "Route20_Text_NoraDefeat",
+          "text": "Oh, no!\nMy pearls were in them!"
+        },
+        {
+          "label": "Route20_Text_NoraRematchIntro",
+          "text": "My boyfriend gave me big pearls.\nAnd, they've grown bigger!"
+        },
+        {
+          "label": "Route20_Text_NoraPostBattle",
+          "text": "Will my pearls grow bigger inside\nCLOYSTER?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_FEMALE_NORA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 43,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route20_EventScript_Roger",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route20_Text_RogerIntro",
+          "text": "I rode my bird POKéMON here."
+        },
+        {
+          "label": "Route20_Text_RogerDefeat",
+          "text": "Oh, no!\nNow what am I to do?"
+        },
+        {
+          "label": "Route20_Text_RogerRematchIntro",
+          "text": "I rode my bird POKéMON here."
+        },
+        {
+          "label": "Route20_Text_RogerPostBattle",
+          "text": "My birds are exhausted.\nThey can't FLY me back!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_ROGER"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 23,
+      "y": 10,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP",
+      "movement_range_x": 5,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route20_EventScript_Dean",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route20_Text_DeanIntro",
+          "text": "Check out my buff physique!"
+        },
+        {
+          "label": "Route20_Text_DeanDefeat",
+          "text": "Wimpy!"
+        },
+        {
+          "label": "Route20_Text_DeanRematchIntro",
+          "text": "Check out my physique!\n\nIt's even more buff than ever\nbefore!"
+        },
+        {
+          "label": "Route20_Text_DeanPostBattle",
+          "text": "I should've been buffing up my\nPOKéMON, not me!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_DEAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 73,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route20_EventScript_Irene",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route20_Text_IreneIntro",
+          "text": "Are you on vacation, too?"
+        },
+        {
+          "label": "Route20_Text_IreneDefeat",
+          "text": "No mercy at all!"
+        },
+        {
+          "label": "Route20_Text_IreneRematchIntro",
+          "text": "Were you on vacation, too?"
+        },
+        {
+          "label": "Route20_Text_IrenePostBattle",
+          "text": "SEAFOAM used to be a single island\nin the distant past."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_IRENE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 111,
+      "y": 9,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_DOWN_RIGHT",
+      "movement_range_x": 5,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route20_EventScript_Barry",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route20_Text_BarryIntro",
+          "text": "The water is shallow here.\nThere are many people swimming."
+        },
+        {
+          "label": "Route20_Text_BarryDefeat",
+          "text": "Splash!"
+        },
+        {
+          "label": "Route20_Text_BarryRematchIntro",
+          "text": "The water is shallow here.\nThere are many people swimming."
+        },
+        {
+          "label": "Route20_Text_BarryPostBattle",
+          "text": "I wish I could ride my POKéMON.\nI bet you're not tired."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_BARRY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 106,
+      "y": 11,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_UP_RIGHT",
+      "movement_range_x": 5,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route20_EventScript_Darrin",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route20_Text_DarrinIntro",
+          "text": "Why are you riding a POKéMON?\nCan't you swim?"
+        },
+        {
+          "label": "Route20_Text_DarrinDefeat",
+          "text": "Ouch!\nTorpedoed!"
+        },
+        {
+          "label": "Route20_Text_DarrinRematchIntro",
+          "text": "Why are you riding a POKéMON?\nHaven't you learned to swim yet?"
+        },
+        {
+          "label": "Route20_Text_DarrinPostBattle",
+          "text": "Riding a POKéMON sure looks fun!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_DARRIN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 93,
+      "y": 10,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "Route20_EventScript_Shirley",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route20_Text_ShirleyIntro",
+          "text": "SEAFOAM is a quiet getaway.\nI'm vacationing here."
+        },
+        {
+          "label": "Route20_Text_ShirleyDefeat",
+          "text": "Quit it!"
+        },
+        {
+          "label": "Route20_Text_ShirleyRematchIntro",
+          "text": "Are you jealous that I'm\nvacationing on SEAFOAM?"
+        },
+        {
+          "label": "Route20_Text_ShirleyPostBattle",
+          "text": "There's a huge cavern underneath\nthis island."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_FEMALE_SHIRLEY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 54,
+      "y": 11,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route20_EventScript_Tiffany",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route20_Text_TiffanyIntro",
+          "text": "I love floating with the fishes\nhere among the waves."
+        },
+        {
+          "label": "Route20_Text_TiffanyDefeat",
+          "text": "Yowch!"
+        },
+        {
+          "label": "Route20_Text_TiffanyRematchIntro",
+          "text": "I love floating with the fishes\nhere among the waves."
+        },
+        {
+          "label": "Route20_Text_TiffanyPostBattle",
+          "text": "Want to float with me?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_FEMALE_TIFFANY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 69,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route20_EventScript_Camper",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route20_Text_MistyTrainsHere",
+          "text": "Strong TRAINERS and WATER POKéMON\nare common sights in these parts.\n\nThey say that MISTY of the\nCERULEAN GYM trains here."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 60,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_SEAFOAM_ISLANDS_1F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 72,
+      "y": 14,
+      "elevation": 3,
+      "dest_map": "MAP_SEAFOAM_ISLANDS_1F",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 68,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route20_EventScript_SeafoamIslandsSign",
+      "text": [
+        "SEAFOAM ISLANDS"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 64,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route20_EventScript_SeafoamIslandsSign",
+      "text": [
+        "SEAFOAM ISLANDS"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 23,
+      "y": 6,
+      "elevation": 3,
+      "item": "ITEM_STARDUST",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE20_STARDUST",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 120,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_CinnabarIsland"
+  },
+  "image": "assets/images/maps/Route20.png",
+  "texts": {
+    "Route20_Text_BarryIntro": "The water is shallow here.\nThere are many people swimming.",
+    "Route20_Text_BarryDefeat": "Splash!",
+    "Route20_Text_BarryPostBattle": "I wish I could ride my POKéMON.\nI bet you're not tired.",
+    "Route20_Text_ShirleyIntro": "SEAFOAM is a quiet getaway.\nI'm vacationing here.",
+    "Route20_Text_ShirleyDefeat": "Quit it!",
+    "Route20_Text_ShirleyPostBattle": "There's a huge cavern underneath\nthis island.",
+    "Route20_Text_TiffanyIntro": "I love floating with the fishes\nhere among the waves.",
+    "Route20_Text_TiffanyDefeat": "Yowch!",
+    "Route20_Text_TiffanyPostBattle": "Want to float with me?",
+    "Route20_Text_IreneIntro": "Are you on vacation, too?",
+    "Route20_Text_IreneDefeat": "No mercy at all!",
+    "Route20_Text_IrenePostBattle": "SEAFOAM used to be a single island\nin the distant past.",
+    "Route20_Text_DeanIntro": "Check out my buff physique!",
+    "Route20_Text_DeanDefeat": "Wimpy!",
+    "Route20_Text_DeanPostBattle": "I should've been buffing up my\nPOKéMON, not me!",
+    "Route20_Text_DarrinIntro": "Why are you riding a POKéMON?\nCan't you swim?",
+    "Route20_Text_DarrinDefeat": "Ouch!\nTorpedoed!",
+    "Route20_Text_DarrinPostBattle": "Riding a POKéMON sure looks fun!",
+    "Route20_Text_RogerIntro": "I rode my bird POKéMON here.",
+    "Route20_Text_RogerDefeat": "Oh, no!\nNow what am I to do?",
+    "Route20_Text_RogerPostBattle": "My birds are exhausted.\nThey can't FLY me back!",
+    "Route20_Text_NoraIntro": "My boyfriend gave me big pearls.",
+    "Route20_Text_NoraDefeat": "Oh, no!\nMy pearls were in them!",
+    "Route20_Text_NoraPostBattle": "Will my pearls grow bigger inside\nCLOYSTER?",
+    "Route20_Text_MissyIntro": "I swam here from CINNABAR ISLAND.\nIt wasn't easy, I tell you.",
+    "Route20_Text_MissyDefeat": "I'm so disappointed!",
+    "Route20_Text_MissyPostBattle": "POKéMON have taken over an\nabandoned mansion on CINNABAR.\n\nThey call it the POKéMON MANSION\nnow.",
+    "Route20_Text_MelissaIntro": "CINNABAR, in the west, has a LAB\nfor POKéMON.\n\nMy daddy works there.",
+    "Route20_Text_MelissaDefeat": "Wait!\nYou're supposed to wait!",
+    "Route20_Text_MelissaPostBattle": "CINNABAR is a volcanic island.\n\nI heard it rose out of the sea\nwhen a volcano erupted.",
+    "Route20_Text_SeafoamIslands": "SEAFOAM ISLANDS",
+    "Route20_Text_MistyTrainsHere": "Strong TRAINERS and WATER POKéMON\nare common sights in these parts.\n\nThey say that MISTY of the\nCERULEAN GYM trains here."
+  }
+}

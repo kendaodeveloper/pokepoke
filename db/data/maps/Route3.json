@@ -1,0 +1,400 @@
+{
+  "id": "MAP_ROUTE3",
+  "name": "Route3",
+  "layout": "LAYOUT_ROUTE3",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_ROUTE_3",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE4",
+      "offset": 60,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_PEWTER_CITY",
+      "offset": -10,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 70,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route3_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route3_Text_TunnelFromCeruleanTiring",
+          "text": "Whew… I better take a rest…\nGroan…\n\nThat tunnel from CERULEAN takes a\nlot out of you!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 40,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route3_EventScript_Robin",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route3_Text_RobinIntro",
+          "text": "Eek!\nDid you touch me?"
+        },
+        {
+          "label": "Route3_Text_RobinDefeat",
+          "text": "That's it?"
+        },
+        {
+          "label": "Route3_Text_RobinRematchIntro",
+          "text": "Eek!\nDid you push me?"
+        },
+        {
+          "label": "Route3_Text_RobinPostBattle",
+          "text": "ROUTE 4 is at the foot of\nMT. MOON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_ROBIN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 32,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route3_EventScript_James",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route3_Text_JamesIntro",
+          "text": "I'll battle you with the POKéMON\nI just caught."
+        },
+        {
+          "label": "Route3_Text_JamesDefeat",
+          "text": "Done like dinner!"
+        },
+        {
+          "label": "Route3_Text_JamesRematchIntro",
+          "text": "I'll battle you with the POKéMON\nI started raising."
+        },
+        {
+          "label": "Route3_Text_JamesPostBattle",
+          "text": "Trained POKéMON are stronger than\nthe wild ones."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_JAMES"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 30,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "Route3_EventScript_Sally",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route3_Text_SallyIntro",
+          "text": "That look you gave me…\nIt's so intriguing!"
+        },
+        {
+          "label": "Route3_Text_SallyDefeat",
+          "text": "Be nice!"
+        },
+        {
+          "label": "Route3_Text_SallyRematchIntro",
+          "text": "That look you give me…\nIt intrigues me so!"
+        },
+        {
+          "label": "Route3_Text_SallyPostBattle",
+          "text": "You can avoid battles by not\nletting TRAINERS see you."
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_SALLY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 25,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route3_EventScript_Greg",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route3_Text_GregIntro",
+          "text": "Are you a TRAINER?\nLet's get with it right away!"
+        },
+        {
+          "label": "Route3_Text_GregDefeat",
+          "text": "If I had new POKéMON, I would've\nwon!"
+        },
+        {
+          "label": "Route3_Text_GregRematchIntro",
+          "text": "You're a TRAINER, aren't you?\nLet's get with it right away!"
+        },
+        {
+          "label": "Route3_Text_GregPostBattle",
+          "text": "If a POKéMON BOX on the PC gets\nfull, just switch to another BOX."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_GREG"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 29,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "Route3_EventScript_Calvin",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route3_Text_CalvinIntro",
+          "text": "Hey! You're not wearing shorts!\nWhat's wrong with you?"
+        },
+        {
+          "label": "Route3_Text_CalvinDefeat",
+          "text": "Lost!\nLost! Lost!"
+        },
+        {
+          "label": "Route3_Text_CalvinRematchIntro",
+          "text": "Hey! What's wrong with you?\nYou're still not wearing shorts!"
+        },
+        {
+          "label": "Route3_Text_CalvinPostBattle",
+          "text": "I always wear shorts, even in\nwinter. That's my policy."
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNGSTER_CALVIN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 19,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "Route3_EventScript_Janice",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route3_Text_JaniceIntro",
+          "text": "Excuse me!\nYou looked at me, didn't you?"
+        },
+        {
+          "label": "Route3_Text_JaniceDefeat",
+          "text": "You're mean!"
+        },
+        {
+          "label": "Route3_Text_JaniceRematchIntro",
+          "text": "Excuse me!\nYou keep looking at me, don't you?"
+        },
+        {
+          "label": "Route3_Text_JanicePostBattle",
+          "text": "You shouldn't be staring if you\ndon't want to battle!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_JANICE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 12,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route3_EventScript_Colton",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route3_Text_ColtonIntro",
+          "text": "Hey!\nI saw you in VIRIDIAN FOREST!"
+        },
+        {
+          "label": "Route3_Text_ColtonDefeat",
+          "text": "You beat me again!"
+        },
+        {
+          "label": "Route3_Text_ColtonRematchIntro",
+          "text": "Hey!\nI saw you in VIRIDIAN FOREST!"
+        },
+        {
+          "label": "Route3_Text_ColtonPostBattle",
+          "text": "There are other kinds of POKéMON\nthan the ones you find in forests."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_COLTON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 17,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route3_EventScript_Ben",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route3_Text_BenIntro",
+          "text": "Hi!\nI like shorts!\n\nThey're delightfully comfy and\neasy to wear!"
+        },
+        {
+          "label": "Route3_Text_BenDefeat",
+          "text": "I don't believe it!"
+        },
+        {
+          "label": "Route3_Text_BenRematchIntro",
+          "text": "Hi! I like shorts!\nThey're comfy and easy to wear!\n\nYou should be wearing shorts, too!"
+        },
+        {
+          "label": "Route3_Text_BenPostBattle",
+          "text": "Are you using a POKéMON CENTER's\nPC for storing your POKéMON?\n\nEach BOX can hold up to\n30 POKéMON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNGSTER_BEN"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 72,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route3_EventScript_RouteSign",
+      "text": [
+        "ROUTE 3\nMT. MOON AHEAD"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 26,
+      "y": 9,
+      "elevation": 3,
+      "item": "ITEM_ORAN_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE3_ORAN_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 84,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_PewterCity"
+  },
+  "image": "assets/images/maps/Route3.png",
+  "texts": {
+    "Route3_Text_TunnelFromCeruleanTiring": "Whew… I better take a rest…\nGroan…\n\nThat tunnel from CERULEAN takes a\nlot out of you!",
+    "Route3_Text_ColtonIntro": "Hey!\nI saw you in VIRIDIAN FOREST!",
+    "Route3_Text_ColtonDefeat": "You beat me again!",
+    "Route3_Text_ColtonPostBattle": "There are other kinds of POKéMON\nthan the ones you find in forests.",
+    "Route3_Text_BenIntro": "Hi!\nI like shorts!\n\nThey're delightfully comfy and\neasy to wear!",
+    "Route3_Text_BenDefeat": "I don't believe it!",
+    "Route3_Text_BenPostBattle": "Are you using a POKéMON CENTER's\nPC for storing your POKéMON?\n\nEach BOX can hold up to\n30 POKéMON.",
+    "Route3_Text_JaniceIntro": "Excuse me!\nYou looked at me, didn't you?",
+    "Route3_Text_JaniceDefeat": "You're mean!",
+    "Route3_Text_JanicePostBattle": "You shouldn't be staring if you\ndon't want to battle!",
+    "Route3_Text_GregIntro": "Are you a TRAINER?\nLet's get with it right away!",
+    "Route3_Text_GregDefeat": "If I had new POKéMON, I would've\nwon!",
+    "Route3_Text_GregPostBattle": "If a POKéMON BOX on the PC gets\nfull, just switch to another BOX.",
+    "Route3_Text_SallyIntro": "That look you gave me…\nIt's so intriguing!",
+    "Route3_Text_SallyDefeat": "Be nice!",
+    "Route3_Text_SallyPostBattle": "You can avoid battles by not\nletting TRAINERS see you.",
+    "Route3_Text_CalvinIntro": "Hey! You're not wearing shorts!\nWhat's wrong with you?",
+    "Route3_Text_CalvinDefeat": "Lost!\nLost! Lost!",
+    "Route3_Text_CalvinPostBattle": "I always wear shorts, even in\nwinter. That's my policy.",
+    "Route3_Text_JamesIntro": "I'll battle you with the POKéMON\nI just caught.",
+    "Route3_Text_JamesDefeat": "Done like dinner!",
+    "Route3_Text_JamesPostBattle": "Trained POKéMON are stronger than\nthe wild ones.",
+    "Route3_Text_RobinIntro": "Eek!\nDid you touch me?",
+    "Route3_Text_RobinDefeat": "That's it?",
+    "Route3_Text_RobinPostBattle": "ROUTE 4 is at the foot of\nMT. MOON.",
+    "Route3_Text_RouteSign": "ROUTE 3\nMT. MOON AHEAD"
+  }
+}

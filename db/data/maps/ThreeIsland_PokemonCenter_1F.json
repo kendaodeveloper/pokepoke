@@ -1,0 +1,133 @@
+{
+  "id": "MAP_THREE_ISLAND_POKEMON_CENTER_1F",
+  "name": "ThreeIsland_PokemonCenter_1F",
+  "layout": "LAYOUT_POKEMON_CENTER_1F",
+  "music": "MUS_POKE_CENTER",
+  "region_map_section": "MAPSEC_THREE_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_THREE_ISLAND_NURSE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_NURSE",
+      "x": 7,
+      "y": 2,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_PokemonCenter_1F_EventScript_Nurse",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 12,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_PokemonCenter_1F_EventScript_Rocker",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_PokemonCenter_1F_Text_PCNetworkCanLinkWithKanto",
+          "text": "Hey, did you hear the news?\n\nThe PC network here can now link\nwith PCs in KANTO.\n\nI don't know how that came about,\nbut it's fantastic!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 3,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_PokemonCenter_1F_EventScript_Lass",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_PokemonCenter_1F_Text_AlwaysBerriesInBerryForest",
+          "text": "Let's crush BERRIES!\n…That'd be wasting BERRIES?\n\nYou can always find some BERRIES\non the ground in BERRY FOREST."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 11,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_PokemonCenter_1F_EventScript_Sailor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_PokemonCenter_1F_Text_ImpossibleToSurfBetweenIslands",
+          "text": "It's impossible to SURF between the\nislands around these parts.\n\nThe tides are too fast and\ntreacherous."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_THREE_ISLAND",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "elevation": 4,
+      "dest_map": "MAP_THREE_ISLAND_POKEMON_CENTER_2F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 15,
+    "height": 10,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonCenter"
+  },
+  "image": "assets/images/maps/ThreeIsland_PokemonCenter_1F.png",
+  "texts": {
+    "ThreeIsland_PokemonCenter_1F_Text_PCNetworkCanLinkWithKanto": "Hey, did you hear the news?\n\nThe PC network here can now link\nwith PCs in KANTO.\n\nI don't know how that came about,\nbut it's fantastic!",
+    "ThreeIsland_PokemonCenter_1F_Text_ImpossibleToSurfBetweenIslands": "It's impossible to SURF between the\nislands around these parts.\n\nThe tides are too fast and\ntreacherous.",
+    "ThreeIsland_PokemonCenter_1F_Text_AlwaysBerriesInBerryForest": "Let's crush BERRIES!\n…That'd be wasting BERRIES?\n\nYou can always find some BERRIES\non the ground in BERRY FOREST."
+  }
+}

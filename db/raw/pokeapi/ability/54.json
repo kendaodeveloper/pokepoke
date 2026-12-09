@@ -1,0 +1,184 @@
+{
+  "id": 54,
+  "name": "truant",
+  "is_main_series": true,
+  "generation": {
+    "name": "generation-iii",
+    "url": "https://pokeapi.co/api/v2/generation/3/"
+  },
+  "names": [
+    {
+      "name": "なまけ",
+      "language": {
+        "name": "ja-hrkt",
+        "url": "https://pokeapi.co/api/v2/language/1/"
+      }
+    },
+    {
+      "name": "게으름",
+      "language": {
+        "name": "ko",
+        "url": "https://pokeapi.co/api/v2/language/3/"
+      }
+    },
+    {
+      "name": "懶惰",
+      "language": {
+        "name": "zh-hant",
+        "url": "https://pokeapi.co/api/v2/language/4/"
+      }
+    },
+    {
+      "name": "Absentéisme",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "Schnarchnase",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Ausente",
+      "language": {
+        "name": "es",
+        "url": "https://pokeapi.co/api/v2/language/7/"
+      }
+    },
+    {
+      "name": "Pigrone",
+      "language": {
+        "name": "it",
+        "url": "https://pokeapi.co/api/v2/language/8/"
+      }
+    },
+    {
+      "name": "Truant",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    },
+    {
+      "name": "なまけ",
+      "language": {
+        "name": "ja",
+        "url": "https://pokeapi.co/api/v2/language/11/"
+      }
+    },
+    {
+      "name": "懒惰",
+      "language": {
+        "name": "zh-hans",
+        "url": "https://pokeapi.co/api/v2/language/12/"
+      }
+    },
+    {
+      "name": "Ausente",
+      "language": {
+        "name": "es-419",
+        "url": "https://pokeapi.co/api/v2/language/14/"
+      }
+    }
+  ],
+  "effect_entries": [
+    {
+      "effect": "Tous les seconds tours où ce Pokémon devrait tenter d’utiliser une capacité, il ne fera rien à la place (\"paresse\").\n\nParesser interrompt les capacités qui prennent plusieurs tours de la même manière que la paralysie, l’apeurement, etc font.  La plupart de telles capacités, par exemple Patience ou Roulade, sont simplement interrompus en paressant.  Les attaques avec un tour de recharge, telles que Ultralaser, n’ont pas à se recharger; les attaques avec un tour de préparation, telles que Vol, finissent par ne pas être utilisées.  Les capacités forcées sur plusieurs tours et continuent malgré l’échec, telles que Colère, Brouhaha, ou n’importe quelle capacité forcée par Encore, continuent comme d’habitude.\n\nSi ce Pokémon est confus, sa confusion n’est pas vérifiée en paressant; le Pokémon ne peut pas se blesser, et sa confusion ne prend pas fin et ne se rapproche pas de la fin.\n\nSi ce Pokémon tente d’agir mais échoue, e.g. à cause de la paralysie ou Gravité, cela compte toujours comme ayant agi et paressera au prochain tour.  S’il ne tente pas d’agir, e.g. parce qu’il est endormi ou gelé, peu importe ce qu’il aurait fait sera reporté à sa prochaine tentative; c’est-à-dire, il paressera ou agira normalement, selon ce qu’il a fait en dernier.\n\nCe talent ne peut pas être changé avec Soucigraine, mais il peut être désactivé avec Suc Digestif, changé avec Imitation, ou échangé avec Échange.",
+      "short_effect": "Passe tous les seconds tours.",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "effect": "Pokémon mit dieser Fähigkeit überspringen jede zweite Runde statt eine Attacke einzusetzen (\"faulenzen\").\n\nFaulenzen unterbricht Attacken die über mehrere Runden gehen genauso wie Paralyse, Zurückschrecken usw. Die meisten dieser Attacken, wie Geduld oder Walzer, werden einfach abgebrochen, wenn das Pokémon faulenzt. Attacken nach denen eine Runde aufgeladen werden muss, wie Hyperstrahl, müssen nicht aufgeladen werden, Attacken mit Vorbereitungsrunde, wie Fliegen, werden nicht abgebrochen. Attacken die mehrere Runden dauern aber bei einem Fehlschlag nicht enden, wie Wutanfall, Aufruhr, oder jede von Zugabe erzwungene Attacke, enden nicht, wenn das Pokémon faulenzt.\n\nWenn das Pokémon verwirrt ist, wird die Verwirrung nicht beachtet beim Faulenzen, das Pokémon verletzt sich nicht selbst und die Verwirrung endet nicht früher deswegen.\n\nWenn das Pokémon versucht sich zu bewegen aber von Paralyse oder Erdanziehung daran gehindert wird, zählt das trotzdem als erfolgreich und es wird die nächste Runde faulenzen. Wenn es nicht versucht sich zu bewegen, weil es beispielsweise schläft oder eingefroren ist, wird das was es versucht hat verschoben bis zum nächsten Versuch, der eine Attacke oder faulenzen sein kann, abhängig davon, was es zuletzt tat.\n\nDiese Fähigkeit kann nicht mit Sorgensamen ausgetauscht werden, aber mit Magensäfte deaktiviert, mit Rollenspiel geändert oder mit Fähigkeitstausch getauscht werden.",
+      "short_effect": "Überspringt jede zweite Runde.",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "effect": "Every second turn on which this Pokémon should attempt to use a move, it will instead do nothing (\"loaf around\").\n\nLoafing around interrupts moves that take multiple turns the same way paralysis, flinching, etc do.  Most such moves, for example Bide or Rollout, are simply cut off upon loafing around.  Attacks with a recharge turn, such as Hyper Beam, do not have to recharge; attacks with a preparation turn, such as Fly, do not end up being used.  Moves that are forced over multiple turns and keep going through failure, such as Outrage, Uproar, or any move forced by Encore, keep going as usual.\n\nIf this Pokémon is confused, its confusion is not checked when loafing around; the Pokémon cannot hurt itself, and its confusion does not end or come closer to ending.\n\nIf this Pokémon attempts to move but fails, e.g. because of paralysis or Gravity, it still counts as having moved and will loaf around the next turn.  If it does not attempt to move, e.g. because it is asleep or frozen, whatever it would have done will be postponed until its next attempt; that is, it will either loaf around or move as usual, depending on what it last did.\n\nThis ability cannot be changed with Worry Seed, but it can be disabled with Gastro Acid, changed with Role Play, or traded away with Skill Swap.",
+      "short_effect": "Skips every second turn.",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "effect_changes": [],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "こうげきが　れんぞくで　だせない",
+      "language": {
+        "name": "ja-hrkt",
+        "url": "https://pokeapi.co/api/v2/language/1/"
+      },
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      }
+    },
+    {
+      "flavor_text": "Frappe tous les 2 tours.",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      },
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      }
+    },
+    {
+      "flavor_text": "Greift in jedem 2. Zug an.",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      },
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      }
+    },
+    {
+      "flavor_text": "Interviene cada 2 rondas.",
+      "language": {
+        "name": "es",
+        "url": "https://pokeapi.co/api/v2/language/7/"
+      },
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      }
+    },
+    {
+      "flavor_text": "Si muove solo ogni 2 turni.",
+      "language": {
+        "name": "it",
+        "url": "https://pokeapi.co/api/v2/language/8/"
+      },
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      }
+    },
+    {
+      "flavor_text": "Moves only every two turns.",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      },
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      }
+    }
+  ],
+  "pokemon": []
+}

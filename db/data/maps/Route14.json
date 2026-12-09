@@ -1,0 +1,644 @@
+{
+  "id": "MAP_ROUTE14",
+  "name": "Route14",
+  "layout": "LAYOUT_ROUTE14",
+  "music": "MUS_ROUTE11",
+  "region_map_section": "MAPSEC_ROUTE_14",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE15",
+      "offset": 40,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE13",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 7,
+      "y": 37,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route14_EventScript_Gerald",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route14_Text_GeraldIntro",
+          "text": "We ride out here because of the\nwide-open spaces."
+        },
+        {
+          "label": "Route14_Text_GeraldDefeat",
+          "text": "Wipeout!"
+        },
+        {
+          "label": "Route14_Text_GeraldRematchIntro",
+          "text": "We've been riding here because of\nthe wide-open spaces."
+        },
+        {
+          "label": "Route14_Text_GeraldPostBattle",
+          "text": "It's cool you made your POKéMON so\nstrong.\n\nMight is right!\nAnd you know it!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_GERALD"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 18,
+      "y": 35,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route14_EventScript_Donald",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route14_Text_DonaldIntro",
+          "text": "Have you heard the legend of the\nwinged mirages?"
+        },
+        {
+          "label": "Route14_Text_DonaldDefeat",
+          "text": "Why?\nWhy'd I lose?"
+        },
+        {
+          "label": "Route14_Text_DonaldRematchIntro",
+          "text": "The legend of the winged mirages…\nYou've heard it, right?"
+        },
+        {
+          "label": "Route14_Text_DonaldPostBattle",
+          "text": "Well, the winged mirages are the\nlegendary bird POKéMON.\n\nThere are three of them: ARTICUNO,\nZAPDOS, and MOLTRES."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_DONALD"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 10,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route14_EventScript_Beck",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route14_Text_BeckIntro",
+          "text": "They have TMs on sale at the\nCELADON DEPT. STORE.\n\nTMs aren't really rare, but not\nmany people have HMs."
+        },
+        {
+          "label": "Route14_Text_BeckDefeat",
+          "text": "Aww, bummer!"
+        },
+        {
+          "label": "Route14_Text_BeckRematchIntro",
+          "text": "Are you using TMs on POKéMON?\nJust holding them is useless."
+        },
+        {
+          "label": "Route14_Text_BeckPostBattle",
+          "text": "Try teaching POKéMON a move that's\nthe same type as it.\n\nThat apparently boosts the power\nof the move."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_BECK"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 16,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route14_EventScript_Marlon",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route14_Text_MarlonIntro",
+          "text": "Have you taught your bird POKéMON\nhow to FLY?\n\nYou'll be able to soar with it into\nthe sky!"
+        },
+        {
+          "label": "Route14_Text_MarlonDefeat",
+          "text": "Shot down in flames!"
+        },
+        {
+          "label": "Route14_Text_MarlonRematchIntro",
+          "text": "Have you taught your bird POKéMON\nhow to FLY?\n\nYou'll be able to soar with it into\nthe sky! Give it a try."
+        },
+        {
+          "label": "Route14_Text_MarlonPostBattle",
+          "text": "Bird POKéMON are my one true love.\nI don't want to raise anything else."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_MARLON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 7,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route14_EventScript_Isaac",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route14_Text_IsaacIntro",
+          "text": "I need to burn some time.\nShut up and battle."
+        },
+        {
+          "label": "Route14_Text_IsaacDefeat",
+          "text": "What?\nYou!?"
+        },
+        {
+          "label": "Route14_Text_IsaacRematchIntro",
+          "text": "You're here again, huh?\nShut up and battle."
+        },
+        {
+          "label": "Route14_Text_IsaacPostBattle",
+          "text": "Raising POKéMON is a drag, man."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_ISAAC"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 7,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route14_EventScript_Malik",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route14_Text_MalikIntro",
+          "text": "POKéMON battle?\nCool! Rumble!"
+        },
+        {
+          "label": "Route14_Text_MalikDefeat",
+          "text": "Blown away!"
+        },
+        {
+          "label": "Route14_Text_MalikRematchIntro",
+          "text": "POKéMON battle, right?\nCool! Rumble!"
+        },
+        {
+          "label": "Route14_Text_MalikPostBattle",
+          "text": "You know who'd win, you and me\none-on-one!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_MALIK"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 8,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route14_EventScript_Mitch",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route14_Text_MitchIntro",
+          "text": "My bird POKéMON should be ready\nfor battle."
+        },
+        {
+          "label": "Route14_Text_MitchDefeat",
+          "text": "Not ready yet!"
+        },
+        {
+          "label": "Route14_Text_MitchRematchIntro",
+          "text": "My bird POKéMON should be ready\nfor battle this time."
+        },
+        {
+          "label": "Route14_Text_MitchPostBattle",
+          "text": "My bird POKéMON need to learn\nbetter moves."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_MITCH"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 7,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route14_EventScript_Carter",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route14_Text_CarterIntro",
+          "text": "You need to use TMs to teach good\nmoves to POKéMON."
+        },
+        {
+          "label": "Route14_Text_CarterDefeat",
+          "text": "Not good enough quite yet."
+        },
+        {
+          "label": "Route14_Text_CarterRematchIntro",
+          "text": "I used TMs to teach good moves\nto my POKéMON."
+        },
+        {
+          "label": "Route14_Text_CarterPostBattle",
+          "text": "You have some HMs, right? POKéMON\ncan't forget those moves easily."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_CARTER"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 10,
+      "y": 37,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_UP_AND_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 6,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route14_EventScript_Lukas",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route14_Text_LukasIntro",
+          "text": "C'mon, c'mon.\nLet's go, let's go, let's go!"
+        },
+        {
+          "label": "Route14_Text_LukasDefeat",
+          "text": "Arrg!\nLost! Get lost!"
+        },
+        {
+          "label": "Route14_Text_LukasRematchIntro",
+          "text": "Hey!\nI remember you!\n\nC'mon, c'mon.\nLet's go, let's go, let's go!"
+        },
+        {
+          "label": "Route14_Text_LukasPostBattle",
+          "text": "What, what, what?\nWhat do you want still?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_LUKAS"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 18,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route14_EventScript_Benny",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route14_Text_BennyIntro",
+          "text": "I'm not into it, but okay.\nLet's go!"
+        },
+        {
+          "label": "Route14_Text_BennyDefeat",
+          "text": "I knew it!"
+        },
+        {
+          "label": "Route14_Text_BennyRematchIntro",
+          "text": "I'm really not into it, but okay.\nLet's go!"
+        },
+        {
+          "label": "Route14_Text_BennyPostBattle",
+          "text": "Winning, losing… It's insignificant\nunder this huge sky."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_BENNY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 7,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 12,
+      "y": 35,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_13",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_ROUTE14_BORDER_TREE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 1,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_14",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 13,
+      "y": 51,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route14_EventScript_Jan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route14_Text_JanIntro",
+          "text": "JAN: KIRI, here we go!\nWe have to try hard!"
+        },
+        {
+          "label": "Route14_Text_JanDefeat",
+          "text": "JAN: Eeeeh!\nNo fair!"
+        },
+        {
+          "label": "Route14_Text_JanNotEnoughMons",
+          "text": "JAN: You want to battle?\nYou don't have enough POKéMON."
+        },
+        {
+          "label": "Route14_Text_JanRematchIntro",
+          "text": "JAN: KIRI, here we go!\nLet's win for sure this time!"
+        },
+        {
+          "label": "Route14_Text_JanPostBattle",
+          "text": "JAN: KIRI, don't cry!\nWe'll just try harder next time."
+        }
+      ],
+      "trainers": [
+        "TRAINER_TWINS_KIRI_JAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 12,
+      "y": 51,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route14_EventScript_Kiri",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route14_Text_KiriIntro",
+          "text": "KIRI: JAN, let's try really,\nreally hard together."
+        },
+        {
+          "label": "Route14_Text_KiriDefeat",
+          "text": "KIRI: Whimper…\nWe lost, didn't we?"
+        },
+        {
+          "label": "Route14_Text_KiriNotEnoughMons",
+          "text": "KIRI: We can battle if you have\ntwo POKéMON."
+        },
+        {
+          "label": "Route14_Text_KiriRematchIntro",
+          "text": "KIRI: JAN, I hope we win today."
+        },
+        {
+          "label": "Route14_Text_KiriPostBattle",
+          "text": "KIRI: Did we lose because of me?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TWINS_KIRI_JAN"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route14_EventScript_RouteSign",
+      "text": [
+        "ROUTE 14\nWest to FUCHSIA CITY"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 9,
+      "y": 20,
+      "elevation": 3,
+      "item": "ITEM_ZINC",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE14_ZINC",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 19,
+      "y": 53,
+      "elevation": 3,
+      "item": "ITEM_PINAP_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE14_PINAP_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 60,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_LavenderTown"
+  },
+  "image": "assets/images/maps/Route14.png",
+  "texts": {
+    "Route14_Text_CarterIntro": "You need to use TMs to teach good\nmoves to POKéMON.",
+    "Route14_Text_CarterDefeat": "Not good enough quite yet.",
+    "Route14_Text_CarterPostBattle": "You have some HMs, right? POKéMON\ncan't forget those moves easily.",
+    "Route14_Text_MitchIntro": "My bird POKéMON should be ready\nfor battle.",
+    "Route14_Text_MitchDefeat": "Not ready yet!",
+    "Route14_Text_MitchPostBattle": "My bird POKéMON need to learn\nbetter moves.",
+    "Route14_Text_BeckIntro": "They have TMs on sale at the\nCELADON DEPT. STORE.\n\nTMs aren't really rare, but not\nmany people have HMs.",
+    "Route14_Text_BeckDefeat": "Aww, bummer!",
+    "Route14_Text_BeckPostBattle": "Try teaching POKéMON a move that's\nthe same type as it.\n\nThat apparently boosts the power\nof the move.",
+    "Route14_Text_MarlonIntro": "Have you taught your bird POKéMON\nhow to FLY?\n\nYou'll be able to soar with it into\nthe sky!",
+    "Route14_Text_MarlonDefeat": "Shot down in flames!",
+    "Route14_Text_MarlonPostBattle": "Bird POKéMON are my one true love.\nI don't want to raise anything else.",
+    "Route14_Text_DonaldIntro": "Have you heard the legend of the\nwinged mirages?",
+    "Route14_Text_DonaldDefeat": "Why?\nWhy'd I lose?",
+    "Route14_Text_DonaldPostBattle": "Well, the winged mirages are the\nlegendary bird POKéMON.\n\nThere are three of them: ARTICUNO,\nZAPDOS, and MOLTRES.",
+    "Route14_Text_BennyIntro": "I'm not into it, but okay.\nLet's go!",
+    "Route14_Text_BennyDefeat": "I knew it!",
+    "Route14_Text_BennyPostBattle": "Winning, losing… It's insignificant\nunder this huge sky.",
+    "Route14_Text_LukasIntro": "C'mon, c'mon.\nLet's go, let's go, let's go!",
+    "Route14_Text_LukasDefeat": "Arrg!\nLost! Get lost!",
+    "Route14_Text_LukasPostBattle": "What, what, what?\nWhat do you want still?",
+    "Route14_Text_IsaacIntro": "I need to burn some time.\nShut up and battle.",
+    "Route14_Text_IsaacDefeat": "What?\nYou!?",
+    "Route14_Text_IsaacPostBattle": "Raising POKéMON is a drag, man.",
+    "Route14_Text_GeraldIntro": "We ride out here because of the\nwide-open spaces.",
+    "Route14_Text_GeraldDefeat": "Wipeout!",
+    "Route14_Text_GeraldPostBattle": "It's cool you made your POKéMON so\nstrong.\n\nMight is right!\nAnd you know it!",
+    "Route14_Text_MalikIntro": "POKéMON battle?\nCool! Rumble!",
+    "Route14_Text_MalikDefeat": "Blown away!",
+    "Route14_Text_MalikPostBattle": "You know who'd win, you and me\none-on-one!",
+    "Route14_Text_RouteSign": "ROUTE 14\nWest to FUCHSIA CITY",
+    "Route14_Text_KiriIntro": "KIRI: JAN, let's try really,\nreally hard together.",
+    "Route14_Text_KiriDefeat": "KIRI: Whimper…\nWe lost, didn't we?",
+    "Route14_Text_KiriPostBattle": "KIRI: Did we lose because of me?",
+    "Route14_Text_KiriNotEnoughMons": "KIRI: We can battle if you have\ntwo POKéMON.",
+    "Route14_Text_JanIntro": "JAN: KIRI, here we go!\nWe have to try hard!",
+    "Route14_Text_JanDefeat": "JAN: Eeeeh!\nNo fair!",
+    "Route14_Text_JanPostBattle": "JAN: KIRI, don't cry!\nWe'll just try harder next time.",
+    "Route14_Text_JanNotEnoughMons": "JAN: You want to battle?\nYou don't have enough POKéMON."
+  }
+}

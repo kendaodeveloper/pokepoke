@@ -1,0 +1,265 @@
+{
+  "id": "MAP_VERMILION_CITY_POKEMON_FAN_CLUB",
+  "name": "VermilionCity_PokemonFanClub",
+  "layout": "LAYOUT_VERMILION_CITY_POKEMON_FAN_CLUB",
+  "music": "MUS_VERMILLION",
+  "region_map_section": "MAPSEC_VERMILION_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 5,
+      "y": 4,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonFanClub_EventScript_Chairman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_DidntComeToSeeAboutMonsAgain",
+          "text": "Hello, {PLAYER}!\n\nDid you come see me about my\nPOKéMON again?\n\nNo?\nToo bad!"
+        },
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_DidYouComeToHearAboutMyMons",
+          "text": "I chair the POKéMON Fan Club!\n\nI raise more than a hundred\nPOKéMON!\n\nI'm very fussy when it comes to\nPOKéMON! I surely am!\n\nSo…\n\nDid you come visit to hear about\nmy POKéMON?"
+        },
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_ChairmansStory",
+          "text": "Good!\nThen listen up!\n\nMy favorite RAPIDASH…\n\nIt's…cute…lovely…smart… \nplus…amazing…you think so?…\noh yes…it's…stunning…\nkindly…love it!\n\nHug it…when…sleeping…warm\nand cuddly…spectacular…\nravishing…\n…Oops! Look at the time!\nI kept you too long!\n\nThanks for hearing me out!\nI want you to have this!"
+        },
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_MakeRoomForThis",
+          "text": "Make room for this!"
+        },
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_ReceivedBikeVoucherFromChairman",
+          "text": "{PLAYER} received a BIKE VOUCHER\nfrom the CHAIRMAN."
+        },
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_ExplainBikeVoucher",
+          "text": "Take that BIKE VOUCHER to the\nBIKE SHOP in CERULEAN CITY.\n\nExchange that for a BICYCLE\nfree of charge!\n\nDon't worry, my favorite FEAROW\nwill FLY me anywhere I need to go.\n\nSo, I have no need for a BICYCLE.\n\nI hope you like cycling!"
+        },
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_ComeBackToHearStory",
+          "text": "Oh. Come back when you want to\nhear my story!"
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_BIKE_VOUCHER"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_F",
+      "x": 6,
+      "y": 4,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonFanClub_EventScript_WorkerF",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_ChairmanReallyAdoresHisMons",
+          "text": "Our CHAIRMAN really does adore his\nPOKéMON.\n\nBut the person who is most liked by\nPOKéMON is DAISY, I think."
+        },
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_ChairmanVeryVocalAboutPokemon",
+          "text": "Our CHAIRMAN is very vocal about\nPOKéMON."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PIKACHU",
+      "x": 7,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonFanClub_EventScript_Pikachu",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_Pikachu",
+          "text": "PIKACHU: Chu! Pikachu!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SEEL",
+      "x": 4,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonFanClub_EventScript_Seel",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_Seel",
+          "text": "SEEL: Kyuoo!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_POKEMON_FAN_CLUB_WOMAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 4,
+      "y": 5,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonFanClub_EventScript_Woman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_SeelFarMoreAttractive",
+          "text": "Oh, dear!\n\nMy SEEL is far more attractive.\nBy double, I would say."
+        },
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_AdoreMySeel",
+          "text": "I just adore my SEEL!\nIt's so lovable!\n\nIt squeals, “Kyuuuh,” when I\nhug it!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_POKEMON_FAN_CLUB_FAT_MAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 7,
+      "y": 5,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonFanClub_EventScript_FatMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_PikachuTwiceAsCute",
+          "text": "Humph!\n\nMy PIKACHU is twice as cute as\nthat one!"
+        },
+        {
+          "label": "VermilionCity_PokemonFanClub_Text_AdmirePikachusTail",
+          "text": "Won't you admire my PIKACHU's\nadorable tail?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 6,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "5"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_PokemonFanClub_EventScript_RulesSign1",
+      "text": [
+        "Let's all listen politely to other\nTRAINERS!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_PokemonFanClub_EventScript_RulesSign2",
+      "text": [
+        "If someone brags, brag right back!"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 12,
+    "height": 12,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_FanClubDaycare"
+  },
+  "image": "assets/images/maps/VermilionCity_PokemonFanClub.png",
+  "texts": {
+    "VermilionCity_PokemonFanClub_Text_AdmirePikachusTail": "Won't you admire my PIKACHU's\nadorable tail?",
+    "VermilionCity_PokemonFanClub_Text_PikachuTwiceAsCute": "Humph!\n\nMy PIKACHU is twice as cute as\nthat one!",
+    "VermilionCity_PokemonFanClub_Text_AdoreMySeel": "I just adore my SEEL!\nIt's so lovable!\n\nIt squeals, “Kyuuuh,” when I\nhug it!",
+    "VermilionCity_PokemonFanClub_Text_SeelFarMoreAttractive": "Oh, dear!\n\nMy SEEL is far more attractive.\nBy double, I would say.",
+    "VermilionCity_PokemonFanClub_Text_Pikachu": "PIKACHU: Chu! Pikachu!",
+    "VermilionCity_PokemonFanClub_Text_Seel": "SEEL: Kyuoo!",
+    "VermilionCity_PokemonFanClub_Text_DidYouComeToHearAboutMyMons": "I chair the POKéMON Fan Club!\n\nI raise more than a hundred\nPOKéMON!\n\nI'm very fussy when it comes to\nPOKéMON! I surely am!\n\nSo…\n\nDid you come visit to hear about\nmy POKéMON?",
+    "VermilionCity_PokemonFanClub_Text_ChairmansStory": "Good!\nThen listen up!\n\nMy favorite RAPIDASH…\n\nIt's…cute…lovely…smart… \nplus…amazing…you think so?…\noh yes…it's…stunning…\nkindly…love it!\n\nHug it…when…sleeping…warm\nand cuddly…spectacular…\nravishing…\n…Oops! Look at the time!\nI kept you too long!\n\nThanks for hearing me out!\nI want you to have this!",
+    "VermilionCity_PokemonFanClub_Text_ReceivedBikeVoucherFromChairman": "{PLAYER} received a BIKE VOUCHER\nfrom the CHAIRMAN.",
+    "VermilionCity_PokemonFanClub_Text_ExplainBikeVoucher": "Take that BIKE VOUCHER to the\nBIKE SHOP in CERULEAN CITY.\n\nExchange that for a BICYCLE\nfree of charge!\n\nDon't worry, my favorite FEAROW\nwill FLY me anywhere I need to go.\n\nSo, I have no need for a BICYCLE.\n\nI hope you like cycling!",
+    "VermilionCity_PokemonFanClub_Text_ComeBackToHearStory": "Oh. Come back when you want to\nhear my story!",
+    "VermilionCity_PokemonFanClub_Text_DidntComeToSeeAboutMonsAgain": "Hello, {PLAYER}!\n\nDid you come see me about my\nPOKéMON again?\n\nNo?\nToo bad!",
+    "VermilionCity_PokemonFanClub_Text_MakeRoomForThis": "Make room for this!",
+    "VermilionCity_PokemonFanClub_Text_ChairmanVeryVocalAboutPokemon": "Our CHAIRMAN is very vocal about\nPOKéMON.",
+    "VermilionCity_PokemonFanClub_Text_ListenPolitelyToOtherTrainers": "Let's all listen politely to other\nTRAINERS!",
+    "VermilionCity_PokemonFanClub_Text_SomeoneBragsBragBack": "If someone brags, brag right back!",
+    "VermilionCity_PokemonFanClub_Text_ChairmanReallyAdoresHisMons": "Our CHAIRMAN really does adore his\nPOKéMON.\n\nBut the person who is most liked by\nPOKéMON is DAISY, I think."
+  }
+}

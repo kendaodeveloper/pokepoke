@@ -1,0 +1,41 @@
+[
+  {
+    "location_area": {
+      "name": "mt-ember-area",
+      "url": "https://pokeapi.co/api/v2/location-area/488/"
+    },
+    "version_details": [
+      {
+        "version": {
+          "name": "leafgreen",
+          "url": "https://pokeapi.co/api/v2/version/11/"
+        },
+        "max_chance": 5,
+        "encounter_details": [
+          {
+            "min_level": 38,
+            "max_level": 38,
+            "chance": 4,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          },
+          {
+            "min_level": 40,
+            "max_level": 40,
+            "chance": 1,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          }
+        ]
+      }
+    ]
+  }
+]

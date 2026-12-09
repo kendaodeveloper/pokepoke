@@ -1,0 +1,46 @@
+{
+  "id": 527,
+  "name": "four-island",
+  "region": {
+    "name": "kanto",
+    "url": "https://pokeapi.co/api/v2/region/1/"
+  },
+  "names": [
+    {
+      "name": "Ile 4",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "Eiland Vier",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Four Island",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "game_indices": [
+    {
+      "game_index": 146,
+      "generation": {
+        "name": "generation-iii",
+        "url": "https://pokeapi.co/api/v2/generation/3/"
+      }
+    }
+  ],
+  "areas": [
+    {
+      "name": "four-island-area",
+      "url": "https://pokeapi.co/api/v2/location-area/562/"
+    }
+  ]
+}

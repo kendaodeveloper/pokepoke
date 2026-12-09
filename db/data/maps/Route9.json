@@ -1,0 +1,505 @@
+{
+  "id": "MAP_ROUTE9",
+  "name": "Route9",
+  "layout": "LAYOUT_ROUTE9",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_ROUTE_9",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_CERULEAN_CITY",
+      "offset": -10,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE10",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 14,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route9_EventScript_Alicia",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route9_Text_AliciaIntro",
+          "text": "You have POKéMON with you!\nYou're mine!"
+        },
+        {
+          "label": "Route9_Text_AliciaDefeat",
+          "text": "You deceived me…"
+        },
+        {
+          "label": "Route9_Text_AliciaRematchIntro",
+          "text": "We're to battle again?\nThis time, you're mine!"
+        },
+        {
+          "label": "Route9_Text_AliciaPostBattle",
+          "text": "The tunnel coming up is pitch-black\ninside.\n\nYou'll need FLASH to get through\nthere."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_ALICIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 20,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route9_EventScript_Jeremy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route9_Text_JeremyIntro",
+          "text": "Bwahaha!\nGreat! I was bored, eh!"
+        },
+        {
+          "label": "Route9_Text_JeremyDefeat",
+          "text": "Keep it coming, eh!\n\nOh wait.\nI'm out of POKéMON!"
+        },
+        {
+          "label": "Route9_Text_JeremyRematchIntro",
+          "text": "Bwahaha!\nGreat! I was bored again, eh!"
+        },
+        {
+          "label": "Route9_Text_JeremyPostBattle",
+          "text": "You sure had guts standing up to\nme there, eh?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_HIKER_JEREMY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 61,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route9_EventScript_Alan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route9_Text_AlanIntro",
+          "text": "Hahahaha!\nBring it on!"
+        },
+        {
+          "label": "Route9_Text_AlanDefeat",
+          "text": "Hahahaha!\nYou beat me fair!"
+        },
+        {
+          "label": "Route9_Text_AlanRematchIntro",
+          "text": "Hahahaha!\nI'll win this time!"
+        },
+        {
+          "label": "Route9_Text_AlanPostBattle",
+          "text": "Hahahaha!\nUs hearty guys always laugh!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_HIKER_ALAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 26,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route9_EventScript_Chris",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route9_Text_ChrisIntro",
+          "text": "Who's that walking there with those\ngood-looking POKéMON?"
+        },
+        {
+          "label": "Route9_Text_ChrisDefeat",
+          "text": "Out like a light!"
+        },
+        {
+          "label": "Route9_Text_ChrisRematchIntro",
+          "text": "I haven't forgotten you were with\nthose good-looking POKéMON."
+        },
+        {
+          "label": "Route9_Text_ChrisPostBattle",
+          "text": "Keep walking!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CAMPER_CHRIS"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 26,
+      "y": 1,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route9_EventScript_Brent",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route9_Text_BrentIntro",
+          "text": "I got up early every day to raise\nmy POKéMON from cocoons!"
+        },
+        {
+          "label": "Route9_Text_BrentDefeat",
+          "text": "WHAT?\n\nWhat a total waste of time!"
+        },
+        {
+          "label": "Route9_Text_BrentRematchIntro",
+          "text": "I got up early every day to train\nmy POKéMON from cocoons!"
+        },
+        {
+          "label": "Route9_Text_BrentPostBattle",
+          "text": "I have to collect more than bugs\nto get stronger…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_BRENT"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 49,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route9_EventScript_Conner",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route9_Text_ConnerIntro",
+          "text": "Go, my super BUG POKéMON!"
+        },
+        {
+          "label": "Route9_Text_ConnerDefeat",
+          "text": "My bugs…"
+        },
+        {
+          "label": "Route9_Text_ConnerRematchIntro",
+          "text": "Go win, my super BUG POKéMON!"
+        },
+        {
+          "label": "Route9_Text_ConnerPostBattle",
+          "text": "If you don't like BUG POKéMON,\nyou bug me!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_CONNER"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 53,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 3,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route9_EventScript_Brice",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route9_Text_BriceIntro",
+          "text": "Hahaha!\nAren't you a little toughie!"
+        },
+        {
+          "label": "Route9_Text_BriceDefeat",
+          "text": "What's that?"
+        },
+        {
+          "label": "Route9_Text_BriceRematchIntro",
+          "text": "Hahaha!\nA little toughie, as always!"
+        },
+        {
+          "label": "Route9_Text_BricePostBattle",
+          "text": "Hahaha!\nKids should be tough!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_HIKER_BRICE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 60,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route9_EventScript_Caitlin",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route9_Text_CaitlinIntro",
+          "text": "Don't you dare patronize me!"
+        },
+        {
+          "label": "Route9_Text_CaitlinDefeat",
+          "text": "No!\nYou're too much."
+        },
+        {
+          "label": "Route9_Text_CaitlinRematchIntro",
+          "text": "Don't you dare patronize me today!\nWe're playing for keeps!"
+        },
+        {
+          "label": "Route9_Text_CaitlinPostBattle",
+          "text": "You're obviously talented.\nGood luck to you!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_CAITLIN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 36,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "Route9_EventScript_Drew",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route9_Text_DrewIntro",
+          "text": "I'm taking the ROCK TUNNEL to\ngo to LAVENDER…"
+        },
+        {
+          "label": "Route9_Text_DrewDefeat",
+          "text": "Can't measure up…"
+        },
+        {
+          "label": "Route9_Text_DrewRematchIntro",
+          "text": "I'm taking ROCK TUNNEL to go to\nLAVENDER…\n\nBut I keep getting stopped by\neveryone along the way…"
+        },
+        {
+          "label": "Route9_Text_DrewPostBattle",
+          "text": "Are you off to ROCK TUNNEL, too?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CAMPER_DREW"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_ROUTE9_CUT_TREE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 2,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 12,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route9_EventScript_ItemTM40",
+      "flag": "FLAG_HIDE_ROUTE9_TM40",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TM40"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 65,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route9_EventScript_ItemBurnHeal",
+      "flag": "FLAG_HIDE_ROUTE9_BURN_HEAL",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_BURN_HEAL"
+      ]
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route9_EventScript_RouteSign",
+      "text": [
+        "ROUTE 9\nCERULEAN CITY - ROCK TUNNEL"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 15,
+      "y": 7,
+      "elevation": 0,
+      "item": "ITEM_ETHER",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE9_ETHER",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 63,
+      "y": 2,
+      "elevation": 3,
+      "item": "ITEM_RARE_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE9_RARE_CANDY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 48,
+      "y": 2,
+      "elevation": 3,
+      "item": "ITEM_CHESTO_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE9_CHESTO_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 72,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_CeruleanCity"
+  },
+  "image": "assets/images/maps/Route9.png",
+  "texts": {
+    "Route9_Text_AliciaIntro": "You have POKéMON with you!\nYou're mine!",
+    "Route9_Text_AliciaDefeat": "You deceived me…",
+    "Route9_Text_AliciaPostBattle": "The tunnel coming up is pitch-black\ninside.\n\nYou'll need FLASH to get through\nthere.",
+    "Route9_Text_ChrisIntro": "Who's that walking there with those\ngood-looking POKéMON?",
+    "Route9_Text_ChrisDefeat": "Out like a light!",
+    "Route9_Text_ChrisPostBattle": "Keep walking!",
+    "Route9_Text_DrewIntro": "I'm taking the ROCK TUNNEL to\ngo to LAVENDER…",
+    "Route9_Text_DrewDefeat": "Can't measure up…",
+    "Route9_Text_DrewPostBattle": "Are you off to ROCK TUNNEL, too?",
+    "Route9_Text_CaitlinIntro": "Don't you dare patronize me!",
+    "Route9_Text_CaitlinDefeat": "No!\nYou're too much.",
+    "Route9_Text_CaitlinPostBattle": "You're obviously talented.\nGood luck to you!",
+    "Route9_Text_JeremyIntro": "Bwahaha!\nGreat! I was bored, eh!",
+    "Route9_Text_JeremyDefeat": "Keep it coming, eh!\n\nOh wait.\nI'm out of POKéMON!",
+    "Route9_Text_JeremyPostBattle": "You sure had guts standing up to\nme there, eh?",
+    "Route9_Text_BriceIntro": "Hahaha!\nAren't you a little toughie!",
+    "Route9_Text_BriceDefeat": "What's that?",
+    "Route9_Text_BricePostBattle": "Hahaha!\nKids should be tough!",
+    "Route9_Text_BrentIntro": "I got up early every day to raise\nmy POKéMON from cocoons!",
+    "Route9_Text_BrentDefeat": "WHAT?\n\nWhat a total waste of time!",
+    "Route9_Text_BrentPostBattle": "I have to collect more than bugs\nto get stronger…",
+    "Route9_Text_AlanIntro": "Hahahaha!\nBring it on!",
+    "Route9_Text_AlanDefeat": "Hahahaha!\nYou beat me fair!",
+    "Route9_Text_AlanPostBattle": "Hahahaha!\nUs hearty guys always laugh!",
+    "Route9_Text_ConnerIntro": "Go, my super BUG POKéMON!",
+    "Route9_Text_ConnerDefeat": "My bugs…",
+    "Route9_Text_ConnerPostBattle": "If you don't like BUG POKéMON,\nyou bug me!",
+    "Route9_Text_RouteSign": "ROUTE 9\nCERULEAN CITY - ROCK TUNNEL"
+  }
+}

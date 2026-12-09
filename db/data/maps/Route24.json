@@ -1,0 +1,378 @@
+{
+  "id": "MAP_ROUTE24",
+  "name": "Route24",
+  "layout": "LAYOUT_ROUTE24",
+  "music": "MUS_ROUTE24",
+  "region_map_section": "MAPSEC_ROUTE_24",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_CERULEAN_CITY",
+      "offset": -12,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE25",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_ROUTE24_ROCKET",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 12,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route24_EventScript_Rocket",
+      "flag": "FLAG_HIDE_NUGGET_BRIDGE_ROCKET",
+      "dialog": [
+        {
+          "label": "Route24_Text_YoudBecomeTopRocketLeader",
+          "text": "With your ability, you'd become\na top leader in TEAM ROCKET.\n\nCome on, think of the opportunity!\nDon't let this chance go to waste."
+        },
+        {
+          "label": "Route24_Text_JustEarnedFabulousPrize",
+          "text": "Congratulations! You beat our\nfive contest TRAINERS!\n\nYou just earned a fabulous prize!"
+        },
+        {
+          "label": "Route24_Text_YouDontHaveAnyRoom",
+          "text": "You don't have any room!"
+        },
+        {
+          "label": "Route24_Text_ReceivedNuggetFromMysteryTrainer",
+          "text": "{PLAYER} received a NUGGET\nfrom the mystery TRAINER!"
+        },
+        {
+          "label": "Route24_Text_JoinTeamRocket",
+          "text": "By the way, how would you like to\njoin TEAM ROCKET?\n\nWe're a group of professional\ncriminals specializing in POKéMON!\n\nWant to join?\n\nAre you sure?\n\nCome on, join us!\n\nI'm telling you to join!\n\n…Okay, you need convincing!\n\nI'll make you an offer you can't\nrefuse!"
+        },
+        {
+          "label": "Route24_Text_RocketDefeat",
+          "text": "Arrgh!\nYou are good!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_6"
+      ],
+      "items_given": [
+        "ITEM_NUGGET"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 12,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route24_EventScript_Ethan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route24_Text_EthanIntro",
+          "text": "Okay! I'm No. 5!\nI'll stomp you!"
+        },
+        {
+          "label": "Route24_Text_EthanDefeat",
+          "text": "Whoa!\nToo much!"
+        },
+        {
+          "label": "Route24_Text_EthanRematchIntro",
+          "text": "Okay!\nI'll stomp you!"
+        },
+        {
+          "label": "Route24_Text_EthanPostBattle",
+          "text": "I did my best. I have no regrets!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CAMPER_ETHAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 10,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route24_EventScript_Reli",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route24_Text_ReliIntro",
+          "text": "I'm No. 4!\nGetting tired?"
+        },
+        {
+          "label": "Route24_Text_ReliDefeat",
+          "text": "I lost, too!"
+        },
+        {
+          "label": "Route24_Text_ReliRematchIntro",
+          "text": "You always look so busy…\nAren't you getting tired?"
+        },
+        {
+          "label": "Route24_Text_ReliPostBattle",
+          "text": "I did my best, so I've no regrets!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_RELI"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 12,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route24_EventScript_Timmy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route24_Text_TimmyIntro",
+          "text": "Here's No. 3!\nI won't be easy!"
+        },
+        {
+          "label": "Route24_Text_TimmyDefeat",
+          "text": "Ow!\nStomped flat!"
+        },
+        {
+          "label": "Route24_Text_TimmyRematchIntro",
+          "text": "You really must love coming to\nNUGGET BRIDGE."
+        },
+        {
+          "label": "Route24_Text_TimmyPostBattle",
+          "text": "I did my best. I have no regrets!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNGSTER_TIMMY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 10,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route24_EventScript_Ali",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route24_Text_AliIntro",
+          "text": "I'm second!\nNow it's serious!"
+        },
+        {
+          "label": "Route24_Text_AliDefeat",
+          "text": "How could I lose?"
+        },
+        {
+          "label": "Route24_Text_AliRematchIntro",
+          "text": "The time we battled…\n\nEven though I was the second in\nline, I was the best, wasn't I?"
+        },
+        {
+          "label": "Route24_Text_AliPostBattle",
+          "text": "I did my best. I have no regrets!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_ALI"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 12,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route24_EventScript_Cale",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route24_Text_CaleIntro",
+          "text": "People call this the NUGGET\nBRIDGE!\n\nBeat us five TRAINERS and win\na fabulous prize!\n\nThink you got what it takes?"
+        },
+        {
+          "label": "Route24_Text_CaleDefeat",
+          "text": "Whoo!\nGood stuff!"
+        },
+        {
+          "label": "Route24_Text_CaleRematchIntro",
+          "text": "People call this the NUGGET\nBRIDGE!\n\nYou've already beaten us, so you're\nnot allowed to take the challenge…\n\n…But, you're welcome to battle with\nus again."
+        },
+        {
+          "label": "Route24_Text_CalePostBattle",
+          "text": "I did my best. I have no regrets!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_CALE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 5,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "Route24_EventScript_Shane",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route24_Text_ShaneIntro",
+          "text": "I saw your feat from the grass!"
+        },
+        {
+          "label": "Route24_Text_ShaneDefeat",
+          "text": "I thought not!"
+        },
+        {
+          "label": "Route24_Text_ShaneRematchIntro",
+          "text": "I saw your feat from the grass!"
+        },
+        {
+          "label": "Route24_Text_ShanePostBattle",
+          "text": "I hid because the people on the\nbridge frightened me."
+        }
+      ],
+      "trainers": [
+        "TRAINER_CAMPER_SHANE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 11,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route24_EventScript_ItemTM45",
+      "flag": "FLAG_HIDE_ROUTE24_TM45",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TM45"
+      ]
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_ROUTE24",
+      "var_value": "0",
+      "script": "Route24_EventScript_RocketTriggerLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_ROUTE24",
+      "var_value": "0",
+      "script": "Route24_EventScript_RocketTriggerRight"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 19,
+      "y": 4,
+      "elevation": 3,
+      "item": "ITEM_PECHA_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE24_PECHA_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_CeruleanCity"
+  },
+  "image": "assets/images/maps/Route24.png",
+  "texts": {
+    "Route24_Text_JustEarnedFabulousPrize": "Congratulations! You beat our\nfive contest TRAINERS!\n\nYou just earned a fabulous prize!",
+    "Route24_Text_ReceivedNuggetFromMysteryTrainer": "{PLAYER} received a NUGGET\nfrom the mystery TRAINER!",
+    "Route24_Text_YouDontHaveAnyRoom": "You don't have any room!",
+    "Route24_Text_JoinTeamRocket": "By the way, how would you like to\njoin TEAM ROCKET?\n\nWe're a group of professional\ncriminals specializing in POKéMON!\n\nWant to join?\n\nAre you sure?\n\nCome on, join us!\n\nI'm telling you to join!\n\n…Okay, you need convincing!\n\nI'll make you an offer you can't\nrefuse!",
+    "Route24_Text_RocketDefeat": "Arrgh!\nYou are good!",
+    "Route24_Text_YoudBecomeTopRocketLeader": "With your ability, you'd become\na top leader in TEAM ROCKET.\n\nCome on, think of the opportunity!\nDon't let this chance go to waste.",
+    "Route24_Text_ShaneIntro": "I saw your feat from the grass!",
+    "Route24_Text_ShaneDefeat": "I thought not!",
+    "Route24_Text_ShanePostBattle": "I hid because the people on the\nbridge frightened me.",
+    "Route24_Text_EthanIntro": "Okay! I'm No. 5!\nI'll stomp you!",
+    "Route24_Text_EthanDefeat": "Whoa!\nToo much!",
+    "Route24_Text_EthanPostBattle": "I did my best. I have no regrets!",
+    "Route24_Text_ReliIntro": "I'm No. 4!\nGetting tired?",
+    "Route24_Text_ReliDefeat": "I lost, too!",
+    "Route24_Text_ReliPostBattle": "I did my best, so I've no regrets!",
+    "Route24_Text_TimmyIntro": "Here's No. 3!\nI won't be easy!",
+    "Route24_Text_TimmyDefeat": "Ow!\nStomped flat!",
+    "Route24_Text_TimmyPostBattle": "I did my best. I have no regrets!",
+    "Route24_Text_AliIntro": "I'm second!\nNow it's serious!",
+    "Route24_Text_AliDefeat": "How could I lose?",
+    "Route24_Text_AliPostBattle": "I did my best. I have no regrets!",
+    "Route24_Text_CaleIntro": "People call this the NUGGET\nBRIDGE!\n\nBeat us five TRAINERS and win\na fabulous prize!\n\nThink you got what it takes?",
+    "Route24_Text_CaleDefeat": "Whoo!\nGood stuff!",
+    "Route24_Text_CalePostBattle": "I did my best. I have no regrets!"
+  }
+}

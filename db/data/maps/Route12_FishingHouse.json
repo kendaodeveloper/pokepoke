@@ -1,0 +1,153 @@
+{
+  "id": "MAP_ROUTE12_FISHING_HOUSE",
+  "name": "Route12_FishingHouse",
+  "layout": "LAYOUT_HOUSE4",
+  "music": "MUS_CELADON",
+  "region_map_section": "MAPSEC_ROUTE_12",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route12_FishingHouse_EventScript_FishingGuruBrother",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route12_FishingHouse_Text_TryFishingBringMeMagikarp",
+          "text": "Hello there, {PLAYER}!\nHave you been fishing?\n\nTry fishing with the SUPER ROD in\nany body of water.\n\nYou'll find different POKéMON in\ndifferent places.\n\nOh, and don't forget to bring me\ngigantic MAGIKARP."
+        },
+        {
+          "label": "Route12_FishingHouse_Text_OhMagikarpAllowMeToSee",
+          "text": "Oh? {PLAYER}?\nWhy, if it isn't a MAGIKARP!\n\nAllow me to see it, quick!"
+        },
+        {
+          "label": "Route12_FishingHouse_Text_DoesntLookLikeMagikarp",
+          "text": "Uh… That doesn't look much like\na MAGIKARP."
+        },
+        {
+          "label": "Route12_FishingHouse_Text_WhoaXInchesTakeThis",
+          "text": "… … …Whoa!\n{STR_VAR_2} inches!\n\nYou have a rare appreciation for\nthe fine, poetic aspects of fishing!\n\nYou must take this.\nI insist!"
+        },
+        {
+          "label": "Route12_FishingHouse_Text_NoRoomForGift",
+          "text": "Oh, no!\n\nI had a gift for you, but you have\nno room for it."
+        },
+        {
+          "label": "Route12_FishingHouse_Text_LookForwardToGreaterRecords",
+          "text": "I'll look forward to seeing greater\nrecords from you!"
+        },
+        {
+          "label": "Route12_FishingHouse_Text_HmmXInchesDoesntMeasureUp",
+          "text": "Hmm…\nThis one is {STR_VAR_2} inches long.\n\nIt doesn't measure up to the\n{STR_VAR_3}-inch one you brought before."
+        },
+        {
+          "label": "Route12_FishingHouse_Text_HuhXInchesSameSizeAsLast",
+          "text": "Huh?\n{STR_VAR_2} inches?\n\nThis is the same size as the one\nI saw before."
+        },
+        {
+          "label": "Route12_FishingHouse_Text_DoYouLikeToFish",
+          "text": "I'm the FISHING GURU's younger\nbrother.\n\nI simply looove fishing!\nI can't bear to go without.\n\nTell me, do you like to fish?"
+        },
+        {
+          "label": "Route12_FishingHouse_Text_TakeThisAndFish",
+          "text": "Grand! I like your style.\nI think we can be friends.\n\nTake this and fish, young friend!"
+        },
+        {
+          "label": "Route12_FishingHouse_Text_ReceivedSuperRod",
+          "text": "{PLAYER} received a SUPER ROD from\nthe FISHING GURU's brother."
+        },
+        {
+          "label": "Route12_FishingHouse_Text_IfYouCatchBigMagikarpShowMe",
+          "text": "Fishing is a way of life!\nIt is like the finest poetry.\n\nFrom the seas to rivers, go out\nand land the big one, my friend.\n\nNow, I have a request.\n\nIf you catch a big MAGIKARP \nwith that ROD, I want to see it.\n\nAs much as I love to fish, I also\nlove seeing gigantic MAGIKARP."
+        },
+        {
+          "label": "Route12_FishingHouse_Text_OhThatsDisappointing",
+          "text": "Oh…\nThat's so disappointing…"
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_NET_BALL"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 2,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE12",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE12",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE12",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route12_FishingHouse_EventScript_MagikarpRecordSign",
+      "text": [
+        "The most gigantic MAGIKARP\nI have ever witnessed…\n\n{STR_VAR_3} inches!",
+        "It's a blank chart of some sort.\n\nIt has spaces for writing in\nrecords of some kind."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding2"
+  },
+  "image": "assets/images/maps/Route12_FishingHouse.png",
+  "texts": {
+    "Route12_FishingHouse_Text_DoYouLikeToFish": "I'm the FISHING GURU's younger\nbrother.\n\nI simply looove fishing!\nI can't bear to go without.\n\nTell me, do you like to fish?",
+    "Route12_FishingHouse_Text_TakeThisAndFish": "Grand! I like your style.\nI think we can be friends.\n\nTake this and fish, young friend!",
+    "Route12_FishingHouse_Text_ReceivedSuperRod": "{PLAYER} received a SUPER ROD from\nthe FISHING GURU's brother.",
+    "Route12_FishingHouse_Text_IfYouCatchBigMagikarpShowMe": "Fishing is a way of life!\nIt is like the finest poetry.\n\nFrom the seas to rivers, go out\nand land the big one, my friend.\n\nNow, I have a request.\n\nIf you catch a big MAGIKARP \nwith that ROD, I want to see it.\n\nAs much as I love to fish, I also\nlove seeing gigantic MAGIKARP.",
+    "Route12_FishingHouse_Text_OhThatsDisappointing": "Oh…\nThat's so disappointing…",
+    "Route12_FishingHouse_Text_TryFishingBringMeMagikarp": "Hello there, {PLAYER}!\nHave you been fishing?\n\nTry fishing with the SUPER ROD in\nany body of water.\n\nYou'll find different POKéMON in\ndifferent places.\n\nOh, and don't forget to bring me\ngigantic MAGIKARP.",
+    "Route12_FishingHouse_Text_OhMagikarpAllowMeToSee": "Oh? {PLAYER}?\nWhy, if it isn't a MAGIKARP!\n\nAllow me to see it, quick!",
+    "Route12_FishingHouse_Text_WhoaXInchesTakeThis": "… … …Whoa!\n{STR_VAR_2} inches!\n\nYou have a rare appreciation for\nthe fine, poetic aspects of fishing!\n\nYou must take this.\nI insist!",
+    "Route12_FishingHouse_Text_LookForwardToGreaterRecords": "I'll look forward to seeing greater\nrecords from you!",
+    "Route12_FishingHouse_Text_HuhXInchesSameSizeAsLast": "Huh?\n{STR_VAR_2} inches?\n\nThis is the same size as the one\nI saw before.",
+    "Route12_FishingHouse_Text_HmmXInchesDoesntMeasureUp": "Hmm…\nThis one is {STR_VAR_2} inches long.\n\nIt doesn't measure up to the\n{STR_VAR_3}-inch one you brought before.",
+    "Route12_FishingHouse_Text_DoesntLookLikeMagikarp": "Uh… That doesn't look much like\na MAGIKARP.",
+    "Route12_FishingHouse_Text_NoRoomForGift": "Oh, no!\n\nI had a gift for you, but you have\nno room for it.",
+    "Route12_FishingHouse_Text_MostGiganticMagikarpXInches": "The most gigantic MAGIKARP\nI have ever witnessed…\n\n{STR_VAR_3} inches!",
+    "Route12_FishingHouse_Text_BlankChartOfSomeSort": "It's a blank chart of some sort.\n\nIt has spaces for writing in\nrecords of some kind."
+  }
+}

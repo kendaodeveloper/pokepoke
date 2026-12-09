@@ -1,0 +1,132 @@
+{
+  "id": "MAP_CERULEAN_CITY_MART",
+  "name": "CeruleanCity_Mart",
+  "layout": "LAYOUT_MART",
+  "music": "MUS_POKE_CENTER",
+  "region_map_section": "MAPSEC_CERULEAN_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CLERK",
+      "x": 2,
+      "y": 3,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_Mart_EventScript_Clerk",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MayIHelpYou",
+          "text": "Hi, there!\nMay I help you?"
+        }
+      ],
+      "trainers": [],
+      "items_given": [],
+      "mart_items": [
+        "ITEM_POKE_BALL",
+        "ITEM_SUPER_POTION",
+        "ITEM_POTION",
+        "ITEM_ANTIDOTE",
+        "ITEM_PARALYZE_HEAL",
+        "ITEM_AWAKENING",
+        "ITEM_BURN_HEAL",
+        "ITEM_ESCAPE_ROPE",
+        "ITEM_REPEL"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 9,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 4,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_Mart_EventScript_Woman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Mart_Text_DoYouKnowAboutRareCandy",
+          "text": "Do you know about RARE CANDY?\nThey don't sell it in shops.\n\nI think it makes POKéMON grow\nvery quickly all of a sudden."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 1,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_Mart_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Mart_Text_RepelWorksOnWeakMons",
+          "text": "REPEL not only keeps bugs away,\nit also works on weak POKéMON.\n\nPut your strongest POKéMON at the\nleft of the POKéMON LIST.\n\nIf your first POKéMON is strong,\nREPEL's effect is boosted."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY",
+      "dest_warp_id": "6"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_Mart"
+  },
+  "image": "assets/images/maps/CeruleanCity_Mart.png",
+  "texts": {
+    "CeruleanCity_Mart_Text_RepelWorksOnWeakMons": "REPEL not only keeps bugs away,\nit also works on weak POKéMON.\n\nPut your strongest POKéMON at the\nleft of the POKéMON LIST.\n\nIf your first POKéMON is strong,\nREPEL's effect is boosted.",
+    "CeruleanCity_Mart_Text_DoYouKnowAboutRareCandy": "Do you know about RARE CANDY?\nThey don't sell it in shops.\n\nI think it makes POKéMON grow\nvery quickly all of a sudden."
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "id": 833,
+  "name": "cinnabar-island-cinnabar-lab",
+  "game_index": 0,
+  "encounter_method_rates": [],
+  "location": {
+    "name": "cinnabar-island",
+    "url": "https://pokeapi.co/api/v2/location/71/"
+  },
+  "names": [
+    {
+      "name": "Cinnabar Lab (Cinnabar Island)",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    },
+    {
+      "name": "Zinnoberinsel-Labor (Zinnoberinsel)",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Laboratoire (Cramois'Île)",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    }
+  ],
+  "pokemon_encounters": [
+    {
+      "pokemon": {
+        "name": "seel",
+        "url": "https://pokeapi.co/api/v2/pokemon/86/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 100,
+              "chance": 100,
+              "method": {
+                "name": "npc-trade",
+                "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+              },
+              "condition_values": [
+                {
+                  "name": "trade-ponyta",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/153/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 100,
+              "chance": 100,
+              "method": {
+                "name": "npc-trade",
+                "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+              },
+              "condition_values": [
+                {
+                  "name": "trade-ponyta",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/153/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pokemon": {
+        "name": "electrode",
+        "url": "https://pokeapi.co/api/v2/pokemon/101/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 3,
+              "max_level": 100,
+              "chance": 100,
+              "method": {
+                "name": "npc-trade",
+                "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+              },
+              "condition_values": [
+                {
+                  "name": "trade-raichu",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/151/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 3,
+              "max_level": 100,
+              "chance": 100,
+              "method": {
+                "name": "npc-trade",
+                "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+              },
+              "condition_values": [
+                {
+                  "name": "trade-raichu",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/151/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pokemon": {
+        "name": "tangela",
+        "url": "https://pokeapi.co/api/v2/pokemon/114/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 100,
+              "chance": 100,
+              "method": {
+                "name": "npc-trade",
+                "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+              },
+              "condition_values": [
+                {
+                  "name": "trade-venonat",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/152/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 100,
+              "chance": 100,
+              "method": {
+                "name": "npc-trade",
+                "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+              },
+              "condition_values": [
+                {
+                  "name": "trade-venonat",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/152/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pokemon": {
+        "name": "omanyte",
+        "url": "https://pokeapi.co/api/v2/pokemon/138/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 5,
+              "chance": 100,
+              "method": {
+                "name": "gift",
+                "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+              },
+              "condition_values": [
+                {
+                  "name": "item-helix-fossil",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/46/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 5,
+              "chance": 100,
+              "method": {
+                "name": "gift",
+                "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+              },
+              "condition_values": [
+                {
+                  "name": "item-helix-fossil",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/46/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pokemon": {
+        "name": "kabuto",
+        "url": "https://pokeapi.co/api/v2/pokemon/140/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 5,
+              "chance": 100,
+              "method": {
+                "name": "gift",
+                "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+              },
+              "condition_values": [
+                {
+                  "name": "item-dome-fossil",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/47/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 5,
+              "chance": 100,
+              "method": {
+                "name": "gift",
+                "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+              },
+              "condition_values": [
+                {
+                  "name": "item-dome-fossil",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/47/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pokemon": {
+        "name": "aerodactyl",
+        "url": "https://pokeapi.co/api/v2/pokemon/142/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 5,
+              "chance": 100,
+              "method": {
+                "name": "gift",
+                "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+              },
+              "condition_values": [
+                {
+                  "name": "item-old-amber",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/48/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 5,
+              "chance": 100,
+              "method": {
+                "name": "gift",
+                "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+              },
+              "condition_values": [
+                {
+                  "name": "item-old-amber",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/48/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

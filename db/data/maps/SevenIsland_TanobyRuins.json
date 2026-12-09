@@ -1,0 +1,284 @@
+{
+  "id": "MAP_SEVEN_ISLAND_TANOBY_RUINS",
+  "name": "SevenIsland_TanobyRuins",
+  "layout": "LAYOUT_SEVEN_ISLAND_TANOBY_RUINS",
+  "music": "MUS_SEVII_ROUTE",
+  "region_map_section": "MAPSEC_TANOBY_RUINS",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_SEVEN_ISLAND_SEVAULT_CANYON",
+      "offset": 48,
+      "direction": "up"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 35,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SevenIsland_TanobyRuins_EventScript_Brandon",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SevenIsland_TanobyRuins_Text_BrandonIntro",
+          "text": "Do you know anything about this\nstone chamber?"
+        },
+        {
+          "label": "SevenIsland_TanobyRuins_Text_BrandonDefeat",
+          "text": "That was uncalled for.\nYou didn't have to be so rough."
+        },
+        {
+          "label": "SevenIsland_TanobyRuins_Text_BrandonRematchIntro",
+          "text": "Have you discovered anything about\nthis stone chamber?"
+        },
+        {
+          "label": "SevenIsland_TanobyRuins_Text_BrandonPostBattle",
+          "text": "The TANOBY RUINS date back at\nleast 1,500 years.\n\nBut it's a baffling mystery as to\nwhy it was built in the first place."
+        }
+      ],
+      "trainers": [
+        "TRAINER_RUIN_MANIAC_BRANDON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 121,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SevenIsland_TanobyRuins_EventScript_Benjamin",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SevenIsland_TanobyRuins_Text_BenjaminIntro",
+          "text": "A mystic POKéMON is said to sleep\ninside here."
+        },
+        {
+          "label": "SevenIsland_TanobyRuins_Text_BenjaminDefeat",
+          "text": "I'm not much good in battle."
+        },
+        {
+          "label": "SevenIsland_TanobyRuins_Text_BenjaminRematchIntro",
+          "text": "A mystic POKéMON is said to sleep\ninside here."
+        },
+        {
+          "label": "SevenIsland_TanobyRuins_Text_BenjaminPostBattle",
+          "text": "I hear there are other ruins like\nthe one here.\n\nMight they be the resting places\nof other mystic POKéMON?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_RUIN_MANIAC_BENJAMIN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 85,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SevenIsland_TanobyRuins_EventScript_Edna",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SevenIsland_TanobyRuins_Text_EdnaIntro",
+          "text": "CLIFFORD is teaching me how to\npaint."
+        },
+        {
+          "label": "SevenIsland_TanobyRuins_Text_EdnaDefeat",
+          "text": "We might get in trouble for being\nnoisy here."
+        },
+        {
+          "label": "SevenIsland_TanobyRuins_Text_EdnaRematchIntro",
+          "text": "My teacher is showing me how to\npaint some more."
+        },
+        {
+          "label": "SevenIsland_TanobyRuins_Text_EdnaPostBattle",
+          "text": "I said that I wanted to paint an\nold building.\n\nSo CLIFFORD brought me here."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PAINTER_EDNA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 85,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SevenIsland_TanobyRuins_EventScript_Clifford",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SevenIsland_TanobyRuins_Text_CliffordIntro",
+          "text": "Today, in addition to our lesson,\nwe came to see the chamber."
+        },
+        {
+          "label": "SevenIsland_TanobyRuins_Text_CliffordDefeat",
+          "text": "My, how extraordinary."
+        },
+        {
+          "label": "SevenIsland_TanobyRuins_Text_CliffordRematchIntro",
+          "text": "Today, in addition to our lesson,\nwe came to see the chamber again."
+        },
+        {
+          "label": "SevenIsland_TanobyRuins_Text_CliffordPostBattle",
+          "text": "Ah, so you are studying POKéMON\non your own…\n\nYes, you certainly are quite the\nextraordinary person, indeed."
+        }
+      ],
+      "trainers": [
+        "TRAINER_GENTLEMAN_CLIFFORD"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 120,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 103,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 88,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 44,
+      "y": 11,
+      "elevation": 3,
+      "dest_map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 32,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 33,
+      "y": 10,
+      "elevation": 3,
+      "item": "ITEM_HEART_SCALE",
+      "flag": "FLAG_HIDDEN_ITEM_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 86,
+      "y": 9,
+      "elevation": 3,
+      "item": "ITEM_HEART_SCALE",
+      "flag": "FLAG_HIDDEN_ITEM_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_2",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 125,
+      "y": 5,
+      "elevation": 3,
+      "item": "ITEM_HEART_SCALE",
+      "flag": "FLAG_HIDDEN_ITEM_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_3",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 8,
+      "y": 2,
+      "elevation": 3,
+      "item": "ITEM_HEART_SCALE",
+      "flag": "FLAG_HIDDEN_ITEM_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_4",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 144,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SeviiIslands67"
+  },
+  "image": "assets/images/maps/SevenIsland_TanobyRuins.png",
+  "texts": {
+    "SevenIsland_TanobyRuins_Text_BrandonIntro": "Do you know anything about this\nstone chamber?",
+    "SevenIsland_TanobyRuins_Text_BrandonDefeat": "That was uncalled for.\nYou didn't have to be so rough.",
+    "SevenIsland_TanobyRuins_Text_BrandonPostBattle": "The TANOBY RUINS date back at\nleast 1,500 years.\n\nBut it's a baffling mystery as to\nwhy it was built in the first place.",
+    "SevenIsland_TanobyRuins_Text_BenjaminIntro": "A mystic POKéMON is said to sleep\ninside here.",
+    "SevenIsland_TanobyRuins_Text_BenjaminDefeat": "I'm not much good in battle.",
+    "SevenIsland_TanobyRuins_Text_BenjaminPostBattle": "I hear there are other ruins like\nthe one here.\n\nMight they be the resting places\nof other mystic POKéMON?",
+    "SevenIsland_TanobyRuins_Text_EdnaIntro": "CLIFFORD is teaching me how to\npaint.",
+    "SevenIsland_TanobyRuins_Text_EdnaDefeat": "We might get in trouble for being\nnoisy here.",
+    "SevenIsland_TanobyRuins_Text_EdnaPostBattle": "I said that I wanted to paint an\nold building.\n\nSo CLIFFORD brought me here.",
+    "SevenIsland_TanobyRuins_Text_CliffordIntro": "Today, in addition to our lesson,\nwe came to see the chamber.",
+    "SevenIsland_TanobyRuins_Text_CliffordDefeat": "My, how extraordinary.",
+    "SevenIsland_TanobyRuins_Text_CliffordPostBattle": "Ah, so you are studying POKéMON\non your own…\n\nYes, you certainly are quite the\nextraordinary person, indeed."
+  }
+}

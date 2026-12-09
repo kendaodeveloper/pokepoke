@@ -1,0 +1,148 @@
+{
+  "id": "MAP_ROUTE5_POKEMON_DAY_CARE",
+  "name": "Route5_PokemonDayCare",
+  "layout": "LAYOUT_ROUTE5_POKEMON_DAY_CARE",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_ROUTE_5",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route5_PokemonDayCare_EventScript_DaycareMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route5_PokemonDayCare_Text_MonHasGrownByXLevels",
+          "text": "Your {STR_VAR_1} has grown a lot.\nYes, quite a lot, I'd say.\n\nLet me see…\nBy level, it's grown by {STR_VAR_2}.\n\nAren't I great?"
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_MonNeedsToSpendMoreTime",
+          "text": "You're back already?\n\nYour {STR_VAR_1} needs to spend\nsome more time with me."
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_OweMeXForMonsReturn",
+          "text": "You owe me ¥{STR_VAR_2} for the return\nof this POKéMON."
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_YouveGotNoRoomForIt",
+          "text": "You can't take this POKéMON back\nif you've got no room for it."
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_ThankYouHeresMon",
+          "text": "Thank you!\nHere's your POKéMON."
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_PlayerGotMonBack",
+          "text": "{PLAYER} got {STR_VAR_1} back\nfrom the DAY-CARE MAN."
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_DontHaveEnoughMoney",
+          "text": "You don't have enough money."
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_ComeAnytimeYouLike",
+          "text": "Fine.\nCome anytime you like."
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_WantMeToRaiseMon",
+          "text": "I run the DAY-CARE service.\n\nWould you like me to raise one of\nyour POKéMON?"
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_OnlyHaveOneMonWithYou",
+          "text": "Oh? You only have one POKéMON\nwith you."
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_WhichMonShouldIRaise",
+          "text": "Which POKéMON should I raise?"
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_WhatWillYouBattleWith",
+          "text": "If you leave me that POKéMON,\nwhat will you battle with?"
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_LookAfterMonForAWhile",
+          "text": "Fine, I'll look after your\n{STR_VAR_1} for a while."
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_ComeSeeMeInAWhile",
+          "text": "Come see me in a while."
+        },
+        {
+          "label": "Route5_PokemonDayCare_Text_ComeAgain",
+          "text": "Come again."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE5",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE5",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE5",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 12,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_FanClubDaycare"
+  },
+  "image": "assets/images/maps/Route5_PokemonDayCare.png",
+  "texts": {
+    "Route5_PokemonDayCare_Text_WantMeToRaiseMon": "I run the DAY-CARE service.\n\nWould you like me to raise one of\nyour POKéMON?",
+    "Route5_PokemonDayCare_Text_ComeAgain": "Come again.",
+    "Route5_PokemonDayCare_Text_WhichMonShouldIRaise": "Which POKéMON should I raise?",
+    "Route5_PokemonDayCare_Text_ComeAnytimeYouLike": "Fine.\nCome anytime you like.",
+    "Route5_PokemonDayCare_Text_LookAfterMonForAWhile": "Fine, I'll look after your\n{STR_VAR_1} for a while.",
+    "Route5_PokemonDayCare_Text_ComeSeeMeInAWhile": "Come see me in a while.",
+    "Route5_PokemonDayCare_Text_MonNeedsToSpendMoreTime": "You're back already?\n\nYour {STR_VAR_1} needs to spend\nsome more time with me.",
+    "Route5_PokemonDayCare_Text_OweMeXForMonsReturn": "You owe me ¥{STR_VAR_2} for the return\nof this POKéMON.",
+    "Route5_PokemonDayCare_Text_ThankYouHeresMon": "Thank you!\nHere's your POKéMON.",
+    "Route5_PokemonDayCare_Text_PlayerGotMonBack": "{PLAYER} got {STR_VAR_1} back\nfrom the DAY-CARE MAN.",
+    "Route5_PokemonDayCare_Text_OnlyHaveOneMonWithYou": "Oh? You only have one POKéMON\nwith you.",
+    "Route5_PokemonDayCare_Text_WhatWillYouBattleWith": "If you leave me that POKéMON,\nwhat will you battle with?",
+    "Route5_PokemonDayCare_Text_MonHasGrownByXLevels": "Your {STR_VAR_1} has grown a lot.\nYes, quite a lot, I'd say.\n\nLet me see…\nBy level, it's grown by {STR_VAR_2}.\n\nAren't I great?",
+    "Route5_PokemonDayCare_Text_YouveGotNoRoomForIt": "You can't take this POKéMON back\nif you've got no room for it.",
+    "Route5_PokemonDayCare_Text_DontHaveEnoughMoney": "You don't have enough money.",
+    "Route5_PokemonDayCare_Text_WantMeToTakeALookAtYours": "きみの\nみてみるかね？",
+    "Route5_PokemonDayCare_Text_CantAcceptMonWithHM": "わるいけど　ひでんのわざを　もった\nポケモンは　あずかれないなぁ"
+  }
+}

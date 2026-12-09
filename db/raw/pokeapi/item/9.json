@@ -1,0 +1,444 @@
+{
+  "id": 9,
+  "name": "repeat-ball",
+  "fling_power": null,
+  "fling_effect": null,
+  "attributes": [
+    {
+      "name": "countable",
+      "url": "https://pokeapi.co/api/v2/item-attribute/1/"
+    },
+    {
+      "name": "consumable",
+      "url": "https://pokeapi.co/api/v2/item-attribute/2/"
+    },
+    {
+      "name": "usable-in-battle",
+      "url": "https://pokeapi.co/api/v2/item-attribute/4/"
+    },
+    {
+      "name": "holdable",
+      "url": "https://pokeapi.co/api/v2/item-attribute/5/"
+    }
+  ],
+  "category": {
+    "name": "special-balls",
+    "url": "https://pokeapi.co/api/v2/item-category/33/"
+  },
+  "effect_entries": [
+    {
+      "effect": "Utilisé au combat\n:   Tente de capturer un Pokémon sauvage.  Si l'espèce Pokémon sauvage est marqué comme capturée dans le Pokédex du dresseur, cette ball a un taux de capture de 3x.  Sinon, elle a un taux de capture de 1x.\n\n    Si utilisé pendant un combat de dresseurs, rien ne se passe et la ball est perdue.",
+      "short_effect": "Tente de capturer un Pokémon sauvage. Le taux de succès est 3× pour les Pokémon déjà capturés.",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "effect": "Used in battle\n:   Attempts to catch a wild Pokémon.  If the wild Pokémon’s species is marked as caught in the trainer’s Pokédex, this ball has a catch rate of 3×.  Otherwise, it has a catch rate of 1×.\n\n    If used in a trainer battle, nothing happens and the ball is lost.",
+      "short_effect": "Tries to catch a wild Pokémon.  Success rate is 3× for previously-caught Pokémon.",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "text": "つかまえたことが　あるポケモンが　つかまえやすいちょっと　かわった　ボール。",
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      },
+      "language": {
+        "name": "ja-hrkt",
+        "url": "https://pokeapi.co/api/v2/language/1/"
+      }
+    },
+    {
+      "text": "Une BALL qui marche bien sur un POKéMON déjà capturé.",
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      },
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "text": "Ein BALL, der für bereits gefangene POKéMON besser geeignet ist.",
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      },
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "text": "Es algo distinta. Funciona mejor con los POKéMON que son iguales a los que ya tienes.",
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      },
+      "language": {
+        "name": "es",
+        "url": "https://pokeapi.co/api/v2/language/7/"
+      }
+    },
+    {
+      "text": "Funziona meglio con i POKéMON già catturati prima.",
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      },
+      "language": {
+        "name": "it",
+        "url": "https://pokeapi.co/api/v2/language/8/"
+      }
+    },
+    {
+      "text": "A somewhat different BALL that\nworks especially well on POKéMON\ncaught before.",
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      },
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "game_indices": [
+    {
+      "game_index": 9,
+      "generation": {
+        "name": "generation-iii",
+        "url": "https://pokeapi.co/api/v2/generation/3/"
+      }
+    },
+    {
+      "game_index": 9,
+      "generation": {
+        "name": "generation-iv",
+        "url": "https://pokeapi.co/api/v2/generation/4/"
+      }
+    },
+    {
+      "game_index": 9,
+      "generation": {
+        "name": "generation-v",
+        "url": "https://pokeapi.co/api/v2/generation/5/"
+      }
+    },
+    {
+      "game_index": 9,
+      "generation": {
+        "name": "generation-vi",
+        "url": "https://pokeapi.co/api/v2/generation/6/"
+      }
+    },
+    {
+      "game_index": 9,
+      "generation": {
+        "name": "generation-vii",
+        "url": "https://pokeapi.co/api/v2/generation/7/"
+      }
+    },
+    {
+      "game_index": 9,
+      "generation": {
+        "name": "generation-viii",
+        "url": "https://pokeapi.co/api/v2/generation/8/"
+      }
+    },
+    {
+      "game_index": 9,
+      "generation": {
+        "name": "generation-ix",
+        "url": "https://pokeapi.co/api/v2/generation/9/"
+      }
+    }
+  ],
+  "prices": [
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "ruby-sapphire",
+        "url": "https://pokeapi.co/api/v2/version-group/5/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "emerald",
+        "url": "https://pokeapi.co/api/v2/version-group/6/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "firered-leafgreen",
+        "url": "https://pokeapi.co/api/v2/version-group/7/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "diamond-pearl",
+        "url": "https://pokeapi.co/api/v2/version-group/8/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "platinum",
+        "url": "https://pokeapi.co/api/v2/version-group/9/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "heartgold-soulsilver",
+        "url": "https://pokeapi.co/api/v2/version-group/10/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "black-white",
+        "url": "https://pokeapi.co/api/v2/version-group/11/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "black-2-white-2",
+        "url": "https://pokeapi.co/api/v2/version-group/14/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "x-y",
+        "url": "https://pokeapi.co/api/v2/version-group/15/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "omega-ruby-alpha-sapphire",
+        "url": "https://pokeapi.co/api/v2/version-group/16/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "sun-moon",
+        "url": "https://pokeapi.co/api/v2/version-group/17/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "ultra-sun-ultra-moon",
+        "url": "https://pokeapi.co/api/v2/version-group/18/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "sword-shield",
+        "url": "https://pokeapi.co/api/v2/version-group/20/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 500,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "brilliant-diamond-shining-pearl",
+        "url": "https://pokeapi.co/api/v2/version-group/23/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 250,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "scarlet-violet",
+        "url": "https://pokeapi.co/api/v2/version-group/25/"
+      }
+    },
+    {
+      "purchase_price": 1000,
+      "sell_price": 250,
+      "currency": {
+        "name": "poke-dollar",
+        "url": "https://pokeapi.co/api/v2/currency/1/"
+      },
+      "version_group": {
+        "name": "legends-za",
+        "url": "https://pokeapi.co/api/v2/version-group/30/"
+      }
+    }
+  ],
+  "names": [
+    {
+      "name": "リピートボール",
+      "language": {
+        "name": "ja-hrkt",
+        "url": "https://pokeapi.co/api/v2/language/1/"
+      }
+    },
+    {
+      "name": "리피트볼",
+      "language": {
+        "name": "ko",
+        "url": "https://pokeapi.co/api/v2/language/3/"
+      }
+    },
+    {
+      "name": "重複球",
+      "language": {
+        "name": "zh-hant",
+        "url": "https://pokeapi.co/api/v2/language/4/"
+      }
+    },
+    {
+      "name": "Bis Ball",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "Wiederball",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Acopio Ball",
+      "language": {
+        "name": "es",
+        "url": "https://pokeapi.co/api/v2/language/7/"
+      }
+    },
+    {
+      "name": "Bis Ball",
+      "language": {
+        "name": "it",
+        "url": "https://pokeapi.co/api/v2/language/8/"
+      }
+    },
+    {
+      "name": "Repeat Ball",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    },
+    {
+      "name": "リピートボール",
+      "language": {
+        "name": "ja",
+        "url": "https://pokeapi.co/api/v2/language/11/"
+      }
+    },
+    {
+      "name": "重复球",
+      "language": {
+        "name": "zh-hans",
+        "url": "https://pokeapi.co/api/v2/language/12/"
+      }
+    },
+    {
+      "name": "Acopiobola",
+      "language": {
+        "name": "es-419",
+        "url": "https://pokeapi.co/api/v2/language/14/"
+      }
+    }
+  ],
+  "held_by_pokemon": [],
+  "sprites": {
+    "default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/repeat-ball.png"
+  },
+  "baby_trigger_for": null,
+  "machines": []
+}

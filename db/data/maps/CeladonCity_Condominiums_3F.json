@@ -1,0 +1,250 @@
+{
+  "id": "MAP_CELADON_CITY_CONDOMINIUMS_3F",
+  "name": "CeladonCity_Condominiums_3F",
+  "layout": "LAYOUT_CELADON_CITY_CONDOMINIUMS_3F",
+  "music": "MUS_CELADON",
+  "region_map_section": "MAPSEC_CELADON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 0,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_Condominiums_3F_EventScript_Programmer",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Condominiums_3F_Text_ImTheProgrammer",
+          "text": "Me?\nI'm the programmer!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 3,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_Condominiums_3F_EventScript_Designer",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Condominiums_3F_Text_CompletedPokedexCongratulations",
+          "text": "Wow! Excellent!\nYou completed your POKéDEX!\nCongratulations!\n…"
+        },
+        {
+          "label": "CeladonCity_Condominiums_3F_Text_ImGameDesignerShowMeFinishedPokedex",
+          "text": "Is that right?\n\nI'm the game designer!\n\nFilling up your POKéDEX is tough,\nbut don't quit!\n\nWhen you finish, come tell me!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 4,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_Condominiums_3F_EventScript_GraphicArtist",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Condominiums_3F_Text_ImTheGraphicArtist",
+          "text": "I'm the graphic artist!\nI drew you!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 0,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_Condominiums_3F_EventScript_Writer",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Condominiums_3F_Text_IWroteTheStory",
+          "text": "I wrote the story!\nIsn't ERIKA cute?\n\nI like MISTY a lot, too!\nOh, and SABRINA, I like her!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 2,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_CELADON_CITY_CONDOMINIUMS_2F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_CELADON_CITY_CONDOMINIUMS_ROOF",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_CELADON_CITY_CONDOMINIUMS_ROOF",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_CELADON_CITY_CONDOMINIUMS_2F",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_Condominiums_3F_EventScript_DevelopmentRoomSign",
+      "text": [
+        "GAME FREAK Development Room"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CeladonCity_Condominiums_3F_EventScript_Computer1",
+      "text": [
+        "It's the game program! Messing with\nit could bug out the game!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CeladonCity_Condominiums_3F_EventScript_Computer2",
+      "text": [
+        "Someone's playing a game instead of\nworking!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CeladonCity_Condominiums_3F_EventScript_Computer3",
+      "text": [
+        "It's the script!\nBetter not look at the ending!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_Condominiums_3F_EventScript_DevelopmentRoomSign",
+      "text": [
+        "GAME FREAK Development Room"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CeladonCity_Condominiums_3F_EventScript_Computer3",
+      "text": [
+        "It's the script!\nBetter not look at the ending!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CeladonCity_Condominiums_3F_EventScript_Computer1",
+      "text": [
+        "It's the game program! Messing with\nit could bug out the game!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CeladonCity_Condominiums_3F_EventScript_Computer2",
+      "text": [
+        "Someone's playing a game instead of\nworking!"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 15,
+    "height": 20,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_Condominiums"
+  },
+  "image": "assets/images/maps/CeladonCity_Condominiums_3F.png",
+  "texts": {
+    "CeladonCity_Condominiums_3F_Text_ImTheProgrammer": "Me?\nI'm the programmer!",
+    "CeladonCity_Condominiums_3F_Text_ImTheGraphicArtist": "I'm the graphic artist!\nI drew you!",
+    "CeladonCity_Condominiums_3F_Text_IWroteTheStory": "I wrote the story!\nIsn't ERIKA cute?\n\nI like MISTY a lot, too!\nOh, and SABRINA, I like her!",
+    "CeladonCity_Condominiums_3F_Text_ImGameDesignerShowMeFinishedPokedex": "Is that right?\n\nI'm the game designer!\n\nFilling up your POKéDEX is tough,\nbut don't quit!\n\nWhen you finish, come tell me!",
+    "CeladonCity_Condominiums_3F_Text_CompletedPokedexCongratulations": "Wow! Excellent!\nYou completed your POKéDEX!\nCongratulations!\n…",
+    "CeladonCity_Condominiums_3F_Text_ItsTheGameProgram": "It's the game program! Messing with\nit could bug out the game!",
+    "CeladonCity_Condominiums_3F_Text_SomeonesPlayingGame": "Someone's playing a game instead of\nworking!",
+    "CeladonCity_Condominiums_3F_Text_ItsScriptBetterNotLookAtEnding": "It's the script!\nBetter not look at the ending!",
+    "CeladonCity_Condominiums_3F_Text_GameFreakDevelopmentRoom": "GAME FREAK Development Room"
+  }
+}

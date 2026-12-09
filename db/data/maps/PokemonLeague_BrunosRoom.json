@@ -1,0 +1,88 @@
+{
+  "id": "MAP_POKEMON_LEAGUE_BRUNOS_ROOM",
+  "name": "PokemonLeague_BrunosRoom",
+  "layout": "LAYOUT_POKEMON_LEAGUE_BRUNOS_ROOM",
+  "music": "MUS_ROCKET_HIDEOUT",
+  "region_map_section": "MAPSEC_POKEMON_LEAGUE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_BRUNO",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_BRUNO",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BRUNO",
+      "x": 6,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PokemonLeague_BrunosRoom_EventScript_Bruno",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PokemonLeague_BrunosRoom_Text_PostBattle",
+          "text": "My job is done.\nGo face your next challenge."
+        },
+        {
+          "label": "PokemonLeague_BrunosRoom_Text_Intro",
+          "text": "I am BRUNO of the ELITE FOUR!\n\nThrough rigorous training, people\nand POKéMON can become stronger\nwithout limit.\n\nI've lived and trained with my\nfighting POKéMON!\nAnd that will never change!\n\n{PLAYER}!\n\nWe will grind you down with our\nsuperior power!\n\nHoo hah!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+        },
+        {
+          "label": "PokemonLeague_BrunosRoom_Text_RematchIntro",
+          "text": "I am BRUNO of the ELITE FOUR!\n\nThrough rigorous training, people\nand POKéMON can become stronger\nwithout limit.\n\nI've lived and trained with my\nfighting POKéMON!\nAnd that will never change!\n\n{PLAYER}!\n\nWe will grind you down with our\nsuperior power!\n\nHoo hah!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+        },
+        {
+          "label": "PokemonLeague_BrunosRoom_Text_Defeat",
+          "text": "Why?\nHow could I lose?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_ELITE_FOUR_BRUNO",
+        "TRAINER_ELITE_FOUR_BRUNO_2"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_POKEMON_LEAGUE_LORELEIS_ROOM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_POKEMON_LEAGUE_AGATHAS_ROOM",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 13,
+    "height": 13,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonLeague"
+  },
+  "image": "assets/images/maps/PokemonLeague_BrunosRoom.png",
+  "texts": {
+    "PokemonLeague_BrunosRoom_Text_Intro": "I am BRUNO of the ELITE FOUR!\n\nThrough rigorous training, people\nand POKéMON can become stronger\nwithout limit.\n\nI've lived and trained with my\nfighting POKéMON!\nAnd that will never change!\n\n{PLAYER}!\n\nWe will grind you down with our\nsuperior power!\n\nHoo hah!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}",
+    "PokemonLeague_BrunosRoom_Text_RematchIntro": "I am BRUNO of the ELITE FOUR!\n\nThrough rigorous training, people\nand POKéMON can become stronger\nwithout limit.\n\nI've lived and trained with my\nfighting POKéMON!\nAnd that will never change!\n\n{PLAYER}!\n\nWe will grind you down with our\nsuperior power!\n\nHoo hah!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}",
+    "PokemonLeague_BrunosRoom_Text_Defeat": "Why?\nHow could I lose?",
+    "PokemonLeague_BrunosRoom_Text_PostBattle": "My job is done.\nGo face your next challenge."
+  }
+}

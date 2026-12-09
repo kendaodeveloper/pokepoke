@@ -1,0 +1,613 @@
+{
+  "id": 11,
+  "name": "water",
+  "damage_relations": {
+    "no_damage_to": [],
+    "half_damage_to": [
+      {
+        "name": "water",
+        "url": "https://pokeapi.co/api/v2/type/11/"
+      },
+      {
+        "name": "grass",
+        "url": "https://pokeapi.co/api/v2/type/12/"
+      },
+      {
+        "name": "dragon",
+        "url": "https://pokeapi.co/api/v2/type/16/"
+      }
+    ],
+    "double_damage_to": [
+      {
+        "name": "ground",
+        "url": "https://pokeapi.co/api/v2/type/5/"
+      },
+      {
+        "name": "rock",
+        "url": "https://pokeapi.co/api/v2/type/6/"
+      },
+      {
+        "name": "fire",
+        "url": "https://pokeapi.co/api/v2/type/10/"
+      }
+    ],
+    "no_damage_from": [],
+    "half_damage_from": [
+      {
+        "name": "steel",
+        "url": "https://pokeapi.co/api/v2/type/9/"
+      },
+      {
+        "name": "fire",
+        "url": "https://pokeapi.co/api/v2/type/10/"
+      },
+      {
+        "name": "water",
+        "url": "https://pokeapi.co/api/v2/type/11/"
+      },
+      {
+        "name": "ice",
+        "url": "https://pokeapi.co/api/v2/type/15/"
+      }
+    ],
+    "double_damage_from": [
+      {
+        "name": "grass",
+        "url": "https://pokeapi.co/api/v2/type/12/"
+      },
+      {
+        "name": "electric",
+        "url": "https://pokeapi.co/api/v2/type/13/"
+      }
+    ]
+  },
+  "past_damage_relations": [],
+  "game_indices": [
+    {
+      "game_index": 21,
+      "generation": {
+        "name": "generation-i",
+        "url": "https://pokeapi.co/api/v2/generation/1/"
+      }
+    },
+    {
+      "game_index": 21,
+      "generation": {
+        "name": "generation-ii",
+        "url": "https://pokeapi.co/api/v2/generation/2/"
+      }
+    },
+    {
+      "game_index": 11,
+      "generation": {
+        "name": "generation-iii",
+        "url": "https://pokeapi.co/api/v2/generation/3/"
+      }
+    },
+    {
+      "game_index": 11,
+      "generation": {
+        "name": "generation-iv",
+        "url": "https://pokeapi.co/api/v2/generation/4/"
+      }
+    },
+    {
+      "game_index": 10,
+      "generation": {
+        "name": "generation-v",
+        "url": "https://pokeapi.co/api/v2/generation/5/"
+      }
+    },
+    {
+      "game_index": 10,
+      "generation": {
+        "name": "generation-vi",
+        "url": "https://pokeapi.co/api/v2/generation/6/"
+      }
+    },
+    {
+      "game_index": 10,
+      "generation": {
+        "name": "generation-vii",
+        "url": "https://pokeapi.co/api/v2/generation/7/"
+      }
+    },
+    {
+      "game_index": 10,
+      "generation": {
+        "name": "generation-viii",
+        "url": "https://pokeapi.co/api/v2/generation/8/"
+      }
+    },
+    {
+      "game_index": 10,
+      "generation": {
+        "name": "generation-ix",
+        "url": "https://pokeapi.co/api/v2/generation/9/"
+      }
+    }
+  ],
+  "generation": {
+    "name": "generation-i",
+    "url": "https://pokeapi.co/api/v2/generation/1/"
+  },
+  "move_damage_class": {
+    "name": "special",
+    "url": "https://pokeapi.co/api/v2/move-damage-class/3/"
+  },
+  "names": [
+    {
+      "name": "みず",
+      "language": {
+        "name": "ja-hrkt",
+        "url": "https://pokeapi.co/api/v2/language/1/"
+      }
+    },
+    {
+      "name": "물",
+      "language": {
+        "name": "ko",
+        "url": "https://pokeapi.co/api/v2/language/3/"
+      }
+    },
+    {
+      "name": "水",
+      "language": {
+        "name": "zh-hant",
+        "url": "https://pokeapi.co/api/v2/language/4/"
+      }
+    },
+    {
+      "name": "Eau",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "Wasser",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Agua",
+      "language": {
+        "name": "es",
+        "url": "https://pokeapi.co/api/v2/language/7/"
+      }
+    },
+    {
+      "name": "Acqua",
+      "language": {
+        "name": "it",
+        "url": "https://pokeapi.co/api/v2/language/8/"
+      }
+    },
+    {
+      "name": "Water",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    },
+    {
+      "name": "みず",
+      "language": {
+        "name": "ja",
+        "url": "https://pokeapi.co/api/v2/language/11/"
+      }
+    },
+    {
+      "name": "水",
+      "language": {
+        "name": "zh-hans",
+        "url": "https://pokeapi.co/api/v2/language/12/"
+      }
+    },
+    {
+      "name": "Agua",
+      "language": {
+        "name": "es-419",
+        "url": "https://pokeapi.co/api/v2/language/14/"
+      }
+    }
+  ],
+  "pokemon": [
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "squirtle",
+        "url": "https://pokeapi.co/api/v2/pokemon/7/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "wartortle",
+        "url": "https://pokeapi.co/api/v2/pokemon/8/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "blastoise",
+        "url": "https://pokeapi.co/api/v2/pokemon/9/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "psyduck",
+        "url": "https://pokeapi.co/api/v2/pokemon/54/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "golduck",
+        "url": "https://pokeapi.co/api/v2/pokemon/55/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "poliwag",
+        "url": "https://pokeapi.co/api/v2/pokemon/60/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "poliwhirl",
+        "url": "https://pokeapi.co/api/v2/pokemon/61/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "poliwrath",
+        "url": "https://pokeapi.co/api/v2/pokemon/62/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "tentacool",
+        "url": "https://pokeapi.co/api/v2/pokemon/72/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "tentacruel",
+        "url": "https://pokeapi.co/api/v2/pokemon/73/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "slowpoke",
+        "url": "https://pokeapi.co/api/v2/pokemon/79/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "slowbro",
+        "url": "https://pokeapi.co/api/v2/pokemon/80/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "seel",
+        "url": "https://pokeapi.co/api/v2/pokemon/86/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "dewgong",
+        "url": "https://pokeapi.co/api/v2/pokemon/87/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "shellder",
+        "url": "https://pokeapi.co/api/v2/pokemon/90/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "cloyster",
+        "url": "https://pokeapi.co/api/v2/pokemon/91/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "krabby",
+        "url": "https://pokeapi.co/api/v2/pokemon/98/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "kingler",
+        "url": "https://pokeapi.co/api/v2/pokemon/99/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "horsea",
+        "url": "https://pokeapi.co/api/v2/pokemon/116/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "seadra",
+        "url": "https://pokeapi.co/api/v2/pokemon/117/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "goldeen",
+        "url": "https://pokeapi.co/api/v2/pokemon/118/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "seaking",
+        "url": "https://pokeapi.co/api/v2/pokemon/119/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "staryu",
+        "url": "https://pokeapi.co/api/v2/pokemon/120/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "starmie",
+        "url": "https://pokeapi.co/api/v2/pokemon/121/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "magikarp",
+        "url": "https://pokeapi.co/api/v2/pokemon/129/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "gyarados",
+        "url": "https://pokeapi.co/api/v2/pokemon/130/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "lapras",
+        "url": "https://pokeapi.co/api/v2/pokemon/131/"
+      }
+    },
+    {
+      "slot": 1,
+      "pokemon": {
+        "name": "vaporeon",
+        "url": "https://pokeapi.co/api/v2/pokemon/134/"
+      }
+    },
+    {
+      "slot": 2,
+      "pokemon": {
+        "name": "omanyte",
+        "url": "https://pokeapi.co/api/v2/pokemon/138/"
+      }
+    },
+    {
+      "slot": 2,
+      "pokemon": {
+        "name": "omastar",
+        "url": "https://pokeapi.co/api/v2/pokemon/139/"
+      }
+    },
+    {
+      "slot": 2,
+      "pokemon": {
+        "name": "kabuto",
+        "url": "https://pokeapi.co/api/v2/pokemon/140/"
+      }
+    },
+    {
+      "slot": 2,
+      "pokemon": {
+        "name": "kabutops",
+        "url": "https://pokeapi.co/api/v2/pokemon/141/"
+      }
+    }
+  ],
+  "moves": [
+    {
+      "name": "water-gun",
+      "url": "https://pokeapi.co/api/v2/move/55/"
+    },
+    {
+      "name": "hydro-pump",
+      "url": "https://pokeapi.co/api/v2/move/56/"
+    },
+    {
+      "name": "surf",
+      "url": "https://pokeapi.co/api/v2/move/57/"
+    },
+    {
+      "name": "bubble-beam",
+      "url": "https://pokeapi.co/api/v2/move/61/"
+    },
+    {
+      "name": "withdraw",
+      "url": "https://pokeapi.co/api/v2/move/110/"
+    },
+    {
+      "name": "waterfall",
+      "url": "https://pokeapi.co/api/v2/move/127/"
+    },
+    {
+      "name": "clamp",
+      "url": "https://pokeapi.co/api/v2/move/128/"
+    },
+    {
+      "name": "bubble",
+      "url": "https://pokeapi.co/api/v2/move/145/"
+    },
+    {
+      "name": "crabhammer",
+      "url": "https://pokeapi.co/api/v2/move/152/"
+    },
+    {
+      "name": "octazooka",
+      "url": "https://pokeapi.co/api/v2/move/190/"
+    },
+    {
+      "name": "rain-dance",
+      "url": "https://pokeapi.co/api/v2/move/240/"
+    },
+    {
+      "name": "whirlpool",
+      "url": "https://pokeapi.co/api/v2/move/250/"
+    },
+    {
+      "name": "dive",
+      "url": "https://pokeapi.co/api/v2/move/291/"
+    },
+    {
+      "name": "hydro-cannon",
+      "url": "https://pokeapi.co/api/v2/move/308/"
+    },
+    {
+      "name": "water-spout",
+      "url": "https://pokeapi.co/api/v2/move/323/"
+    },
+    {
+      "name": "muddy-water",
+      "url": "https://pokeapi.co/api/v2/move/330/"
+    },
+    {
+      "name": "water-sport",
+      "url": "https://pokeapi.co/api/v2/move/346/"
+    },
+    {
+      "name": "water-pulse",
+      "url": "https://pokeapi.co/api/v2/move/352/"
+    }
+  ],
+  "sprites": {
+    "generation-v": {
+      "black-white": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-v/black-white/11.png",
+        "symbol_icon": null
+      },
+      "black-2-white-2": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-v/black-2-white-2/11.png",
+        "symbol_icon": null
+      }
+    },
+    "generation-iv": {
+      "platinum": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-iv/platinum/11.png",
+        "symbol_icon": null
+      },
+      "diamond-pearl": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-iv/diamond-pearl/11.png",
+        "symbol_icon": null
+      },
+      "heartgold-soulsilver": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-iv/heartgold-soulsilver/11.png",
+        "symbol_icon": null
+      }
+    },
+    "generation-ix": {
+      "champions": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/11.png",
+        "symbol_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/11.png"
+      },
+      "scarlet-violet": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/11.png",
+        "symbol_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/small/11.png"
+      }
+    },
+    "generation-vi": {
+      "x-y": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-vi/x-y/11.png",
+        "symbol_icon": null
+      },
+      "omega-ruby-alpha-sapphire": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-vi/omega-ruby-alpha-sapphire/11.png",
+        "symbol_icon": null
+      }
+    },
+    "generation-iii": {
+      "xd": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-iii/xd/11.png",
+        "symbol_icon": null
+      },
+      "emerald": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-iii/emerald/11.png",
+        "symbol_icon": null
+      },
+      "colosseum": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-iii/colosseum/11.png",
+        "symbol_icon": null
+      },
+      "ruby-sapphire": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-iii/ruby-sapphire/11.png",
+        "symbol_icon": null
+      },
+      "firered-leafgreen": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-iii/firered-leafgreen/11.png",
+        "symbol_icon": null
+      }
+    },
+    "generation-vii": {
+      "sun-moon": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-vii/sun-moon/11.png",
+        "symbol_icon": null
+      },
+      "ultra-sun-ultra-moon": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-vii/ultra-sun-ultra-moon/11.png",
+        "symbol_icon": null
+      },
+      "lets-go-pikachu-lets-go-eevee": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-vii/lets-go-pikachu-lets-go-eevee/11.png",
+        "symbol_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-vii/lets-go-pikachu-lets-go-eevee/small/11.png"
+      }
+    },
+    "generation-viii": {
+      "sword-shield": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/11.png",
+        "symbol_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/small/11.png"
+      },
+      "legends-arceus": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/legends-arceus/11.png",
+        "symbol_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/legends-arceus/small/11.png"
+      },
+      "brilliant-diamond-shining-pearl": {
+        "name_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/brilliant-diamond-shining-pearl/11.png",
+        "symbol_icon": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/brilliant-diamond-shining-pearl/small/11.png"
+      }
+    }
+  }
+}

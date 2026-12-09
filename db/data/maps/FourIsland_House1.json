@@ -1,0 +1,100 @@
+{
+  "id": "MAP_FOUR_ISLAND_HOUSE1",
+  "name": "FourIsland_House1",
+  "layout": "LAYOUT_HOUSE3",
+  "music": "MUS_SEVII_45",
+  "region_map_section": "MAPSEC_FOUR_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 8,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FourIsland_House1_EventScript_BodySlamTutor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_BodySlamTaught",
+          "text": "Boioing!"
+        },
+        {
+          "label": "Text_BodySlamTeach",
+          "text": "Ready?\nBoing!\n\nWe're having a BODY SLAM match\nto see who wimps out first.\n\nIf you were to join us, you'd be\nsquashed like a bug, though…\n\nHow about I teach BODY SLAM to\na POKéMON of yours instead?"
+        },
+        {
+          "label": "Text_BodySlamDeclined",
+          "text": "Come again!\nBoing!"
+        },
+        {
+          "label": "Text_BodySlamWhichMon",
+          "text": "Which POKéMON wants to learn how\nto BODY SLAM?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 9,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FourIsland_House1_EventScript_FatMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FourIsland_House1_Text_YoureAwfullyHeavy",
+          "text": "There! Boing!\nYou're awfully heavy!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_FOUR_ISLAND",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding2"
+  },
+  "image": "assets/images/maps/FourIsland_House1.png",
+  "texts": {
+    "JPText_BodySlamTeach": "そーれ　ぼよーん！\nどっちが　さきに　へたばるか？\nのしかかり　しょうぶ　してるんだ\n\nきみは　なかまに　はいったら\nつぶれそうだな‥\nかわりに　きみの　ポケモンに\nのしかかり　おしえて　やろっか？",
+    "JPText_BodySlamDeclined": "また　おいで　ぼよーん！",
+    "JPText_BodySlamWhichMon": "どの　ポケモンに\nおしえたい　かい？",
+    "JPText_BodySlamTaught": "ぼよよーん！",
+    "FourIsland_House1_Text_YoureAwfullyHeavy": "There! Boing!\nYou're awfully heavy!"
+  }
+}

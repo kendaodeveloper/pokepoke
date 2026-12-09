@@ -1,0 +1,555 @@
+{
+  "id": "MAP_ROUTE17",
+  "name": "Route17",
+  "layout": "LAYOUT_ROUTE17",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_ROUTE_17",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE16",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE18",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 4,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_DOWN_AND_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 6,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route17_EventScript_Virgil",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route17_Text_VirgilIntro",
+          "text": "You heading to FUCHSIA?"
+        },
+        {
+          "label": "Route17_Text_VirgilDefeat",
+          "text": "Crash and burn!"
+        },
+        {
+          "label": "Route17_Text_VirgilRematchIntro",
+          "text": "You out for a stroll?"
+        },
+        {
+          "label": "Route17_Text_VirgilPostBattle",
+          "text": "I love racing downhill!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_VIRGIL"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 11,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_DOWN_AND_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 5,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route17_EventScript_Isaiah",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route17_Text_IsaiahIntro",
+          "text": "I'm mighty proud of my bod, kiddo.\nCome on!"
+        },
+        {
+          "label": "Route17_Text_IsaiahDefeat",
+          "text": "Whoo!"
+        },
+        {
+          "label": "Route17_Text_IsaiahRematchIntro",
+          "text": "I'm mighty proud of my bod, kiddo.\nCome on!"
+        },
+        {
+          "label": "Route17_Text_IsaiahPostBattle",
+          "text": "I could belly-bump you outta\nhere!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CUE_BALL_ISAIAH"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 15,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP",
+      "movement_range_x": 4,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route17_EventScript_Raul",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route17_Text_RaulIntro",
+          "text": "There's no getting rich quick in\nbattling kids."
+        },
+        {
+          "label": "Route17_Text_RaulDefeat",
+          "text": "Burned out!"
+        },
+        {
+          "label": "Route17_Text_RaulRematchIntro",
+          "text": "I told you, there's no getting rich\nquick in battling kids."
+        },
+        {
+          "label": "Route17_Text_RaulPostBattle",
+          "text": "You can find good stuff lying\naround on CYCLING ROAD.\n\nThere's good money in picking them\nup and selling them."
+        }
+      ],
+      "trainers": [
+        "TRAINER_CUE_BALL_RAUL"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 18,
+      "y": 41,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_DOWN_AND_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 5,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route17_EventScript_Nikolas",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route17_Text_NikolasIntro",
+          "text": "Let VOLTORB electrify you!"
+        },
+        {
+          "label": "Route17_Text_NikolasDefeat",
+          "text": "Grounded out!"
+        },
+        {
+          "label": "Route17_Text_NikolasRematchIntro",
+          "text": "VOLTORB's going to seriously\nelectrify you today!"
+        },
+        {
+          "label": "Route17_Text_NikolasPostBattle",
+          "text": "I got my VOLTORB at the abandoned\nPOWER PLANT."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_NIKOLAS"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 7,
+      "y": 38,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "Route17_EventScript_Billy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route17_Text_BillyIntro",
+          "text": "We're BIKERS!\nWe rule the roads, man!"
+        },
+        {
+          "label": "Route17_Text_BillyDefeat",
+          "text": "Smoked!"
+        },
+        {
+          "label": "Route17_Text_BillyRematchIntro",
+          "text": "We're BIKERS!\nWe rule the roads, man!"
+        },
+        {
+          "label": "Route17_Text_BillyPostBattle",
+          "text": "Are you looking for adventure?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_BILLY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 2,
+      "y": 61,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route17_EventScript_Jamal",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route17_Text_JamalIntro",
+          "text": "I need a little exercise!"
+        },
+        {
+          "label": "Route17_Text_JamalDefeat",
+          "text": "Whew!\nGood workout!"
+        },
+        {
+          "label": "Route17_Text_JamalRematchIntro",
+          "text": "Gaah! I really need to exercise\nand seriously trim some flab!"
+        },
+        {
+          "label": "Route17_Text_JamalPostBattle",
+          "text": "I'm sure I lost weight there!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CUE_BALL_JAMAL"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 21,
+      "y": 61,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route17_EventScript_Zeek",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route17_Text_ZeekIntro",
+          "text": "I leveled up my POKéMON, but it\nwon't evolve. Why?"
+        },
+        {
+          "label": "Route17_Text_ZeekDefeat",
+          "text": "Why, you!"
+        },
+        {
+          "label": "Route17_Text_ZeekRematchIntro",
+          "text": "I leveled up my POKéMON, but it\nabsolutely won't evolve. Why?"
+        },
+        {
+          "label": "Route17_Text_ZeekPostBattle",
+          "text": "Maybe some POKéMON need element\nSTONES to evolve."
+        }
+      ],
+      "trainers": [
+        "TRAINER_CUE_BALL_ZEEK"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 18,
+      "y": 94,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_DOWN_AND_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 5,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route17_EventScript_Corey",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route17_Text_CoreyIntro",
+          "text": "Be a rebel!"
+        },
+        {
+          "label": "Route17_Text_CoreyDefeat",
+          "text": "Aaaargh!"
+        },
+        {
+          "label": "Route17_Text_CoreyRematchIntro",
+          "text": "Be a rebel!"
+        },
+        {
+          "label": "Route17_Text_CoreyPostBattle",
+          "text": "Be ready to fight for your beliefs!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CUE_BALL_COREY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 16,
+      "y": 134,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_RIGHT_UP",
+      "movement_range_x": 8,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route17_EventScript_William",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route17_Text_WilliamIntro",
+          "text": "Get lost, kid!\nI'm bushed!"
+        },
+        {
+          "label": "Route17_Text_WilliamDefeat",
+          "text": "Are you satisfied?"
+        },
+        {
+          "label": "Route17_Text_WilliamRematchIntro",
+          "text": "Get lost, kid!\nI'm bushed!"
+        },
+        {
+          "label": "Route17_Text_WilliamPostBattle",
+          "text": "I need to catch a few z's!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_WILLIAM"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 4,
+      "y": 116,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_DOWN_AND_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 5,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route17_EventScript_Jaxon",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route17_Text_JaxonIntro",
+          "text": "Nice BIKE!\nHow's it handle?"
+        },
+        {
+          "label": "Route17_Text_JaxonDefeat",
+          "text": "Shoot!"
+        },
+        {
+          "label": "Route17_Text_JaxonRematchIntro",
+          "text": "Yep, that's a nice BIKE!\nHow's it handle?"
+        },
+        {
+          "label": "Route17_Text_JaxonPostBattle",
+          "text": "The slope makes it hard to steer."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_JAXON"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 97,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route17_EventScript_RouteSign",
+      "text": [
+        "ROUTE 17\nCELADON CITY - FUCHSIA CITY"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 83,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route17_EventScript_TrainerTips2",
+      "text": [
+        "TRAINER TIPS\n\nPress the B Button to stay in place\nwhile on a slope."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 68,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route17_EventScript_TrainerTips1",
+      "text": [
+        "TRAINER TIPS\n\nAll POKéMON are unique.\n\nEven POKéMON of the same species\nand level grow at different rates."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 53,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route17_EventScript_ItemsNotice",
+      "text": [
+        "It's a notice.\n\nWatch out for discarded items."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 125,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route17_EventScript_BallsNotice",
+      "text": [
+        "It's a notice!\n\nDon't throw the game, throw POKé\nBALLS instead!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 157,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route17_EventScript_CyclingRoadSign",
+      "text": [
+        "CYCLING ROAD\nSlope ends here!"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 18,
+      "y": 83,
+      "elevation": 3,
+      "item": "ITEM_RARE_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE17_RARE_CANDY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 10,
+      "y": 53,
+      "elevation": 3,
+      "item": "ITEM_FULL_RESTORE",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE17_FULL_RESTORE",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 4,
+      "y": 68,
+      "elevation": 3,
+      "item": "ITEM_PP_UP",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE17_PP_UP",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 4,
+      "y": 125,
+      "elevation": 3,
+      "item": "ITEM_MAX_REVIVE",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE17_MAX_REVIVE",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 14,
+      "y": 157,
+      "elevation": 3,
+      "item": "ITEM_MAX_ELIXIR",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE17_MAX_ELIXIR",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 160,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_CeladonCity"
+  },
+  "image": "assets/images/maps/Route17.png",
+  "texts": {
+    "Route17_Text_RaulIntro": "There's no getting rich quick in\nbattling kids.",
+    "Route17_Text_RaulDefeat": "Burned out!",
+    "Route17_Text_RaulPostBattle": "You can find good stuff lying\naround on CYCLING ROAD.\n\nThere's good money in picking them\nup and selling them.",
+    "Route17_Text_IsaiahIntro": "I'm mighty proud of my bod, kiddo.\nCome on!",
+    "Route17_Text_IsaiahDefeat": "Whoo!",
+    "Route17_Text_IsaiahPostBattle": "I could belly-bump you outta\nhere!",
+    "Route17_Text_VirgilIntro": "You heading to FUCHSIA?",
+    "Route17_Text_VirgilDefeat": "Crash and burn!",
+    "Route17_Text_VirgilPostBattle": "I love racing downhill!",
+    "Route17_Text_BillyIntro": "We're BIKERS!\nWe rule the roads, man!",
+    "Route17_Text_BillyDefeat": "Smoked!",
+    "Route17_Text_BillyPostBattle": "Are you looking for adventure?",
+    "Route17_Text_NikolasIntro": "Let VOLTORB electrify you!",
+    "Route17_Text_NikolasDefeat": "Grounded out!",
+    "Route17_Text_NikolasPostBattle": "I got my VOLTORB at the abandoned\nPOWER PLANT.",
+    "Route17_Text_ZeekIntro": "I leveled up my POKéMON, but it\nwon't evolve. Why?",
+    "Route17_Text_ZeekDefeat": "Why, you!",
+    "Route17_Text_ZeekPostBattle": "Maybe some POKéMON need element\nSTONES to evolve.",
+    "Route17_Text_JamalIntro": "I need a little exercise!",
+    "Route17_Text_JamalDefeat": "Whew!\nGood workout!",
+    "Route17_Text_JamalPostBattle": "I'm sure I lost weight there!",
+    "Route17_Text_CoreyIntro": "Be a rebel!",
+    "Route17_Text_CoreyDefeat": "Aaaargh!",
+    "Route17_Text_CoreyPostBattle": "Be ready to fight for your beliefs!",
+    "Route17_Text_JaxonIntro": "Nice BIKE!\nHow's it handle?",
+    "Route17_Text_JaxonDefeat": "Shoot!",
+    "Route17_Text_JaxonPostBattle": "The slope makes it hard to steer.",
+    "Route17_Text_WilliamIntro": "Get lost, kid!\nI'm bushed!",
+    "Route17_Text_WilliamDefeat": "Are you satisfied?",
+    "Route17_Text_WilliamPostBattle": "I need to catch a few z's!",
+    "Route17_Text_WatchOutForDiscardedItems": "It's a notice.\n\nWatch out for discarded items.",
+    "Route17_Text_SameSpeciesGrowDifferentRates": "TRAINER TIPS\n\nAll POKéMON are unique.\n\nEven POKéMON of the same species\nand level grow at different rates.",
+    "Route17_Text_PressBToStayInPlace": "TRAINER TIPS\n\nPress the B Button to stay in place\nwhile on a slope.",
+    "Route17_Text_RouteSign": "ROUTE 17\nCELADON CITY - FUCHSIA CITY",
+    "Route17_Text_DontThrowGameThrowBalls": "It's a notice!\n\nDon't throw the game, throw POKé\nBALLS instead!",
+    "Route17_Text_CyclingRoadSign": "CYCLING ROAD\nSlope ends here!"
+  }
+}

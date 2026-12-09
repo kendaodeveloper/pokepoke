@@ -1,0 +1,129 @@
+{
+  "id": "MAP_ROUTE2_VIRIDIAN_FOREST_NORTH_ENTRANCE",
+  "name": "Route2_ViridianForest_NorthEntrance",
+  "layout": "LAYOUT_ROUTE2_ENTRANCE",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_ROUTE_2",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route2_ViridianForest_NorthEntrance_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route2_ViridianForest_NorthEntrance_Text_ManyMonsOnlyInForests",
+          "text": "Many POKéMON live only in forests \nand caves.\n\nYou need to be persistent and look\neverywhere to get different kinds."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route2_ViridianForest_NorthEntrance_EventScript_OldMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route2_ViridianForest_NorthEntrance_Text_CanCutSkinnyTrees",
+          "text": "Have you noticed the skinny trees\non the roadside?\n\nThey can be cut down by a special\nPOKéMON move, I hear."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 10,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route2_ViridianForest_NorthEntrance_EventScript_CooltrainerF",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route2_ViridianForest_NorthEntrance_Text_CanCancelEvolution",
+          "text": "Do you know the evolution-cancel\ntechnique?\n\nWhen a POKéMON is evolving, you\ncan stop the process.\n\nIt's a technique for raising\nPOKéMON the way they are."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_VIRIDIAN_FOREST",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_VIRIDIAN_FOREST",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 8,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_VIRIDIAN_FOREST",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE2",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 15,
+    "height": 12,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding2"
+  },
+  "image": "assets/images/maps/Route2_ViridianForest_NorthEntrance.png",
+  "texts": {
+    "Route2_ViridianForest_NorthEntrance_Text_ManyMonsOnlyInForests": "Many POKéMON live only in forests \nand caves.\n\nYou need to be persistent and look\neverywhere to get different kinds.",
+    "Route2_ViridianForest_NorthEntrance_Text_CanCutSkinnyTrees": "Have you noticed the skinny trees\non the roadside?\n\nThey can be cut down by a special\nPOKéMON move, I hear.",
+    "Route2_ViridianForest_NorthEntrance_Text_CanCancelEvolution": "Do you know the evolution-cancel\ntechnique?\n\nWhen a POKéMON is evolving, you\ncan stop the process.\n\nIt's a technique for raising\nPOKéMON the way they are."
+  }
+}

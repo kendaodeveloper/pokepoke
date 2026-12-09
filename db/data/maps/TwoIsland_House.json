@@ -1,0 +1,83 @@
+{
+  "id": "MAP_TWO_ISLAND_HOUSE",
+  "name": "TwoIsland_House",
+  "layout": "LAYOUT_HOUSE3",
+  "music": "MUS_SEVII_123",
+  "region_map_section": "MAPSEC_TWO_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 7,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TwoIsland_House_EventScript_MoveManiac",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "TwoIsland_House_Text_WantMeToTeachMove",
+          "text": "Sniff, sniff…\nHm! You smell of MUSHROOMS!\n\nDo you want me to teach a move\nto a POKéMON of yours?"
+        },
+        {
+          "label": "TwoIsland_House_Text_NeedMushroomOrTwoToLearnMove",
+          "text": "If your POKéMON need to learn a\nmove, I need a MUSHROOM or two."
+        },
+        {
+          "label": "TwoIsland_House_Text_TutorWhichMon",
+          "text": "Which POKéMON needs tutoring?"
+        },
+        {
+          "label": "TwoIsland_House_Text_TeachMonMoveForMushroom",
+          "text": "I'm the POKéMON MOVE MANIAC.\n\nI know every single move that\nPOKéMON learn growing up.\n\nI'm also a mushroom maniac.\n\nBring me two TINYMUSHROOMS,\nor one BIG MUSHROOM.\n\nIf you do that for me, I'll teach\na move to one POKéMON."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_TWO_ISLAND",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding2"
+  },
+  "image": "assets/images/maps/TwoIsland_House.png",
+  "texts": {
+    "TwoIsland_House_Text_TeachMonMoveForMushroom": "I'm the POKéMON MOVE MANIAC.\n\nI know every single move that\nPOKéMON learn growing up.\n\nI'm also a mushroom maniac.\n\nBring me two TINYMUSHROOMS,\nor one BIG MUSHROOM.\n\nIf you do that for me, I'll teach\na move to one POKéMON.",
+    "TwoIsland_House_Text_WantMeToTeachMove": "Sniff, sniff…\nHm! You smell of MUSHROOMS!\n\nDo you want me to teach a move\nto a POKéMON of yours?",
+    "TwoIsland_House_Text_TutorWhichMon": "Which POKéMON needs tutoring?",
+    "TwoIsland_House_Text_TeachWhichMove": "Which move should I teach?",
+    "TwoIsland_House_Text_NoMoveICanTeachThatMon": "Sorry…\n\nIt doesn't appear as if I have a\nmove I can teach that POKéMON.",
+    "TwoIsland_House_Text_IllNeedMushroomOrTwo": "Then, I'll need a MUSHROOM or two.\nWhat are you going to give me?",
+    "TwoIsland_House_Text_HandedOverTwoTinyMushrooms": "{PLAYER} handed over two\nTINYMUSHROOMS in exchange.",
+    "TwoIsland_House_Text_HandedOverOneBigMushroom": "{PLAYER} handed over one\nBIG MUSHROOM in exchange.",
+    "TwoIsland_House_Text_NeedMushroomOrTwoToLearnMove": "If your POKéMON need to learn a\nmove, I need a MUSHROOM or two.",
+    "TwoIsland_House_Text_CantTeachAnEgg": "Hunh? There isn't a single move\nthat I can teach an EGG."
+  }
+}

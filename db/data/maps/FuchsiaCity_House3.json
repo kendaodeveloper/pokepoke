@@ -1,0 +1,97 @@
+{
+  "id": "MAP_FUCHSIA_CITY_HOUSE3",
+  "name": "FuchsiaCity_House3",
+  "layout": "LAYOUT_HOUSE1",
+  "music": "MUS_FUCHSIA",
+  "region_map_section": "MAPSEC_FUCHSIA_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_House3_EventScript_MoveDeleter",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FuchsiaCity_House3_Text_WouldYouLikeToForgetMove",
+          "text": "Uh…\nOh, yes, I'm the MOVE DELETER.\n\nI can make POKéMON forget their\nmoves.\n\nWould you like me to do that?"
+        },
+        {
+          "label": "FuchsiaCity_House3_Text_WhichMonShouldForgetMove",
+          "text": "Which POKéMON should forget a\nmove?"
+        },
+        {
+          "label": "FuchsiaCity_House3_Text_ComeAgainToForgetOtherMoves",
+          "text": "Come again if there are other\nmoves to be forgotten."
+        },
+        {
+          "label": "FuchsiaCity_House3_Text_NoEggShouldKnowMoves",
+          "text": "What?\nNo EGG should know any moves."
+        },
+        {
+          "label": "FuchsiaCity_House3_Text_MonOnlyKnowsOneMove",
+          "text": "{STR_VAR_1} seems to know only one\nmove…"
+        },
+        {
+          "label": "FuchsiaCity_House3_Text_WhichMoveShouldBeForgotten",
+          "text": "Which move should be forgotten?"
+        },
+        {
+          "label": "FuchsiaCity_House3_Text_MonsMoveShouldBeForgotten",
+          "text": "Hm! {STR_VAR_1}'s {STR_VAR_2}?\nThat move should be forgotten?"
+        },
+        {
+          "label": "FuchsiaCity_House3_Text_MonHasForgottenMoveCompletely",
+          "text": "It worked to perfection!\n\n{STR_VAR_1} has forgotten\n{STR_VAR_2} completely."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_FUCHSIA_CITY",
+      "dest_warp_id": "10"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding1"
+  },
+  "image": "assets/images/maps/FuchsiaCity_House3.png",
+  "texts": {
+    "FuchsiaCity_House3_Text_WouldYouLikeToForgetMove": "Uh…\nOh, yes, I'm the MOVE DELETER.\n\nI can make POKéMON forget their\nmoves.\n\nWould you like me to do that?",
+    "FuchsiaCity_House3_Text_WhichMonShouldForgetMove": "Which POKéMON should forget a\nmove?",
+    "FuchsiaCity_House3_Text_WhichMoveShouldBeForgotten": "Which move should be forgotten?",
+    "FuchsiaCity_House3_Text_MonOnlyKnowsOneMove": "{STR_VAR_1} seems to know only one\nmove…",
+    "FuchsiaCity_House3_Text_MonsMoveShouldBeForgotten": "Hm! {STR_VAR_1}'s {STR_VAR_2}?\nThat move should be forgotten?",
+    "FuchsiaCity_House3_Text_MonHasForgottenMoveCompletely": "It worked to perfection!\n\n{STR_VAR_1} has forgotten\n{STR_VAR_2} completely.",
+    "FuchsiaCity_House3_Text_ComeAgainToForgetOtherMoves": "Come again if there are other\nmoves to be forgotten.",
+    "FuchsiaCity_House3_Text_NoEggShouldKnowMoves": "What?\nNo EGG should know any moves."
+  }
+}

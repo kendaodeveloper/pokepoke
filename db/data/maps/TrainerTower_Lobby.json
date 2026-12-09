@@ -1,0 +1,219 @@
+{
+  "id": "MAP_TRAINER_TOWER_LOBBY",
+  "name": "TrainerTower_Lobby",
+  "layout": "LAYOUT_TRAINER_TOWER_LOBBY",
+  "music": "MUS_TRAINER_TOWER",
+  "region_map_section": "MAPSEC_TRAINER_TOWER_2",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_TOWER_NURSE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_NURSE",
+      "x": 4,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TrainerTower_Lobby_EventScript_Nurse",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_TOWER_MART_CLERK",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_UNION_ROOM_RECEPTIONIST",
+      "x": 14,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TrainerTower_Lobby_EventScript_MartClerk",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MayIHelpYou",
+          "text": "Hi, there!\nMay I help you?"
+        }
+      ],
+      "trainers": [],
+      "items_given": [],
+      "mart_items": [
+        "ITEM_ULTRA_BALL",
+        "ITEM_GREAT_BALL",
+        "ITEM_FULL_RESTORE",
+        "ITEM_MAX_POTION",
+        "ITEM_HYPER_POTION",
+        "ITEM_REVIVE",
+        "ITEM_FULL_HEAL",
+        "ITEM_ESCAPE_ROPE",
+        "ITEM_MAX_REPEL"
+      ]
+    },
+    {
+      "local_id": "LOCALID_TOWER_RECEPTIONIST",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_UNION_ROOM_RECEPTIONIST",
+      "x": 11,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TrainerTower_Lobby_EventScript_Receptionist",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "TrainerTower_Lobby_Text_ThanksForCompeting",
+          "text": "Thank you for competing!"
+        },
+        {
+          "label": "TrainerTower_Lobby_Text_GiveItYourBest",
+          "text": "I hope you give it your best."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_TOWER_COOLTRAINER_F",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 12,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TrainerTower_Lobby_EventScript_CooltrainerF",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "TrainerTower_Lobby_Text_WonderWhatKindsOfTrainers",
+          "text": "I'm here to see how good I am.\n\nI wonder what kinds of TRAINERS\nare waiting for me?\n\nIt's nerve-racking!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_TOWER_BALDING_MAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 2,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TrainerTower_Lobby_EventScript_BaldingMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "TrainerTower_Lobby_Text_StairsTougherThanAnyBattle",
+          "text": "Gasp, gasp…\nGasp…\n\nNever mind battling! These stairs…\nThey're tougher than any battle…"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 9,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_TRAINER_TOWER_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 9,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_SEVEN_ISLAND_TRAINER_TOWER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_TRAINER_TOWER_ELEVATOR",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_TRAINER_TOWER",
+      "var_value": "0",
+      "script": "TrainerTower_Lobby_EventScript_EntryTrigger"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "TrainerTower_Lobby_EventScript_ShowRecords",
+      "text": []
+    }
+  ],
+  "layout_info": {
+    "width": 19,
+    "height": 17,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_TrainerTower"
+  },
+  "image": "assets/images/maps/TrainerTower_Lobby.png",
+  "texts": {
+    "TrainerTower_Lobby_Text_WelcomeToTrainerTower": "Hello!\n\nWelcome to TRAINER TOWER where\nTRAINERS gather from all over!",
+    "TrainerTower_Lobby_Text_TrainersUpToFloorNum": "TRAINERS from all over the world\ngather here to battle.\n\nLet me see…\n\nRight now, there are TRAINERS only\nup to Floor {STR_VAR_1}.",
+    "TrainerTower_Lobby_Text_TrainersUpEighthFloor": "TRAINERS are awaiting your\nchallenge up to the eighth floor.",
+    "TrainerTower_Lobby_Text_LikeToChallengeTrainers": "Would you like to challenge the\nwaiting TRAINERS?",
+    "TrainerTower_Lobby_Text_StartClockGetSetGo": "Okay, I'll get the clock started,\nso give it everything you have.\n\nOn your marks…\n\nGet set…\n\nGo!",
+    "TrainerTower_Lobby_Text_PleaseVisitUsAgain": "Please do visit us again!",
+    "TrainerTower_Lobby_Text_TooBadComeBackTryAgain": "That was too bad.\n\nI think you put in a tremendous\neffort in your battling.\n\nPlease come back and try again!",
+    "TrainerTower_Lobby_Text_GiveItYourBest": "I hope you give it your best.",
+    "TrainerTower_Lobby_Text_MoveCounterHereWhenTrainersSwitch": "When the TRAINERS switch places,\nthe movement can be hectic.\n\nTo avoid the stampede, we moved\nthe reception counter here.\n\nI'm sorry for the inconvenience.",
+    "TrainerTower_Roof_Text_ImOwnerBattledPerfectly": "Hello…\n\nI am the owner of this TOWER…\n\nHow the sky soars above this\nrooftop…\n\nThe caress of the winds up here…\n\nIt's all so perfect…\n\nThe way you battled…\nIt, too, was perfection…",
+    "TrainerTower_Roof_Text_ThisIsForYou": "This is for you…",
+    "TrainerTower_Roof_Text_DoneItInRecordTime": "Oh!\nStupendous!\n\nIt's marvelous how you've come up\nhere so quickly.\n\nThe fact is, you've done it in\nrecord time…\n\nI'll have your record posted at\nthe reception counter.",
+    "TrainerTower_Roof_Text_TookSweetTimeGettingHere": "You seem to have taken your sweet\ntime getting here…",
+    "TrainerTower_Roof_Text_IdLikeToSeeBetterTime": "What I would like to see is a\nbetter time out of you…\n\nI'm counting on you.\n\nUntil then, farewell…",
+    "TrainerTower_Text_XMinYZSec": "{STR_VAR_1} min. {STR_VAR_2}.{STR_VAR_3} sec.",
+    "TrainerTower_Lobby_Text_HereAreTheResults": "せいせきひょうです",
+    "TrainerTower_Lobby_Text_NeedTwoMonsForDouble": "This is a two-on-two battle.\n\nYou may not battle unless you have\nat least two POKéMON.",
+    "TrainerTower_Lobby_Text_ExplainTrainerTower": "Here at TRAINER TOWER, there is an\nevent called TIME ATTACK.\n\nYou will be timed on how quickly\nyou can get from the reception\ncounter to the OWNER on the roof.\n\nThe best times will be recorded on\nthe Time Board.\n\nTry competing with friends to see\nwho can beat it the fastest.\n\nYou will not earn any EXP. Points\nor money by beating TRAINERS here.",
+    "TrainerTower_Lobby_Text_ThanksForCompeting": "Thank you for competing!",
+    "TrainerTower_Lobby_Text_WonderWhatKindsOfTrainers": "I'm here to see how good I am.\n\nI wonder what kinds of TRAINERS\nare waiting for me?\n\nIt's nerve-racking!",
+    "TrainerTower_Lobby_Text_StairsTougherThanAnyBattle": "Gasp, gasp…\nGasp…\n\nNever mind battling! These stairs…\nThey're tougher than any battle…"
+  }
+}

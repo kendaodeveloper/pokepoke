@@ -1,0 +1,104 @@
+{
+  "id": "MAP_LAVENDER_TOWN_HOUSE1",
+  "name": "LavenderTown_House1",
+  "layout": "LAYOUT_HOUSE5",
+  "music": "MUS_LAVENDER",
+  "region_map_section": "MAPSEC_LAVENDER_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_House1_EventScript_CooltrainerF",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "LavenderTown_House1_Text_GhostOfPokemonTowerIsGone",
+          "text": "The ghost of POKéMON TOWER is\ngone!\n\nSomeone must have soothed its\nrestless spirit!"
+        },
+        {
+          "label": "LavenderTown_House1_Text_RocketsKilledCubonesMother",
+          "text": "Those horrible ROCKETS!\nThey deserve no mercy!\n\nThat poor CUBONE's mother…\n\nIt was killed trying to escape from\nTEAM ROCKET."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUBONE",
+      "x": 8,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_House1_EventScript_Cubone",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "LavenderTown_House1_Text_Cubone",
+          "text": "CUBONE: Kyarugoo!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_LAVENDER_TOWN",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_LAVENDER_TOWN",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_LAVENDER_TOWN",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding1"
+  },
+  "image": "assets/images/maps/LavenderTown_House1.png",
+  "texts": {
+    "LavenderTown_House1_Text_Cubone": "CUBONE: Kyarugoo!",
+    "LavenderTown_House1_Text_RocketsKilledCubonesMother": "Those horrible ROCKETS!\nThey deserve no mercy!\n\nThat poor CUBONE's mother…\n\nIt was killed trying to escape from\nTEAM ROCKET.",
+    "LavenderTown_House1_Text_GhostOfPokemonTowerIsGone": "The ghost of POKéMON TOWER is\ngone!\n\nSomeone must have soothed its\nrestless spirit!"
+  }
+}

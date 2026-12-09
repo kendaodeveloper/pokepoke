@@ -1,0 +1,213 @@
+{
+  "id": "MAP_ROUTE25_SEA_COTTAGE",
+  "name": "Route25_SeaCottage",
+  "layout": "LAYOUT_ROUTE25_SEA_COTTAGE",
+  "music": "MUS_FUCHSIA",
+  "region_map_section": "MAPSEC_ROUTE_25",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_BILL_HUMAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BILL",
+      "x": 7,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route25_SeaCottage_EventScript_Bill",
+      "flag": "FLAG_HIDE_BILL_HUMAN_SEA_COTTAGE",
+      "dialog": [
+        {
+          "label": "Route25_SeaCottage_Text_CheckOutRareMonsOnPC",
+          "text": "BILL: Feel like checking out some\nof my rare POKéMON on my PC?\n\nGo on, check out my PC."
+        },
+        {
+          "label": "Route25_SeaCottage_Text_SSAnnePartyYouGoInstead",
+          "text": "That cruise ship S.S. ANNE is in\nVERMILION CITY.\n\nI hear there are lots of TRAINERS\non board, too.\n\nThey invited me to their party, but\nI can't stand fancy do's.\n\nWhy don't you go instead of me?\nGo on and have a good time."
+        },
+        {
+          "label": "Route25_SeaCottage_Text_ThanksBudTakeThis",
+          "text": "BILL: Yeehah!\nThanks, bud! I owe you one!\n\nSo, did you come to see my\nPOKéMON collection?\n\nYou didn't?\nThat's a bummer.\n\nI've got to thank you…\nOh, here, maybe this'll do."
+        },
+        {
+          "label": "Route25_SeaCottage_Text_ThanksLadyTakeThis",
+          "text": "BILL: Yeehah!\nThanks, lady! I owe you one!\n\nSo, did you come to see my\nPOKéMON collection?\n\nYou didn't?\nThat's a bummer.\n\nI've got to thank you…\nOh, here, maybe this'll do."
+        },
+        {
+          "label": "Route25_SeaCottage_Text_YouveGotTooMuchStuff",
+          "text": "You've got too much stuff!"
+        },
+        {
+          "label": "Route25_SeaCottage_Text_ReceivedSSTicketFromBill",
+          "text": "{PLAYER} received an S.S. TICKET\nfrom BILL."
+        },
+        {
+          "label": "Route25_SeaCottage_Text_ImBillHelpMeOutPal",
+          "text": "Hiya! I'm a POKéMON…\n…No I'm not!\n\nCall me BILL!\nI'm a true-blue POKéMANIAC!\n\nHey!\nWhat's with that skeptical look?\n\nI'm not joshing you, pal.\n\nI screwed up an experiment and got\ncombined with a POKéMON!\n\nSo, how about it?\nHelp me out here!"
+        },
+        {
+          "label": "Route25_SeaCottage_Text_NoPleaseChief",
+          "text": "No!?\nNow don't be so cold!\n\nCome on, you gotta help a guy in\ndeep, deep trouble!\n\nWhat do you say, chief?\nPlease?\nOkay?\nAll right!"
+        },
+        {
+          "label": "Route25_SeaCottage_Text_NoPleaseBeautiful",
+          "text": "No!?\nNow don't be so cold!\n\nCome on, you gotta help a guy in\ndeep, deep trouble!\n\nWhat do you say, beautiful?\nPlease?\nOkay?\nAll right!"
+        },
+        {
+          "label": "Route25_SeaCottage_Text_RunCellSeparationOnPC",
+          "text": "Wait till I get inside the\nTELEPORTER.\n\nWhen I do, go to my PC and run\nthe Cell Separation System."
+        },
+        {
+          "label": "Route25_SeaCottage_Text_ImBillHelpMeOutLady",
+          "text": "Hiya! I'm a POKéMON…\n…No I'm not!\n\nCall me BILL!\nI'm a true-blue POKéMANIAC!\n\nHey!\nWhat's with that skeptical look?\n\nI'm not joshing you, lady.\n\nI screwed up an experiment and got\ncombined with a POKéMON!\n\nSo, how about it?\nHelp me out here!"
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_SS_TICKET"
+      ]
+    },
+    {
+      "local_id": "LOCALID_BILL_CLEFAIRY",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CLEFAIRY",
+      "x": 10,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route25_SeaCottage_EventScript_Bill",
+      "flag": "FLAG_HIDE_BILL_CLEFAIRY",
+      "dialog": [
+        {
+          "label": "Route25_SeaCottage_Text_CheckOutRareMonsOnPC",
+          "text": "BILL: Feel like checking out some\nof my rare POKéMON on my PC?\n\nGo on, check out my PC."
+        },
+        {
+          "label": "Route25_SeaCottage_Text_SSAnnePartyYouGoInstead",
+          "text": "That cruise ship S.S. ANNE is in\nVERMILION CITY.\n\nI hear there are lots of TRAINERS\non board, too.\n\nThey invited me to their party, but\nI can't stand fancy do's.\n\nWhy don't you go instead of me?\nGo on and have a good time."
+        },
+        {
+          "label": "Route25_SeaCottage_Text_ThanksBudTakeThis",
+          "text": "BILL: Yeehah!\nThanks, bud! I owe you one!\n\nSo, did you come to see my\nPOKéMON collection?\n\nYou didn't?\nThat's a bummer.\n\nI've got to thank you…\nOh, here, maybe this'll do."
+        },
+        {
+          "label": "Route25_SeaCottage_Text_ThanksLadyTakeThis",
+          "text": "BILL: Yeehah!\nThanks, lady! I owe you one!\n\nSo, did you come to see my\nPOKéMON collection?\n\nYou didn't?\nThat's a bummer.\n\nI've got to thank you…\nOh, here, maybe this'll do."
+        },
+        {
+          "label": "Route25_SeaCottage_Text_YouveGotTooMuchStuff",
+          "text": "You've got too much stuff!"
+        },
+        {
+          "label": "Route25_SeaCottage_Text_ReceivedSSTicketFromBill",
+          "text": "{PLAYER} received an S.S. TICKET\nfrom BILL."
+        },
+        {
+          "label": "Route25_SeaCottage_Text_ImBillHelpMeOutPal",
+          "text": "Hiya! I'm a POKéMON…\n…No I'm not!\n\nCall me BILL!\nI'm a true-blue POKéMANIAC!\n\nHey!\nWhat's with that skeptical look?\n\nI'm not joshing you, pal.\n\nI screwed up an experiment and got\ncombined with a POKéMON!\n\nSo, how about it?\nHelp me out here!"
+        },
+        {
+          "label": "Route25_SeaCottage_Text_NoPleaseChief",
+          "text": "No!?\nNow don't be so cold!\n\nCome on, you gotta help a guy in\ndeep, deep trouble!\n\nWhat do you say, chief?\nPlease?\nOkay?\nAll right!"
+        },
+        {
+          "label": "Route25_SeaCottage_Text_NoPleaseBeautiful",
+          "text": "No!?\nNow don't be so cold!\n\nCome on, you gotta help a guy in\ndeep, deep trouble!\n\nWhat do you say, beautiful?\nPlease?\nOkay?\nAll right!"
+        },
+        {
+          "label": "Route25_SeaCottage_Text_RunCellSeparationOnPC",
+          "text": "Wait till I get inside the\nTELEPORTER.\n\nWhen I do, go to my PC and run\nthe Cell Separation System."
+        },
+        {
+          "label": "Route25_SeaCottage_Text_ImBillHelpMeOutLady",
+          "text": "Hiya! I'm a POKéMON…\n…No I'm not!\n\nCall me BILL!\nI'm a true-blue POKéMANIAC!\n\nHey!\nWhat's with that skeptical look?\n\nI'm not joshing you, lady.\n\nI screwed up an experiment and got\ncombined with a POKéMON!\n\nSo, how about it?\nHelp me out here!"
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_SS_TICKET"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE25",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE25",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE25",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Route25_SeaCottage_EventScript_Computer",
+      "text": [
+        "BILL's favorite POKéMON list!",
+        "Which POKéMON do you want to see?",
+        "{PLAYER} initiated the TELEPORTER's\nCell Separator.",
+        "TELEPORTER is displayed on the PC\nmonitor."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 15,
+    "height": 11,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_SeaCottage"
+  },
+  "image": "assets/images/maps/Route25_SeaCottage.png",
+  "texts": {
+    "Route25_SeaCottage_Text_ImBillHelpMeOutPal": "Hiya! I'm a POKéMON…\n…No I'm not!\n\nCall me BILL!\nI'm a true-blue POKéMANIAC!\n\nHey!\nWhat's with that skeptical look?\n\nI'm not joshing you, pal.\n\nI screwed up an experiment and got\ncombined with a POKéMON!\n\nSo, how about it?\nHelp me out here!",
+    "Route25_SeaCottage_Text_ImBillHelpMeOutLady": "Hiya! I'm a POKéMON…\n…No I'm not!\n\nCall me BILL!\nI'm a true-blue POKéMANIAC!\n\nHey!\nWhat's with that skeptical look?\n\nI'm not joshing you, lady.\n\nI screwed up an experiment and got\ncombined with a POKéMON!\n\nSo, how about it?\nHelp me out here!",
+    "Route25_SeaCottage_Text_RunCellSeparationOnPC": "Wait till I get inside the\nTELEPORTER.\n\nWhen I do, go to my PC and run\nthe Cell Separation System.",
+    "Route25_SeaCottage_Text_NoPleaseChief": "No!?\nNow don't be so cold!\n\nCome on, you gotta help a guy in\ndeep, deep trouble!\n\nWhat do you say, chief?\nPlease?\nOkay?\nAll right!",
+    "Route25_SeaCottage_Text_NoPleaseBeautiful": "No!?\nNow don't be so cold!\n\nCome on, you gotta help a guy in\ndeep, deep trouble!\n\nWhat do you say, beautiful?\nPlease?\nOkay?\nAll right!",
+    "Route25_SeaCottage_Text_ThanksBudTakeThis": "BILL: Yeehah!\nThanks, bud! I owe you one!\n\nSo, did you come to see my\nPOKéMON collection?\n\nYou didn't?\nThat's a bummer.\n\nI've got to thank you…\nOh, here, maybe this'll do.",
+    "Route25_SeaCottage_Text_ThanksLadyTakeThis": "BILL: Yeehah!\nThanks, lady! I owe you one!\n\nSo, did you come to see my\nPOKéMON collection?\n\nYou didn't?\nThat's a bummer.\n\nI've got to thank you…\nOh, here, maybe this'll do.",
+    "Route25_SeaCottage_Text_ReceivedSSTicketFromBill": "{PLAYER} received an S.S. TICKET\nfrom BILL.",
+    "Route25_SeaCottage_Text_YouveGotTooMuchStuff": "You've got too much stuff!",
+    "Route25_SeaCottage_Text_SSAnnePartyYouGoInstead": "That cruise ship S.S. ANNE is in\nVERMILION CITY.\n\nI hear there are lots of TRAINERS\non board, too.\n\nThey invited me to their party, but\nI can't stand fancy do's.\n\nWhy don't you go instead of me?\nGo on and have a good time.",
+    "Route25_SeaCottage_Text_CheckOutRareMonsOnPC": "BILL: Feel like checking out some\nof my rare POKéMON on my PC?\n\nGo on, check out my PC.",
+    "Route25_SeaCottage_Text_TeleporterIsDisplayed": "TELEPORTER is displayed on the PC\nmonitor.",
+    "Route25_SeaCottage_Text_InitiatedTeleportersCellSeparator": "{PLAYER} initiated the TELEPORTER's\nCell Separator.",
+    "Route25_SeaCottage_Text_BillsFavoriteMonList": "BILL's favorite POKéMON list!",
+    "Route25_SeaCottage_Text_SeeWhichMon": "Which POKéMON do you want to see?"
+  }
+}

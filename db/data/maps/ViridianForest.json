@@ -1,0 +1,464 @@
+{
+  "id": "MAP_VIRIDIAN_FOREST",
+  "name": "ViridianForest",
+  "layout": "LAYOUT_VIRIDIAN_FOREST",
+  "music": "MUS_VIRIDIAN_FOREST",
+  "region_map_section": "MAPSEC_VIRIDIAN_FOREST",
+  "requires_flash": false,
+  "weather": "WEATHER_SHADE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 29,
+      "y": 58,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianForest_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianForest_Text_FriendsItchingToBattle",
+          "text": "I came here with some friends to\ncatch us some BUG POKéMON!\n\nThey're all itching to get into\nsome POKéMON battles!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 45,
+      "y": 58,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianForest_EventScript_Boy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianForest_Text_RanOutOfPokeBalls",
+          "text": "I was throwing POKé BALLS to\ncatch POKéMON, and I ran out.\n\nThat's why you can never have too\nmany POKé BALLS."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 47,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "ViridianForest_EventScript_Rick",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianForest_Text_RickIntro",
+          "text": "Hey! You have POKéMON!\nCome on!\nLet's battle 'em!"
+        },
+        {
+          "label": "ViridianForest_Text_RickDefeat",
+          "text": "No!\nCATERPIE can't hack it!"
+        },
+        {
+          "label": "ViridianForest_Text_RickPostBattle",
+          "text": "Ssh! You'll scare the bugs away.\nAnother time, okay?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_RICK"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 47,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "ViridianForest_EventScript_Doug",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianForest_Text_DougIntro",
+          "text": "Yo!\nYou can't jam out if you're a\nPOKéMON TRAINER!"
+        },
+        {
+          "label": "ViridianForest_Text_DougDefeat",
+          "text": "Huh?\nI ran out of POKéMON!"
+        },
+        {
+          "label": "ViridianForest_Text_DougPostBattle",
+          "text": "That totally stinks! I'm going to\ncatch some stronger ones!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_DOUG"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 7,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "ViridianForest_EventScript_Sammy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianForest_Text_SammyIntro",
+          "text": "Hey, wait up!\nWhat's the hurry? Why the rush?"
+        },
+        {
+          "label": "ViridianForest_Text_SammyDefeat",
+          "text": "I give!\nYou're good at this!"
+        },
+        {
+          "label": "ViridianForest_Text_SammyPostBattle",
+          "text": "Sometimes, you can find stuff on\nthe ground.\n\nI'm looking for the stuff I\ndropped. Can you help me?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_SAMMY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 5,
+      "y": 41,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianForest_EventScript_ItemPokeBall",
+      "flag": "FLAG_HIDE_VIRIDIAN_FOREST_POKE_BALL",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_POKE_BALL"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 40,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianForest_EventScript_ItemAntidote",
+      "flag": "FLAG_HIDE_VIRIDIAN_FOREST_ANTIDOTE",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_ANTIDOTE"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 21,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianForest_EventScript_ItemPotion",
+      "flag": "FLAG_HIDE_VIRIDIAN_FOREST_POTION",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_POTION"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 43,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "ViridianForest_EventScript_Anthony",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianForest_Text_AnthonyIntro",
+          "text": "I might be little, but I won't like\nit if you go easy on me!"
+        },
+        {
+          "label": "ViridianForest_Text_AnthonyDefeat",
+          "text": "Oh, boo.\nNothing went right."
+        },
+        {
+          "label": "ViridianForest_Text_AnthonyPostBattle",
+          "text": "I lost some of my allowance…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_ANTHONY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 16,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "ViridianForest_EventScript_Charlie",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianForest_Text_CharlieIntro",
+          "text": "Did you know that POKéMON evolve?"
+        },
+        {
+          "label": "ViridianForest_Text_CharlieDefeat",
+          "text": "Oh!\nI lost!"
+        },
+        {
+          "label": "ViridianForest_Text_CharliePostBattle",
+          "text": "BUG POKéMON evolve quickly.\nThey're a lot of fun!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_CHARLIE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 49,
+      "y": 60,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianForest_EventScript_ItemPotion2",
+      "flag": "FLAG_HIDE_VIRIDIAN_FOREST_POTION_2",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_POTION"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 29,
+      "y": 62,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE2_VIRIDIAN_FOREST_SOUTH_ENTRANCE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 28,
+      "y": 62,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE2_VIRIDIAN_FOREST_SOUTH_ENTRANCE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE2_VIRIDIAN_FOREST_NORTH_ENTRANCE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE2_VIRIDIAN_FOREST_NORTH_ENTRANCE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 30,
+      "y": 62,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE2_VIRIDIAN_FOREST_SOUTH_ENTRANCE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 4,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE2_VIRIDIAN_FOREST_NORTH_ENTRANCE",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 39,
+      "y": 59,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianForest_EventScript_TrainerTips1",
+      "text": [
+        "TRAINER TIPS\n\nIf your POKéMON are weak and you\nwant to avoid battles, stay away\nfrom grassy areas!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 43,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianForest_EventScript_TrainerTips3",
+      "text": [
+        "TRAINER TIPS\n\nContact PROF. OAK via a PC to\nget your POKéDEX evaluated!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 29,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianForest_EventScript_TrainerTips4",
+      "text": [
+        "TRAINER TIPS\n\nYou can't catch a POKéMON that\nbelongs to someone else.\n\nThrow POKé BALLS only at wild\nPOKéMON to catch them!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianForest_EventScript_ExitSign",
+      "text": [
+        "LEAVING VIRIDIAN FOREST\nPEWTER CITY AHEAD"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 44,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianForest_EventScript_TrainerTips2",
+      "text": [
+        "For poison, use ANTIDOTE!\nGet it at POKéMON MARTS!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 60,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianForest_EventScript_TrainerTips5",
+      "text": [
+        "TRAINER TIPS\n\nWeaken POKéMON before attempting\ncapture!\n\nWhen healthy, they may escape!"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 3,
+      "y": 22,
+      "elevation": 3,
+      "item": "ITEM_POTION",
+      "flag": "FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_POTION",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 28,
+      "y": 57,
+      "elevation": 0,
+      "item": "ITEM_ANTIDOTE",
+      "flag": "FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_ANTIDOTE",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 54,
+    "height": 69,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_ViridianForest"
+  },
+  "image": "assets/images/maps/ViridianForest.png",
+  "texts": {
+    "ViridianForest_Text_FriendsItchingToBattle": "I came here with some friends to\ncatch us some BUG POKéMON!\n\nThey're all itching to get into\nsome POKéMON battles!",
+    "ViridianForest_Text_RickIntro": "Hey! You have POKéMON!\nCome on!\nLet's battle 'em!",
+    "ViridianForest_Text_RickDefeat": "No!\nCATERPIE can't hack it!",
+    "ViridianForest_Text_RickPostBattle": "Ssh! You'll scare the bugs away.\nAnother time, okay?",
+    "ViridianForest_Text_DougIntro": "Yo!\nYou can't jam out if you're a\nPOKéMON TRAINER!",
+    "ViridianForest_Text_DougDefeat": "Huh?\nI ran out of POKéMON!",
+    "ViridianForest_Text_DougPostBattle": "That totally stinks! I'm going to\ncatch some stronger ones!",
+    "ViridianForest_Text_SammyIntro": "Hey, wait up!\nWhat's the hurry? Why the rush?",
+    "ViridianForest_Text_SammyDefeat": "I give!\nYou're good at this!",
+    "ViridianForest_Text_SammyPostBattle": "Sometimes, you can find stuff on\nthe ground.\n\nI'm looking for the stuff I\ndropped. Can you help me?",
+    "ViridianForest_Text_AnthonyIntro": "I might be little, but I won't like\nit if you go easy on me!",
+    "ViridianForest_Text_AnthonyDefeat": "Oh, boo.\nNothing went right.",
+    "ViridianForest_Text_AnthonyPostBattle": "I lost some of my allowance…",
+    "ViridianForest_Text_CharlieIntro": "Did you know that POKéMON evolve?",
+    "ViridianForest_Text_CharlieDefeat": "Oh!\nI lost!",
+    "ViridianForest_Text_CharliePostBattle": "BUG POKéMON evolve quickly.\nThey're a lot of fun!",
+    "ViridianForest_Text_RanOutOfPokeBalls": "I was throwing POKé BALLS to\ncatch POKéMON, and I ran out.\n\nThat's why you can never have too\nmany POKé BALLS.",
+    "ViridianForest_Text_AvoidGrassyAreasWhenWeak": "TRAINER TIPS\n\nIf your POKéMON are weak and you\nwant to avoid battles, stay away\nfrom grassy areas!",
+    "ViridianForest_Text_UseAntidoteForPoison": "For poison, use ANTIDOTE!\nGet it at POKéMON MARTS!",
+    "ViridianForest_Text_ContactOakViaPCToRatePokedex": "TRAINER TIPS\n\nContact PROF. OAK via a PC to\nget your POKéDEX evaluated!",
+    "ViridianForest_Text_CantCatchOwnedMons": "TRAINER TIPS\n\nYou can't catch a POKéMON that\nbelongs to someone else.\n\nThrow POKé BALLS only at wild\nPOKéMON to catch them!",
+    "ViridianForest_Text_WeakenMonsBeforeCapture": "TRAINER TIPS\n\nWeaken POKéMON before attempting\ncapture!\n\nWhen healthy, they may escape!",
+    "ViridianForest_Text_LeavingViridianForest": "LEAVING VIRIDIAN FOREST\nPEWTER CITY AHEAD"
+  }
+}

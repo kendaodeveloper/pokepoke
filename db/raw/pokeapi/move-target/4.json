@@ -1,0 +1,100 @@
+{
+  "id": 4,
+  "name": "users-field",
+  "descriptions": [
+    {
+      "description": "Le côté du terrain du lanceur. Affecte le lanceur et ses alliés (s’il en a).",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "description": "Die Seite des Anwenders auf dem Feld.  Betrifft den Anwender und seine Partner (wenn vorhanden).",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "description": "The user’s side of the field.  Affects the user and its ally (if any).",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "moves": [
+    {
+      "name": "mist",
+      "url": "https://pokeapi.co/api/v2/move/54/"
+    },
+    {
+      "name": "light-screen",
+      "url": "https://pokeapi.co/api/v2/move/113/"
+    },
+    {
+      "name": "reflect",
+      "url": "https://pokeapi.co/api/v2/move/115/"
+    },
+    {
+      "name": "safeguard",
+      "url": "https://pokeapi.co/api/v2/move/219/"
+    },
+    {
+      "name": "tailwind",
+      "url": "https://pokeapi.co/api/v2/move/366/"
+    },
+    {
+      "name": "lucky-chant",
+      "url": "https://pokeapi.co/api/v2/move/381/"
+    },
+    {
+      "name": "wide-guard",
+      "url": "https://pokeapi.co/api/v2/move/469/"
+    },
+    {
+      "name": "quick-guard",
+      "url": "https://pokeapi.co/api/v2/move/501/"
+    },
+    {
+      "name": "mat-block",
+      "url": "https://pokeapi.co/api/v2/move/561/"
+    },
+    {
+      "name": "crafty-shield",
+      "url": "https://pokeapi.co/api/v2/move/578/"
+    },
+    {
+      "name": "happy-hour",
+      "url": "https://pokeapi.co/api/v2/move/603/"
+    },
+    {
+      "name": "aurora-veil",
+      "url": "https://pokeapi.co/api/v2/move/694/"
+    }
+  ],
+  "names": [
+    {
+      "name": "Côté du lanceur",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "Seite des Anwenders",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "User’s field",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "id": "MAP_LAVENDER_TOWN_VOLUNTEER_POKEMON_HOUSE",
+  "name": "LavenderTown_VolunteerPokemonHouse",
+  "layout": "LAYOUT_LAVENDER_TOWN_VOLUNTEER_POKEMON_HOUSE",
+  "music": "MUS_LAVENDER",
+  "region_map_section": "MAPSEC_LAVENDER_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MR_FUJI",
+      "x": 3,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_VolunteerPokemonHouse_EventScript_MrFuji",
+      "flag": "FLAG_HIDE_POKEHOUSE_FUJI",
+      "dialog": [
+        {
+          "label": "LavenderTown_VolunteerPokemonHouse_Text_HasPokeFluteHelpedYou",
+          "text": "MR. FUJI: Has my POKé FLUTE\nhelped you?"
+        },
+        {
+          "label": "LavenderTown_VolunteerPokemonHouse_Text_IdLikeYouToHaveThis",
+          "text": "MR. FUJI: {PLAYER}…\n\nYour POKéDEX quest is one that\nrequires strong dedication.\n\nWithout deep love for POKéMON,\nyour quest may fail.\n\nI'm not sure if this will help you,\nbut I'd like you to have it."
+        },
+        {
+          "label": "LavenderTown_VolunteerPokemonHouse_Text_MustMakeRoomForThis",
+          "text": "You must make room for this!"
+        },
+        {
+          "label": "LavenderTown_VolunteerPokemonHouse_Text_ReceivedPokeFluteFromMrFuji",
+          "text": "{PLAYER} received a POKé FLUTE\nfrom MR. FUJI."
+        },
+        {
+          "label": "LavenderTown_VolunteerPokemonHouse_Text_ExplainPokeFlute",
+          "text": "Upon hearing the POKé FLUTE,\nsleeping POKéMON will spring awake.\n\nTry using it on POKéMON that are\nsleeping obstacles."
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_POKE_FLUTE"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_NIDORINO",
+      "x": 1,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_VolunteerPokemonHouse_EventScript_Nidorino",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "LavenderTown_VolunteerPokemonHouse_Text_Nidorino",
+          "text": "NIDORINO: Gaoo!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PSYDUCK",
+      "x": 9,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_VolunteerPokemonHouse_EventScript_Psyduck",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "LavenderTown_VolunteerPokemonHouse_Text_Psyduck",
+          "text": "PSYDUCK: Gwappa!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+      "x": 9,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_VolunteerPokemonHouse_EventScript_LittleBoy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "LavenderTown_VolunteerPokemonHouse_Text_MonsNiceToHug",
+          "text": "It's so warm!\nPOKéMON are so nice to hug."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 3,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_VolunteerPokemonHouse_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "LavenderTown_VolunteerPokemonHouse_Text_MrFujiWasPrayingForCubonesMother",
+          "text": "MR. FUJI had been praying alone\nfor CUBONE's mother."
+        },
+        {
+          "label": "LavenderTown_VolunteerPokemonHouse_Text_WhereDidMrFujiGo",
+          "text": "That's odd, MR. FUJI isn't here.\nWhere'd he go?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 7,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_VolunteerPokemonHouse_EventScript_LittleGirl",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "LavenderTown_VolunteerPokemonHouse_Text_MrFujiLooksAfterOrphanedMons",
+          "text": "This is really MR. FUJI's house.\n\nHe's really kind.\n\nHe looks after abandoned and\norphaned POKéMON."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_LAVENDER_TOWN",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_LAVENDER_TOWN",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_LAVENDER_TOWN",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "LavenderTown_VolunteerPokemonHouse_EventScript_PokemonFanMagazine",
+      "text": [
+        "POKéMON FAN MAGAZINE\nMonthly Grand Prize Drawing!\n\nThe application form is…\n\nGone! It's been clipped out.\nSomeone must have applied already."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "LavenderTown_VolunteerPokemonHouse_EventScript_Bookshelf",
+      "text": [
+        "POKéMON magazines line the shelf.\n\nPOKéMON INSIDER…\n\nPOKéMON FAN…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "LavenderTown_VolunteerPokemonHouse_EventScript_Bookshelf",
+      "text": [
+        "POKéMON magazines line the shelf.\n\nPOKéMON INSIDER…\n\nPOKéMON FAN…"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 12,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_FanClubDaycare"
+  },
+  "image": "assets/images/maps/LavenderTown_VolunteerPokemonHouse.png",
+  "texts": {
+    "LavenderTown_PokemonCenter_1F_Text_HearMrFujiNotFromAroundHere": "I recently moved to this town.\n\nI hear that MR. FUJI's not from\nthese parts originally, either.",
+    "LavenderTown_VolunteerPokemonHouse_Text_WhereDidMrFujiGo": "That's odd, MR. FUJI isn't here.\nWhere'd he go?",
+    "LavenderTown_VolunteerPokemonHouse_Text_MrFujiWasPrayingForCubonesMother": "MR. FUJI had been praying alone\nfor CUBONE's mother.",
+    "LavenderTown_VolunteerPokemonHouse_Text_MrFujiLooksAfterOrphanedMons": "This is really MR. FUJI's house.\n\nHe's really kind.\n\nHe looks after abandoned and\norphaned POKéMON.",
+    "LavenderTown_VolunteerPokemonHouse_Text_MonsNiceToHug": "It's so warm!\nPOKéMON are so nice to hug.",
+    "LavenderTown_VolunteerPokemonHouse_Text_Nidorino": "NIDORINO: Gaoo!",
+    "LavenderTown_VolunteerPokemonHouse_Text_Psyduck": "PSYDUCK: Gwappa!",
+    "LavenderTown_VolunteerPokemonHouse_Text_IdLikeYouToHaveThis": "MR. FUJI: {PLAYER}…\n\nYour POKéDEX quest is one that\nrequires strong dedication.\n\nWithout deep love for POKéMON,\nyour quest may fail.\n\nI'm not sure if this will help you,\nbut I'd like you to have it.",
+    "LavenderTown_VolunteerPokemonHouse_Text_ReceivedPokeFluteFromMrFuji": "{PLAYER} received a POKé FLUTE\nfrom MR. FUJI.",
+    "LavenderTown_VolunteerPokemonHouse_Text_ExplainPokeFlute": "Upon hearing the POKé FLUTE,\nsleeping POKéMON will spring awake.\n\nTry using it on POKéMON that are\nsleeping obstacles.",
+    "LavenderTown_VolunteerPokemonHouse_Text_MustMakeRoomForThis": "You must make room for this!",
+    "LavenderTown_VolunteerPokemonHouse_Text_HasPokeFluteHelpedYou": "MR. FUJI: Has my POKé FLUTE\nhelped you?",
+    "LavenderTown_VolunteerPokemonHouse_Text_GrandPrizeDrawingClipped": "POKéMON FAN MAGAZINE\nMonthly Grand Prize Drawing!\n\nThe application form is…\n\nGone! It's been clipped out.\nSomeone must have applied already.",
+    "LavenderTown_VolunteerPokemonHouse_Text_PokemonMagazinesLineShelf": "POKéMON magazines line the shelf.\n\nPOKéMON INSIDER…\n\nPOKéMON FAN…"
+  }
+}

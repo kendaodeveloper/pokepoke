@@ -1,0 +1,195 @@
+{
+  "id": "MAP_ONE_ISLAND_KINDLE_ROAD_EMBER_SPA",
+  "name": "OneIsland_KindleRoad_EmberSpa",
+  "layout": "LAYOUT_ONE_ISLAND_KINDLE_ROAD_EMBER_SPA",
+  "music": "MUS_FUCHSIA",
+  "region_map_section": "MAPSEC_EMBER_SPA",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 11,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OneIsland_KindleRoad_EmberSpa_EventScript_OldMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_EmberSpa_Text_WaterWarmsMeToCore",
+          "text": "Hm!\nHaaaaaaaaaaah!\n\nAaaah! This is heavenly!\nThe water warms me to my core!\n\nYou should jump in, too.\n\nGo to the middle, relax, and get\ngood and warm!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 15,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OneIsland_KindleRoad_EmberSpa_EventScript_BaldingMan1",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_EmberSpa_Text_EnjoyBowlOfChowder",
+          "text": "My favorite part of bathing comes\nup right after this.\n\nI enjoy a bowl of chowder to\nwarm me from the inside, too!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OneIsland_KindleRoad_EmberSpa_EventScript_BlackBelt",
+      "flag": "FLAG_HIDE_POSTGAME_GOSSIPERS",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_EmberSpa_Text_BrunoVisitsSpaOnOccasion",
+          "text": "After an honest day of training,\nnothing beats a relaxing soak in\nthe hot spring pool.\n\nBRUNO, who's a senior ahead of me,\nvisits the SPA on occasion.\n\nHe comes to rehab injuries, both\nhis own and his POKéMON's."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
+      "x": 20,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OneIsland_KindleRoad_EmberSpa_EventScript_OldWoman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_EmberSpa_Text_SeeHowSmoothMySkinIs",
+          "text": "Have a look at my face.\nSee how smooth my skin is?\n\nThe hot spring's water keeps my\nskin younger than my age."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 10,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OneIsland_KindleRoad_EmberSpa_EventScript_RockSmashMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_EmberSpa_Text_ExplainHM06",
+          "text": "That shatters boulders as if they\nwere made of crackers."
+        },
+        {
+          "label": "OneIsland_KindleRoad_EmberSpa_Text_UsedThisToMakeEmberSpa",
+          "text": "Hot springs go hand-in-hand with\nvolcanoes.\n\nThe EMBER SPA here, well,\nI made it years ago.\n\nI hewed the pool right out of a\ngigantic boulder by hand.\n\nI was using this at the time.\nI suppose I can part with it."
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_HM06"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 11,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OneIsland_KindleRoad_EmberSpa_EventScript_BaldingMan2",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_EmberSpa_Text_HotSpringIsTherapeutic",
+          "text": "Soaking in a hot spring pool is\ntherapeutic, people say."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 13,
+      "y": 36,
+      "elevation": 3,
+      "dest_map": "MAP_ONE_ISLAND_KINDLE_ROAD",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "OneIsland_KindleRoad_EmberSpa_EventScript_SpaHeal"
+    }
+  ],
+  "bg_events": [],
+  "layout_info": {
+    "width": 27,
+    "height": 39,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_MtEmber"
+  },
+  "image": "assets/images/maps/OneIsland_KindleRoad_EmberSpa.png",
+  "texts": {
+    "OneIsland_KindleRoad_EmberSpa_Text_WaterWarmsMeToCore": "Hm!\nHaaaaaaaaaaah!\n\nAaaah! This is heavenly!\nThe water warms me to my core!\n\nYou should jump in, too.\n\nGo to the middle, relax, and get\ngood and warm!",
+    "OneIsland_KindleRoad_EmberSpa_Text_EnjoyBowlOfChowder": "My favorite part of bathing comes\nup right after this.\n\nI enjoy a bowl of chowder to\nwarm me from the inside, too!",
+    "OneIsland_KindleRoad_EmberSpa_Text_WaterExquisiteFullyRefreshed": "The water is perfectly warm.\nIt feels exquisite…\n\n{PLAYER} and the POKéMON were\nfully refreshed!",
+    "OneIsland_KindleRoad_EmberSpa_Text_HotSpringIsTherapeutic": "Soaking in a hot spring pool is\ntherapeutic, people say.",
+    "OneIsland_KindleRoad_EmberSpa_Text_SeeHowSmoothMySkinIs": "Have a look at my face.\nSee how smooth my skin is?\n\nThe hot spring's water keeps my\nskin younger than my age.",
+    "OneIsland_KindleRoad_EmberSpa_Text_BrunoVisitsSpaOnOccasion": "After an honest day of training,\nnothing beats a relaxing soak in\nthe hot spring pool.\n\nBRUNO, who's a senior ahead of me,\nvisits the SPA on occasion.\n\nHe comes to rehab injuries, both\nhis own and his POKéMON's.",
+    "OneIsland_KindleRoad_EmberSpa_Text_UsedThisToMakeEmberSpa": "Hot springs go hand-in-hand with\nvolcanoes.\n\nThe EMBER SPA here, well,\nI made it years ago.\n\nI hewed the pool right out of a\ngigantic boulder by hand.\n\nI was using this at the time.\nI suppose I can part with it.",
+    "OneIsland_KindleRoad_EmberSpa_Text_ExplainHM06": "That shatters boulders as if they\nwere made of crackers."
+  }
+}

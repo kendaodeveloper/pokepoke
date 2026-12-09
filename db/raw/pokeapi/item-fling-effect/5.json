@@ -1,0 +1,26 @@
+{
+  "id": 5,
+  "name": "paralyze",
+  "effect_entries": [
+    {
+      "effect": "Paralyse la cible.",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "effect": "Paralyzes the target.",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "items": [
+    {
+      "name": "light-ball",
+      "url": "https://pokeapi.co/api/v2/item/213/"
+    }
+  ]
+}

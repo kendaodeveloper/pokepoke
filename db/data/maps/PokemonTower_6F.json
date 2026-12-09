@@ -1,0 +1,211 @@
+{
+  "id": "MAP_POKEMON_TOWER_6F",
+  "name": "PokemonTower_6F",
+  "layout": "LAYOUT_POKEMON_TOWER_6F",
+  "music": "MUS_POKE_TOWER",
+  "region_map_section": "MAPSEC_POKEMON_TOWER",
+  "requires_flash": false,
+  "weather": "WEATHER_FOG_HORIZONTAL",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": false,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_INDOOR_1",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHANNELER",
+      "x": 13,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PokemonTower_6F_EventScript_Angelica",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PokemonTower_6F_Text_AngelicaIntro",
+          "text": "Give…me…\nblood…"
+        },
+        {
+          "label": "PokemonTower_6F_Text_AngelicaDefeat",
+          "text": "Groan!"
+        },
+        {
+          "label": "PokemonTower_6F_Text_AngelicaPostBattle",
+          "text": "I feel anemic and weak…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CHANNELER_ANGELICA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHANNELER",
+      "x": 18,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PokemonTower_6F_EventScript_Jennifer",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PokemonTower_6F_Text_JenniferIntro",
+          "text": "Ke…ke…ke…\nke…ke…ke!"
+        },
+        {
+          "label": "PokemonTower_6F_Text_JenniferDefeat",
+          "text": "Keee!"
+        },
+        {
+          "label": "PokemonTower_6F_Text_JenniferPostBattle",
+          "text": "What's going on here?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CHANNELER_JENNIFER"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHANNELER",
+      "x": 9,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PokemonTower_6F_EventScript_Emilia",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PokemonTower_6F_Text_EmiliaIntro",
+          "text": "Urff…\nKwaah!"
+        },
+        {
+          "label": "PokemonTower_6F_Text_EmiliaDefeat",
+          "text": "Something fell out!"
+        },
+        {
+          "label": "PokemonTower_6F_Text_EmiliaPostBattle",
+          "text": "My hair didn't fall out!\nIt was a malevolent spirit!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CHANNELER_EMILIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 5,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PokemonTower_6F_EventScript_ItemRareCandy",
+      "flag": "FLAG_HIDE_POKEMON_TOWER_6F_RARE_CANDY",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_RARE_CANDY"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 15,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PokemonTower_6F_EventScript_ItemXAccuracy",
+      "flag": "FLAG_HIDE_POKEMON_TOWER_6F_X_ACCURACY",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_X_ACCURACY"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 16,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_TOWER_7F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_TOWER_5F",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_POKEMON_TOWER_6F",
+      "var_value": "0",
+      "script": "PokemonTower_6F_EventScript_MarowakGhost"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_POKEMON_TOWER_6F",
+      "var_value": "0",
+      "script": "PokemonTower_6F_EventScript_MarowakGhost"
+    }
+  ],
+  "bg_events": [],
+  "layout_info": {
+    "width": 24,
+    "height": 20,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonTower"
+  },
+  "image": "assets/images/maps/PokemonTower_6F.png",
+  "texts": {
+    "PokemonTower_6F_Text_AngelicaIntro": "Give…me…\nblood…",
+    "PokemonTower_6F_Text_AngelicaDefeat": "Groan!",
+    "PokemonTower_6F_Text_AngelicaPostBattle": "I feel anemic and weak…",
+    "PokemonTower_6F_Text_EmiliaIntro": "Urff…\nKwaah!",
+    "PokemonTower_6F_Text_EmiliaDefeat": "Something fell out!",
+    "PokemonTower_6F_Text_EmiliaPostBattle": "My hair didn't fall out!\nIt was a malevolent spirit!",
+    "PokemonTower_6F_Text_JenniferIntro": "Ke…ke…ke…\nke…ke…ke!",
+    "PokemonTower_6F_Text_JenniferDefeat": "Keee!",
+    "PokemonTower_6F_Text_JenniferPostBattle": "What's going on here?",
+    "PokemonTower_6F_Text_BeGoneIntruders": "Be gone…\nIntruders…",
+    "PokemonTower_6F_Text_GhostWasCubonesMother": "The ghost was the restless spirit\nof CUBONE's mother!",
+    "PokemonTower_6F_Text_MothersSpiritWasCalmed": "The mother's spirit was calmed.\n\nIt departed to the afterlife…"
+  }
+}

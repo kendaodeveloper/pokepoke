@@ -1,0 +1,342 @@
+{
+  "id": "MAP_TWO_ISLAND",
+  "name": "TwoIsland",
+  "layout": "LAYOUT_TWO_ISLAND",
+  "music": "MUS_SEVII_123",
+  "region_map_section": "MAPSEC_TWO_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_TWO_ISLAND_CAPE_BRINK",
+      "offset": 24,
+      "direction": "up"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CLERK",
+      "x": 28,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TwoIsland_EventScript_Clerk",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MayIHelpYou",
+          "text": "Hi, there!\nMay I help you?"
+        },
+        {
+          "label": "TwoIsland_Text_BringingItemsFromDistantLands",
+          "text": "Oh, hello, {PLAYER}!\nWelcome!\n\nI've started bringing in items from\ndistant lands.\n\nI've got some rare items in, too.\nPlease have a look!"
+        },
+        {
+          "label": "TwoIsland_Text_HopeYouGiveItYourBest",
+          "text": "Hi! I'm giving it my best here.\nI hope you do too, {PLAYER}."
+        },
+        {
+          "label": "TwoIsland_Text_AddedMerchandiseForLostelle",
+          "text": "I can't tell you how grateful I am\nfor your rescue of LOSTELLE.\n\nThanks to your feat, the people of\nTHREE ISLAND have changed their\nattitudes about KANTO people.\n\nAnd, I'm from KANTO, you see.\n\nThe people of THREE ISLAND\nhelped me add to my merchandise."
+        },
+        {
+          "label": "TwoIsland_Text_WelcomeToShopMerchandiseLimited",
+          "text": "Oh!\nHello, welcome to my shop!\n\nWe've only opened up recently.\n\nOur merchandise is limited, but I\nhope we can serve your needs."
+        }
+      ],
+      "trainers": [],
+      "items_given": [],
+      "mart_items": [
+        "ITEM_ULTRA_BALL",
+        "ITEM_REPEAT_BALL",
+        "ITEM_TIMER_BALL",
+        "ITEM_LEMONADE",
+        "ITEM_SODA_POP",
+        "ITEM_FRESH_WATER",
+        "ITEM_MOOMOO_MILK",
+        "ITEM_LAVA_COOKIE"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 31,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TwoIsland_EventScript_Woman",
+      "flag": "FLAG_HIDE_TWO_ISLAND_WOMAN",
+      "dialog": [
+        {
+          "label": "TwoIsland_Text_ShopkeepersBrotherWorksGameCorner",
+          "text": "The shopkeeper's brother took\na job at the GAME CORNER.\n\nHe's trying to pull together money\nso they can buy more merchandise."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 30,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TwoIsland_EventScript_Beauty",
+      "flag": "FLAG_HIDE_TWO_ISLAND_BEAUTY",
+      "dialog": [
+        {
+          "label": "TwoIsland_Text_BrunoCameToIslandWhileBack",
+          "text": "Listen, listen.\nDid you know?\n\nA famous TRAINER came to the\nISLAND a little while back.\n\nHe's one of the ELITE FOUR.\nHis name is BRUNO.\n\nHe went away disappointed when he\nfound out that they were all sold\nout of Rage Candybars."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 26,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TwoIsland_EventScript_Sailor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "TwoIsland_Text_FellowMovedFromCeladonCity",
+          "text": "That fellow there, he moved here\nfrom CELADON CITY.\n\nHe started up a shop with his\nyounger brother.\n\nYou have to wonder if he knew what\nhe was getting into."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 27,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TwoIsland_EventScript_PokeManiac",
+      "flag": "FLAG_HIDE_TWO_ISLAND_POKE_MANIAC",
+      "dialog": [
+        {
+          "label": "TwoIsland_Text_BuyRareItemsHere",
+          "text": "The discerning TRAINER knows to\nbuy rare items here!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 30,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 39,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TwoIsland_EventScript_ItemRevive",
+      "flag": "FLAG_HIDE_TWO_ISLAND_REVIVE",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_REVIVE"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+      "x": 37,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TwoIsland_EventScript_LittleBoy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "TwoIsland_Text_HaveYouTriedJumpingGame",
+          "text": "Boing! Boing!\nHave you tried the jumping game?\n\nThe POKéMON you can enter…\nBoing!\n\nSome go boing!\n\nAnd some go boooooooing!\n\nDid you know that?\nBoing!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 24,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TwoIsland_EventScript_Boy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "TwoIsland_Text_OldWomanLivesOutOnCape",
+          "text": "There's an old woman who lives in\na cottage out on the cape.\n\nShe gives the eye to POKéMON.\nIt's a bit unnerving."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 39,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_TWO_ISLAND_JOYFUL_GAME_CORNER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 33,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_TWO_ISLAND_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_TWO_ISLAND_POKEMON_CENTER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_TWO_ISLAND_HARBOR",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "TwoIsland_EventScript_IslandSign",
+      "text": [
+        "TWO ISLAND\nBoon Island for Two"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 40,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "TwoIsland_EventScript_JoyfulGameCornerSign",
+      "text": [
+        "Skip & Chomp!\nJoyful GAME CORNER"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "TwoIsland_EventScript_FastCurrentSign",
+      "text": [
+        "DANGER! FAST CURRENT!\nFishing and surfing prohibited!"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 48,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SeviiIslands123"
+  },
+  "image": "assets/images/maps/TwoIsland.png",
+  "texts": {
+    "TwoIsland_Text_IslandSign": "TWO ISLAND\nBoon Island for Two",
+    "TwoIsland_Text_JoyfulGameCornerSign": "Skip & Chomp!\nJoyful GAME CORNER",
+    "TwoIsland_Text_DangerFastCurrent": "DANGER! FAST CURRENT!\nFishing and surfing prohibited!",
+    "TwoIsland_Text_WelcomeToShopMerchandiseLimited": "Oh!\nHello, welcome to my shop!\n\nWe've only opened up recently.\n\nOur merchandise is limited, but I\nhope we can serve your needs.",
+    "TwoIsland_Text_AddedMerchandiseForLostelle": "I can't tell you how grateful I am\nfor your rescue of LOSTELLE.\n\nThanks to your feat, the people of\nTHREE ISLAND have changed their\nattitudes about KANTO people.\n\nAnd, I'm from KANTO, you see.\n\nThe people of THREE ISLAND\nhelped me add to my merchandise.",
+    "TwoIsland_Text_HopeYouGiveItYourBest": "Hi! I'm giving it my best here.\nI hope you do too, {PLAYER}.",
+    "TwoIsland_Text_BringingItemsFromDistantLands": "Oh, hello, {PLAYER}!\nWelcome!\n\nI've started bringing in items from\ndistant lands.\n\nI've got some rare items in, too.\nPlease have a look!",
+    "TwoIsland_Text_FellowMovedFromCeladonCity": "That fellow there, he moved here\nfrom CELADON CITY.\n\nHe started up a shop with his\nyounger brother.\n\nYou have to wonder if he knew what\nhe was getting into.",
+    "TwoIsland_Text_ShopkeepersBrotherWorksGameCorner": "The shopkeeper's brother took\na job at the GAME CORNER.\n\nHe's trying to pull together money\nso they can buy more merchandise.",
+    "TwoIsland_Text_BrunoCameToIslandWhileBack": "Listen, listen.\nDid you know?\n\nA famous TRAINER came to the\nISLAND a little while back.\n\nHe's one of the ELITE FOUR.\nHis name is BRUNO.\n\nHe went away disappointed when he\nfound out that they were all sold\nout of Rage Candybars.",
+    "TwoIsland_Text_BuyRareItemsHere": "The discerning TRAINER knows to\nbuy rare items here!",
+    "TwoIsland_Text_OldWomanLivesOutOnCape": "There's an old woman who lives in\na cottage out on the cape.\n\nShe gives the eye to POKéMON.\nIt's a bit unnerving.",
+    "TwoIsland_Text_HaveYouTriedJumpingGame": "Boing! Boing!\nHave you tried the jumping game?\n\nThe POKéMON you can enter…\nBoing!\n\nSome go boing!\n\nAnd some go boooooooing!\n\nDid you know that?\nBoing!"
+  }
+}

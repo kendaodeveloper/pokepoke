@@ -1,0 +1,312 @@
+{
+  "id": "MAP_CELADON_CITY_DEPARTMENT_STORE_3F",
+  "name": "CeladonCity_DepartmentStore_3F",
+  "layout": "LAYOUT_CELADON_CITY_DEPARTMENT_STORE_3F",
+  "music": "MUS_POKE_CENTER",
+  "region_map_section": "MAPSEC_CELADON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": true,
+  "floor_number": 3,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CLERK",
+      "x": 10,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_CounterTutor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_CounterTaught",
+          "text": "Are you using that COUNTER move\nI taught your POKéMON?"
+        },
+        {
+          "label": "Text_CounterTeach",
+          "text": "Oh, hi!\nI finally finished POKéMON.\n\nNot done yet? How about I teach\nyou a good move?\n\nThe move I have in mind is\nCOUNTER.\n\nNot like the one I'm leaning on,\nmind you!"
+        },
+        {
+          "label": "Text_CounterDeclined",
+          "text": "You're not interested? Come see\nme if you change your mind."
+        },
+        {
+          "label": "Text_CounterWhichMon",
+          "text": "Which POKéMON should I teach\nCOUNTER to?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GBA_KID",
+      "x": 11,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_GBAKid1",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_DepartmentStore_3F_Text_OTStandsForOriginalTrainer",
+          "text": "Captured POKéMON are registered\nwith an ID No. and the OT.\n\nOT stands for “Original TRAINER” -\nthe TRAINER that caught it first."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GBA_KID",
+      "x": 4,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_GBAKid3",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_DepartmentStore_3F_Text_HaunterEvolvedOnTrade",
+          "text": "Come on, HAUNTER!\n\nI love HAUNTER!\nI collect them!\n\nHuh?\n\nHAUNTER turned into a different\nPOKéMON while being traded!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GBA_KID",
+      "x": 1,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_GBAKid2",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_DepartmentStore_3F_Text_BuddyTradingKangaskhanForHaunter",
+          "text": "All right!\n\nMy buddy's going to trade me his\nKANGASKHAN for my HAUNTER!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 9,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_LittleGirl",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_DepartmentStore_3F_Text_CanIdentifyTradeMonsByID",
+          "text": "You can identify POKéMON you get\nin trades by their ID Numbers."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_DEPARTMENT_STORE_ELEVATOR",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_DEPARTMENT_STORE_2F",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_DEPARTMENT_STORE_4F",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_FloorSign",
+      "text": [
+        "3F: TV GAME SHOP"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_TV1",
+      "text": [
+        "An RPG!\nThere's no time for that!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_TV2",
+      "text": [
+        "A sports game!\nDad'll like that!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_TV3",
+      "text": [
+        "A puzzle game!\nLooks addictive!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_TV4",
+      "text": [
+        "A fighting game!\nLooks tough!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_SuperNES",
+      "text": [
+        "It's a Super NES."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_SuperNES",
+      "text": [
+        "It's a Super NES."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_SuperNES",
+      "text": [
+        "It's a Super NES."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_SuperNES",
+      "text": [
+        "It's a Super NES."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_Poster",
+      "text": [
+        "Red and Green!\nBoth are POKéMON!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CeladonCity_DepartmentStore_3F_EventScript_Poster",
+      "text": [
+        "Red and Green!\nBoth are POKéMON!"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 13,
+    "height": 15,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_DepartmentStore"
+  },
+  "image": "assets/images/maps/CeladonCity_DepartmentStore_3F.png",
+  "texts": {
+    "CeladonCity_DepartmentStore_3F_Text_OTStandsForOriginalTrainer": "Captured POKéMON are registered\nwith an ID No. and the OT.\n\nOT stands for “Original TRAINER” -\nthe TRAINER that caught it first.",
+    "CeladonCity_DepartmentStore_3F_Text_BuddyTradingKangaskhanForHaunter": "All right!\n\nMy buddy's going to trade me his\nKANGASKHAN for my HAUNTER!",
+    "CeladonCity_DepartmentStore_3F_Text_HaunterEvolvedOnTrade": "Come on, HAUNTER!\n\nI love HAUNTER!\nI collect them!\n\nHuh?\n\nHAUNTER turned into a different\nPOKéMON while being traded!",
+    "CeladonCity_DepartmentStore_3F_Text_CanIdentifyTradeMonsByID": "You can identify POKéMON you get\nin trades by their ID Numbers.",
+    "CeladonCity_DepartmentStore_3F_Text_ItsSuperNES": "It's a Super NES.",
+    "CeladonCity_DepartmentStore_3F_Text_AnRPG": "An RPG!\nThere's no time for that!",
+    "CeladonCity_DepartmentStore_3F_Text_SportsGame": "A sports game!\nDad'll like that!",
+    "CeladonCity_DepartmentStore_3F_Text_PuzzleGame": "A puzzle game!\nLooks addictive!",
+    "CeladonCity_DepartmentStore_3F_Text_FightingGame": "A fighting game!\nLooks tough!",
+    "CeladonCity_DepartmentStore_3F_Text_TVGameShop": "3F: TV GAME SHOP",
+    "CeladonCity_DepartmentStore_3F_Text_RedGreenBothArePokemon": "Red and Green!\nBoth are POKéMON!",
+    "Text_CounterTeach": "Oh, hi!\nI finally finished POKéMON.\n\nNot done yet? How about I teach\nyou a good move?\n\nThe move I have in mind is\nCOUNTER.\n\nNot like the one I'm leaning on,\nmind you!",
+    "Text_CounterDeclined": "You're not interested? Come see\nme if you change your mind.",
+    "Text_CounterWhichMon": "Which POKéMON should I teach\nCOUNTER to?",
+    "Text_CounterTaught": "Are you using that COUNTER move\nI taught your POKéMON?"
+  }
+}

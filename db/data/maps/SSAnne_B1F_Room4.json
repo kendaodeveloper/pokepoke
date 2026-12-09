@@ -1,0 +1,109 @@
+{
+  "id": "MAP_SSANNE_B1F_ROOM4",
+  "name": "SSAnne_B1F_Room4",
+  "layout": "LAYOUT_SSANNE_ROOM2",
+  "music": "MUS_SS_ANNE",
+  "region_map_section": "MAPSEC_S_S_ANNE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 3,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SSAnne_B1F_Room4_EventScript_Duncan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_B1F_Room4_Text_DuncanIntro",
+          "text": "Come on, then!\nMy sailor's pride is at stake!"
+        },
+        {
+          "label": "SSAnne_B1F_Room4_Text_DuncanDefeat",
+          "text": "Your spirit sank me!"
+        },
+        {
+          "label": "SSAnne_B1F_Room4_Text_DuncanPostBattle",
+          "text": "Did you see the FISHING GURU in\nVERMILION CITY?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SAILOR_DUNCAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 2,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SSAnne_B1F_Room4_EventScript_Leonard",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_B1F_Room4_Text_LeonardIntro",
+          "text": "You know what they say about\nsailors and battling!"
+        },
+        {
+          "label": "SSAnne_B1F_Room4_Text_LeonardDefeat",
+          "text": "Right!\nGood battle, mate!"
+        },
+        {
+          "label": "SSAnne_B1F_Room4_Text_LeonardPostBattle",
+          "text": "Hahaha!\nWant to be a sailor, mate?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SAILOR_LEONARD"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SSANNE_B1F_CORRIDOR",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 6,
+    "height": 9,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SSAnne"
+  },
+  "image": "assets/images/maps/SSAnne_B1F_Room4.png",
+  "texts": {
+    "SSAnne_B1F_Room4_Text_LeonardIntro": "You know what they say about\nsailors and battling!",
+    "SSAnne_B1F_Room4_Text_LeonardDefeat": "Right!\nGood battle, mate!",
+    "SSAnne_B1F_Room4_Text_LeonardPostBattle": "Hahaha!\nWant to be a sailor, mate?",
+    "SSAnne_B1F_Room4_Text_DuncanIntro": "Come on, then!\nMy sailor's pride is at stake!",
+    "SSAnne_B1F_Room4_Text_DuncanDefeat": "Your spirit sank me!",
+    "SSAnne_B1F_Room4_Text_DuncanPostBattle": "Did you see the FISHING GURU in\nVERMILION CITY?"
+  }
+}

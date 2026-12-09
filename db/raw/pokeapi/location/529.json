@@ -1,0 +1,78 @@
+{
+  "id": 529,
+  "name": "kanto-altering-cave",
+  "region": {
+    "name": "kanto",
+    "url": "https://pokeapi.co/api/v2/region/1/"
+  },
+  "names": [
+    {
+      "name": "Grotte Métamo",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "Wandelhöhle",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Altering Cave",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "game_indices": [
+    {
+      "game_index": 183,
+      "generation": {
+        "name": "generation-iii",
+        "url": "https://pokeapi.co/api/v2/generation/3/"
+      }
+    }
+  ],
+  "areas": [
+    {
+      "name": "kanto-altering-cave-a",
+      "url": "https://pokeapi.co/api/v2/location-area/564/"
+    },
+    {
+      "name": "kanto-altering-cave-b",
+      "url": "https://pokeapi.co/api/v2/location-area/565/"
+    },
+    {
+      "name": "kanto-altering-cave-c",
+      "url": "https://pokeapi.co/api/v2/location-area/566/"
+    },
+    {
+      "name": "kanto-altering-cave-d",
+      "url": "https://pokeapi.co/api/v2/location-area/567/"
+    },
+    {
+      "name": "kanto-altering-cave-e",
+      "url": "https://pokeapi.co/api/v2/location-area/568/"
+    },
+    {
+      "name": "kanto-altering-cave-f",
+      "url": "https://pokeapi.co/api/v2/location-area/569/"
+    },
+    {
+      "name": "kanto-altering-cave-g",
+      "url": "https://pokeapi.co/api/v2/location-area/570/"
+    },
+    {
+      "name": "kanto-altering-cave-h",
+      "url": "https://pokeapi.co/api/v2/location-area/571/"
+    },
+    {
+      "name": "kanto-altering-cave-i",
+      "url": "https://pokeapi.co/api/v2/location-area/572/"
+    }
+  ]
+}

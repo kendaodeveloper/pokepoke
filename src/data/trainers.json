@@ -1,0 +1,871 @@
+[
+  {
+    "id": "leaf",
+    "name": "Leaf",
+    "group": "protagonist",
+    "front": "assets/trainers/leaf/front.png",
+    "overworld": "assets/trainers/leaf/overworld.png",
+    "source": {
+      "front": "trainers/front/leaf.png",
+      "overworld": "npcs/people/green_normal.png"
+    }
+  },
+  {
+    "id": "red",
+    "name": "Red",
+    "group": "protagonist",
+    "front": "assets/trainers/red/front.png",
+    "overworld": "assets/trainers/red/overworld.png",
+    "source": {
+      "front": "trainers/front/red.png",
+      "overworld": "npcs/people/red_normal.png"
+    }
+  },
+  {
+    "id": "rival_late",
+    "name": "Blue",
+    "group": "rival",
+    "front": "assets/trainers/rival_late/front.png",
+    "overworld": "assets/trainers/rival_late/overworld.png",
+    "source": {
+      "front": "trainers/front/rival_late.png",
+      "overworld": "npcs/people/blue.png"
+    }
+  },
+  {
+    "id": "professor_oak",
+    "name": "Prof. Oak",
+    "group": "rival",
+    "front": "assets/trainers/professor_oak/front.png",
+    "overworld": "assets/trainers/professor_oak/overworld.png",
+    "source": {
+      "front": "trainers/front/professor_oak.png",
+      "overworld": "npcs/people/prof_oak.png"
+    }
+  },
+  {
+    "id": "elite_four_agatha",
+    "name": "Agatha",
+    "group": "elite_four",
+    "front": "assets/trainers/elite_four_agatha/front.png",
+    "overworld": "assets/trainers/elite_four_agatha/overworld.png",
+    "source": {
+      "front": "trainers/front/elite_four_agatha.png",
+      "overworld": "npcs/people/agatha.png"
+    }
+  },
+  {
+    "id": "elite_four_bruno",
+    "name": "Bruno",
+    "group": "elite_four",
+    "front": "assets/trainers/elite_four_bruno/front.png",
+    "overworld": "assets/trainers/elite_four_bruno/overworld.png",
+    "source": {
+      "front": "trainers/front/elite_four_bruno.png",
+      "overworld": "npcs/people/bruno.png"
+    }
+  },
+  {
+    "id": "elite_four_lance",
+    "name": "Lance",
+    "group": "elite_four",
+    "front": "assets/trainers/elite_four_lance/front.png",
+    "overworld": "assets/trainers/elite_four_lance/overworld.png",
+    "source": {
+      "front": "trainers/front/elite_four_lance.png",
+      "overworld": "npcs/people/lance.png"
+    }
+  },
+  {
+    "id": "elite_four_lorelei",
+    "name": "Lorelei",
+    "group": "elite_four",
+    "front": "assets/trainers/elite_four_lorelei/front.png",
+    "overworld": "assets/trainers/elite_four_lorelei/overworld.png",
+    "source": {
+      "front": "trainers/front/elite_four_lorelei.png",
+      "overworld": "npcs/people/lorelei.png"
+    }
+  },
+  {
+    "id": "leader_blaine",
+    "name": "Blaine",
+    "group": "leader",
+    "front": "assets/trainers/leader_blaine/front.png",
+    "overworld": "assets/trainers/leader_blaine/overworld.png",
+    "source": {
+      "front": "trainers/front/leader_blaine.png",
+      "overworld": "npcs/people/blaine.png"
+    }
+  },
+  {
+    "id": "leader_brock",
+    "name": "Brock",
+    "group": "leader",
+    "front": "assets/trainers/leader_brock/front.png",
+    "overworld": "assets/trainers/leader_brock/overworld.png",
+    "source": {
+      "front": "trainers/front/leader_brock.png",
+      "overworld": "npcs/people/brock.png"
+    }
+  },
+  {
+    "id": "leader_erika",
+    "name": "Erika",
+    "group": "leader",
+    "front": "assets/trainers/leader_erika/front.png",
+    "overworld": "assets/trainers/leader_erika/overworld.png",
+    "source": {
+      "front": "trainers/front/leader_erika.png",
+      "overworld": "npcs/people/erika.png"
+    }
+  },
+  {
+    "id": "leader_giovanni",
+    "name": "Giovanni",
+    "group": "leader",
+    "front": "assets/trainers/leader_giovanni/front.png",
+    "overworld": "assets/trainers/leader_giovanni/overworld.png",
+    "source": {
+      "front": "trainers/front/leader_giovanni.png",
+      "overworld": "npcs/people/giovanni.png"
+    }
+  },
+  {
+    "id": "leader_koga",
+    "name": "Koga",
+    "group": "leader",
+    "front": "assets/trainers/leader_koga/front.png",
+    "overworld": "assets/trainers/leader_koga/overworld.png",
+    "source": {
+      "front": "trainers/front/leader_koga.png",
+      "overworld": "npcs/people/koga.png"
+    }
+  },
+  {
+    "id": "leader_lt_surge",
+    "name": "Lt. Surge",
+    "group": "leader",
+    "front": "assets/trainers/leader_lt_surge/front.png",
+    "overworld": "assets/trainers/leader_lt_surge/overworld.png",
+    "source": {
+      "front": "trainers/front/leader_lt_surge.png",
+      "overworld": "npcs/people/lt_surge.png"
+    }
+  },
+  {
+    "id": "leader_misty",
+    "name": "Misty",
+    "group": "leader",
+    "front": "assets/trainers/leader_misty/front.png",
+    "overworld": "assets/trainers/leader_misty/overworld.png",
+    "source": {
+      "front": "trainers/front/leader_misty.png",
+      "overworld": "npcs/people/misty.png"
+    }
+  },
+  {
+    "id": "leader_sabrina",
+    "name": "Sabrina",
+    "group": "leader",
+    "front": "assets/trainers/leader_sabrina/front.png",
+    "overworld": "assets/trainers/leader_sabrina/overworld.png",
+    "source": {
+      "front": "trainers/front/leader_sabrina.png",
+      "overworld": "npcs/people/sabrina.png"
+    }
+  },
+  {
+    "id": "beauty",
+    "name": "Beauty",
+    "group": "class",
+    "front": "assets/trainers/beauty/front.png",
+    "overworld": "assets/trainers/beauty/overworld.png",
+    "source": {
+      "front": "trainers/front/beauty.png",
+      "overworld": "npcs/people/beauty.png"
+    }
+  },
+  {
+    "id": "biker",
+    "name": "Biker",
+    "group": "class",
+    "front": "assets/trainers/biker/front.png",
+    "overworld": "assets/trainers/biker/overworld.png",
+    "source": {
+      "front": "trainers/front/biker.png",
+      "overworld": "npcs/people/biker.png"
+    }
+  },
+  {
+    "id": "black_belt",
+    "name": "Black Belt",
+    "group": "class",
+    "front": "assets/trainers/black_belt/front.png",
+    "overworld": "assets/trainers/black_belt/overworld.png",
+    "source": {
+      "front": "trainers/front/black_belt.png",
+      "overworld": "npcs/people/black_belt.png"
+    }
+  },
+  {
+    "id": "bug_catcher",
+    "name": "Bug Catcher",
+    "group": "class",
+    "front": "assets/trainers/bug_catcher/front.png",
+    "overworld": "assets/trainers/bug_catcher/overworld.png",
+    "source": {
+      "front": "trainers/front/bug_catcher.png",
+      "overworld": "npcs/people/bug_catcher.png"
+    }
+  },
+  {
+    "id": "camper",
+    "name": "Camper",
+    "group": "class",
+    "front": "assets/trainers/camper/front.png",
+    "overworld": "assets/trainers/camper/overworld.png",
+    "source": {
+      "front": "trainers/front/camper.png",
+      "overworld": "npcs/people/camper.png"
+    }
+  },
+  {
+    "id": "channeler",
+    "name": "Channeler",
+    "group": "class",
+    "front": "assets/trainers/channeler/front.png",
+    "overworld": "assets/trainers/channeler/overworld.png",
+    "source": {
+      "front": "trainers/front/channeler.png",
+      "overworld": "npcs/people/channeler.png"
+    }
+  },
+  {
+    "id": "cool_trainer_f",
+    "name": "Cooltrainer ♀",
+    "group": "class",
+    "front": "assets/trainers/cool_trainer_f/front.png",
+    "overworld": "assets/trainers/cool_trainer_f/overworld.png",
+    "source": {
+      "front": "trainers/front/cool_trainer_f.png",
+      "overworld": "npcs/people/cooltrainer_f.png"
+    }
+  },
+  {
+    "id": "cool_trainer_m",
+    "name": "Cooltrainer ♂",
+    "group": "class",
+    "front": "assets/trainers/cool_trainer_m/front.png",
+    "overworld": "assets/trainers/cool_trainer_m/overworld.png",
+    "source": {
+      "front": "trainers/front/cool_trainer_m.png",
+      "overworld": "npcs/people/cooltrainer_m.png"
+    }
+  },
+  {
+    "id": "crush_girl",
+    "name": "Crush Girl",
+    "group": "class",
+    "front": "assets/trainers/crush_girl/front.png",
+    "overworld": "assets/trainers/crush_girl/overworld.png",
+    "source": {
+      "front": "trainers/front/crush_girl.png",
+      "overworld": "npcs/people/crush_girl.png"
+    }
+  },
+  {
+    "id": "fisherman",
+    "name": "Fisherman",
+    "group": "class",
+    "front": "assets/trainers/fisherman/front.png",
+    "overworld": "assets/trainers/fisherman/overworld.png",
+    "source": {
+      "front": "trainers/front/fisherman.png",
+      "overworld": "npcs/people/fisher.png"
+    }
+  },
+  {
+    "id": "gentleman",
+    "name": "Gentleman",
+    "group": "class",
+    "front": "assets/trainers/gentleman/front.png",
+    "overworld": "assets/trainers/gentleman/overworld.png",
+    "source": {
+      "front": "trainers/front/gentleman.png",
+      "overworld": "npcs/people/gentleman.png"
+    }
+  },
+  {
+    "id": "hiker",
+    "name": "Hiker",
+    "group": "class",
+    "front": "assets/trainers/hiker/front.png",
+    "overworld": "assets/trainers/hiker/overworld.png",
+    "source": {
+      "front": "trainers/front/hiker.png",
+      "overworld": "npcs/people/hiker.png"
+    }
+  },
+  {
+    "id": "lass",
+    "name": "Lass",
+    "group": "class",
+    "front": "assets/trainers/lass/front.png",
+    "overworld": "assets/trainers/lass/overworld.png",
+    "source": {
+      "front": "trainers/front/lass.png",
+      "overworld": "npcs/people/lass.png"
+    }
+  },
+  {
+    "id": "picnicker",
+    "name": "Picnicker",
+    "group": "class",
+    "front": "assets/trainers/picnicker/front.png",
+    "overworld": "assets/trainers/picnicker/overworld.png",
+    "source": {
+      "front": "trainers/front/picnicker.png",
+      "overworld": "npcs/people/picnicker.png"
+    }
+  },
+  {
+    "id": "pokemaniac",
+    "name": "PokéManiac",
+    "group": "class",
+    "front": "assets/trainers/pokemaniac/front.png",
+    "overworld": "assets/trainers/pokemaniac/overworld.png",
+    "source": {
+      "front": "trainers/front/pokemaniac.png",
+      "overworld": "npcs/people/poke_maniac.png"
+    }
+  },
+  {
+    "id": "rich_boy",
+    "name": "Rich Boy",
+    "group": "class",
+    "front": "assets/trainers/rich_boy/front.png",
+    "overworld": "assets/trainers/rich_boy/overworld.png",
+    "source": {
+      "front": "trainers/front/rich_boy.png",
+      "overworld": "npcs/people/rich_boy.png"
+    }
+  },
+  {
+    "id": "rocker",
+    "name": "Rocker",
+    "group": "class",
+    "front": "assets/trainers/rocker/front.png",
+    "overworld": "assets/trainers/rocker/overworld.png",
+    "source": {
+      "front": "trainers/front/rocker.png",
+      "overworld": "npcs/people/rocker.png"
+    }
+  },
+  {
+    "id": "rocket_grunt_f",
+    "name": "Rocket Grunt ♀",
+    "group": "class",
+    "front": "assets/trainers/rocket_grunt_f/front.png",
+    "overworld": "assets/trainers/rocket_grunt_f/overworld.png",
+    "source": {
+      "front": "trainers/front/rocket_grunt_f.png",
+      "overworld": "npcs/people/rocket_f.png"
+    }
+  },
+  {
+    "id": "rocket_grunt_m",
+    "name": "Rocket Grunt ♂",
+    "group": "class",
+    "front": "assets/trainers/rocket_grunt_m/front.png",
+    "overworld": "assets/trainers/rocket_grunt_m/overworld.png",
+    "source": {
+      "front": "trainers/front/rocket_grunt_m.png",
+      "overworld": "npcs/people/rocket_m.png"
+    }
+  },
+  {
+    "id": "sailor",
+    "name": "Sailor",
+    "group": "class",
+    "front": "assets/trainers/sailor/front.png",
+    "overworld": "assets/trainers/sailor/overworld.png",
+    "source": {
+      "front": "trainers/front/sailor.png",
+      "overworld": "npcs/people/sailor.png"
+    }
+  },
+  {
+    "id": "scientist",
+    "name": "Scientist",
+    "group": "class",
+    "front": "assets/trainers/scientist/front.png",
+    "overworld": "assets/trainers/scientist/overworld.png",
+    "source": {
+      "front": "trainers/front/scientist.png",
+      "overworld": "npcs/people/scientist.png"
+    }
+  },
+  {
+    "id": "swimmer_f",
+    "name": "Swimmer ♀",
+    "group": "class",
+    "front": "assets/trainers/swimmer_f/front.png",
+    "overworld": "assets/trainers/swimmer_f/overworld.png",
+    "source": {
+      "front": "trainers/front/swimmer_f.png",
+      "overworld": "npcs/people/swimmer_f_land.png"
+    }
+  },
+  {
+    "id": "swimmer_m",
+    "name": "Swimmer ♂",
+    "group": "class",
+    "front": "assets/trainers/swimmer_m/front.png",
+    "overworld": "assets/trainers/swimmer_m/overworld.png",
+    "source": {
+      "front": "trainers/front/swimmer_m.png",
+      "overworld": "npcs/people/swimmer_m_land.png"
+    }
+  },
+  {
+    "id": "tuber_f",
+    "name": "Tuber ♀",
+    "group": "class",
+    "front": "assets/trainers/tuber_f/front.png",
+    "overworld": "assets/trainers/tuber_f/overworld.png",
+    "source": {
+      "front": "trainers/front/tuber_f.png",
+      "overworld": "npcs/people/tuber_f.png"
+    }
+  },
+  {
+    "id": "tuber_m",
+    "name": "Tuber ♂",
+    "group": "class",
+    "front": "assets/trainers/tuber_m/front.png",
+    "overworld": "assets/trainers/tuber_m/overworld.png",
+    "source": {
+      "front": "trainers/front/tuber_m.png",
+      "overworld": "npcs/people/tuber_m_land.png"
+    }
+  },
+  {
+    "id": "youngster",
+    "name": "Youngster",
+    "group": "class",
+    "front": "assets/trainers/youngster/front.png",
+    "overworld": "assets/trainers/youngster/overworld.png",
+    "source": {
+      "front": "trainers/front/youngster.png",
+      "overworld": "npcs/people/youngster.png"
+    }
+  },
+  {
+    "id": "bill",
+    "name": "Bill",
+    "group": "story",
+    "front": null,
+    "overworld": "assets/trainers/bill/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/bill.png"
+    }
+  },
+  {
+    "id": "celio",
+    "name": "Celio",
+    "group": "story",
+    "front": null,
+    "overworld": "assets/trainers/celio/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/celio.png"
+    }
+  },
+  {
+    "id": "daisy",
+    "name": "Daisy",
+    "group": "story",
+    "front": null,
+    "overworld": "assets/trainers/daisy/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/daisy.png"
+    }
+  },
+  {
+    "id": "mom",
+    "name": "Mom",
+    "group": "story",
+    "front": null,
+    "overworld": "assets/trainers/mom/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/mom.png"
+    }
+  },
+  {
+    "id": "mr_fuji",
+    "name": "Mr. Fuji",
+    "group": "story",
+    "front": null,
+    "overworld": "assets/trainers/mr_fuji/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/mr_fuji.png"
+    }
+  },
+  {
+    "id": "balding_man",
+    "name": "Balding Man",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/balding_man/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/balding_man.png"
+    }
+  },
+  {
+    "id": "boy",
+    "name": "Boy",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/boy/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/boy.png"
+    }
+  },
+  {
+    "id": "cable_club_receptionist",
+    "name": "Cable Club Receptionist",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/cable_club_receptionist/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/cable_club_receptionist.png"
+    }
+  },
+  {
+    "id": "cameraman",
+    "name": "Cameraman",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/cameraman/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/cameraman.png"
+    }
+  },
+  {
+    "id": "captain",
+    "name": "Captain",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/captain/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/captain.png"
+    }
+  },
+  {
+    "id": "chef",
+    "name": "Chef",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/chef/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/chef.png"
+    }
+  },
+  {
+    "id": "clerk",
+    "name": "Clerk",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/clerk/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/clerk.png"
+    }
+  },
+  {
+    "id": "fat_man",
+    "name": "Fat Man",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/fat_man/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/fat_man.png"
+    }
+  },
+  {
+    "id": "gba_kid",
+    "name": "GBA Kid",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/gba_kid/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/gba_kid.png"
+    }
+  },
+  {
+    "id": "gym_guy",
+    "name": "Gym Guy",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/gym_guy/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/gym_guy.png"
+    }
+  },
+  {
+    "id": "little_boy",
+    "name": "Little Boy",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/little_boy/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/little_boy.png"
+    }
+  },
+  {
+    "id": "little_girl",
+    "name": "Little Girl",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/little_girl/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/little_girl.png"
+    }
+  },
+  {
+    "id": "mg_deliveryman",
+    "name": "MG Deliveryman",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/mg_deliveryman/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/mg_deliveryman.png"
+    }
+  },
+  {
+    "id": "man",
+    "name": "Man",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/man/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/man.png"
+    }
+  },
+  {
+    "id": "nurse",
+    "name": "Nurse",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/nurse/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/nurse.png"
+    }
+  },
+  {
+    "id": "old_man_1",
+    "name": "Old Man 1",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/old_man_1/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/old_man_1.png"
+    }
+  },
+  {
+    "id": "old_man_2",
+    "name": "Old Man 2",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/old_man_2/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/old_man_2.png"
+    }
+  },
+  {
+    "id": "old_man_lying_down",
+    "name": "Old Man Lying Down",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/old_man_lying_down/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/old_man_lying_down.png"
+    }
+  },
+  {
+    "id": "old_woman",
+    "name": "Old Woman",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/old_woman/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/old_woman.png"
+    }
+  },
+  {
+    "id": "policeman",
+    "name": "Policeman",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/policeman/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/policeman.png"
+    }
+  },
+  {
+    "id": "sitting_boy",
+    "name": "Sitting Boy",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/sitting_boy/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/sitting_boy.png"
+    }
+  },
+  {
+    "id": "teachy_tv_host",
+    "name": "Teachy TV Host",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/teachy_tv_host/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/teachy_tv_host.png"
+    }
+  },
+  {
+    "id": "trainer_tower_dude",
+    "name": "Trainer Tower Dude",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/trainer_tower_dude/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/trainer_tower_dude.png"
+    }
+  },
+  {
+    "id": "union_room_receptionist",
+    "name": "Union Room Receptionist",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/union_room_receptionist/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/union_room_receptionist.png"
+    }
+  },
+  {
+    "id": "unused_male_receptionist",
+    "name": "Unused Male Receptionist",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/unused_male_receptionist/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/unused_male_receptionist.png"
+    }
+  },
+  {
+    "id": "unused_man",
+    "name": "Unused Man",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/unused_man/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/unused_man.png"
+    }
+  },
+  {
+    "id": "unused_woman",
+    "name": "Unused Woman",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/unused_woman/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/unused_woman.png"
+    }
+  },
+  {
+    "id": "woman_1",
+    "name": "Woman 1",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/woman_1/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/woman_1.png"
+    }
+  },
+  {
+    "id": "woman_2",
+    "name": "Woman 2",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/woman_2/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/woman_2.png"
+    }
+  },
+  {
+    "id": "woman_3",
+    "name": "Woman 3",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/woman_3/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/woman_3.png"
+    }
+  },
+  {
+    "id": "worker_f",
+    "name": "Worker ♀",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/worker_f/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/worker_f.png"
+    }
+  },
+  {
+    "id": "worker_m",
+    "name": "Worker ♂",
+    "group": "npc",
+    "front": null,
+    "overworld": "assets/trainers/worker_m/overworld.png",
+    "source": {
+      "front": null,
+      "overworld": "npcs/people/worker_m.png"
+    }
+  }
+]

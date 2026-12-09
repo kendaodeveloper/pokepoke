@@ -1,0 +1,185 @@
+{
+  "id": "MAP_SSANNE_DECK",
+  "name": "SSAnne_Deck",
+  "layout": "LAYOUT_SSANNE_DECK",
+  "music": "MUS_SS_ANNE",
+  "region_map_section": "MAPSEC_S_S_ANNE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 12,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SSAnne_Deck_EventScript_Trevor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_Deck_Text_TrevorIntro",
+          "text": "Ahoy, there!\nAre you seasick?"
+        },
+        {
+          "label": "SSAnne_Deck_Text_TrevorDefeat",
+          "text": "I was just careless!"
+        },
+        {
+          "label": "SSAnne_Deck_Text_TrevorPostBattle",
+          "text": "My pa said there are 100 kinds of\nPOKéMON. I think there are more."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SAILOR_TREVOR"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 14,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SSAnne_Deck_EventScript_BaldingMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_Deck_Text_FeelSeasick",
+          "text": "Urf… I feel ill…\n\nI got seasick, so I stepped out to\nget some air…"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 13,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+      "movement_range_x": 4,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SSAnne_Deck_EventScript_Sailor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_Deck_Text_ScrubbingDecksHardWork",
+          "text": "Whew!\nScrubbing decks is hard work!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 6,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SSAnne_Deck_EventScript_Edmond",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_Deck_Text_EdmondIntro",
+          "text": "Hey, matey!\n\nLet's do a little jig!"
+        },
+        {
+          "label": "SSAnne_Deck_Text_EdmondDefeat",
+          "text": "You're impressive!"
+        },
+        {
+          "label": "SSAnne_Deck_Text_EdmondPostBattle",
+          "text": "How many kinds of POKéMON do you\nthink there are in this big world?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SAILOR_EDMOND"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 11,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SSAnne_Deck_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_Deck_Text_ShipDepartingSoon",
+          "text": "The party's over.\nThe ship will be departing soon."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 16,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_SSANNE_3F_CORRIDOR",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_SSANNE_3F_CORRIDOR",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 24,
+    "height": 19,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SSAnne"
+  },
+  "image": "assets/images/maps/SSAnne_Deck.png",
+  "texts": {
+    "SSAnne_Deck_Text_ShipDepartingSoon": "The party's over.\nThe ship will be departing soon.",
+    "SSAnne_Deck_Text_ScrubbingDecksHardWork": "Whew!\nScrubbing decks is hard work!",
+    "SSAnne_Deck_Text_FeelSeasick": "Urf… I feel ill…\n\nI got seasick, so I stepped out to\nget some air…",
+    "SSAnne_Deck_Text_EdmondIntro": "Hey, matey!\n\nLet's do a little jig!",
+    "SSAnne_Deck_Text_EdmondDefeat": "You're impressive!",
+    "SSAnne_Deck_Text_EdmondPostBattle": "How many kinds of POKéMON do you\nthink there are in this big world?",
+    "SSAnne_Deck_Text_TrevorIntro": "Ahoy, there!\nAre you seasick?",
+    "SSAnne_Deck_Text_TrevorDefeat": "I was just careless!",
+    "SSAnne_Deck_Text_TrevorPostBattle": "My pa said there are 100 kinds of\nPOKéMON. I think there are more."
+  }
+}

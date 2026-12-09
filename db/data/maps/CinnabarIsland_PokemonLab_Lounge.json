@@ -1,0 +1,138 @@
+{
+  "id": "MAP_CINNABAR_ISLAND_POKEMON_LAB_LOUNGE",
+  "name": "CinnabarIsland_PokemonLab_Lounge",
+  "layout": "LAYOUT_CINNABAR_ISLAND_POKEMON_LAB_LOUNGE",
+  "music": "MUS_CINNABAR",
+  "region_map_section": "MAPSEC_CINNABAR_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 5,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_PokemonLab_Lounge_EventScript_Scientist",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_PokemonLab_Lounge_Text_FoundFossilInMtMoon",
+          "text": "I found this most remarkable fossil\ninside MT. MOON.\n\nI think it's of a rare, prehistoric\nPOKéMON."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_2",
+      "x": 4,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_PokemonLab_Lounge_EventScript_Clifton",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Trade_Text_HasTradedMonGrownStronger",
+          "text": "The {STR_VAR_2} that I traded you,\nhas it grown stronger?"
+        },
+        {
+          "label": "Trade_Text_DoYouHaveMonWouldYouTradeForMon",
+          "text": "Hello, there! Do you happen to\nhave a {STR_VAR_1}?\n\nWould you agree to a trade for\nmy {STR_VAR_2}?"
+        },
+        {
+          "label": "Trade_Text_WellIfYouDontWantTo",
+          "text": "Well, if you don't want to…"
+        },
+        {
+          "label": "Trade_Text_ThisIsntMon",
+          "text": "Hmmm?\nThis isn't a {STR_VAR_1}.\n\nThink of me if you get one."
+        },
+        {
+          "label": "Trade_Text_Thanks",
+          "text": "Thanks!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 10,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_PokemonLab_Lounge_EventScript_Norma",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Trade_Text_HowIsMyOldMon",
+          "text": "How is my old {STR_VAR_2}?\nMy {STR_VAR_1} is doing great!"
+        },
+        {
+          "label": "Trade_Text_DoYouHaveMonWantToTradeForMon",
+          "text": "Hi!\nDo you have a {STR_VAR_1}?\n\nWant to trade it for my\n{STR_VAR_2}?"
+        },
+        {
+          "label": "Trade_Text_ThatsTooBad",
+          "text": "That's too bad."
+        },
+        {
+          "label": "Trade_Text_ThisIsNoMon",
+          "text": "…This is no {STR_VAR_1}.\n\nIf you get one, trade it with me."
+        },
+        {
+          "label": "Trade_Text_ThanksYoureAPal",
+          "text": "Thanks, you're a pal!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_CINNABAR_ISLAND_POKEMON_LAB_ENTRANCE",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 15,
+    "height": 11,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_Lab"
+  },
+  "image": "assets/images/maps/CinnabarIsland_PokemonLab_Lounge.png",
+  "texts": {
+    "CinnabarIsland_PokemonLab_Lounge_Text_FoundFossilInMtMoon": "I found this most remarkable fossil\ninside MT. MOON.\n\nI think it's of a rare, prehistoric\nPOKéMON."
+  }
+}

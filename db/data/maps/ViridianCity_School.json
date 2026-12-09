@@ -1,0 +1,177 @@
+{
+  "id": "MAP_VIRIDIAN_CITY_SCHOOL",
+  "name": "ViridianCity_School",
+  "layout": "LAYOUT_VIRIDIAN_CITY_SCHOOL",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_VIRIDIAN_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_SCHOOL_WOMAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 6,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianCity_School_EventScript_Woman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_School_Text_ReadBlackboardCarefully",
+          "text": "Okay!\n\nBe sure to read what's on the\nblackboard carefully!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_SCHOOL_LASS",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 4,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianCity_School_EventScript_Lass",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_School_Text_TryingToMemorizeNotes",
+          "text": "Whew! I'm trying to memorize all my\nnotes."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_VIRIDIAN_CITY",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_VIRIDIAN_CITY",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_VIRIDIAN_CITY",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianCity_School_EventScript_Notebook",
+      "text": [
+        "Let's check out the notebook.\n\nFirst page…\n\nPOKé BALLS are used to catch\nPOKéMON.\n\nUp to six POKéMON can be carried\nin your party.\n\nPeople who raise and battle\nwith POKéMON are called TRAINERS.",
+        "Turn the page?",
+        "Second page…\n\nA healthy POKéMON may be hard to\ncatch, so weaken it first.\n\nPoison, burn, or cause another\nstatus problem to weaken it.",
+        "Third page…\n\nPOKéMON TRAINERS seek others to\nengage in POKéMON battles.\n\nTo TRAINERS, the taste of victory\nis sweet, indeed.\n\nBattles are constantly waged at\nPOKéMON GYMS everywhere.",
+        "Fourth page…\n\nThe ultimate goal for all POKéMON\nTRAINERS is simple.\n\nIt is to defeat the top eight\nPOKéMON GYM LEADERS.\n\nDo so to earn the right to face…\n\nThe ELITE FOUR of the POKéMON\nLEAGUE!",
+        "GIRL: Hey!\nDon't look at my notes!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianCity_School_EventScript_Blackboard",
+      "text": [
+        "The blackboard lists POKéMON\nSTATUS problems during battles.",
+        "Which topic do you want to read?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianCity_School_EventScript_Blackboard",
+      "text": [
+        "The blackboard lists POKéMON\nSTATUS problems during battles.",
+        "Which topic do you want to read?"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "ViridianCity_School_EventScript_PokemonJournal",
+      "text": [
+        "POKéMON JOURNAL\n\nSpecial Feature: PROF. OAK,\nthe POKéMON Researcher!\n\nPROF. OAK reportedly lives with his\ngrandchildren DAISY and {RIVAL}."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "ViridianCity_School_EventScript_PokemonJournal",
+      "text": [
+        "POKéMON JOURNAL\n\nSpecial Feature: PROF. OAK,\nthe POKéMON Researcher!\n\nPROF. OAK reportedly lives with his\ngrandchildren DAISY and {RIVAL}."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 10,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_School"
+  },
+  "image": "assets/images/maps/ViridianCity_School.png",
+  "texts": {
+    "ViridianCity_School_Text_TryingToMemorizeNotes": "Whew! I'm trying to memorize all my\nnotes.",
+    "ViridianCity_School_Text_ReadBlackboardCarefully": "Okay!\n\nBe sure to read what's on the\nblackboard carefully!",
+    "ViridianCity_School_Text_NotebookFirstPage": "Let's check out the notebook.\n\nFirst page…\n\nPOKé BALLS are used to catch\nPOKéMON.\n\nUp to six POKéMON can be carried\nin your party.\n\nPeople who raise and battle\nwith POKéMON are called TRAINERS.",
+    "ViridianCity_School_Text_NotebookSecondPage": "Second page…\n\nA healthy POKéMON may be hard to\ncatch, so weaken it first.\n\nPoison, burn, or cause another\nstatus problem to weaken it.",
+    "ViridianCity_School_Text_NotebookThirdPage": "Third page…\n\nPOKéMON TRAINERS seek others to\nengage in POKéMON battles.\n\nTo TRAINERS, the taste of victory\nis sweet, indeed.\n\nBattles are constantly waged at\nPOKéMON GYMS everywhere.",
+    "ViridianCity_School_Text_NotebookFourthPage": "Fourth page…\n\nThe ultimate goal for all POKéMON\nTRAINERS is simple.\n\nIt is to defeat the top eight\nPOKéMON GYM LEADERS.\n\nDo so to earn the right to face…\n\nThe ELITE FOUR of the POKéMON\nLEAGUE!",
+    "ViridianCity_School_Text_TurnThePage": "Turn the page?",
+    "ViridianCity_School_Text_HeyDontLookAtMyNotes": "GIRL: Hey!\nDon't look at my notes!",
+    "ViridianCity_School_Text_BlackboardListsStatusProblems": "The blackboard lists POKéMON\nSTATUS problems during battles.",
+    "ViridianCity_School_Text_ReadWhichTopic": "Which topic do you want to read?",
+    "ViridianCity_School_Text_ExplainSleep": "A POKéMON can't attack if it's\nasleep.\n\nPOKéMON will stay asleep even\nafter battles.\n\nUse AWAKENING to awaken one\nfrom sleep.",
+    "ViridianCity_School_Text_ExplainBurn": "A burn reduces ATTACK power.\nIt also causes ongoing HP loss.\n\nA burn remains after a battle.\nUse BURN HEAL to cure a burn.",
+    "ViridianCity_School_Text_ExplainPoison": "When poisoned, a POKéMON's health\nsteadily drops.\n\nPoison lingers after battles.\nUse an ANTIDOTE to cure poison!",
+    "ViridianCity_School_Text_ExplainFreeze": "A frozen POKéMON becomes\nhelplessly immobile.\n\nIt stays frozen even after the\nbattle ends.\n\nUse ICE HEAL to thaw out the\nsuffering POKéMON.",
+    "ViridianCity_School_Text_ExplainParalysis": "Paralysis reduces SPEED and may\nprevent the POKéMON from moving.\n\nParalysis remains after battles.\nUse PARLYZ HEAL for treatment."
+  }
+}

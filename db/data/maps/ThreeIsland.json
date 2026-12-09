@@ -1,0 +1,676 @@
+{
+  "id": "MAP_THREE_ISLAND",
+  "name": "ThreeIsland",
+  "layout": "LAYOUT_THREE_ISLAND",
+  "music": "MUS_SEVII_123",
+  "region_map_section": "MAPSEC_THREE_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_THREE_ISLAND_PORT",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_THREE_ISLAND_BOND_BRIDGE",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_THREE_ISLAND_ANTIBIKER1",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 7,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_AntiBiker1",
+      "flag": "FLAG_HIDE_THREE_ISLAND_ANTIBIKERS",
+      "dialog": [
+        {
+          "label": "ThreeIsland_Text_YouveGotImpressiveMons",
+          "text": "You've got seriously impressive\nPOKéMON with you."
+        },
+        {
+          "label": "ThreeIsland_Text_ThankYouOhYourMonGotHurt",
+          "text": "Thank you! Those goons were\nnothing but bad trouble.\n\nOh, look, your POKéMON got hurt\non my account."
+        },
+        {
+          "label": "ThreeIsland_Text_OhYourBagIsFull",
+          "text": "Oh?\nYour BAG is full."
+        },
+        {
+          "label": "ThreeIsland_Text_GivenFullRestore",
+          "text": "{PLAYER} was given\na FULL RESTORE."
+        },
+        {
+          "label": "ThreeIsland_Text_GoBackToKanto",
+          "text": "We don't need you people bringing\nyour noise and trouble here!\n\nWe're asking you to go back to\nKANTO!"
+        },
+        {
+          "label": "ThreeIsland_Text_BossIsOnHisWay",
+          "text": "Hey, go cry somewhere else.\nOur boss is on his way.\n\nWhen he gets here, we'll give you\na k-rad motorbike show you won't\nsoon forget!"
+        },
+        {
+          "label": "ThreeIsland_Text_GetOffIslandNow",
+          "text": "W-what!? Not on your life!\nGet off the island now!"
+        },
+        {
+          "label": "ThreeIsland_Text_WhosGonnaMakeMe",
+          "text": "Who's gonna make me?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_THREE_ISLAND_ANTIBIKER2",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 8,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_AntiBiker2",
+      "flag": "FLAG_HIDE_THREE_ISLAND_ANTIBIKERS",
+      "dialog": [
+        {
+          "label": "ThreeIsland_Text_LostelleWentOffTowardsBondBridge",
+          "text": "It'd be fantastic if someone as\nstrong as you lived here.\n\nI hope you'll at least stay here\na while.\n\n…I beg your pardon?\nYou're looking for LOSTELLE?\n\nLOSTELLE went off towards BOND\nBRIDGE a while ago."
+        },
+        {
+          "label": "ThreeIsland_Text_GoBackToKanto",
+          "text": "We don't need you people bringing\nyour noise and trouble here!\n\nWe're asking you to go back to\nKANTO!"
+        },
+        {
+          "label": "ThreeIsland_Text_BossIsOnHisWay",
+          "text": "Hey, go cry somewhere else.\nOur boss is on his way.\n\nWhen he gets here, we'll give you\na k-rad motorbike show you won't\nsoon forget!"
+        },
+        {
+          "label": "ThreeIsland_Text_GetOffIslandNow",
+          "text": "W-what!? Not on your life!\nGet off the island now!"
+        },
+        {
+          "label": "ThreeIsland_Text_WhosGonnaMakeMe",
+          "text": "Who's gonna make me?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_PAXTON",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 8,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_Biker",
+      "flag": "FLAG_HIDE_THREE_ISLAND_LONE_BIKER",
+      "dialog": [
+        {
+          "label": "ThreeIsland_Text_GoBackToKanto",
+          "text": "We don't need you people bringing\nyour noise and trouble here!\n\nWe're asking you to go back to\nKANTO!"
+        },
+        {
+          "label": "ThreeIsland_Text_BossIsOnHisWay",
+          "text": "Hey, go cry somewhere else.\nOur boss is on his way.\n\nWhen he gets here, we'll give you\na k-rad motorbike show you won't\nsoon forget!"
+        },
+        {
+          "label": "ThreeIsland_Text_GetOffIslandNow",
+          "text": "W-what!? Not on your life!\nGet off the island now!"
+        },
+        {
+          "label": "ThreeIsland_Text_WhosGonnaMakeMe",
+          "text": "Who's gonna make me?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_THREE_ISLAND_BIKER3",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 9,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_Biker",
+      "flag": "FLAG_HIDE_THREE_ISLAND_BIKERS",
+      "dialog": [
+        {
+          "label": "ThreeIsland_Text_GoBackToKanto",
+          "text": "We don't need you people bringing\nyour noise and trouble here!\n\nWe're asking you to go back to\nKANTO!"
+        },
+        {
+          "label": "ThreeIsland_Text_BossIsOnHisWay",
+          "text": "Hey, go cry somewhere else.\nOur boss is on his way.\n\nWhen he gets here, we'll give you\na k-rad motorbike show you won't\nsoon forget!"
+        },
+        {
+          "label": "ThreeIsland_Text_GetOffIslandNow",
+          "text": "W-what!? Not on your life!\nGet off the island now!"
+        },
+        {
+          "label": "ThreeIsland_Text_WhosGonnaMakeMe",
+          "text": "Who's gonna make me?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_THREE_ISLAND_BIKER1",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 9,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_Biker",
+      "flag": "FLAG_HIDE_THREE_ISLAND_BIKERS",
+      "dialog": [
+        {
+          "label": "ThreeIsland_Text_GoBackToKanto",
+          "text": "We don't need you people bringing\nyour noise and trouble here!\n\nWe're asking you to go back to\nKANTO!"
+        },
+        {
+          "label": "ThreeIsland_Text_BossIsOnHisWay",
+          "text": "Hey, go cry somewhere else.\nOur boss is on his way.\n\nWhen he gets here, we'll give you\na k-rad motorbike show you won't\nsoon forget!"
+        },
+        {
+          "label": "ThreeIsland_Text_GetOffIslandNow",
+          "text": "W-what!? Not on your life!\nGet off the island now!"
+        },
+        {
+          "label": "ThreeIsland_Text_WhosGonnaMakeMe",
+          "text": "Who's gonna make me?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_THREE_ISLAND_BIKER4",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 10,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_Biker",
+      "flag": "FLAG_HIDE_THREE_ISLAND_BIKERS",
+      "dialog": [
+        {
+          "label": "ThreeIsland_Text_GoBackToKanto",
+          "text": "We don't need you people bringing\nyour noise and trouble here!\n\nWe're asking you to go back to\nKANTO!"
+        },
+        {
+          "label": "ThreeIsland_Text_BossIsOnHisWay",
+          "text": "Hey, go cry somewhere else.\nOur boss is on his way.\n\nWhen he gets here, we'll give you\na k-rad motorbike show you won't\nsoon forget!"
+        },
+        {
+          "label": "ThreeIsland_Text_GetOffIslandNow",
+          "text": "W-what!? Not on your life!\nGet off the island now!"
+        },
+        {
+          "label": "ThreeIsland_Text_WhosGonnaMakeMe",
+          "text": "Who's gonna make me?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_THREE_ISLAND_BIKER2",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 10,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_Biker",
+      "flag": "FLAG_HIDE_THREE_ISLAND_BIKERS",
+      "dialog": [
+        {
+          "label": "ThreeIsland_Text_GoBackToKanto",
+          "text": "We don't need you people bringing\nyour noise and trouble here!\n\nWe're asking you to go back to\nKANTO!"
+        },
+        {
+          "label": "ThreeIsland_Text_BossIsOnHisWay",
+          "text": "Hey, go cry somewhere else.\nOur boss is on his way.\n\nWhen he gets here, we'll give you\na k-rad motorbike show you won't\nsoon forget!"
+        },
+        {
+          "label": "ThreeIsland_Text_GetOffIslandNow",
+          "text": "W-what!? Not on your life!\nGet off the island now!"
+        },
+        {
+          "label": "ThreeIsland_Text_WhosGonnaMakeMe",
+          "text": "Who's gonna make me?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_THREE_ISLAND_BIKER5",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 11,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_Biker",
+      "flag": "FLAG_HIDE_THREE_ISLAND_BIKERS",
+      "dialog": [
+        {
+          "label": "ThreeIsland_Text_GoBackToKanto",
+          "text": "We don't need you people bringing\nyour noise and trouble here!\n\nWe're asking you to go back to\nKANTO!"
+        },
+        {
+          "label": "ThreeIsland_Text_BossIsOnHisWay",
+          "text": "Hey, go cry somewhere else.\nOur boss is on his way.\n\nWhen he gets here, we'll give you\na k-rad motorbike show you won't\nsoon forget!"
+        },
+        {
+          "label": "ThreeIsland_Text_GetOffIslandNow",
+          "text": "W-what!? Not on your life!\nGet off the island now!"
+        },
+        {
+          "label": "ThreeIsland_Text_WhosGonnaMakeMe",
+          "text": "Who's gonna make me?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 20,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 18,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_ItemZinc",
+      "flag": "FLAG_HIDE_THREE_ISLAND_ZINC",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_ZINC"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 15,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_Woman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_Text_WouldntWantToSeeBikersHereAgain",
+          "text": "THREE ISLAND is actually the most\npopulous of the islands here.\n\nStill, it could be less sleepy.\n\nBut I wouldn't want to see goons\nlike those BIKERS here again."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+      "x": 14,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_LittleBoy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_Text_WhenDodouEvolvesGoingToPlayGame",
+          "text": "I'm going to train my DODUO in the\nBERRY FOREST.\n\nWhen it evolves, I'm going to play\na game on TWO ISLAND."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_DODUO",
+      "x": 15,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_Doduo",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_Text_Doduo",
+          "text": "DODUO: Gigiih!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_THREE_ISLAND_BIKER6",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 15,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_EventScript_Biker6",
+      "flag": "FLAG_HIDE_THREE_ISLAND_BIKERS",
+      "dialog": [
+        {
+          "label": "ThreeIsland_Text_IslandBelongsToUs",
+          "text": "Hyahoo!\n\nFrom this day on, this island\nbelongs to us!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_THREE_ISLAND_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_THREE_ISLAND_POKEMON_CENTER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_THREE_ISLAND_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_THREE_ISLAND_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_THREE_ISLAND_HOUSE3",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_THREE_ISLAND_HOUSE4",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_THREE_ISLAND_HOUSE5",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_THREE_ISLAND",
+      "var_value": "2",
+      "script": "ThreeIsland_EventScript_BikerBossIntroTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_THREE_ISLAND",
+      "var_value": "2",
+      "script": "ThreeIsland_EventScript_BikerBossIntroTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_THREE_ISLAND",
+      "var_value": "2",
+      "script": "ThreeIsland_EventScript_BikerBossIntroTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_THREE_ISLAND",
+      "var_value": "2",
+      "script": "ThreeIsland_EventScript_BikerBossIntroTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_THREE_ISLAND",
+      "var_value": "3",
+      "script": "ThreeIsland_EventScript_BattleBikersTriggerLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_THREE_ISLAND",
+      "var_value": "3",
+      "script": "ThreeIsland_EventScript_BattleBikersTriggerMidLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_THREE_ISLAND",
+      "var_value": "3",
+      "script": "ThreeIsland_EventScript_BattleBikersTriggerMid"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_THREE_ISLAND",
+      "var_value": "2",
+      "script": "ThreeIsland_EventScript_BikerBossIntroTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_THREE_ISLAND",
+      "var_value": "3",
+      "script": "ThreeIsland_EventScript_BattleBikersTriggerMidRight"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_THREE_ISLAND",
+      "var_value": "3",
+      "script": "ThreeIsland_EventScript_BattleBikersTriggerRight"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ThreeIsland_EventScript_IslandSign",
+      "text": [
+        "THREE ISLAND\nKin Island of Family Bonding"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 5,
+      "y": 13,
+      "elevation": 3,
+      "item": "ITEM_PP_UP",
+      "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_PP_UP",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SeviiIslands123"
+  },
+  "image": "assets/images/maps/ThreeIsland.png",
+  "texts": {
+    "ThreeIsland_Text_IslandSign": "THREE ISLAND\nKin Island of Family Bonding",
+    "ThreeIsland_Text_IslandBelongsToUs": "Hyahoo!\n\nFrom this day on, this island\nbelongs to us!",
+    "ThreeIsland_Text_GoBackToKanto": "We don't need you people bringing\nyour noise and trouble here!\n\nWe're asking you to go back to\nKANTO!",
+    "ThreeIsland_Text_BossIsOnHisWay": "Hey, go cry somewhere else.\nOur boss is on his way.\n\nWhen he gets here, we'll give you\na k-rad motorbike show you won't\nsoon forget!",
+    "ThreeIsland_Text_GetOffIslandNow": "W-what!? Not on your life!\nGet off the island now!",
+    "ThreeIsland_Text_WhosGonnaMakeMe": "Who's gonna make me?",
+    "ThreeIsland_Text_AreYouBossGoBackToKanto": "Are you the boss?\nGo back to KANTO right now!",
+    "ThreeIsland_Text_JustGotHerePal": "Hah?\n\nI just got here, pal.\n\nWhat's with the hostile attitude?\nIt's mighty cold of you!",
+    "ThreeIsland_Text_FollowersRaisingHavoc": "Your gang of followers have been\nraising havoc on their bikes.\n\nDo you have any idea how much\ntrouble they've caused us on the\nisland?",
+    "ThreeIsland_Text_OughtToBeThankingUs": "No, man, I don't get it at all.\n\nLook at this place.\nWhat do you do for entertainment?\n\nYou ought to be thanking us for\nlivening up this sleepy village.\n\nBut hey, if you insist, you can try\nmaking us leave.",
+    "ThreeIsland_Text_YouCowardsToughInPack": "Grr… You cowards…\nSo tough in a pack…",
+    "ThreeIsland_Text_WannaMakeSomethingOfYourStaring": "You, what are you staring at?\nDon't you know it's not polite?\n\nYou wanna make something of it\nor what?",
+    "ThreeIsland_Text_ThatsSmart": "That's smart.\nKeep your nose out of this.",
+    "ThreeIsland_Text_Biker1Intro": "Heh, I like your guts.\nYou'll be losing money to me, but…",
+    "ThreeIsland_Text_Biker1Defeat": "Wha…\nWhat is this kid?!",
+    "ThreeIsland_Text_Biker1PostBattle": "Aww, man…\nDon't you dare laugh!",
+    "ThreeIsland_Text_Biker2Intro": "Aren't you from KANTO?\nYou should be on our side!",
+    "ThreeIsland_Text_Biker2Defeat": "Stop fooling around!",
+    "ThreeIsland_Text_Biker2PostBattle": "What's the matter with you,\ngetting all hot like that?\n\nTotally uncool, man!",
+    "ThreeIsland_Text_Biker3Intro": "We invited the boss out here,\nbut you had to mess it up!\n\nYou embarrassed us, man!",
+    "ThreeIsland_Text_Biker3Defeat": "… … …   … … …",
+    "ThreeIsland_Text_Biker3PostBattle": "Boss, I'm telling you, you've gotta\ndo something about this kid!",
+    "ThreeIsland_Text_PaxtonIntro": "I've been watching you, and I'd say\nyou've done enough.\n\nWhat are you, their friend or\nsomething?\n\nThen I guess you'll be battling me\nin their place.",
+    "ThreeIsland_Text_PaxtonDefeat": "All right, enough!\nWe'll leave like you wanted!\n\nWe'll be happy to see the last of\nthis boring island!",
+    "ThreeIsland_Text_PaxtonPostBattle": "Humph! Yeah, go right on hanging\naround with these hayseeds!",
+    "ThreeIsland_Text_ThankYouOhYourMonGotHurt": "Thank you! Those goons were\nnothing but bad trouble.\n\nOh, look, your POKéMON got hurt\non my account.",
+    "ThreeIsland_Text_GivenFullRestore": "{PLAYER} was given\na FULL RESTORE.",
+    "ThreeIsland_Text_OhYourBagIsFull": "Oh?\nYour BAG is full.",
+    "ThreeIsland_Text_YouveGotImpressiveMons": "You've got seriously impressive\nPOKéMON with you.",
+    "ThreeIsland_Text_LostelleWentOffTowardsBondBridge": "It'd be fantastic if someone as\nstrong as you lived here.\n\nI hope you'll at least stay here\na while.\n\n…I beg your pardon?\nYou're looking for LOSTELLE?\n\nLOSTELLE went off towards BOND\nBRIDGE a while ago.",
+    "ThreeIsland_Text_WouldntWantToSeeBikersHereAgain": "THREE ISLAND is actually the most\npopulous of the islands here.\n\nStill, it could be less sleepy.\n\nBut I wouldn't want to see goons\nlike those BIKERS here again.",
+    "ThreeIsland_Text_WhenDodouEvolvesGoingToPlayGame": "I'm going to train my DODUO in the\nBERRY FOREST.\n\nWhen it evolves, I'm going to play\na game on TWO ISLAND.",
+    "ThreeIsland_Text_Doduo": "DODUO: Gigiih!"
+  }
+}

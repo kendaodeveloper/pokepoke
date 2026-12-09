@@ -1,0 +1,6213 @@
+[
+  {
+    "map": "CeladonCity",
+    "type": "sign",
+    "x": 45,
+    "y": 23,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_EventScript_TrainerTips2",
+    "text": [
+      "TRAINER TIPS\n\nGUARD SPEC. protects POKéMON\nfrom status-reduction moves during\nbattle.\n\nGet your items at the\nCELADON DEPT. STORE!"
+    ]
+  },
+  {
+    "map": "CeladonCity",
+    "type": "sign",
+    "x": 38,
+    "y": 23,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_EventScript_PrizeExchangeSign",
+    "text": [
+      "COINS exchanged for prizes!\nPRIZE EXCHANGE"
+    ]
+  },
+  {
+    "map": "CeladonCity",
+    "type": "sign",
+    "x": 33,
+    "y": 23,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_EventScript_GameCornerSign",
+    "text": [
+      "ROCKET GAME CORNER\nThe playground for grown-ups!"
+    ]
+  },
+  {
+    "map": "CeladonCity",
+    "type": "sign",
+    "x": 22,
+    "y": 18,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_EventScript_CitySign",
+    "text": [
+      "CELADON CITY\nThe City of Rainbow Dreams"
+    ]
+  },
+  {
+    "map": "CeladonCity",
+    "type": "sign",
+    "x": 26,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_EventScript_MansionSign",
+    "text": [
+      "CELADON MANSION"
+    ]
+  },
+  {
+    "map": "CeladonCity",
+    "type": "sign",
+    "x": 33,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_EventScript_TrainerTips1",
+    "text": [
+      "TRAINER TIPS\n\nX ACCURACY boosts the accuracy of\ntechniques.\n\nDIRE HIT jacks up the likelihood\nof critical hits.\n\nGet your items at the CELADON\nDEPT. STORE!"
+    ]
+  },
+  {
+    "map": "CeladonCity",
+    "type": "sign",
+    "x": 18,
+    "y": 14,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_EventScript_DeptStoreSign",
+    "text": [
+      "Find what you need at the\nCELADON DEPT. STORE!"
+    ]
+  },
+  {
+    "map": "CeladonCity",
+    "type": "sign",
+    "x": 16,
+    "y": 31,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_EventScript_GymSign",
+    "text": [
+      "CELADON CITY POKéMON GYM\nLEADER: ERIKA\nThe Nature-Loving Princess!"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_1F",
+    "type": "sign",
+    "x": 8,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Condominiums_1F_EventScript_SuiteSign",
+    "text": [
+      "CELADON MANSION\nManager's Suite"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_1F",
+    "type": "sign",
+    "x": 7,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Condominiums_1F_EventScript_SuiteSign",
+    "text": [
+      "CELADON MANSION\nManager's Suite"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_2F",
+    "type": "sign",
+    "x": 8,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Condominiums_2F_EventScript_MeetingRoomSign",
+    "text": [
+      "GAME FREAK Meeting Room"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_2F",
+    "type": "sign",
+    "x": 7,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Condominiums_2F_EventScript_MeetingRoomSign",
+    "text": [
+      "GAME FREAK Meeting Room"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_3F",
+    "type": "sign",
+    "x": 8,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Condominiums_3F_EventScript_DevelopmentRoomSign",
+    "text": [
+      "GAME FREAK Development Room"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_3F",
+    "type": "sign",
+    "x": 1,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CeladonCity_Condominiums_3F_EventScript_Computer1",
+    "text": [
+      "It's the game program! Messing with\nit could bug out the game!"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_3F",
+    "type": "sign",
+    "x": 5,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CeladonCity_Condominiums_3F_EventScript_Computer2",
+    "text": [
+      "Someone's playing a game instead of\nworking!"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_3F",
+    "type": "sign",
+    "x": 1,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CeladonCity_Condominiums_3F_EventScript_Computer3",
+    "text": [
+      "It's the script!\nBetter not look at the ending!"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_3F",
+    "type": "sign",
+    "x": 7,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Condominiums_3F_EventScript_DevelopmentRoomSign",
+    "text": [
+      "GAME FREAK Development Room"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_3F",
+    "type": "sign",
+    "x": 0,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CeladonCity_Condominiums_3F_EventScript_Computer3",
+    "text": [
+      "It's the script!\nBetter not look at the ending!"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_3F",
+    "type": "sign",
+    "x": 0,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CeladonCity_Condominiums_3F_EventScript_Computer1",
+    "text": [
+      "It's the game program! Messing with\nit could bug out the game!"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_3F",
+    "type": "sign",
+    "x": 4,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CeladonCity_Condominiums_3F_EventScript_Computer2",
+    "text": [
+      "Someone's playing a game instead of\nworking!"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_Roof",
+    "type": "sign",
+    "x": 4,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Condominiums_Roof_EventScript_Sign",
+    "text": [
+      "I KNOW EVERYTHING!"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_Roof",
+    "type": "sign",
+    "x": 3,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Condominiums_Roof_EventScript_Sign",
+    "text": [
+      "I KNOW EVERYTHING!"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_RoofRoom",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Condominiums_RoofRoom_EventScript_Blackboard",
+    "text": [
+      "POKéMON Lecture\n\nPlaying with the Wireless Adapter",
+      "Which heading do you want to read?"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_RoofRoom",
+    "type": "sign",
+    "x": 5,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Condominiums_RoofRoom_EventScript_Blackboard",
+    "text": [
+      "POKéMON Lecture\n\nPlaying with the Wireless Adapter",
+      "Which heading do you want to read?"
+    ]
+  },
+  {
+    "map": "CeladonCity_Condominiums_RoofRoom",
+    "type": "sign",
+    "x": 4,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Condominiums_RoofRoom_EventScript_TMsPamphlet",
+    "text": [
+      "It's a pamphlet on TMs.\n\n… …\n\nThere are fifty TMs in all.\n\nThere are also seven HMs that\ncan be used repeatedly.\n\nSILPH CO."
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_1F",
+    "type": "sign",
+    "x": 9,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_1F_EventScript_LayoutSign",
+    "text": [
+      "1F: SERVICE COUNTER\n\n2F: TRAINER'S MARKET\n\n3F: TV GAME SHOP\n\n4F: WISE MAN GIFTS\n\n5F: DRUGSTORE\n\nROOFTOP SQUARE: VENDING MACHINES"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_1F",
+    "type": "sign",
+    "x": 8,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_1F_EventScript_FloorSign",
+    "text": [
+      "1F: SERVICE COUNTER"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_2F",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_2F_EventScript_FloorSign",
+    "text": [
+      "Top-Grade Items for TRAINERS!\n\n2F: TRAINER'S MARKET"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_3F",
+    "type": "sign",
+    "x": 8,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_3F_EventScript_FloorSign",
+    "text": [
+      "3F: TV GAME SHOP"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_3F",
+    "type": "sign",
+    "x": 2,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CeladonCity_DepartmentStore_3F_EventScript_TV1",
+    "text": [
+      "An RPG!\nThere's no time for that!"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_3F",
+    "type": "sign",
+    "x": 5,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CeladonCity_DepartmentStore_3F_EventScript_TV2",
+    "text": [
+      "A sports game!\nDad'll like that!"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_3F",
+    "type": "sign",
+    "x": 2,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CeladonCity_DepartmentStore_3F_EventScript_TV3",
+    "text": [
+      "A puzzle game!\nLooks addictive!"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_3F",
+    "type": "sign",
+    "x": 5,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CeladonCity_DepartmentStore_3F_EventScript_TV4",
+    "text": [
+      "A fighting game!\nLooks tough!"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_3F",
+    "type": "sign",
+    "x": 1,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_3F_EventScript_SuperNES",
+    "text": [
+      "It's a Super NES."
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_3F",
+    "type": "sign",
+    "x": 1,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_3F_EventScript_SuperNES",
+    "text": [
+      "It's a Super NES."
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_3F",
+    "type": "sign",
+    "x": 4,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_3F_EventScript_SuperNES",
+    "text": [
+      "It's a Super NES."
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_3F",
+    "type": "sign",
+    "x": 4,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_3F_EventScript_SuperNES",
+    "text": [
+      "It's a Super NES."
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_3F",
+    "type": "sign",
+    "x": 2,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CeladonCity_DepartmentStore_3F_EventScript_Poster",
+    "text": [
+      "Red and Green!\nBoth are POKéMON!"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_3F",
+    "type": "sign",
+    "x": 0,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CeladonCity_DepartmentStore_3F_EventScript_Poster",
+    "text": [
+      "Red and Green!\nBoth are POKéMON!"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_4F",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_4F_EventScript_FloorSign",
+    "text": [
+      "Express yourself with gifts!\n4F: WISE MAN GIFTS\n\nEvolution Special!\nElement STONES on sale now!"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_5F",
+    "type": "sign",
+    "x": 8,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_5F_EventScript_FloorSign",
+    "text": [
+      "5F: DRUGSTORE"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_Elevator",
+    "type": "sign",
+    "x": 0,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelect",
+    "text": []
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_Elevator",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_Elevator_EventScript_FloorSelect",
+    "text": []
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_Roof",
+    "type": "sign",
+    "x": 14,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_Roof_EventScript_FloorSign",
+    "text": [
+      "ROOFTOP SQUARE:\nVENDING MACHINES"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_Roof",
+    "type": "sign",
+    "x": 10,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_Roof_EventScript_VendingMachine",
+    "text": [
+      "A vending machine!\nWhat does it have?",
+      "Not thirsty!"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_Roof",
+    "type": "sign",
+    "x": 11,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_Roof_EventScript_VendingMachine",
+    "text": [
+      "A vending machine!\nWhat does it have?",
+      "Not thirsty!"
+    ]
+  },
+  {
+    "map": "CeladonCity_DepartmentStore_Roof",
+    "type": "sign",
+    "x": 12,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_DepartmentStore_Roof_EventScript_VendingMachine",
+    "text": [
+      "A vending machine!\nWhat does it have?",
+      "Not thirsty!"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 0,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine0",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 0,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine1",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 0,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine2",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 5,
+    "y": 6,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine3",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 5,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_UnusableSlotMachine1",
+    "text": [
+      "OUT OF ORDER\nThis is broken."
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 5,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine5",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 5,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine6",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 6,
+    "y": 6,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine7",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 6,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine8",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 6,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine9",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 11,
+    "y": 6,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine10",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 11,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine11",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 11,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine12",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 11,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine13",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 12,
+    "y": 6,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine14",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 12,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+    "script": "CeladonCity_GameCorner_EventScript_UnusableSlotMachine2",
+    "text": [
+      "OUT TO LUNCH\nThis is reserved."
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 12,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine16",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 12,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine17",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 17,
+    "y": 6,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_UnusableSlotMachine3",
+    "text": [
+      "Someone's keys!\nThey'll be back."
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 17,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine19",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 17,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine20",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 17,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_SlotMachine21",
+    "text": [
+      "A COIN CASE is required…",
+      "A slot machine!\nWant to play?"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 11,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_GameCorner_EventScript_Poster",
+    "text": [
+      "Hey!\n\nA switch behind the poster!?\nLet's push it!"
+    ]
+  },
+  {
+    "map": "CeladonCity_GameCorner",
+    "type": "sign",
+    "x": 17,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "CeladonCity_GameCorner_EventScript_PhotoPrinter",
+    "text": [
+      "It's a POKéMON PRINTER!\n\nIt can put a print of your POKéMON\non the back of your TRAINER CARD.\n\nIt costs only ¥50.\nWould you like to try it?",
+      "You don't have enough money.",
+      "Please choose the print type."
+    ]
+  },
+  {
+    "map": "CeladonCity_Gym",
+    "type": "sign",
+    "x": 4,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Gym_EventScript_GymStatue",
+    "text": [
+      "CELADON POKéMON GYM\nLEADER: ERIKA\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "CELADON POKéMON GYM\nLEADER: ERIKA\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "CeladonCity_Gym",
+    "type": "sign",
+    "x": 8,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeladonCity_Gym_EventScript_GymStatue",
+    "text": [
+      "CELADON POKéMON GYM\nLEADER: ERIKA\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "CELADON POKéMON GYM\nLEADER: ERIKA\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "CeruleanCity",
+    "type": "sign",
+    "x": 20,
+    "y": 25,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_EventScript_CitySign",
+    "text": [
+      "CERULEAN CITY\nA Mysterious, Blue Aura Surrounds\nIt"
+    ]
+  },
+  {
+    "map": "CeruleanCity",
+    "type": "sign",
+    "x": 27,
+    "y": 21,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_EventScript_GymSign",
+    "text": [
+      "CERULEAN CITY POKéMON GYM\nLEADER: MISTY\nThe Tomboyish Mermaid!"
+    ]
+  },
+  {
+    "map": "CeruleanCity",
+    "type": "sign",
+    "x": 11,
+    "y": 28,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_EventScript_BikeShopSign",
+    "text": [
+      "Grass and caves handled easily!\nBIKE SHOP"
+    ]
+  },
+  {
+    "map": "CeruleanCity",
+    "type": "sign",
+    "x": 19,
+    "y": 32,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_EventScript_TrainerTips",
+    "text": [
+      "TRAINER TIPS\n\nA POKéMON can be made to hold\nan item.\n\nSome items can even be used by\nthe holding POKéMON in battle."
+    ]
+  },
+  {
+    "map": "CeruleanCity",
+    "type": "sign",
+    "x": 11,
+    "y": 25,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+    "text": [
+      "A shiny new BICYCLE!"
+    ]
+  },
+  {
+    "map": "CeruleanCity",
+    "type": "sign",
+    "x": 11,
+    "y": 27,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+    "text": [
+      "A shiny new BICYCLE!"
+    ]
+  },
+  {
+    "map": "CeruleanCity",
+    "type": "sign",
+    "x": 11,
+    "y": 26,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+    "text": [
+      "A shiny new BICYCLE!"
+    ]
+  },
+  {
+    "map": "CeruleanCity_BikeShop",
+    "type": "sign",
+    "x": 4,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+    "text": [
+      "A shiny new BICYCLE!"
+    ]
+  },
+  {
+    "map": "CeruleanCity_BikeShop",
+    "type": "sign",
+    "x": 4,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+    "text": [
+      "A shiny new BICYCLE!"
+    ]
+  },
+  {
+    "map": "CeruleanCity_BikeShop",
+    "type": "sign",
+    "x": 4,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+    "text": [
+      "A shiny new BICYCLE!"
+    ]
+  },
+  {
+    "map": "CeruleanCity_BikeShop",
+    "type": "sign",
+    "x": 2,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+    "text": [
+      "A shiny new BICYCLE!"
+    ]
+  },
+  {
+    "map": "CeruleanCity_BikeShop",
+    "type": "sign",
+    "x": 1,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+    "text": [
+      "A shiny new BICYCLE!"
+    ]
+  },
+  {
+    "map": "CeruleanCity_BikeShop",
+    "type": "sign",
+    "x": 2,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+    "text": [
+      "A shiny new BICYCLE!"
+    ]
+  },
+  {
+    "map": "CeruleanCity_BikeShop",
+    "type": "sign",
+    "x": 2,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+    "text": [
+      "A shiny new BICYCLE!"
+    ]
+  },
+  {
+    "map": "CeruleanCity_BikeShop",
+    "type": "sign",
+    "x": 2,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+    "text": [
+      "A shiny new BICYCLE!"
+    ]
+  },
+  {
+    "map": "CeruleanCity_Gym",
+    "type": "sign",
+    "x": 6,
+    "y": 17,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_Gym_EventScript_GymStatue",
+    "text": [
+      "CERULEAN POKéMON GYM\nLEADER: MISTY\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "CERULEAN POKéMON GYM\nLEADER: MISTY\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "CeruleanCity_Gym",
+    "type": "sign",
+    "x": 10,
+    "y": 17,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_Gym_EventScript_GymStatue",
+    "text": [
+      "CERULEAN POKéMON GYM\nLEADER: MISTY\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "CERULEAN POKéMON GYM\nLEADER: MISTY\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "CeruleanCity_House2",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_House2_EventScript_WallHole",
+    "text": [
+      "TEAM ROCKET left a way out!"
+    ]
+  },
+  {
+    "map": "CeruleanCity_House5",
+    "type": "sign",
+    "x": 3,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CeruleanCity_House5_EventScript_BerryCrushRankings",
+    "text": []
+  },
+  {
+    "map": "CinnabarIsland",
+    "type": "sign",
+    "x": 12,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CinnabarIsland_EventScript_IslandSign",
+    "text": [
+      "CINNABAR ISLAND\nThe Fiery Town of Burning Desire"
+    ]
+  },
+  {
+    "map": "CinnabarIsland",
+    "type": "sign",
+    "x": 9,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CinnabarIsland_EventScript_PokemonLabSign",
+    "text": [
+      "POKéMON LAB"
+    ]
+  },
+  {
+    "map": "CinnabarIsland",
+    "type": "sign",
+    "x": 22,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CinnabarIsland_EventScript_GymSign",
+    "text": [
+      "CINNABAR ISLAND POKéMON GYM\nLEADER: BLAINE\nThe Hotheaded Quiz Master!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland",
+    "type": "sign",
+    "x": 10,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CinnabarIsland_EventScript_PokemonLabSign",
+    "text": [
+      "POKéMON LAB"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 23,
+    "y": 20,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CinnabarIsland_Gym_EventScript_GymStatue",
+    "text": [
+      "CINNABAR POKéMON GYM\nLEADER: BLAINE\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "CINNABAR POKéMON GYM\nLEADER: BLAINE\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 27,
+    "y": 20,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CinnabarIsland_Gym_EventScript_GymStatue",
+    "text": [
+      "CINNABAR POKéMON GYM\nLEADER: BLAINE\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "CINNABAR POKéMON GYM\nLEADER: BLAINE\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 22,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_Quiz1Left",
+    "text": [
+      "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+      "CATERPIE evolves into METAPOD?",
+      "You're absolutely correct!\n\nGo on through!",
+      "Sorry!\nBad call!",
+      "I was a thief, but I went straight\nas a TRAINER.",
+      "I surrender!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 23,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_Quiz1Right",
+    "text": [
+      "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+      "CATERPIE evolves into METAPOD?",
+      "You're absolutely correct!\n\nGo on through!",
+      "Sorry!\nBad call!",
+      "I was a thief, but I went straight\nas a TRAINER.",
+      "I surrender!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 15,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_Quiz2Left",
+    "text": [
+      "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+      "There are nine certified POKéMON\nLEAGUE BADGES?",
+      "Sorry!\nBad call!",
+      "I've studied POKéMON thoroughly.\nYou can't win!",
+      "Waah!\nMy studies were insufficient!",
+      "You're absolutely correct!\n\nGo on through!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 16,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_Quiz2Right",
+    "text": [
+      "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+      "There are nine certified POKéMON\nLEAGUE BADGES?",
+      "Sorry!\nBad call!",
+      "I've studied POKéMON thoroughly.\nYou can't win!",
+      "Waah!\nMy studies were insufficient!",
+      "You're absolutely correct!\n\nGo on through!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 13,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_Quiz3Left",
+    "text": [
+      "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+      "POLIWAG evolves three times?",
+      "Sorry!\nBad call!",
+      "I like using FIRE-type POKéMON.\nI just do.",
+      "Too hot to handle!",
+      "You're absolutely correct!\n\nGo on through!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 14,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_Quiz3Right",
+    "text": [
+      "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+      "POLIWAG evolves three times?",
+      "Sorry!\nBad call!",
+      "I like using FIRE-type POKéMON.\nI just do.",
+      "Too hot to handle!",
+      "You're absolutely correct!\n\nGo on through!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 13,
+    "y": 17,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_Quiz4Left",
+    "text": [
+      "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+      "Are electric moves effective\nagainst GROUND-type POKéMON?",
+      "Sorry!\nBad call!",
+      "I know why BLAINE became a\nTRAINER.",
+      "Ow!",
+      "You're absolutely correct!\n\nGo on through!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 14,
+    "y": 17,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_Quiz4Right",
+    "text": [
+      "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+      "Are electric moves effective\nagainst GROUND-type POKéMON?",
+      "Sorry!\nBad call!",
+      "I know why BLAINE became a\nTRAINER.",
+      "Ow!",
+      "You're absolutely correct!\n\nGo on through!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 1,
+    "y": 18,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_Quiz5Left",
+    "text": [
+      "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+      "POKéMON of the same kind and level\nare not identical?",
+      "You're absolutely correct!\n\nGo on through!",
+      "Sorry!\nBad call!",
+      "I've been to many GYMS, but this\none best suits my style.",
+      "Yowza!\nToo hot!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 2,
+    "y": 18,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_Quiz5Right",
+    "text": [
+      "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+      "POKéMON of the same kind and level\nare not identical?",
+      "You're absolutely correct!\n\nGo on through!",
+      "Sorry!\nBad call!",
+      "I've been to many GYMS, but this\none best suits my style.",
+      "Yowza!\nToo hot!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 1,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_Quiz6Left",
+    "text": [
+      "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+      "TM28 contains TOMBSTONY?",
+      "Sorry!\nBad call!",
+      "Fire is weak against H2O.",
+      "Oh!\nSnuffed out!",
+      "You're absolutely correct!\n\nGo on through!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 2,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_Quiz6Right",
+    "text": [
+      "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+      "TM28 contains TOMBSTONY?",
+      "Sorry!\nBad call!",
+      "Fire is weak against H2O.",
+      "Oh!\nSnuffed out!",
+      "You're absolutely correct!\n\nGo on through!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "type": "sign",
+    "x": 3,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "CinnabarIsland_Gym_EventScript_BlaineFujiPhoto",
+    "text": [
+      "It's a photo of BLAINE and\nMR. FUJI.\n\nThey're standing shoulder to\nshoulder with big grins."
+    ]
+  },
+  {
+    "map": "CinnabarIsland_PokemonLab_Entrance",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CinnabarIsland_PokemonLab_Entrance_EventScript_DrFujiPhoto",
+    "text": [
+      "A photo of the LAB's founder…\nDR. FUJI?!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_PokemonLab_Entrance",
+    "type": "sign",
+    "x": 12,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CinnabarIsland_PokemonLab_Entrance_EventScript_MeetingRoomSign",
+    "text": [
+      "POKéMON LAB\nMeeting Room"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_PokemonLab_Entrance",
+    "type": "sign",
+    "x": 18,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CinnabarIsland_PokemonLab_Entrance_EventScript_RAndDRoomSign",
+    "text": [
+      "POKéMON LAB\nR & D Room"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_PokemonLab_Entrance",
+    "type": "sign",
+    "x": 24,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CinnabarIsland_PokemonLab_Entrance_EventScript_TestingRoomSign",
+    "text": [
+      "POKéMON LAB\nTesting Room"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_PokemonLab_ResearchRoom",
+    "type": "sign",
+    "x": 6,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CinnabarIsland_PokemonLab_ResearchRoom_EventScript_AmberPipe",
+    "text": [
+      "An amber pipe!"
+    ]
+  },
+  {
+    "map": "CinnabarIsland_PokemonLab_ResearchRoom",
+    "type": "sign",
+    "x": 3,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "CinnabarIsland_PokemonLab_ResearchRoom_EventScript_Computer",
+    "text": [
+      "There's an e-mail message.\n\n… … …\n\nThere are three legendary bird\nPOKéMON.\n\nThey are ARTICUNO, ZAPDOS, and\nMOLTRES.\n\nTheir whereabouts are unknown.\n\nWe plan to explore the cavern\nclose to CERULEAN.\n\nFrom: POKéMON RESEARCH TEAM…"
+    ]
+  },
+  {
+    "map": "FiveIsland",
+    "type": "sign",
+    "x": 20,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_EventScript_IslandSign",
+    "text": [
+      "FIVE ISLAND\nChrono Island: Where Time Goes"
+    ]
+  },
+  {
+    "map": "FiveIsland_Meadow",
+    "type": "sign",
+    "x": 12,
+    "y": 21,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_Meadow_EventScript_WarehouseDoor",
+    "text": [
+      "The WAREHOUSE's door is already\nopen.",
+      "{PLAYER} entered two passwords.\n\n“GOLDEEN need log.”\n“Yes, nah, CHANSEY.”\n\n… …  … …  … …\n\nThe WAREHOUSE's door opened!",
+      "{PLAYER} entered a password.\n\n“GOLDEEN need log.”\n\n… …  … …  … …\n\nAnother password is needed to\nopen the door…"
+    ]
+  },
+  {
+    "map": "FiveIsland_MemorialPillar",
+    "type": "sign",
+    "x": 9,
+    "y": 43,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "FiveIsland_MemorialPillar_EventScript_Memorial",
+    "text": [
+      "Boulders and rocks are neatly piled\nup as a cairn.\n\n“Here lies TECTONIX” is engraved\non a boulder.",
+      "“Here lies TECTONIX” is engraved\non a boulder.\n\nThere is a LEMONADE placed as an\noffering in front of the grave.",
+      "Would you like to leave another\nLEMONADE as an offering?",
+      "{PLAYER} placed a can of LEMONADE\nin front of the grave.",
+      "Th-thank you…\n\nThat was my TECTONIX's favorite\ndrink…\n\nI don't even know you, but your\nact of kindness…\n\nIt's uplifted me a little.\n\nCan you please take this as my\nthanks?",
+      "If you don't have room for it,\nI'll hold it for you till next time.",
+      "Please be good to your POKéMON,\ntoo."
+    ]
+  },
+  {
+    "map": "FiveIsland_ResortGorgeous",
+    "type": "sign",
+    "x": 42,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_ResortGorgeous_EventScript_SelphysHouseSign",
+    "text": [
+      "SELPHY'S HOUSE"
+    ]
+  },
+  {
+    "map": "FiveIsland_ResortGorgeous_House",
+    "type": "sign",
+    "x": 9,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "FiveIsland_ResortGorgeous_House_EventScript_PokemonJournal",
+    "text": [
+      "POKéMON JOURNAL\n\nSpecial Feature: CINNABAR GYM\nLEADER BLAINE!\n\nBLAINE is said to remove his dark\nshades only when he is thinking up\nnew quiz questions."
+    ]
+  },
+  {
+    "map": "FiveIsland_ResortGorgeous_House",
+    "type": "sign",
+    "x": 8,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "FiveIsland_ResortGorgeous_House_EventScript_PokemonJournal",
+    "text": [
+      "POKéMON JOURNAL\n\nSpecial Feature: CINNABAR GYM\nLEADER BLAINE!\n\nBLAINE is said to remove his dark\nshades only when he is thinking up\nnew quiz questions."
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 11,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 26,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Computer",
+    "text": [
+      "A report with graphs and text is on\nthe PC monitor.\n\n“The Influence of Magnetic Waves\non POKéMON Evolution”…\n\n… … … … … …\n\nIt's too difficult to understand…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 12,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 10,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 9,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 8,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 7,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 11,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 10,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 11,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 10,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 8,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 7,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 8,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 7,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 5,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 4,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 5,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 4,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 3,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 2,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 2,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FiveIsland_RocketWarehouse",
+    "type": "sign",
+    "x": 3,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+    "text": [
+      "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+      "There are many POKéMON locked\naway in the pen…"
+    ]
+  },
+  {
+    "map": "FourIsland",
+    "type": "sign",
+    "x": 13,
+    "y": 19,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FourIsland_EventScript_IslandSign",
+    "text": [
+      "FOUR ISLAND\nThe Warm, Blue, Floe Island"
+    ]
+  },
+  {
+    "map": "FourIsland",
+    "type": "sign",
+    "x": 31,
+    "y": 23,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FourIsland_EventScript_LoreleisHouseSign",
+    "text": [
+      "LORELEI'S HOUSE"
+    ]
+  },
+  {
+    "map": "FourIsland_PokemonCenter_1F",
+    "type": "sign",
+    "x": 3,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "FourIsland_PokemonCenter_1F_EventScript_PokemonJournal",
+    "text": [
+      "This is a POKéMON JOURNAL from\nyears ago…\n\nPOKéMON JOURNAL\nCONTEST Special!\n\nThe Spring POKéMON CONTEST's\nGrand Champion is DAISY OAK of\nPALLET TOWN!"
+    ]
+  },
+  {
+    "map": "FourIsland_PokemonCenter_1F",
+    "type": "sign",
+    "x": 2,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "FourIsland_PokemonCenter_1F_EventScript_PokemonJournal",
+    "text": [
+      "This is a POKéMON JOURNAL from\nyears ago…\n\nPOKéMON JOURNAL\nCONTEST Special!\n\nThe Spring POKéMON CONTEST's\nGrand Champion is DAISY OAK of\nPALLET TOWN!"
+    ]
+  },
+  {
+    "map": "FuchsiaCity",
+    "type": "sign",
+    "x": 31,
+    "y": 18,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_EventScript_CitySign",
+    "text": [
+      "FUCHSIA CITY\nBehold! It's Passion Pink!"
+    ]
+  },
+  {
+    "map": "FuchsiaCity",
+    "type": "sign",
+    "x": 26,
+    "y": 18,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_EventScript_SafariZoneSign",
+    "text": [
+      "POKéMON PARADISE\nSAFARI ZONE"
+    ]
+  },
+  {
+    "map": "FuchsiaCity",
+    "type": "sign",
+    "x": 5,
+    "y": 32,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_EventScript_GymSign",
+    "text": [
+      "FUCHSIA CITY POKéMON GYM\nLEADER: KOGA\nThe Poisonous Ninja Master"
+    ]
+  },
+  {
+    "map": "FuchsiaCity",
+    "type": "sign",
+    "x": 31,
+    "y": 31,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_EventScript_WardensHomeSign",
+    "text": [
+      "SAFARI ZONE\nWARDEN'S HOME"
+    ]
+  },
+  {
+    "map": "FuchsiaCity",
+    "type": "sign",
+    "x": 35,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_EventScript_VoltorbSign",
+    "text": [
+      "Name: VOLTORB\nThe very image of a POKé BALL."
+    ]
+  },
+  {
+    "map": "FuchsiaCity",
+    "type": "sign",
+    "x": 38,
+    "y": 16,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_EventScript_SlowpokeSign",
+    "text": [
+      "Name: SLOWPOKE\nFriendly and very slow moving."
+    ]
+  },
+  {
+    "map": "FuchsiaCity",
+    "type": "sign",
+    "x": 41,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_EventScript_ChanseySign",
+    "text": [
+      "Name: CHANSEY\nCatching one is all up to chance."
+    ]
+  },
+  {
+    "map": "FuchsiaCity",
+    "type": "sign",
+    "x": 17,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_EventScript_KangaskhanSign",
+    "text": [
+      "Name: KANGASKHAN\n\nA maternal POKéMON that raises its\nyoung in a pouch on its belly."
+    ]
+  },
+  {
+    "map": "FuchsiaCity",
+    "type": "sign",
+    "x": 11,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_EventScript_FossilMonSign",
+    "text": [
+      "Name: OMANYTE\nAn extremely rare POKéMON that was\nregenerated from a fossil.",
+      "Name: KABUTO\nAn extremely rare POKéMON that was\nregenerated from a fossil."
+    ]
+  },
+  {
+    "map": "FuchsiaCity",
+    "type": "sign",
+    "x": 17,
+    "y": 18,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_EventScript_LaprasSign",
+    "text": [
+      "Name: LAPRAS\nAKA the king of the seas."
+    ]
+  },
+  {
+    "map": "FuchsiaCity",
+    "type": "sign",
+    "x": 22,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_EventScript_SafariGameSign",
+    "text": [
+      "SAFARI GAME\nPOKéMON-U-CATCH!"
+    ]
+  },
+  {
+    "map": "FuchsiaCity_Gym",
+    "type": "sign",
+    "x": 4,
+    "y": 19,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_Gym_EventScript_GymStatue",
+    "text": [
+      "FUCHSIA POKéMON GYM\nLEADER: KOGA\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "FUCHSIA POKéMON GYM\nLEADER: KOGA\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "FuchsiaCity_Gym",
+    "type": "sign",
+    "x": 10,
+    "y": 19,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_Gym_EventScript_GymStatue",
+    "text": [
+      "FUCHSIA POKéMON GYM\nLEADER: KOGA\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "FUCHSIA POKéMON GYM\nLEADER: KOGA\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "FuchsiaCity_WardensHouse",
+    "type": "sign",
+    "x": 7,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_WardensHouse_EventScript_DisplaySign2",
+    "text": [
+      "Old POKéMON merchandise is on\ndisplay."
+    ]
+  },
+  {
+    "map": "FuchsiaCity_WardensHouse",
+    "type": "sign",
+    "x": 4,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_WardensHouse_EventScript_DisplaySign1",
+    "text": [
+      "POKéMON photos and fossils are on\ndisplay."
+    ]
+  },
+  {
+    "map": "FuchsiaCity_WardensHouse",
+    "type": "sign",
+    "x": 5,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_WardensHouse_EventScript_DisplaySign1",
+    "text": [
+      "POKéMON photos and fossils are on\ndisplay."
+    ]
+  },
+  {
+    "map": "FuchsiaCity_WardensHouse",
+    "type": "sign",
+    "x": 6,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "FuchsiaCity_WardensHouse_EventScript_DisplaySign2",
+    "text": [
+      "Old POKéMON merchandise is on\ndisplay."
+    ]
+  },
+  {
+    "map": "LavenderTown",
+    "type": "sign",
+    "x": 12,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "LavenderTown_EventScript_SilphScopeNotice",
+    "text": [
+      "New SILPH SCOPE!\nMake the Invisible Plain to See!\n\nSILPH CO."
+    ]
+  },
+  {
+    "map": "LavenderTown",
+    "type": "sign",
+    "x": 15,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "LavenderTown_EventScript_TownSign",
+    "text": [
+      "LAVENDER TOWN\nThe Noble Purple Town"
+    ]
+  },
+  {
+    "map": "LavenderTown",
+    "type": "sign",
+    "x": 21,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "LavenderTown_EventScript_PokemonTowerSign",
+    "text": [
+      "POKéMON TOWER\nBecalm the Spirits of POKéMON"
+    ]
+  },
+  {
+    "map": "LavenderTown",
+    "type": "sign",
+    "x": 7,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "LavenderTown_EventScript_VolunteerHouseSign",
+    "text": [
+      "LAVENDER VOLUNTEER\nPOKéMON HOUSE"
+    ]
+  },
+  {
+    "map": "LavenderTown_VolunteerPokemonHouse",
+    "type": "sign",
+    "x": 5,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "LavenderTown_VolunteerPokemonHouse_EventScript_PokemonFanMagazine",
+    "text": [
+      "POKéMON FAN MAGAZINE\nMonthly Grand Prize Drawing!\n\nThe application form is…\n\nGone! It's been clipped out.\nSomeone must have applied already."
+    ]
+  },
+  {
+    "map": "LavenderTown_VolunteerPokemonHouse",
+    "type": "sign",
+    "x": 3,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "LavenderTown_VolunteerPokemonHouse_EventScript_Bookshelf",
+    "text": [
+      "POKéMON magazines line the shelf.\n\nPOKéMON INSIDER…\n\nPOKéMON FAN…"
+    ]
+  },
+  {
+    "map": "LavenderTown_VolunteerPokemonHouse",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "LavenderTown_VolunteerPokemonHouse_EventScript_Bookshelf",
+    "text": [
+      "POKéMON magazines line the shelf.\n\nPOKéMON INSIDER…\n\nPOKéMON FAN…"
+    ]
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 3,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleABC",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 4,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleABC",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 5,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleABC",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 4,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleGHI",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 3,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleGHI",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 5,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleGHI",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 3,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleMNO",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 4,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleMNO",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 5,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleMNO",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 3,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleTUV",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 4,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleTUV",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 5,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleTUV",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 7,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleDEF",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 8,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleDEF",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 9,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleDEF",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 7,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleJKL",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 8,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleJKL",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 9,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleJKL",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 7,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BraillePQRS",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 11,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BraillePeriod",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 11,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleComma",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 8,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BraillePQRS",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 9,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BraillePQRS",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 7,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleWXYZ",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 9,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleWXYZ",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B4F",
+    "type": "sign",
+    "x": 8,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B4F_EventScript_BrailleWXYZ",
+    "text": []
+  },
+  {
+    "map": "MtEmber_RubyPath_B5F",
+    "type": "sign",
+    "x": 7,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "MtEmber_RubyPath_B5F_EventScript_BrailleMessage",
+    "text": []
+  },
+  {
+    "map": "MtMoon_1F",
+    "type": "sign",
+    "x": 19,
+    "y": 26,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "MtMoon_1F_EventScript_ZubatSign",
+    "text": [
+      "Beware!\nZUBAT is a bloodsucker!"
+    ]
+  },
+  {
+    "map": "OneIsland",
+    "type": "sign",
+    "x": 14,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_EventScript_IslandSign",
+    "text": [
+      "ONE ISLAND\nFriends Gather at Knot Island"
+    ]
+  },
+  {
+    "map": "OneIsland",
+    "type": "sign",
+    "x": 15,
+    "y": 6,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_EventScript_PokemonNetCenterSign",
+    "text": [
+      "Expanding the POKéMON World!\nPOKéMON NET CENTER"
+    ]
+  },
+  {
+    "map": "OneIsland_KindleRoad",
+    "type": "sign",
+    "x": 13,
+    "y": 59,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_KindleRoad_EventScript_EmberSpaSign",
+    "text": [
+      "Light the Fire in Your Heart!\nEMBER SPA"
+    ]
+  },
+  {
+    "map": "OneIsland_KindleRoad",
+    "type": "sign",
+    "x": 8,
+    "y": 115,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_KindleRoad_EventScript_RouteSign",
+    "text": [
+      "This is KINDLE ROAD.\n\nGo straight for MT. EMBER."
+    ]
+  },
+  {
+    "map": "OneIsland_PokemonCenter_1F",
+    "type": "sign",
+    "x": 12,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine",
+    "text": [
+      "Network Machine\nLink Level 2\n\nLink established with the KANTO\nand HOENN regions.",
+      "Network Machine\nLink Level 1\n\nLink established with the KANTO\nregion.",
+      "Network Machine\nLink Level 0\n\n…POKéMON Storage System under\nadjustment…"
+    ]
+  },
+  {
+    "map": "OneIsland_PokemonCenter_1F",
+    "type": "sign",
+    "x": 12,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine",
+    "text": [
+      "Network Machine\nLink Level 2\n\nLink established with the KANTO\nand HOENN regions.",
+      "Network Machine\nLink Level 1\n\nLink established with the KANTO\nregion.",
+      "Network Machine\nLink Level 0\n\n…POKéMON Storage System under\nadjustment…"
+    ]
+  },
+  {
+    "map": "OneIsland_PokemonCenter_1F",
+    "type": "sign",
+    "x": 12,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine",
+    "text": [
+      "Network Machine\nLink Level 2\n\nLink established with the KANTO\nand HOENN regions.",
+      "Network Machine\nLink Level 1\n\nLink established with the KANTO\nregion.",
+      "Network Machine\nLink Level 0\n\n…POKéMON Storage System under\nadjustment…"
+    ]
+  },
+  {
+    "map": "OneIsland_PokemonCenter_1F",
+    "type": "sign",
+    "x": 12,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine",
+    "text": [
+      "Network Machine\nLink Level 2\n\nLink established with the KANTO\nand HOENN regions.",
+      "Network Machine\nLink Level 1\n\nLink established with the KANTO\nregion.",
+      "Network Machine\nLink Level 0\n\n…POKéMON Storage System under\nadjustment…"
+    ]
+  },
+  {
+    "map": "OneIsland_PokemonCenter_1F",
+    "type": "sign",
+    "x": 13,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine",
+    "text": [
+      "Network Machine\nLink Level 2\n\nLink established with the KANTO\nand HOENN regions.",
+      "Network Machine\nLink Level 1\n\nLink established with the KANTO\nregion.",
+      "Network Machine\nLink Level 0\n\n…POKéMON Storage System under\nadjustment…"
+    ]
+  },
+  {
+    "map": "OneIsland_PokemonCenter_1F",
+    "type": "sign",
+    "x": 15,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine",
+    "text": [
+      "Network Machine\nLink Level 2\n\nLink established with the KANTO\nand HOENN regions.",
+      "Network Machine\nLink Level 1\n\nLink established with the KANTO\nregion.",
+      "Network Machine\nLink Level 0\n\n…POKéMON Storage System under\nadjustment…"
+    ]
+  },
+  {
+    "map": "OneIsland_PokemonCenter_1F",
+    "type": "sign",
+    "x": 14,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine",
+    "text": [
+      "Network Machine\nLink Level 2\n\nLink established with the KANTO\nand HOENN regions.",
+      "Network Machine\nLink Level 1\n\nLink established with the KANTO\nregion.",
+      "Network Machine\nLink Level 0\n\n…POKéMON Storage System under\nadjustment…"
+    ]
+  },
+  {
+    "map": "OneIsland_PokemonCenter_1F",
+    "type": "sign",
+    "x": 16,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine",
+    "text": [
+      "Network Machine\nLink Level 2\n\nLink established with the KANTO\nand HOENN regions.",
+      "Network Machine\nLink Level 1\n\nLink established with the KANTO\nregion.",
+      "Network Machine\nLink Level 0\n\n…POKéMON Storage System under\nadjustment…"
+    ]
+  },
+  {
+    "map": "OneIsland_PokemonCenter_1F",
+    "type": "sign",
+    "x": 17,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine",
+    "text": [
+      "Network Machine\nLink Level 2\n\nLink established with the KANTO\nand HOENN regions.",
+      "Network Machine\nLink Level 1\n\nLink established with the KANTO\nregion.",
+      "Network Machine\nLink Level 0\n\n…POKéMON Storage System under\nadjustment…"
+    ]
+  },
+  {
+    "map": "PalletTown",
+    "type": "sign",
+    "x": 16,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_EventScript_OaksLabSign",
+    "text": [
+      "OAK POKéMON RESEARCH LAB"
+    ]
+  },
+  {
+    "map": "PalletTown",
+    "type": "sign",
+    "x": 4,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_EventScript_PlayersHouseSign",
+    "text": [
+      "{PLAYER}'s house"
+    ]
+  },
+  {
+    "map": "PalletTown",
+    "type": "sign",
+    "x": 13,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_EventScript_RivalsHouseSign",
+    "text": [
+      "{RIVAL}'s house"
+    ]
+  },
+  {
+    "map": "PalletTown",
+    "type": "sign",
+    "x": 9,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_EventScript_TownSign",
+    "text": [
+      "PALLET TOWN\nShades of your journey await!"
+    ]
+  },
+  {
+    "map": "PalletTown",
+    "type": "sign",
+    "x": 5,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_EventScript_TrainerTips",
+    "text": [
+      "TRAINER TIPS\n\nPress START to open the MENU!"
+    ]
+  },
+  {
+    "map": "PalletTown_PlayersHouse_1F",
+    "type": "sign",
+    "x": 6,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_PlayersHouse_1F_EventScript_TV",
+    "text": [
+      "There's a movie on TV.\nFour boys are walking on railroad\ntracks.\n\n…I better go, too.",
+      "There's a movie on TV.\nA girl with her hair in pigtails is\nwalking up a brick road.\n\n…I better go, too.",
+      "Oops, wrong side…"
+    ]
+  },
+  {
+    "map": "PalletTown_PlayersHouse_2F",
+    "type": "sign",
+    "x": 6,
+    "y": 5,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_PlayersHouse_2F_EventScript_NES",
+    "text": [
+      "{PLAYER} played with the NES.\n\n…Okay!\nIt's time to go!"
+    ]
+  },
+  {
+    "map": "PalletTown_PlayersHouse_2F",
+    "type": "sign",
+    "x": 1,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_PlayersHouse_2F_EventScript_PC",
+    "text": []
+  },
+  {
+    "map": "PalletTown_PlayersHouse_2F",
+    "type": "sign",
+    "x": 11,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_PlayersHouse_2F_EventScript_Sign",
+    "text": [
+      "It's a posted notice…\n\nIf you're confused, ask for HELP!\nPress the L or R Button!"
+    ]
+  },
+  {
+    "map": "PalletTown_ProfessorOaksLab",
+    "type": "sign",
+    "x": 2,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_ProfessorOaksLab_EventScript_Computer",
+    "text": [
+      "There's an e-mail message here.\n\n…\n\nFinally!\nThe ultimate TRAINERS of the\nPOKéMON LEAGUE are ready to\ntake on all comers!\n\nBring your best POKéMON and see\nhow you rate as a TRAINER!\n\nPOKéMON LEAGUE HQ\nINDIGO PLATEAU\n\nPROF. OAK, please visit us!\n…"
+    ]
+  },
+  {
+    "map": "PalletTown_ProfessorOaksLab",
+    "type": "sign",
+    "x": 3,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_ProfessorOaksLab_EventScript_Computer",
+    "text": [
+      "There's an e-mail message here.\n\n…\n\nFinally!\nThe ultimate TRAINERS of the\nPOKéMON LEAGUE are ready to\ntake on all comers!\n\nBring your best POKéMON and see\nhow you rate as a TRAINER!\n\nPOKéMON LEAGUE HQ\nINDIGO PLATEAU\n\nPROF. OAK, please visit us!\n…"
+    ]
+  },
+  {
+    "map": "PalletTown_ProfessorOaksLab",
+    "type": "sign",
+    "x": 6,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_ProfessorOaksLab_EventScript_LeftSign",
+    "text": [
+      "Press START to open the MENU!"
+    ]
+  },
+  {
+    "map": "PalletTown_ProfessorOaksLab",
+    "type": "sign",
+    "x": 7,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_ProfessorOaksLab_EventScript_RightSign",
+    "text": [
+      "All POKéMON types have strong and\nweak points against others.",
+      "The SAVE option is on the MENU.\nUse it regularly."
+    ]
+  },
+  {
+    "map": "PalletTown_RivalsHouse",
+    "type": "sign",
+    "x": 12,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_RivalsHouse_EventScript_Bookshelf",
+    "text": [
+      "The shelves are crammed full of\nbooks on POKéMON."
+    ]
+  },
+  {
+    "map": "PalletTown_RivalsHouse",
+    "type": "sign",
+    "x": 11,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_RivalsHouse_EventScript_Bookshelf",
+    "text": [
+      "The shelves are crammed full of\nbooks on POKéMON."
+    ]
+  },
+  {
+    "map": "PalletTown_RivalsHouse",
+    "type": "sign",
+    "x": 9,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PalletTown_RivalsHouse_EventScript_Picture",
+    "text": [
+      "“The lovely and sweet\nCLEFAIRY”"
+    ]
+  },
+  {
+    "map": "PewterCity",
+    "type": "sign",
+    "x": 19,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_EventScript_MuseumSign",
+    "text": [
+      "PEWTER MUSEUM OF SCIENCE"
+    ]
+  },
+  {
+    "map": "PewterCity",
+    "type": "sign",
+    "x": 39,
+    "y": 19,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_EventScript_PoliceNotice",
+    "text": [
+      "NOTICE!\n\nThieves have been stealing POKéMON\nfossils from MT. MOON.\n\nPlease call the PEWTER POLICE if\nyou have any information."
+    ]
+  },
+  {
+    "map": "PewterCity",
+    "type": "sign",
+    "x": 11,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_EventScript_GymSign",
+    "text": [
+      "PEWTER CITY POKéMON GYM\nLEADER: BROCK\nThe Rock-Solid POKéMON TRAINER!"
+    ]
+  },
+  {
+    "map": "PewterCity",
+    "type": "sign",
+    "x": 20,
+    "y": 30,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_EventScript_TrainerTips",
+    "text": [
+      "TRAINER TIPS\n\nAll POKéMON that appear in battle,\nhowever briefly, earn EXP Points."
+    ]
+  },
+  {
+    "map": "PewterCity",
+    "type": "sign",
+    "x": 31,
+    "y": 25,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_EventScript_CitySign",
+    "text": [
+      "PEWTER CITY\nA Stone Gray City"
+    ]
+  },
+  {
+    "map": "PewterCity_Gym",
+    "type": "sign",
+    "x": 4,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_Gym_EventScript_GymStatue",
+    "text": [
+      "PEWTER POKéMON GYM\nLEADER: BROCK\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "PEWTER POKéMON GYM\nLEADER: BROCK\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "PewterCity_Gym",
+    "type": "sign",
+    "x": 8,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_Gym_EventScript_GymStatue",
+    "text": [
+      "PEWTER POKéMON GYM\nLEADER: BROCK\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "PEWTER POKéMON GYM\nLEADER: BROCK\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "PewterCity_Museum_1F",
+    "type": "sign",
+    "x": 4,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_Museum_1F_EventScript_AerodactylFossil",
+    "text": [
+      "AERODACTYL Fossil\nA primitive and rare POKéMON."
+    ]
+  },
+  {
+    "map": "PewterCity_Museum_1F",
+    "type": "sign",
+    "x": 4,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_Museum_1F_EventScript_KabutopsFossil",
+    "text": [
+      "KABUTOPS Fossil\nA primitive and rare POKéMON."
+    ]
+  },
+  {
+    "map": "PewterCity_Museum_1F",
+    "type": "sign",
+    "x": 27,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "PewterCity_Museum_1F_EventScript_PokemonJournalBrock",
+    "text": [
+      "POKéMON JOURNAL\n\nSpecial Feature: PEWTER GYM\nLEADER BROCK!\n\nBROCK rarely laughs, but is said to\nbe unable to stop if he starts."
+    ]
+  },
+  {
+    "map": "PewterCity_Museum_1F",
+    "type": "sign",
+    "x": 26,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "PewterCity_Museum_1F_EventScript_PokemonJournalBrock",
+    "text": [
+      "POKéMON JOURNAL\n\nSpecial Feature: PEWTER GYM\nLEADER BROCK!\n\nBROCK rarely laughs, but is said to\nbe unable to stop if he starts."
+    ]
+  },
+  {
+    "map": "PewterCity_Museum_2F",
+    "type": "sign",
+    "x": 3,
+    "y": 6,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_Museum_2F_EventScript_MoonStone",
+    "text": [
+      "A meteorite that fell on MT. MOON.\nIt is thought to be a MOON STONE."
+    ]
+  },
+  {
+    "map": "PewterCity_Museum_2F",
+    "type": "sign",
+    "x": 15,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_Museum_2F_EventScript_SpaceShuttle",
+    "text": [
+      "Space Shuttle"
+    ]
+  },
+  {
+    "map": "PewterCity_Museum_2F",
+    "type": "sign",
+    "x": 14,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_Museum_2F_EventScript_SpaceShuttle",
+    "text": [
+      "Space Shuttle"
+    ]
+  },
+  {
+    "map": "PewterCity_Museum_2F",
+    "type": "sign",
+    "x": 16,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_Museum_2F_EventScript_SpaceShuttle",
+    "text": [
+      "Space Shuttle"
+    ]
+  },
+  {
+    "map": "PewterCity_Museum_2F",
+    "type": "sign",
+    "x": 14,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_Museum_2F_EventScript_SpaceShuttle",
+    "text": [
+      "Space Shuttle"
+    ]
+  },
+  {
+    "map": "PewterCity_Museum_2F",
+    "type": "sign",
+    "x": 15,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_Museum_2F_EventScript_SpaceShuttle",
+    "text": [
+      "Space Shuttle"
+    ]
+  },
+  {
+    "map": "PewterCity_Museum_2F",
+    "type": "sign",
+    "x": 16,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_Museum_2F_EventScript_SpaceShuttle",
+    "text": [
+      "Space Shuttle"
+    ]
+  },
+  {
+    "map": "PewterCity_Museum_2F",
+    "type": "sign",
+    "x": 3,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PewterCity_Museum_2F_EventScript_MoonStone",
+    "text": [
+      "A meteorite that fell on MT. MOON.\nIt is thought to be a MOON STONE."
+    ]
+  },
+  {
+    "map": "PokemonMansion_1F",
+    "type": "sign",
+    "x": 5,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "PokemonMansion_1F_EventScript_Statue",
+    "text": [
+      "A secret switch!\n\nPress it?",
+      "Not quite yet!",
+      "Who wouldn't?"
+    ]
+  },
+  {
+    "map": "PokemonMansion_2F",
+    "type": "sign",
+    "x": 2,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "PokemonMansion_2F_EventScript_Statue",
+    "text": [
+      "A secret switch!\n\nPress it?",
+      "Not quite yet!",
+      "Who wouldn't?"
+    ]
+  },
+  {
+    "map": "PokemonMansion_2F",
+    "type": "sign",
+    "x": 6,
+    "y": 31,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PokemonMansion_2F_EventScript_DiaryJuly10th",
+    "text": [
+      "Diary: July 10\nWe christened the newly discovered\nPOKéMON, MEW."
+    ]
+  },
+  {
+    "map": "PokemonMansion_2F",
+    "type": "sign",
+    "x": 25,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PokemonMansion_2F_EventScript_DiaryJuly5th",
+    "text": [
+      "Diary: July 5\nGuyana, South America\n\nA new POKéMON was discovered deep\nin the jungle."
+    ]
+  },
+  {
+    "map": "PokemonMansion_3F",
+    "type": "sign",
+    "x": 8,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PokemonMansion_3F_EventScript_DiaryFeb6th",
+    "text": [
+      "Diary: Feb. 6\nMEW gave birth.\n\nWe named the newborn MEWTWO."
+    ]
+  },
+  {
+    "map": "PokemonMansion_3F",
+    "type": "sign",
+    "x": 12,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "PokemonMansion_3F_EventScript_Statue",
+    "text": [
+      "A secret switch!\n\nPress it?",
+      "Not quite yet!",
+      "Who wouldn't?"
+    ]
+  },
+  {
+    "map": "PokemonMansion_B1F",
+    "type": "sign",
+    "x": 21,
+    "y": 27,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "PokemonMansion_B1F_EventScript_DiarySep1st",
+    "text": [
+      "Diary: Sept. 1\nMEWTWO is far too powerful.\n\nWe have failed to curb its vicious\ntendencies…"
+    ]
+  },
+  {
+    "map": "PokemonMansion_B1F",
+    "type": "sign",
+    "x": 24,
+    "y": 29,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "PokemonMansion_B1F_EventScript_Statue",
+    "text": [
+      "A secret switch!\n\nPress it?",
+      "Not quite yet!",
+      "Who wouldn't?"
+    ]
+  },
+  {
+    "map": "PokemonMansion_B1F",
+    "type": "sign",
+    "x": 27,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "PokemonMansion_B1F_EventScript_Statue",
+    "text": [
+      "A secret switch!\n\nPress it?",
+      "Not quite yet!",
+      "Who wouldn't?"
+    ]
+  },
+  {
+    "map": "RockTunnel_1F",
+    "type": "sign",
+    "x": 14,
+    "y": 33,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "RockTunnel_1F_EventScript_RouteSign",
+    "text": [
+      "ROCK TUNNEL\nCERULEAN CITY - LAVENDER TOWN"
+    ]
+  },
+  {
+    "map": "RocketHideout_Elevator",
+    "type": "sign",
+    "x": 0,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "RocketHideout_Elevator_EventScript_FloorSelect",
+    "text": [
+      "It appears to need a key."
+    ]
+  },
+  {
+    "map": "Route1",
+    "type": "sign",
+    "x": 9,
+    "y": 31,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route1_EventScript_RouteSign",
+    "text": [
+      "ROUTE 1\nPALLET TOWN - VIRIDIAN CITY"
+    ]
+  },
+  {
+    "map": "Route10",
+    "type": "sign",
+    "x": 15,
+    "y": 59,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route10_EventScript_SouthRockTunnelSign",
+    "text": [
+      "ROCK TUNNEL"
+    ]
+  },
+  {
+    "map": "Route10",
+    "type": "sign",
+    "x": 6,
+    "y": 42,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route10_EventScript_PowerPlantSign",
+    "text": [
+      "POWER PLANT"
+    ]
+  },
+  {
+    "map": "Route10",
+    "type": "sign",
+    "x": 7,
+    "y": 21,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route10_EventScript_NorthRockTunnelSign",
+    "text": [
+      "ROCK TUNNEL\nDetour to LAVENDER TOWN"
+    ]
+  },
+  {
+    "map": "Route11",
+    "type": "sign",
+    "x": 3,
+    "y": 7,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route11_EventScript_DiglettsCaveSign",
+    "text": [
+      "DIGLETT'S CAVE"
+    ]
+  },
+  {
+    "map": "Route11_EastEntrance_2F",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route11_EastEntrance_2F_EventScript_LeftBinoculars",
+    "text": [
+      "Let's see what the binoculars have\nto show…\n\nWhat a breathtaking view!",
+      "Let's see what the binoculars have\nto show…\n\nA big POKéMON is asleep on a road!"
+    ]
+  },
+  {
+    "map": "Route11_EastEntrance_2F",
+    "type": "sign",
+    "x": 8,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route11_EastEntrance_2F_EventScript_RightBinoculars",
+    "text": [
+      "Let's see what the binoculars have\nto show…\n\nTo get to LAVENDER TOWN from\nCERULEAN CITY…\n\nROCK TUNNEL appears to be a good\nroute to take."
+    ]
+  },
+  {
+    "map": "Route12",
+    "type": "sign",
+    "x": 17,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route12_EventScript_RouteSign",
+    "text": [
+      "ROUTE 12 \nNorth to LAVENDER"
+    ]
+  },
+  {
+    "map": "Route12",
+    "type": "sign",
+    "x": 15,
+    "y": 69,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route12_EventScript_FishingSign",
+    "text": [
+      "SPORTFISHING AREA"
+    ]
+  },
+  {
+    "map": "Route12_FishingHouse",
+    "type": "sign",
+    "x": 9,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route12_FishingHouse_EventScript_MagikarpRecordSign",
+    "text": [
+      "The most gigantic MAGIKARP\nI have ever witnessed…\n\n{STR_VAR_3} inches!",
+      "It's a blank chart of some sort.\n\nIt has spaces for writing in\nrecords of some kind."
+    ]
+  },
+  {
+    "map": "Route12_NorthEntrance_2F",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route12_NorthEntrance_2F_EventScript_LeftBinoculars",
+    "text": [
+      "Let's see what the binoculars have\nto show…\n\nThere's a man fishing!"
+    ]
+  },
+  {
+    "map": "Route12_NorthEntrance_2F",
+    "type": "sign",
+    "x": 8,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route12_NorthEntrance_2F_EventScript_RightBinoculars",
+    "text": [
+      "Let's see what the binoculars have\nto show…\n\nIt's POKéMON TOWER!"
+    ]
+  },
+  {
+    "map": "Route13",
+    "type": "sign",
+    "x": 41,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route13_EventScript_RouteSign",
+    "text": [
+      "ROUTE 13\nNorth to SILENCE BRIDGE"
+    ]
+  },
+  {
+    "map": "Route13",
+    "type": "sign",
+    "x": 37,
+    "y": 6,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route13_EventScript_TrainerTips2",
+    "text": [
+      "TRAINER TIPS\n\nUse SELECT to switch items in the\nITEMS window."
+    ]
+  },
+  {
+    "map": "Route13",
+    "type": "sign",
+    "x": 21,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route13_EventScript_TrainerTips1",
+    "text": [
+      "TRAINER TIPS\n\nLook, look!\nLook to the left of that post!"
+    ]
+  },
+  {
+    "map": "Route14",
+    "type": "sign",
+    "x": 17,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route14_EventScript_RouteSign",
+    "text": [
+      "ROUTE 14\nWest to FUCHSIA CITY"
+    ]
+  },
+  {
+    "map": "Route15",
+    "type": "sign",
+    "x": 41,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route15_EventScript_RouteSign",
+    "text": [
+      "ROUTE 15\nWest to FUCHSIA CITY"
+    ]
+  },
+  {
+    "map": "Route15_WestEntrance_2F",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route15_WestEntrance_2F_EventScript_LeftBinoculars",
+    "text": [
+      "Let's see what the binoculars have\nto show…\n\nA large, shining bird is flying\ntoward the sea."
+    ]
+  },
+  {
+    "map": "Route15_WestEntrance_2F",
+    "type": "sign",
+    "x": 8,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route15_WestEntrance_2F_EventScript_RightBinoculars",
+    "text": [
+      "Let's see what the binoculars have\nto show…\n\nIt looks like a small island on\nthe horizon!"
+    ]
+  },
+  {
+    "map": "Route16",
+    "type": "sign",
+    "x": 6,
+    "y": 17,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route16_EventScript_RouteSign",
+    "text": [
+      "ROUTE 16\nCELADON CITY - FUCHSIA CITY"
+    ]
+  },
+  {
+    "map": "Route16",
+    "type": "sign",
+    "x": 33,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route16_EventScript_CyclingRoadSign",
+    "text": [
+      "Enjoy the slope!\nCYCLING ROAD"
+    ]
+  },
+  {
+    "map": "Route16_NorthEntrance_2F",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route16_NorthEntrance_2F_EventScript_LeftBinoculars",
+    "text": [
+      "Let's see what the binoculars have\nto show…\n\nIt's the CELADON DEPT. STORE!"
+    ]
+  },
+  {
+    "map": "Route16_NorthEntrance_2F",
+    "type": "sign",
+    "x": 8,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route16_NorthEntrance_2F_EventScript_RightBinoculars",
+    "text": [
+      "Let's see what the binoculars have\nto show…\n\nThere's a long path over water far\naway."
+    ]
+  },
+  {
+    "map": "Route17",
+    "type": "sign",
+    "x": 12,
+    "y": 97,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route17_EventScript_RouteSign",
+    "text": [
+      "ROUTE 17\nCELADON CITY - FUCHSIA CITY"
+    ]
+  },
+  {
+    "map": "Route17",
+    "type": "sign",
+    "x": 12,
+    "y": 83,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route17_EventScript_TrainerTips2",
+    "text": [
+      "TRAINER TIPS\n\nPress the B Button to stay in place\nwhile on a slope."
+    ]
+  },
+  {
+    "map": "Route17",
+    "type": "sign",
+    "x": 12,
+    "y": 68,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route17_EventScript_TrainerTips1",
+    "text": [
+      "TRAINER TIPS\n\nAll POKéMON are unique.\n\nEven POKéMON of the same species\nand level grow at different rates."
+    ]
+  },
+  {
+    "map": "Route17",
+    "type": "sign",
+    "x": 12,
+    "y": 53,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route17_EventScript_ItemsNotice",
+    "text": [
+      "It's a notice.\n\nWatch out for discarded items."
+    ]
+  },
+  {
+    "map": "Route17",
+    "type": "sign",
+    "x": 12,
+    "y": 125,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route17_EventScript_BallsNotice",
+    "text": [
+      "It's a notice!\n\nDon't throw the game, throw POKé\nBALLS instead!"
+    ]
+  },
+  {
+    "map": "Route17",
+    "type": "sign",
+    "x": 11,
+    "y": 157,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route17_EventScript_CyclingRoadSign",
+    "text": [
+      "CYCLING ROAD\nSlope ends here!"
+    ]
+  },
+  {
+    "map": "Route18",
+    "type": "sign",
+    "x": 37,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route18_EventScript_CyclingRoadSign",
+    "text": [
+      "CYCLING ROAD\nNo pedestrians permitted!"
+    ]
+  },
+  {
+    "map": "Route18",
+    "type": "sign",
+    "x": 52,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route18_EventScript_RouteSign",
+    "text": [
+      "ROUTE 18\nCELADON CITY - FUCHSIA CITY"
+    ]
+  },
+  {
+    "map": "Route18_EastEntrance_2F",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route18_EastEntrance_2F_EventScript_LeftBinoculars",
+    "text": [
+      "Let's see what the binoculars have\nto show…\n\nPALLET TOWN is in the west."
+    ]
+  },
+  {
+    "map": "Route18_EastEntrance_2F",
+    "type": "sign",
+    "x": 8,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route18_EastEntrance_2F_EventScript_RightBinoculars",
+    "text": [
+      "Let's see what the binoculars have\nto show…\n\nThere are people swimming."
+    ]
+  },
+  {
+    "map": "Route19",
+    "type": "sign",
+    "x": 13,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route19_EventScript_RouteSign",
+    "text": [
+      "SEA ROUTE 19\nFUCHSIA CITY - SEAFOAM ISLANDS"
+    ]
+  },
+  {
+    "map": "Route2",
+    "type": "sign",
+    "x": 14,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route2_EventScript_DiglettsCaveSign",
+    "text": [
+      "DIGLETT'S CAVE"
+    ]
+  },
+  {
+    "map": "Route2",
+    "type": "sign",
+    "x": 7,
+    "y": 73,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route2_EventScript_RouteSign",
+    "text": [
+      "ROUTE 2\nVIRIDIAN CITY - PEWTER CITY"
+    ]
+  },
+  {
+    "map": "Route20",
+    "type": "sign",
+    "x": 68,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route20_EventScript_SeafoamIslandsSign",
+    "text": [
+      "SEAFOAM ISLANDS"
+    ]
+  },
+  {
+    "map": "Route20",
+    "type": "sign",
+    "x": 64,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route20_EventScript_SeafoamIslandsSign",
+    "text": [
+      "SEAFOAM ISLANDS"
+    ]
+  },
+  {
+    "map": "Route22",
+    "type": "sign",
+    "x": 7,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route22_EventScript_LeagueGateSign",
+    "text": [
+      "POKéMON LEAGUE\nFront Gate"
+    ]
+  },
+  {
+    "map": "Route23",
+    "type": "sign",
+    "x": 3,
+    "y": 31,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route23_EventScript_VictoryRoadGateSign",
+    "text": [
+      "VICTORY ROAD GATE -\nPOKéMON LEAGUE"
+    ]
+  },
+  {
+    "map": "Route25",
+    "type": "sign",
+    "x": 48,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route25_EventScript_SeaCottageSign",
+    "text": [
+      "SEA COTTAGE\nBILL lives here!"
+    ]
+  },
+  {
+    "map": "Route25_SeaCottage",
+    "type": "sign",
+    "x": 4,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "Route25_SeaCottage_EventScript_Computer",
+    "text": [
+      "BILL's favorite POKéMON list!",
+      "Which POKéMON do you want to see?",
+      "{PLAYER} initiated the TELEPORTER's\nCell Separator.",
+      "TELEPORTER is displayed on the PC\nmonitor."
+    ]
+  },
+  {
+    "map": "Route3",
+    "type": "sign",
+    "x": 72,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route3_EventScript_RouteSign",
+    "text": [
+      "ROUTE 3\nMT. MOON AHEAD"
+    ]
+  },
+  {
+    "map": "Route4",
+    "type": "sign",
+    "x": 18,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route4_EventScript_MtMoonSign",
+    "text": [
+      "MT. MOON\nTunnel Entrance"
+    ]
+  },
+  {
+    "map": "Route4",
+    "type": "sign",
+    "x": 34,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route4_EventScript_RouteSign",
+    "text": [
+      "ROUTE 4\nMT. MOON - CERULEAN CITY"
+    ]
+  },
+  {
+    "map": "Route5",
+    "type": "sign",
+    "x": 32,
+    "y": 32,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route5_EventScript_UndergroundPathSign",
+    "text": [
+      "UNDERGROUND PATH\nCERULEAN CITY - VERMILION CITY"
+    ]
+  },
+  {
+    "map": "Route6",
+    "type": "sign",
+    "x": 21,
+    "y": 15,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route6_EventScript_UndergroundPathSign",
+    "text": [
+      "UNDERGROUND PATH\nCERULEAN CITY - VERMILION CITY"
+    ]
+  },
+  {
+    "map": "Route7",
+    "type": "sign",
+    "x": 5,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route7_EventScript_UndergroundPathSign",
+    "text": [
+      "UNDERGROUND PATH\nCELADON CITY - LAVENDER TOWN"
+    ]
+  },
+  {
+    "map": "Route8",
+    "type": "sign",
+    "x": 16,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route8_EventScript_UndergroundPathSign",
+    "text": [
+      "UNDERGROUND PATH\nCELADON CITY - LAVENDER TOWN"
+    ]
+  },
+  {
+    "map": "Route9",
+    "type": "sign",
+    "x": 29,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "Route9_EventScript_RouteSign",
+    "text": [
+      "ROUTE 9\nCERULEAN CITY - ROCK TUNNEL"
+    ]
+  },
+  {
+    "map": "SSAnne_CaptainsOffice",
+    "type": "sign",
+    "x": 2,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SSAnne_CaptainsOffice_EventScript_Book",
+    "text": [
+      "How to Conquer Seasickness…\nThe CAPTAIN's reading this!"
+    ]
+  },
+  {
+    "map": "SSAnne_CaptainsOffice",
+    "type": "sign",
+    "x": 5,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SSAnne_CaptainsOffice_EventScript_TrashCan",
+    "text": [
+      "Yuck!\nShouldn't have looked!"
+    ]
+  },
+  {
+    "map": "SSAnne_CaptainsOffice",
+    "type": "sign",
+    "x": 2,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SSAnne_CaptainsOffice_EventScript_Book",
+    "text": [
+      "How to Conquer Seasickness…\nThe CAPTAIN's reading this!"
+    ]
+  },
+  {
+    "map": "SafariZone_Center",
+    "type": "sign",
+    "x": 30,
+    "y": 26,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_Center_EventScript_RestHouseSign",
+    "text": [
+      "REST HOUSE"
+    ]
+  },
+  {
+    "map": "SafariZone_Center",
+    "type": "sign",
+    "x": 25,
+    "y": 27,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_Center_EventScript_TrainerTips",
+    "text": [
+      "TRAINER TIPS\n\nPress START to check\nremaining time."
+    ]
+  },
+  {
+    "map": "SafariZone_Center",
+    "type": "sign",
+    "x": 33,
+    "y": 20,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_Center_EventScript_AreaSign",
+    "text": [
+      "CENTER AREA"
+    ]
+  },
+  {
+    "map": "SafariZone_East",
+    "type": "sign",
+    "x": 18,
+    "y": 27,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_East_EventScript_AreaSign",
+    "text": [
+      "AREA 1\nWEST: CENTER AREA"
+    ]
+  },
+  {
+    "map": "SafariZone_East",
+    "type": "sign",
+    "x": 43,
+    "y": 15,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_East_EventScript_RestHouseSign",
+    "text": [
+      "REST HOUSE"
+    ]
+  },
+  {
+    "map": "SafariZone_East",
+    "type": "sign",
+    "x": 17,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_East_EventScript_TrainerTips",
+    "text": [
+      "TRAINER TIPS\n\nThe remaining time declines only\nwhile you walk."
+    ]
+  },
+  {
+    "map": "SafariZone_North",
+    "type": "sign",
+    "x": 13,
+    "y": 27,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_North_EventScript_TrainerTips1",
+    "text": [
+      "TRAINER TIPS\n\nThe SECRET HOUSE is still ahead."
+    ]
+  },
+  {
+    "map": "SafariZone_North",
+    "type": "sign",
+    "x": 23,
+    "y": 31,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_North_EventScript_AreaSign",
+    "text": [
+      "AREA 2"
+    ]
+  },
+  {
+    "map": "SafariZone_North",
+    "type": "sign",
+    "x": 29,
+    "y": 32,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_North_EventScript_TrainerTips2",
+    "text": [
+      "TRAINER TIPS\n\nPOKéMON hide in tall grass.\n\nZigzag through grassy areas to\nflush them out."
+    ]
+  },
+  {
+    "map": "SafariZone_North",
+    "type": "sign",
+    "x": 34,
+    "y": 28,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_North_EventScript_TrainerTips3",
+    "text": [
+      "TRAINER TIPS\n\nWin a free HM for finding the\nSECRET HOUSE."
+    ]
+  },
+  {
+    "map": "SafariZone_North",
+    "type": "sign",
+    "x": 44,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_North_EventScript_RestHouseSign",
+    "text": [
+      "REST HOUSE"
+    ]
+  },
+  {
+    "map": "SafariZone_West",
+    "type": "sign",
+    "x": 27,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_West_EventScript_LostTeethNotice",
+    "text": [
+      "REQUEST NOTICE\n\nPlease find the SAFARI WARDEN's\nlost GOLD TEETH.\nThey're around here somewhere.\n\nReward offered!\nContact: WARDEN"
+    ]
+  },
+  {
+    "map": "SafariZone_West",
+    "type": "sign",
+    "x": 36,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_West_EventScript_TrainerTips",
+    "text": [
+      "TRAINER TIPS\n\nZone Exploration Campaign!\nThe Search for the SECRET HOUSE!"
+    ]
+  },
+  {
+    "map": "SafariZone_West",
+    "type": "sign",
+    "x": 35,
+    "y": 26,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_West_EventScript_AreaSign",
+    "text": [
+      "AREA 3\nEAST: CENTER AREA"
+    ]
+  },
+  {
+    "map": "SafariZone_West",
+    "type": "sign",
+    "x": 22,
+    "y": 19,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SafariZone_West_EventScript_RestHouseSign",
+    "text": [
+      "REST HOUSE"
+    ]
+  },
+  {
+    "map": "SaffronCity",
+    "type": "sign",
+    "x": 29,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_EventScript_CitySign",
+    "text": [
+      "SAFFRON CITY\nShining, Golden Land of Commerce"
+    ]
+  },
+  {
+    "map": "SaffronCity",
+    "type": "sign",
+    "x": 42,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_EventScript_DojoSign",
+    "text": [
+      "FIGHTING DOJO"
+    ]
+  },
+  {
+    "map": "SaffronCity",
+    "type": "sign",
+    "x": 13,
+    "y": 25,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_EventScript_SilphProductSign",
+    "text": [
+      "SILPH's latest product!\nRelease to be determined…"
+    ]
+  },
+  {
+    "map": "SaffronCity",
+    "type": "sign",
+    "x": 18,
+    "y": 30,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_EventScript_TrainerTips2",
+    "text": [
+      "TRAINER TIPS\n\nThe new GREAT BALL offers improved\ncatching rates.\n\nTry it on those hard-to-catch\nPOKéMON."
+    ]
+  },
+  {
+    "map": "SaffronCity",
+    "type": "sign",
+    "x": 29,
+    "y": 31,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_EventScript_SilphCoSign",
+    "text": [
+      "SILPH CO. OFFICE BUILDING"
+    ]
+  },
+  {
+    "map": "SaffronCity",
+    "type": "sign",
+    "x": 54,
+    "y": 25,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_EventScript_TrainerTips1",
+    "text": [
+      "TRAINER TIPS\n\nFULL HEAL cures all ailments like\nburns, paralysis, poisoning,\nfreezing, and sleep.\n\nIt costs a bit more, but it's more\nconvenient than buying other items."
+    ]
+  },
+  {
+    "map": "SaffronCity",
+    "type": "sign",
+    "x": 50,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_EventScript_GymSign",
+    "text": [
+      "SAFFRON CITY POKéMON GYM\nLEADER: SABRINA\nThe Master of PSYCHIC POKéMON!"
+    ]
+  },
+  {
+    "map": "SaffronCity",
+    "type": "sign",
+    "x": 40,
+    "y": 38,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_EventScript_MrPsychicsHouseSign",
+    "text": [
+      "MR. PSYCHIC'S HOUSE"
+    ]
+  },
+  {
+    "map": "SaffronCity",
+    "type": "sign",
+    "x": 49,
+    "y": 22,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_EventScript_TrainerFanClubSign",
+    "text": [
+      "POKéMON TRAINER FAN CLUB\n\nMany TRAINERS have scribbled their\nnames on this sign."
+    ]
+  },
+  {
+    "map": "SaffronCity_CopycatsHouse_2F",
+    "type": "sign",
+    "x": 1,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_CopycatsHouse_2F_EventScript_Computer",
+    "text": [
+      "…\n\nMy Secrets!\n\nSkill: Mimicry!\nHobby: Collecting dolls!\nFavorite POKéMON: CLEFAIRY!"
+    ]
+  },
+  {
+    "map": "SaffronCity_CopycatsHouse_2F",
+    "type": "sign",
+    "x": 3,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_CopycatsHouse_2F_EventScript_Game",
+    "text": [
+      "A game with MARIO wearing a bucket\non his head!"
+    ]
+  },
+  {
+    "map": "SaffronCity_Dojo",
+    "type": "sign",
+    "x": 3,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_Dojo_EventScript_Statue",
+    "text": [
+      "FIGHTING DOJO"
+    ]
+  },
+  {
+    "map": "SaffronCity_Dojo",
+    "type": "sign",
+    "x": 9,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_Dojo_EventScript_Statue",
+    "text": [
+      "FIGHTING DOJO"
+    ]
+  },
+  {
+    "map": "SaffronCity_Dojo",
+    "type": "sign",
+    "x": 5,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_Dojo_EventScript_LeftScroll",
+    "text": [
+      "Enemies on every side!"
+    ]
+  },
+  {
+    "map": "SaffronCity_Dojo",
+    "type": "sign",
+    "x": 7,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_Dojo_EventScript_RightScroll",
+    "text": [
+      "What goes around comes around."
+    ]
+  },
+  {
+    "map": "SaffronCity_Gym",
+    "type": "sign",
+    "x": 12,
+    "y": 20,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_Gym_EventScript_GymStatue",
+    "text": [
+      "SAFFRON POKéMON GYM\nLEADER: SABRINA\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "SAFFRON POKéMON GYM\nLEADER: SABRINA\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "SaffronCity_Gym",
+    "type": "sign",
+    "x": 16,
+    "y": 20,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_Gym_EventScript_GymStatue",
+    "text": [
+      "SAFFRON POKéMON GYM\nLEADER: SABRINA\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "SAFFRON POKéMON GYM\nLEADER: SABRINA\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "SaffronCity_House",
+    "type": "sign",
+    "x": 5,
+    "y": 4,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SaffronCity_House_EventScript_Letter",
+    "text": [
+      "I was given a PP UP as a gift.\n\nIt's used to increase the PP of\na POKéMON's move.\n\nI should use it on a powerful move\nwith only a few PP."
+    ]
+  },
+  {
+    "map": "SeafoamIslands_B4F",
+    "type": "sign",
+    "x": 30,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SeafoamIslands_B4F_EventScript_FastCurrentSign",
+    "text": [
+      "DANGER\nFast current!"
+    ]
+  },
+  {
+    "map": "SeafoamIslands_B4F",
+    "type": "sign",
+    "x": 14,
+    "y": 18,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SeafoamIslands_B4F_EventScript_BoulderHintSign",
+    "text": [
+      "Hint: Boulders might change the\nflow of water."
+    ]
+  },
+  {
+    "map": "SevenIsland",
+    "type": "sign",
+    "x": 17,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SevenIsland_EventScript_IslandSign",
+    "text": [
+      "SEVEN ISLAND\nQuest Island of Infinity"
+    ]
+  },
+  {
+    "map": "SevenIsland_House_Room1",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SevenIsland_House_Room1_EventScript_Box",
+    "text": [
+      "There is a slight breeze blowing\naround the box."
+    ]
+  },
+  {
+    "map": "SevenIsland_SevaultCanyon",
+    "type": "sign",
+    "x": 16,
+    "y": 71,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SevenIsland_SevaultCanyon_EventScript_RouteSign",
+    "text": [
+      "SEVAULT CANYON\nTANOBY RUINS AHEAD"
+    ]
+  },
+  {
+    "map": "SevenIsland_SevaultCanyon_Entrance",
+    "type": "sign",
+    "x": 14,
+    "y": 26,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SevenIsland_SevaultCanyon_Entrance_EventScript_RouteSign",
+    "text": [
+      "SEVAULT CANYON ENTRANCE\n\nTRAINERS are asked to refrain from\ndamaging plants in the CANYON."
+    ]
+  },
+  {
+    "map": "SevenIsland_TrainerTower",
+    "type": "sign",
+    "x": 56,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SevenIsland_TrainerTower_EventScript_TrainerTowerSign",
+    "text": [
+      "TRAINER TOWER ENTRANCE\nRise to the Challenge, TRAINERS!"
+    ]
+  },
+  {
+    "map": "SevenIsland_TrainerTower",
+    "type": "sign",
+    "x": 50,
+    "y": 30,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SevenIsland_TrainerTower_EventScript_TrainerTowerAheadSign",
+    "text": [
+      "TRAINER TOWER AHEAD"
+    ]
+  },
+  {
+    "map": "SilphCo_10F",
+    "type": "sign",
+    "x": 12,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_10F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_10F",
+    "type": "sign",
+    "x": 13,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_10F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_10F",
+    "type": "sign",
+    "x": 12,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_10F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_10F",
+    "type": "sign",
+    "x": 13,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_10F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_10F",
+    "type": "sign",
+    "x": 7,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_10F_EventScript_FloorSign",
+    "text": [
+      "SILPH CO. HEAD OFFICE\n10F"
+    ]
+  },
+  {
+    "map": "SilphCo_11F",
+    "type": "sign",
+    "x": 5,
+    "y": 16,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_11F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_11F",
+    "type": "sign",
+    "x": 5,
+    "y": 17,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_11F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_11F",
+    "type": "sign",
+    "x": 6,
+    "y": 16,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_11F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_11F",
+    "type": "sign",
+    "x": 6,
+    "y": 17,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_11F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_11F",
+    "type": "sign",
+    "x": 8,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_11F_EventScript_FloorSign",
+    "text": [
+      "SILPH CO. HEAD OFFICE\n11F"
+    ]
+  },
+  {
+    "map": "SilphCo_1F",
+    "type": "sign",
+    "x": 30,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_1F_EventScript_FloorSign",
+    "text": [
+      "SILPH CO. HEAD OFFICE\n1F"
+    ]
+  },
+  {
+    "map": "SilphCo_2F",
+    "type": "sign",
+    "x": 5,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_2F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_2F",
+    "type": "sign",
+    "x": 6,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_2F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_2F",
+    "type": "sign",
+    "x": 5,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_2F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_2F",
+    "type": "sign",
+    "x": 6,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_2F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_2F",
+    "type": "sign",
+    "x": 5,
+    "y": 15,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_2F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_2F",
+    "type": "sign",
+    "x": 6,
+    "y": 15,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_2F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_2F",
+    "type": "sign",
+    "x": 5,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_2F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_2F",
+    "type": "sign",
+    "x": 6,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_2F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_2F",
+    "type": "sign",
+    "x": 29,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_2F_EventScript_FloorSign",
+    "text": [
+      "SILPH CO. HEAD OFFICE\n2F"
+    ]
+  },
+  {
+    "map": "SilphCo_3F",
+    "type": "sign",
+    "x": 10,
+    "y": 12,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_3F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_3F",
+    "type": "sign",
+    "x": 10,
+    "y": 13,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_3F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_3F",
+    "type": "sign",
+    "x": 21,
+    "y": 12,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_3F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_3F",
+    "type": "sign",
+    "x": 21,
+    "y": 13,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_3F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_3F",
+    "type": "sign",
+    "x": 9,
+    "y": 12,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_3F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_3F",
+    "type": "sign",
+    "x": 9,
+    "y": 13,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_3F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_3F",
+    "type": "sign",
+    "x": 20,
+    "y": 12,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_3F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_3F",
+    "type": "sign",
+    "x": 20,
+    "y": 13,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_3F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_3F",
+    "type": "sign",
+    "x": 29,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_3F_EventScript_FloorSign",
+    "text": [
+      "SILPH CO. HEAD OFFICE\n3F"
+    ]
+  },
+  {
+    "map": "SilphCo_4F",
+    "type": "sign",
+    "x": 3,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_4F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_4F",
+    "type": "sign",
+    "x": 4,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_4F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_4F",
+    "type": "sign",
+    "x": 3,
+    "y": 17,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_4F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_4F",
+    "type": "sign",
+    "x": 4,
+    "y": 17,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_4F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_4F",
+    "type": "sign",
+    "x": 15,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_4F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_4F",
+    "type": "sign",
+    "x": 14,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_4F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_4F",
+    "type": "sign",
+    "x": 14,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_4F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_4F",
+    "type": "sign",
+    "x": 15,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_4F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_4F",
+    "type": "sign",
+    "x": 29,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_4F_EventScript_FloorSign",
+    "text": [
+      "SILPH CO. HEAD OFFICE\n4F"
+    ]
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 8,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 8,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 8,
+    "y": 18,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 8,
+    "y": 19,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 19,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_Door3",
+    "text": []
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 19,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_Door3",
+    "text": []
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 7,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 7,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 7,
+    "y": 19,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 7,
+    "y": 18,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 18,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_Door3",
+    "text": []
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 18,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_Door3",
+    "text": []
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 28,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_PokemonReport3",
+    "text": [
+      "It's a POKéMON REPORT!\n\nSome POKéMON have been confirmed\nto evolve when they are traded."
+    ]
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 30,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_PokemonReport2",
+    "text": [
+      "It's a POKéMON REPORT!\n\nOver 350 POKéMON techniques have\nbeen confirmed."
+    ]
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 25,
+    "y": 15,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_PokemonReport1",
+    "text": [
+      "It's a POKéMON REPORT!\n\nPOKéMON LAB created PORYGON,\nthe first virtual-reality POKéMON."
+    ]
+  },
+  {
+    "map": "SilphCo_5F",
+    "type": "sign",
+    "x": 29,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_5F_EventScript_FloorSign",
+    "text": [
+      "SILPH CO. HEAD OFFICE\n5F"
+    ]
+  },
+  {
+    "map": "SilphCo_6F",
+    "type": "sign",
+    "x": 6,
+    "y": 15,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_6F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_6F",
+    "type": "sign",
+    "x": 6,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_6F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_6F",
+    "type": "sign",
+    "x": 5,
+    "y": 15,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_6F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_6F",
+    "type": "sign",
+    "x": 5,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_6F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_6F",
+    "type": "sign",
+    "x": 25,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_6F_EventScript_FloorSign",
+    "text": [
+      "SILPH CO. HEAD OFFICE\n6F"
+    ]
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 11,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 12,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 11,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 12,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 24,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 25,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 25,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 24,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 25,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_Door3",
+    "text": []
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 26,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_Door3",
+    "text": []
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 25,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_Door3",
+    "text": []
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 26,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_Door3",
+    "text": []
+  },
+  {
+    "map": "SilphCo_7F",
+    "type": "sign",
+    "x": 20,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_7F_EventScript_FloorSign",
+    "text": [
+      "SILPH CO. HEAD OFFICE\n7F"
+    ]
+  },
+  {
+    "map": "SilphCo_8F",
+    "type": "sign",
+    "x": 6,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_8F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_8F",
+    "type": "sign",
+    "x": 6,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_8F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_8F",
+    "type": "sign",
+    "x": 5,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_8F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_8F",
+    "type": "sign",
+    "x": 5,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_8F_EventScript_Door",
+    "text": []
+  },
+  {
+    "map": "SilphCo_8F",
+    "type": "sign",
+    "x": 27,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_8F_EventScript_FloorSign",
+    "text": [
+      "SILPH CO. HEAD OFFICE\n8F"
+    ]
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 3,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 3,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 13,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 13,
+    "y": 17,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 21,
+    "y": 6,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door3",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 22,
+    "y": 6,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door3",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 22,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door3",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 21,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door3",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 21,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door4",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 21,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door4",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 22,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door4",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 22,
+    "y": 13,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door4",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 2,
+    "y": 11,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 2,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door1",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 12,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 12,
+    "y": 17,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_Door2",
+    "text": []
+  },
+  {
+    "map": "SilphCo_9F",
+    "type": "sign",
+    "x": 17,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_9F_EventScript_FloorSign",
+    "text": [
+      "SILPH CO. HEAD OFFICE\n9F"
+    ]
+  },
+  {
+    "map": "SilphCo_Elevator",
+    "type": "sign",
+    "x": 0,
+    "y": 2,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SilphCo_Elevator_EventScript_FloorSelect",
+    "text": []
+  },
+  {
+    "map": "SixIsland",
+    "type": "sign",
+    "x": 9,
+    "y": 17,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SixIsland_EventScript_IslandSign",
+    "text": [
+      "SIX ISLAND\nFortune Island of Aged Wisdom"
+    ]
+  },
+  {
+    "map": "SixIsland_DottedHole_B1F",
+    "type": "sign",
+    "x": 6,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "SixIsland_DottedHole_B1F_EventScript_BrailleUp",
+    "text": []
+  },
+  {
+    "map": "SixIsland_DottedHole_B2F",
+    "type": "sign",
+    "x": 6,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "SixIsland_DottedHole_B2F_EventScript_BrailleLeft",
+    "text": []
+  },
+  {
+    "map": "SixIsland_DottedHole_B3F",
+    "type": "sign",
+    "x": 6,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "SixIsland_DottedHole_B3F_EventScript_BrailleRight",
+    "text": []
+  },
+  {
+    "map": "SixIsland_DottedHole_B4F",
+    "type": "sign",
+    "x": 6,
+    "y": 5,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "SixIsland_DottedHole_B4F_EventScript_BrailleDown",
+    "text": []
+  },
+  {
+    "map": "SixIsland_DottedHole_SapphireRoom",
+    "type": "sign",
+    "x": 7,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "SixIsland_DottedHole_SapphireRoom_EventScript_BrailleMessage",
+    "text": []
+  },
+  {
+    "map": "SixIsland_GreenPath",
+    "type": "sign",
+    "x": 40,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SixIsland_GreenPath_EventScript_LeftRouteSign",
+    "text": [
+      "GREEN PATH\nThink Green, Keep Nature Clean!"
+    ]
+  },
+  {
+    "map": "SixIsland_GreenPath",
+    "type": "sign",
+    "x": 69,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SixIsland_GreenPath_EventScript_RightRouteSign",
+    "text": [
+      "GREEN PATH\nPATTERN BUSH AHEAD"
+    ]
+  },
+  {
+    "map": "SixIsland_RuinValley",
+    "type": "sign",
+    "x": 24,
+    "y": 24,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SixIsland_RuinValley_EventScript_DottedHoleDoor",
+    "text": [
+      "The door is open.",
+      "The door doesn't budge at all.\nCheck it more thoroughly?",
+      "{PLAYER} left the door alone.",
+      "On closer inspection, there are\nseveral dots on the door…"
+    ]
+  },
+  {
+    "map": "SixIsland_WaterPath",
+    "type": "sign",
+    "x": 8,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SixIsland_WaterPath_EventScript_HornWantedSign",
+    "text": [
+      "Wanted!\nThe Ultimate Horn!"
+    ]
+  },
+  {
+    "map": "SixIsland_WaterPath",
+    "type": "sign",
+    "x": 12,
+    "y": 54,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SixIsland_WaterPath_EventScript_RouteSign",
+    "text": [
+      "WATER PATH\nLeads to RUIN VALLEY"
+    ]
+  },
+  {
+    "map": "SixIsland_WaterPath_House1",
+    "type": "sign",
+    "x": 9,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "SixIsland_WaterPath_House1_EventScript_SizeRecord",
+    "text": [
+      "The biggest HERACROSS that I have\never seen measured so far is:\n\n{STR_VAR_3} inches!",
+      "It's a blank chart of some sort.\n\nIt has spaces for writing in\nrecords of some kind."
+    ]
+  },
+  {
+    "map": "ThreeIsland",
+    "type": "sign",
+    "x": 12,
+    "y": 31,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ThreeIsland_EventScript_IslandSign",
+    "text": [
+      "THREE ISLAND\nKin Island of Family Bonding"
+    ]
+  },
+  {
+    "map": "ThreeIsland_BerryForest",
+    "type": "sign",
+    "x": 7,
+    "y": 27,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ThreeIsland_BerryForest_EventScript_BewareSign",
+    "text": [
+      "Beware of wild, BERRY-loving\nPOKéMON!"
+    ]
+  },
+  {
+    "map": "ThreeIsland_BerryForest",
+    "type": "sign",
+    "x": 39,
+    "y": 35,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ThreeIsland_BerryForest_EventScript_WelcomeSign",
+    "text": [
+      "Welcome to the BERRY FOREST\n\nBe friendly and share BERRIES with\nothers and POKéMON."
+    ]
+  },
+  {
+    "map": "ThreeIsland_BondBridge",
+    "type": "sign",
+    "x": 14,
+    "y": 7,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ThreeIsland_BondBridge_EventScript_BerryForestSign",
+    "text": [
+      "BERRY FOREST AHEAD"
+    ]
+  },
+  {
+    "map": "ThreeIsland_BondBridge",
+    "type": "sign",
+    "x": 91,
+    "y": 9,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ThreeIsland_BondBridge_EventScript_BondBridgeSign",
+    "text": [
+      "BOND BRIDGE\nPlease be quiet when crossing.\n\nBERRY FOREST AHEAD"
+    ]
+  },
+  {
+    "map": "ThreeIsland_House1",
+    "type": "sign",
+    "x": 2,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ThreeIsland_House1_EventScript_DisplayCase",
+    "text": [
+      "Rare rocks and gems are displayed."
+    ]
+  },
+  {
+    "map": "TrainerTower_Elevator",
+    "type": "sign",
+    "x": 0,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "TrainerTower_Elevator_EventScript_FloorSelect",
+    "text": []
+  },
+  {
+    "map": "TrainerTower_Lobby",
+    "type": "sign",
+    "x": 8,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "TrainerTower_Lobby_EventScript_ShowRecords",
+    "text": []
+  },
+  {
+    "map": "TwoIsland",
+    "type": "sign",
+    "x": 29,
+    "y": 8,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "TwoIsland_EventScript_IslandSign",
+    "text": [
+      "TWO ISLAND\nBoon Island for Two"
+    ]
+  },
+  {
+    "map": "TwoIsland",
+    "type": "sign",
+    "x": 40,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "TwoIsland_EventScript_JoyfulGameCornerSign",
+    "text": [
+      "Skip & Chomp!\nJoyful GAME CORNER"
+    ]
+  },
+  {
+    "map": "TwoIsland",
+    "type": "sign",
+    "x": 8,
+    "y": 3,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "TwoIsland_EventScript_FastCurrentSign",
+    "text": [
+      "DANGER! FAST CURRENT!\nFishing and surfing prohibited!"
+    ]
+  },
+  {
+    "map": "TwoIsland_JoyfulGameCorner",
+    "type": "sign",
+    "x": 1,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "TwoIsland_JoyfulGameCorner_EventScript_ShowPokemonJumpRecords",
+    "text": []
+  },
+  {
+    "map": "TwoIsland_JoyfulGameCorner",
+    "type": "sign",
+    "x": 0,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "TwoIsland_JoyfulGameCorner_EventScript_ShowDodrioBerryPickingRecords",
+    "text": []
+  },
+  {
+    "map": "VermilionCity",
+    "type": "sign",
+    "x": 33,
+    "y": 6,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_EventScript_CitySign",
+    "text": [
+      "VERMILION CITY\nThe Port of Exquisite Sunsets"
+    ]
+  },
+  {
+    "map": "VermilionCity",
+    "type": "sign",
+    "x": 10,
+    "y": 17,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_EventScript_PokemonFanClubSign",
+    "text": [
+      "POKéMON FAN CLUB\nAll POKéMON fans welcome!"
+    ]
+  },
+  {
+    "map": "VermilionCity",
+    "type": "sign",
+    "x": 10,
+    "y": 24,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_EventScript_GymSign",
+    "text": [
+      "VERMILION CITY POKéMON GYM\nLEADER: LT. SURGE\nThe Lightning American!"
+    ]
+  },
+  {
+    "map": "VermilionCity",
+    "type": "sign",
+    "x": 34,
+    "y": 18,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_EventScript_HarborSign",
+    "text": [
+      "VERMILION HARBOR"
+    ]
+  },
+  {
+    "map": "VermilionCity",
+    "type": "sign",
+    "x": 45,
+    "y": 17,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_EventScript_SnorlaxNotice",
+    "text": [
+      "NOTICE!\n\nROUTE 12 may be blocked off by a\nsleeping POKéMON.\n\nDetour through ROCK TUNNEL to\nLAVENDER TOWN.\n\nVERMILION POLICE"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 3,
+    "y": 17,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_GymStatue",
+    "text": [
+      "VERMILION POKéMON GYM\nLEADER: LT. SURGE\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "VERMILION POKéMON GYM\nLEADER: LT. SURGE\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 7,
+    "y": 17,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_GymStatue",
+    "text": [
+      "VERMILION POKéMON GYM\nLEADER: LT. SURGE\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "VERMILION POKéMON GYM\nLEADER: LT. SURGE\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 1,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan1",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 3,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan2",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 5,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan3",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 7,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan4",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 9,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan5",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 1,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan6",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 3,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan7",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 5,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan8",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 7,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan9",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 9,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan10",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 1,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan11",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 3,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan12",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 5,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan13",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 7,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan14",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "type": "sign",
+    "x": 9,
+    "y": 14,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_Gym_EventScript_TrashCan15",
+    "text": [
+      "Nope!\nThere's only trash here.",
+      "The second electric lock opened!\nThe motorized door opened!",
+      "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+      "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+    ]
+  },
+  {
+    "map": "VermilionCity_House3",
+    "type": "sign",
+    "x": 6,
+    "y": 4,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_House3_EventScript_Letter",
+    "text": [
+      "Dear PIPPI,\nI hope to see you soon.\n\nI heard SAFFRON has problems with\nTEAM ROCKET.\n\nVERMILION appears to be safe."
+    ]
+  },
+  {
+    "map": "VermilionCity_PokemonFanClub",
+    "type": "sign",
+    "x": 2,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_PokemonFanClub_EventScript_RulesSign1",
+    "text": [
+      "Let's all listen politely to other\nTRAINERS!"
+    ]
+  },
+  {
+    "map": "VermilionCity_PokemonFanClub",
+    "type": "sign",
+    "x": 9,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "VermilionCity_PokemonFanClub_EventScript_RulesSign2",
+    "text": [
+      "If someone brags, brag right back!"
+    ]
+  },
+  {
+    "map": "ViridianCity",
+    "type": "sign",
+    "x": 23,
+    "y": 1,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianCity_EventScript_TrainerTips1",
+    "text": [
+      "TRAINER TIPS\n\nCatch POKéMON and expand your\ncollection.\n\nThe more you have, the easier it\nis to battle."
+    ]
+  },
+  {
+    "map": "ViridianCity",
+    "type": "sign",
+    "x": 32,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianCity_EventScript_GymSign",
+    "text": [
+      "VIRIDIAN CITY POKéMON GYM"
+    ]
+  },
+  {
+    "map": "ViridianCity",
+    "type": "sign",
+    "x": 20,
+    "y": 31,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianCity_EventScript_TrainerTips2",
+    "text": [
+      "TRAINER TIPS\n\nThe battle moves of POKéMON are\nlimited by their POWER POINTS, PP.\n\nTo replenish PP, rest your tired\nPOKéMON at a POKéMON CENTER."
+    ]
+  },
+  {
+    "map": "ViridianCity",
+    "type": "sign",
+    "x": 20,
+    "y": 16,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianCity_EventScript_CitySign",
+    "text": [
+      "VIRIDIAN CITY \nThe Eternally Green Paradise"
+    ]
+  },
+  {
+    "map": "ViridianCity",
+    "type": "sign",
+    "x": 36,
+    "y": 10,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianCity_EventScript_GymDoor",
+    "text": [
+      "VIRIDIAN GYM's doors are locked…"
+    ]
+  },
+  {
+    "map": "ViridianCity_Gym",
+    "type": "sign",
+    "x": 15,
+    "y": 20,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianCity_Gym_EventScript_GymStatue",
+    "text": [
+      "VIRIDIAN POKéMON GYM\nLEADER: GIOVANNI\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "VIRIDIAN POKéMON GYM\nLEADER: ?\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "ViridianCity_Gym",
+    "type": "sign",
+    "x": 19,
+    "y": 20,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianCity_Gym_EventScript_GymStatue",
+    "text": [
+      "VIRIDIAN POKéMON GYM\nLEADER: GIOVANNI\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+      "VIRIDIAN POKéMON GYM\nLEADER: ?\n\nWINNING TRAINERS:\n{RIVAL}"
+    ]
+  },
+  {
+    "map": "ViridianCity_House",
+    "type": "sign",
+    "x": 7,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianCity_House_EventScript_NicknameSign",
+    "text": [
+      "SPEAROW\nName: SPEARY"
+    ]
+  },
+  {
+    "map": "ViridianCity_School",
+    "type": "sign",
+    "x": 4,
+    "y": 4,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianCity_School_EventScript_Notebook",
+    "text": [
+      "Let's check out the notebook.\n\nFirst page…\n\nPOKé BALLS are used to catch\nPOKéMON.\n\nUp to six POKéMON can be carried\nin your party.\n\nPeople who raise and battle\nwith POKéMON are called TRAINERS.",
+      "Turn the page?",
+      "Second page…\n\nA healthy POKéMON may be hard to\ncatch, so weaken it first.\n\nPoison, burn, or cause another\nstatus problem to weaken it.",
+      "Third page…\n\nPOKéMON TRAINERS seek others to\nengage in POKéMON battles.\n\nTo TRAINERS, the taste of victory\nis sweet, indeed.\n\nBattles are constantly waged at\nPOKéMON GYMS everywhere.",
+      "Fourth page…\n\nThe ultimate goal for all POKéMON\nTRAINERS is simple.\n\nIt is to defeat the top eight\nPOKéMON GYM LEADERS.\n\nDo so to earn the right to face…\n\nThe ELITE FOUR of the POKéMON\nLEAGUE!",
+      "GIRL: Hey!\nDon't look at my notes!"
+    ]
+  },
+  {
+    "map": "ViridianCity_School",
+    "type": "sign",
+    "x": 5,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianCity_School_EventScript_Blackboard",
+    "text": [
+      "The blackboard lists POKéMON\nSTATUS problems during battles.",
+      "Which topic do you want to read?"
+    ]
+  },
+  {
+    "map": "ViridianCity_School",
+    "type": "sign",
+    "x": 4,
+    "y": 1,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianCity_School_EventScript_Blackboard",
+    "text": [
+      "The blackboard lists POKéMON\nSTATUS problems during battles.",
+      "Which topic do you want to read?"
+    ]
+  },
+  {
+    "map": "ViridianCity_School",
+    "type": "sign",
+    "x": 9,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "ViridianCity_School_EventScript_PokemonJournal",
+    "text": [
+      "POKéMON JOURNAL\n\nSpecial Feature: PROF. OAK,\nthe POKéMON Researcher!\n\nPROF. OAK reportedly lives with his\ngrandchildren DAISY and {RIVAL}."
+    ]
+  },
+  {
+    "map": "ViridianCity_School",
+    "type": "sign",
+    "x": 8,
+    "y": 2,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+    "script": "ViridianCity_School_EventScript_PokemonJournal",
+    "text": [
+      "POKéMON JOURNAL\n\nSpecial Feature: PROF. OAK,\nthe POKéMON Researcher!\n\nPROF. OAK reportedly lives with his\ngrandchildren DAISY and {RIVAL}."
+    ]
+  },
+  {
+    "map": "ViridianForest",
+    "type": "sign",
+    "x": 39,
+    "y": 59,
+    "elevation": 3,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianForest_EventScript_TrainerTips1",
+    "text": [
+      "TRAINER TIPS\n\nIf your POKéMON are weak and you\nwant to avoid battles, stay away\nfrom grassy areas!"
+    ]
+  },
+  {
+    "map": "ViridianForest",
+    "type": "sign",
+    "x": 43,
+    "y": 26,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianForest_EventScript_TrainerTips3",
+    "text": [
+      "TRAINER TIPS\n\nContact PROF. OAK via a PC to\nget your POKéDEX evaluated!"
+    ]
+  },
+  {
+    "map": "ViridianForest",
+    "type": "sign",
+    "x": 9,
+    "y": 29,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianForest_EventScript_TrainerTips4",
+    "text": [
+      "TRAINER TIPS\n\nYou can't catch a POKéMON that\nbelongs to someone else.\n\nThrow POKé BALLS only at wild\nPOKéMON to catch them!"
+    ]
+  },
+  {
+    "map": "ViridianForest",
+    "type": "sign",
+    "x": 6,
+    "y": 12,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianForest_EventScript_ExitSign",
+    "text": [
+      "LEAVING VIRIDIAN FOREST\nPEWTER CITY AHEAD"
+    ]
+  },
+  {
+    "map": "ViridianForest",
+    "type": "sign",
+    "x": 28,
+    "y": 44,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianForest_EventScript_TrainerTips2",
+    "text": [
+      "For poison, use ANTIDOTE!\nGet it at POKéMON MARTS!"
+    ]
+  },
+  {
+    "map": "ViridianForest",
+    "type": "sign",
+    "x": 31,
+    "y": 60,
+    "elevation": 0,
+    "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+    "script": "ViridianForest_EventScript_TrainerTips5",
+    "text": [
+      "TRAINER TIPS\n\nWeaken POKéMON before attempting\ncapture!\n\nWhen healthy, they may escape!"
+    ]
+  }
+]

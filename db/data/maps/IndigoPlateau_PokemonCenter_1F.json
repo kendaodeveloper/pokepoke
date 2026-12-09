@@ -1,0 +1,244 @@
+{
+  "id": "MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F",
+  "name": "IndigoPlateau_PokemonCenter_1F",
+  "layout": "LAYOUT_INDIGO_PLATEAU_POKEMON_CENTER_1F",
+  "music": "MUS_GYM",
+  "region_map_section": "MAPSEC_INDIGO_PLATEAU",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_GYM",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CLERK",
+      "x": 0,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IndigoPlateau_PokemonCenter_1F_EventScript_Clerk",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MayIHelpYou",
+          "text": "Hi, there!\nMay I help you?"
+        }
+      ],
+      "trainers": [],
+      "items_given": [],
+      "mart_items": [
+        "ITEM_ULTRA_BALL",
+        "ITEM_GREAT_BALL",
+        "ITEM_FULL_RESTORE",
+        "ITEM_MAX_POTION",
+        "ITEM_REVIVE",
+        "ITEM_FULL_HEAL",
+        "ITEM_MAX_REPEL"
+      ]
+    },
+    {
+      "local_id": "LOCALID_LEAGUE_NURSE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_NURSE",
+      "x": 13,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IndigoPlateau_PokemonCenter_1F_EventScript_Nurse",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "x": 7,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IndigoPlateau_PokemonCenter_1F_EventScript_GymGuy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "IndigoPlateau_PokemonCenter_1F_Text_GymGuyAdvice",
+          "text": "Yo!\nChamp in the making!\n\nAt the POKéMON LEAGUE, you will\nface the ELITE FOUR all in a row.\n\nIf you lose, you have to start all\nover again!\n\nThis is it!\nGo for it!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_LEAGUE_DOOR_GUARD",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 5,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IndigoPlateau_PokemonCenter_1F_EventScript_DoorGuard",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "IndigoPlateau_PokemonCenter_1F_Text_FaceEliteFourGoodLuck",
+          "text": "From here on, you face the\nELITE FOUR one by one.\n\nIf you win, a door opens to the\nnext TRAINER. Good luck!"
+        },
+        {
+          "label": "IndigoPlateau_PokemonCenter_1F_Text_LoreleiIsAbsentClosedForTimeBeing",
+          "text": "I am so sorry, but you've wasted\nyour time coming here.\n\nLORELEI of the ELITE FOUR is\nabsent, you see.\n\nAs a result, the POKéMON LEAGUE is\nclosed for the time being."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 23,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IndigoPlateau_PokemonCenter_1F_EventScript_BlackBelt",
+      "flag": "FLAG_HIDE_POSTGAME_GOSSIPERS",
+      "dialog": [
+        {
+          "label": "IndigoPlateau_PokemonCenter_1F_Text_AgathaWhuppedUs",
+          "text": "AGATHA's GHOST-type POKéMON are\nhorrifically terrifying in toughness.\n\nI took my FIGHTING-type POKéMON\nand raised them to the max.\n\nI went at AGATHA feeling pretty\nconfident, but she whupped us.\n\nThat old lady's also got a really\nshort fuse, too.\n\nIt doesn't take anything to get\nthat scary lady hollering."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "0",
+      "x": 22,
+      "y": 9,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IndigoPlateau_PokemonCenter_1F_EventScript_PokemonJournal",
+      "flag": "FLAG_HIDE_POSTGAME_GOSSIPERS",
+      "dialog": [
+        {
+          "label": "PokemonJournal_Text_SpecialFeatureLance",
+          "text": "POKéMON JOURNAL\n\nSpecial Feature:\nELITE FOUR's LANCE!\n\nLANCE's grandfather is thought to\nbe the elder of a famous clan of\ndragon masters."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 16,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IndigoPlateau_PokemonCenter_1F_EventScript_CooltrainerM",
+      "flag": "FLAG_HIDE_POSTGAME_GOSSIPERS",
+      "dialog": [
+        {
+          "label": "IndigoPlateau_PokemonCenter_1F_Text_LancesCousinGymLeaderFarAway",
+          "text": "Maybe becoming an ELITE FOUR\nmember is in the blood.\n\nFrom what I've heard, LANCE has\na cousin who's a GYM LEADER\nsomewhere far away."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "0",
+      "x": 23,
+      "y": 9,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IndigoPlateau_PokemonCenter_1F_EventScript_PokemonJournal",
+      "flag": "FLAG_HIDE_POSTGAME_GOSSIPERS",
+      "dialog": [
+        {
+          "label": "PokemonJournal_Text_SpecialFeatureLance",
+          "text": "POKéMON JOURNAL\n\nSpecial Feature:\nELITE FOUR's LANCE!\n\nLANCE's grandfather is thought to\nbe the elder of a famous clan of\ndragon masters."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 16,
+      "elevation": 3,
+      "dest_map": "MAP_INDIGO_PLATEAU_EXTERIOR",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_LEAGUE_LORELEIS_ROOM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 1,
+      "y": 14,
+      "elevation": 4,
+      "dest_map": "MAP_INDIGO_PLATEAU_POKEMON_CENTER_2F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 25,
+    "height": 18,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonCenter"
+  },
+  "image": "assets/images/maps/IndigoPlateau_PokemonCenter_1F.png",
+  "texts": {
+    "IndigoPlateau_PokemonCenter_1F_Text_GymGuyAdvice": "Yo!\nChamp in the making!\n\nAt the POKéMON LEAGUE, you will\nface the ELITE FOUR all in a row.\n\nIf you lose, you have to start all\nover again!\n\nThis is it!\nGo for it!",
+    "IndigoPlateau_PokemonCenter_1F_Text_FaceEliteFourGoodLuck": "From here on, you face the\nELITE FOUR one by one.\n\nIf you win, a door opens to the\nnext TRAINER. Good luck!",
+    "IndigoPlateau_PokemonCenter_1F_Text_LoreleiIsAbsentClosedForTimeBeing": "I am so sorry, but you've wasted\nyour time coming here.\n\nLORELEI of the ELITE FOUR is\nabsent, you see.\n\nAs a result, the POKéMON LEAGUE is\nclosed for the time being.",
+    "IndigoPlateau_PokemonCenter_1F_Text_AgathaWhuppedUs": "AGATHA's GHOST-type POKéMON are\nhorrifically terrifying in toughness.\n\nI took my FIGHTING-type POKéMON\nand raised them to the max.\n\nI went at AGATHA feeling pretty\nconfident, but she whupped us.\n\nThat old lady's also got a really\nshort fuse, too.\n\nIt doesn't take anything to get\nthat scary lady hollering.",
+    "IndigoPlateau_PokemonCenter_1F_Text_LancesCousinGymLeaderFarAway": "Maybe becoming an ELITE FOUR\nmember is in the blood.\n\nFrom what I've heard, LANCE has\na cousin who's a GYM LEADER\nsomewhere far away."
+  }
+}

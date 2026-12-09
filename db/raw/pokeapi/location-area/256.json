@@ -1,0 +1,63 @@
+{
+  "id": 256,
+  "name": "mt-moon-mt-moon-square",
+  "game_index": 73,
+  "encounter_method_rates": [
+    {
+      "encounter_method": {
+        "name": "old-rod",
+        "url": "https://pokeapi.co/api/v2/encounter-method/2/"
+      },
+      "version_details": []
+    },
+    {
+      "encounter_method": {
+        "name": "good-rod",
+        "url": "https://pokeapi.co/api/v2/encounter-method/3/"
+      },
+      "version_details": []
+    },
+    {
+      "encounter_method": {
+        "name": "super-rod",
+        "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+      },
+      "version_details": []
+    },
+    {
+      "encounter_method": {
+        "name": "surf",
+        "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+      },
+      "version_details": []
+    }
+  ],
+  "location": {
+    "name": "mt-moon",
+    "url": "https://pokeapi.co/api/v2/location/80/"
+  },
+  "names": [
+    {
+      "name": "Mount Moon Square",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    },
+    {
+      "name": "Mondbergspitze",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Aire de repos du Mont Sélénite",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    }
+  ],
+  "pokemon_encounters": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": 318,
+  "name": "kanto-victory-road-1-2f",
+  "game_index": 135,
+  "encounter_method_rates": [
+    {
+      "encounter_method": {
+        "name": "walk",
+        "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+      },
+      "version_details": []
+    }
+  ],
+  "location": {
+    "name": "kanto-victory-road-1",
+    "url": "https://pokeapi.co/api/v2/location/152/"
+  },
+  "names": [
+    {
+      "name": "Victory Road 1 (2F)",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    },
+    {
+      "name": "Siegesstraße 1 (1.OG)",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Route Victoire 1 (1er ét.)",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    }
+  ],
+  "pokemon_encounters": []
+}

@@ -1,0 +1,135 @@
+{
+  "id": "MAP_FIVE_ISLAND_WATER_LABYRINTH",
+  "name": "FiveIsland_WaterLabyrinth",
+  "layout": "LAYOUT_FIVE_ISLAND_WATER_LABYRINTH",
+  "music": "MUS_SEVII_ROUTE",
+  "region_map_section": "MAPSEC_WATER_LABYRINTH",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_FIVE_ISLAND_RESORT_GORGEOUS",
+      "offset": 48,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_FIVE_ISLAND",
+      "offset": 48,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 14,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_WaterLabyrinth_EventScript_EggGentleman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FiveIsland_WaterLabyrinth_Text_CuteMonRemindsMeOfDaisy",
+          "text": "Oh, hello.\nThat's a cute {STR_VAR_2}.\n\nSeeing it reminds me of a sweet \nlittle girl I met while traveling.\n\nShe was gently grooming POKéMON…\nShe was a little angel.\n\nThat little girl's name…\nI think it was DAISY."
+        },
+        {
+          "label": "FiveIsland_WaterLabyrinth_Text_GladIMetSomeoneLikeYou",
+          "text": "I received that EGG while I was\ntraveling.\n\nI'm glad I met someone like you."
+        },
+        {
+          "label": "FiveIsland_WaterLabyrinth_Text_DontHaveSpaceInYourParty",
+          "text": "…Unfortunately, you don't have\nspace for this in your party.\n\nYou'd better come back for it\nanother time."
+        },
+        {
+          "label": "FiveIsland_WaterLabyrinth_Text_ReceivedEggFromMan",
+          "text": "{PLAYER} received an EGG\nfrom the man!"
+        },
+        {
+          "label": "FiveIsland_WaterLabyrinth_Text_LetMeTakeLookAtMons",
+          "text": "You travel all over the place,\ndon't you?\n\nYou're not driving your POKéMON\ntoo harshly, are you?\n\nLet me take a look.\n… … …   … … …"
+        },
+        {
+          "label": "FiveIsland_WaterLabyrinth_Text_TreatMonRightHaveThis",
+          "text": "Oh, impressive.\nYou treat your POKéMON right.\n\nI think you can be entrusted with\nthis.\n\nPlease, I'd like you to have this."
+        },
+        {
+          "label": "FiveIsland_WaterLabyrinth_Text_HmmISeeIsee",
+          "text": "Ah, hmm…\nI see, I see…"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 9,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "FiveIsland_WaterLabyrinth_EventScript_Alize",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FiveIsland_WaterLabyrinth_Text_AlizeIntro",
+          "text": "This is an excellent environment\nfor raising POKéMON."
+        },
+        {
+          "label": "FiveIsland_WaterLabyrinth_Text_AlizeDefeat",
+          "text": "Your POKéMON are growing up\nadmirably well!"
+        },
+        {
+          "label": "FiveIsland_WaterLabyrinth_Text_AlizeRematchIntro",
+          "text": "Oh, hello!\n\nAre you raising your POKéMON in a\ngood environment?"
+        },
+        {
+          "label": "FiveIsland_WaterLabyrinth_Text_AlizePostBattle",
+          "text": "You know, I think you have the\ntalent to be a good BREEDER."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PKMN_BREEDER_ALIZE"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 72,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SeviiIslands45"
+  },
+  "image": "assets/images/maps/FiveIsland_WaterLabyrinth.png",
+  "texts": {
+    "FiveIsland_WaterLabyrinth_Text_LetMeTakeLookAtMons": "You travel all over the place,\ndon't you?\n\nYou're not driving your POKéMON\ntoo harshly, are you?\n\nLet me take a look.\n… … …   … … …",
+    "FiveIsland_WaterLabyrinth_Text_HmmISeeIsee": "Ah, hmm…\nI see, I see…",
+    "FiveIsland_WaterLabyrinth_Text_TreatMonRightHaveThis": "Oh, impressive.\nYou treat your POKéMON right.\n\nI think you can be entrusted with\nthis.\n\nPlease, I'd like you to have this.",
+    "FiveIsland_WaterLabyrinth_Text_ReceivedEggFromMan": "{PLAYER} received an EGG\nfrom the man!",
+    "FiveIsland_WaterLabyrinth_Text_DontHaveSpaceInYourParty": "…Unfortunately, you don't have\nspace for this in your party.\n\nYou'd better come back for it\nanother time.",
+    "FiveIsland_WaterLabyrinth_Text_YouveComeBackForTheEgg": "やあ\nタマゴを　もらいに\nきて　くれたんだね",
+    "FiveIsland_WaterLabyrinth_Text_GladIMetSomeoneLikeYou": "I received that EGG while I was\ntraveling.\n\nI'm glad I met someone like you.",
+    "FiveIsland_WaterLabyrinth_Text_CuteMonRemindsMeOfDaisy": "Oh, hello.\nThat's a cute {STR_VAR_2}.\n\nSeeing it reminds me of a sweet \nlittle girl I met while traveling.\n\nShe was gently grooming POKéMON…\nShe was a little angel.\n\nThat little girl's name…\nI think it was DAISY.",
+    "FiveIsland_WaterLabyrinth_Text_AlizeIntro": "This is an excellent environment\nfor raising POKéMON.",
+    "FiveIsland_WaterLabyrinth_Text_AlizeDefeat": "Your POKéMON are growing up\nadmirably well!",
+    "FiveIsland_WaterLabyrinth_Text_AlizePostBattle": "You know, I think you have the\ntalent to be a good BREEDER."
+  }
+}

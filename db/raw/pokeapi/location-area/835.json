@@ -1,0 +1,34 @@
+{
+  "id": 835,
+  "name": "saffron-city-silph-co",
+  "game_index": 0,
+  "encounter_method_rates": [],
+  "location": {
+    "name": "saffron-city",
+    "url": "https://pokeapi.co/api/v2/location/234/"
+  },
+  "names": [
+    {
+      "name": "Silph Co.",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    },
+    {
+      "name": "Silph Company",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Sylphe SARL",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    }
+  ],
+  "pokemon_encounters": []
+}

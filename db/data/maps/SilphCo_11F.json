@@ -1,0 +1,312 @@
+{
+  "id": "MAP_SILPH_CO_11F",
+  "name": "SilphCo_11F",
+  "layout": "LAYOUT_SILPH_CO_11F",
+  "music": "MUS_SILPH",
+  "region_map_section": "MAPSEC_SILPH_CO",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 11,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_2",
+      "x": 9,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SilphCo_11F_EventScript_President",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SilphCo_11F_Text_ThatsOurSecretPrototype",
+          "text": "PRESIDENT: You can't buy that\nanywhere.\n\nIt's our secret prototype MASTER\nBALL.\n\nIt will catch any POKéMON without\nfail!\n\nYou should be quiet about using it,\nthough."
+        },
+        {
+          "label": "SilphCo_11F_Text_ThanksForSavingMeDearBoy",
+          "text": "PRESIDENT: Oh, dear boy!\nThank you for saving SILPH.\n\nI will never forget you saved us in\nour moment of peril.\n\nI have to thank you in some way.\n\nBecause I am rich, I can give you\nanything.\n\nHere, maybe this will do."
+        },
+        {
+          "label": "SilphCo_11F_Text_ThanksForSavingMeDearGirl",
+          "text": "PRESIDENT: Oh, dear girl!\nThank you for saving SILPH.\n\nI will never forget you saved us in\nour moment of peril.\n\nI have to thank you in some way.\n\nBecause I am rich, I can give you\nanything.\n\nHere, maybe this will do."
+        },
+        {
+          "label": "SilphCo_11F_Text_YouHaveNoRoomForThis",
+          "text": "You have no room for this."
+        },
+        {
+          "label": "SilphCo_11F_Text_ObtainedMasterBallFromPresident",
+          "text": "{PLAYER} obtained a MASTER BALL\nfrom the PRESIDENT!"
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_MASTER_BALL"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_F",
+      "x": 11,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SilphCo_11F_EventScript_Secretary",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SilphCo_11F_Text_ThanksForRescuingUs",
+          "text": "SECRETARY: Thank you for rescuing\nall of us.\n\nWe, from the PRESIDENT down,\nare indebted to you."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_SILPH_CO_GIOVANNI",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GIOVANNI",
+      "x": 6,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_SILPH_CO_11F_GRUNT1",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 16,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "SilphCo_11F_EventScript_Grunt1",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_11F_Text_Grunt1Intro",
+          "text": "Halt! Do you have an appointment\nwith my BOSS?"
+        },
+        {
+          "label": "SilphCo_11F_Text_Grunt1Defeat",
+          "text": "Gaah!\nDemolished!"
+        },
+        {
+          "label": "SilphCo_11F_Text_Grunt1PostBattle",
+          "text": "Watch your step…\nMy BOSS likes his POKéMON tough!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_40"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 16,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SilphCo_11F_EventScript_ItemZinc",
+      "flag": "FLAG_HIDE_SILPH_CO_11F_ZINC",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_ZINC"
+      ]
+    },
+    {
+      "local_id": "LOCALID_SILPH_CO_11F_GRUNT2",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 2,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "SilphCo_11F_EventScript_Grunt2",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_11F_Text_Grunt2Intro",
+          "text": "Stop right there!\nDon't you move!"
+        },
+        {
+          "label": "SilphCo_11F_Text_Grunt2Defeat",
+          "text": "Don't…\nPlease!"
+        },
+        {
+          "label": "SilphCo_11F_Text_Grunt2PostBattle",
+          "text": "So, you want to see my BOSS?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_41"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_10F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_7F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_SILPH_CO_ELEVATOR",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_SILPH_CO_11F",
+      "var_value": "0",
+      "script": "SilphCo_11F_EventScript_GiovanniTriggerLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_SILPH_CO_11F",
+      "var_value": "0",
+      "script": "SilphCo_11F_EventScript_GiovanniTriggerRight"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 16,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_11F_EventScript_Door",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 17,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_11F_EventScript_Door",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 16,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_11F_EventScript_Door",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 17,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_11F_EventScript_Door",
+      "text": []
+    },
+    {
+      "type": "hidden_item",
+      "x": 10,
+      "y": 18,
+      "elevation": 0,
+      "item": "ITEM_REVIVE",
+      "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_11F_REVIVE",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_11F_EventScript_FloorSign",
+      "text": [
+        "SILPH CO. HEAD OFFICE\n11F"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 17,
+    "height": 20,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_SilphCo"
+  },
+  "image": "assets/images/maps/SilphCo_11F.png",
+  "texts": {
+    "SilphCo_11F_Text_ThanksForSavingMeDearBoy": "PRESIDENT: Oh, dear boy!\nThank you for saving SILPH.\n\nI will never forget you saved us in\nour moment of peril.\n\nI have to thank you in some way.\n\nBecause I am rich, I can give you\nanything.\n\nHere, maybe this will do.",
+    "SilphCo_11F_Text_ThanksForSavingMeDearGirl": "PRESIDENT: Oh, dear girl!\nThank you for saving SILPH.\n\nI will never forget you saved us in\nour moment of peril.\n\nI have to thank you in some way.\n\nBecause I am rich, I can give you\nanything.\n\nHere, maybe this will do.",
+    "SilphCo_11F_Text_ObtainedMasterBallFromPresident": "{PLAYER} obtained a MASTER BALL\nfrom the PRESIDENT!",
+    "SilphCo_11F_Text_ThatsOurSecretPrototype": "PRESIDENT: You can't buy that\nanywhere.\n\nIt's our secret prototype MASTER\nBALL.\n\nIt will catch any POKéMON without\nfail!\n\nYou should be quiet about using it,\nthough.",
+    "SilphCo_11F_Text_YouHaveNoRoomForThis": "You have no room for this.",
+    "SilphCo_11F_Text_ThanksForRescuingUs": "SECRETARY: Thank you for rescuing\nall of us.\n\nWe, from the PRESIDENT down,\nare indebted to you.",
+    "SilphCo_11F_Text_GiovanniIntro": "Ah, {PLAYER}!\nSo we meet again!\n\nThe PRESIDENT and I are discussing\na vital business proposition.\n\nKeep your nose out of grown-up\nmatters…\n\nOr, experience a world of pain!",
+    "SilphCo_11F_Text_GiovanniDefeat": "Arrgh!!\nI lost again!?",
+    "SilphCo_11F_Text_GiovanniPostBattle": "Blast it all!\nYou ruined our plans for SILPH!\n\nBut, TEAM ROCKET will never fall!\n\n{PLAYER}! Never forget that all\nPOKéMON exist for TEAM ROCKET!\n\nI must go, but I shall return!",
+    "SilphCo_11F_Text_Grunt2Intro": "Stop right there!\nDon't you move!",
+    "SilphCo_11F_Text_Grunt2Defeat": "Don't…\nPlease!",
+    "SilphCo_11F_Text_Grunt2PostBattle": "So, you want to see my BOSS?",
+    "SilphCo_11F_Text_Grunt1Intro": "Halt! Do you have an appointment\nwith my BOSS?",
+    "SilphCo_11F_Text_Grunt1Defeat": "Gaah!\nDemolished!",
+    "SilphCo_11F_Text_Grunt1PostBattle": "Watch your step…\nMy BOSS likes his POKéMON tough!",
+    "SilphCo_11F_Text_MonitorHasMonsOnIt": "The monitor has POKéMON on it!",
+    "SilphCo_11F_Text_FloorSign": "SILPH CO. HEAD OFFICE\n11F"
+  }
+}

@@ -1,0 +1,620 @@
+{
+  "id": "MAP_SAFFRON_CITY_GYM",
+  "name": "SaffronCity_Gym",
+  "layout": "LAYOUT_SAFFRON_CITY_GYM",
+  "music": "MUS_GYM",
+  "region_map_section": "MAPSEC_SAFFRON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_GYM",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 24,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SaffronCity_Gym_EventScript_Cameron",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_Gym_Text_CameronIntro",
+          "text": "SABRINA is young, but she's also\nour highly skilled LEADER.\n\nYou won't reach her easily!"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_CameronDefeat",
+          "text": "Ow!\nDown and out!"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_CameronPostBattle",
+          "text": "There used to be two POKéMON GYMS\nin SAFFRON.\n\nThe FIGHTING DOJO next door lost\nits GYM status, though.\n\nWe simply creamed them when we\ndecided to have just one GYM."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PSYCHIC_CAMERON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 24,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SaffronCity_Gym_EventScript_Johan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_Gym_Text_JohanIntro",
+          "text": "Does our unseen power scare you?"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_JohanDefeat",
+          "text": "I never foresaw this!"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_JohanPostBattle",
+          "text": "PSYCHIC POKéMON fear only ghosts\nand bugs!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PSYCHIC_JOHAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 4,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SaffronCity_Gym_EventScript_Preston",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_Gym_Text_PrestonIntro",
+          "text": "SAFFRON POKéMON GYM is famous for\ntraining psychics.\n\nYou want to see SABRINA, don't\nyou? I can tell!"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_PrestonDefeat",
+          "text": "Arrrgh!"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_PrestonPostBattle",
+          "text": "That's right! I used telepathy to\nread your mind!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PSYCHIC_PRESTON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHANNELER",
+      "x": 14,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SaffronCity_Gym_EventScript_Amanda",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_Gym_Text_AmandaIntro",
+          "text": "SABRINA is far younger than I,\nbut she has earned my respect."
+        },
+        {
+          "label": "SaffronCity_Gym_Text_AmandaDefeat",
+          "text": "Not good enough!"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_AmandaPostBattle",
+          "text": "In a battle of equals, the one\nwith the stronger will wins.\n\nIf you wish to beat SABRINA, focus\nand will yourself to victory."
+        }
+      ],
+      "trainers": [
+        "TRAINER_CHANNELER_AMANDA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHANNELER",
+      "x": 4,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SaffronCity_Gym_EventScript_Stacy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_Gym_Text_StacyIntro",
+          "text": "POKéMON take on the appearance of\ntheir TRAINERS.\n\nYour POKéMON must be tough, then!"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_StacyDefeat",
+          "text": "I knew it!"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_StacyPostBattle",
+          "text": "I have much to learn still…\n\nI must master PSYCHIC and teach it\nto my POKéMON…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CHANNELER_STACY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHANNELER",
+      "x": 4,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SaffronCity_Gym_EventScript_Tasha",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_Gym_Text_TashaIntro",
+          "text": "You and I, our POKéMON shall\nbattle!"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_TashaDefeat",
+          "text": "I lost after all!"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_TashaPostBattle",
+          "text": "I knew that this was going to take\nplace."
+        }
+      ],
+      "trainers": [
+        "TRAINER_CHANNELER_TASHA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SABRINA",
+      "x": 14,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_Gym_EventScript_Sabrina",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_Gym_Text_SabrinaIntro",
+          "text": "I had a vision of your arrival.\n\nI have had psychic powers since\nI was a child.\n\nIt started when a spoon I\ncarelessly tossed, bent.\n\nI dislike battling, but if you wish,\nI will show you my powers!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_SabrinaDefeat",
+          "text": "This loss shocks me!\nBut, a loss is a loss.\n\nI admit, I didn't work hard enough\nto win.\n\nYour victory has earned you the\nMARSHBADGE."
+        },
+        {
+          "label": "SaffronCity_Gym_Text_ExplainMarshBadgeTakeThis",
+          "text": "The MARSHBADGE makes POKéMON up\nto Lv. 70 obey you.\n\nStronger POKéMON will become wild,\nignoring your orders in battle.\n\nJust don't raise your POKéMON too\nmuch to avoid that problem.\n\nWait, please take this TM with you."
+        },
+        {
+          "label": "SaffronCity_Gym_Text_BagFullOfOtherItems",
+          "text": "Your BAG is full of other items."
+        },
+        {
+          "label": "SaffronCity_Gym_Text_ReceivedTM04FromSabrina",
+          "text": "{PLAYER} received TM04 from\nSABRINA."
+        },
+        {
+          "label": "SaffronCity_Gym_Text_SabrinaPostBattle",
+          "text": "Psychic power isn't something that\nonly a few people have.\n\nEveryone has psychic power.\nPeople just don't realize it."
+        },
+        {
+          "label": "SaffronCity_Gym_Text_ExplainTM04",
+          "text": "TM04 is CALM MIND.\n\nIt makes the POKéMON concentrate\nto raise both SP. ATK and SP. DEF."
+        }
+      ],
+      "trainers": [
+        "TRAINER_LEADER_SABRINA"
+      ],
+      "items_given": [
+        "ITEM_TM04"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 24,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SaffronCity_Gym_EventScript_Tyron",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_Gym_Text_TyronIntro",
+          "text": "You understand, don't you?\n\nThat power alone isn't enough to\nwin in the world of POKéMON?"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_TyronDefeat",
+          "text": "I don't believe this!"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_TyronPostBattle",
+          "text": "SABRINA just wiped out the KARATE\nMASTER next door."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PSYCHIC_TYRON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "x": 15,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_Gym_EventScript_GymGuy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_Gym_Text_GymGuyPostVictory",
+          "text": "Psychic power, huh?\n\nIf I had that, I'd make a bundle\nat the slots!"
+        },
+        {
+          "label": "SaffronCity_Gym_Text_GymGuyAdvice",
+          "text": "Yo!\nChamp in the making!\n\nSABRINA's POKéMON use psychic\npower instead of force.\n\nFIGHTING POKéMON are especially\nweak against PSYCHIC POKéMON.\n\nThey'll get destroyed before they\ncan even aim a punch!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 13,
+      "y": 23,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 14,
+      "y": 23,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 15,
+      "y": 23,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 18,
+      "y": 20,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "32"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "22"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "20"
+    },
+    {
+      "x": 0,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "30"
+    },
+    {
+      "x": 0,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "11"
+    },
+    {
+      "x": 0,
+      "y": 20,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "28"
+    },
+    {
+      "x": 0,
+      "y": 23,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "19"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "18"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 8,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "17"
+    },
+    {
+      "x": 8,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "15"
+    },
+    {
+      "x": 8,
+      "y": 20,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "26"
+    },
+    {
+      "x": 8,
+      "y": 23,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "13"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "24"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "12"
+    },
+    {
+      "x": 16,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 16,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 18,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 20,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "23"
+    },
+    {
+      "x": 20,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 20,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "21"
+    },
+    {
+      "x": 20,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "16"
+    },
+    {
+      "x": 20,
+      "y": 20,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "27"
+    },
+    {
+      "x": 20,
+      "y": 23,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "14"
+    },
+    {
+      "x": 28,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "25"
+    },
+    {
+      "x": 28,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 28,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "31"
+    },
+    {
+      "x": 28,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 28,
+      "y": 20,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "29"
+    },
+    {
+      "x": 28,
+      "y": 23,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_Gym_EventScript_GymStatue",
+      "text": [
+        "SAFFRON POKéMON GYM\nLEADER: SABRINA\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "SAFFRON POKéMON GYM\nLEADER: SABRINA\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_Gym_EventScript_GymStatue",
+      "text": [
+        "SAFFRON POKéMON GYM\nLEADER: SABRINA\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "SAFFRON POKéMON GYM\nLEADER: SABRINA\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 29,
+    "height": 25,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_SaffronGym"
+  },
+  "image": "assets/images/maps/SaffronCity_Gym.png",
+  "texts": {
+    "SaffronCity_Gym_Text_SabrinaIntro": "I had a vision of your arrival.\n\nI have had psychic powers since\nI was a child.\n\nIt started when a spoon I\ncarelessly tossed, bent.\n\nI dislike battling, but if you wish,\nI will show you my powers!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}",
+    "SaffronCity_Gym_Text_SabrinaDefeat": "This loss shocks me!\nBut, a loss is a loss.\n\nI admit, I didn't work hard enough\nto win.\n\nYour victory has earned you the\nMARSHBADGE.",
+    "SaffronCity_Gym_Text_SabrinaPostBattle": "Psychic power isn't something that\nonly a few people have.\n\nEveryone has psychic power.\nPeople just don't realize it.",
+    "SaffronCity_Gym_Text_ExplainMarshBadgeTakeThis": "The MARSHBADGE makes POKéMON up\nto Lv. 70 obey you.\n\nStronger POKéMON will become wild,\nignoring your orders in battle.\n\nJust don't raise your POKéMON too\nmuch to avoid that problem.\n\nWait, please take this TM with you.",
+    "SaffronCity_Gym_Text_ReceivedTM04FromSabrina": "{PLAYER} received TM04 from\nSABRINA.",
+    "SaffronCity_Gym_Text_ExplainTM04": "TM04 is CALM MIND.\n\nIt makes the POKéMON concentrate\nto raise both SP. ATK and SP. DEF.",
+    "SaffronCity_Gym_Text_BagFullOfOtherItems": "Your BAG is full of other items.",
+    "SaffronCity_Gym_Text_AmandaIntro": "SABRINA is far younger than I,\nbut she has earned my respect.",
+    "SaffronCity_Gym_Text_AmandaDefeat": "Not good enough!",
+    "SaffronCity_Gym_Text_AmandaPostBattle": "In a battle of equals, the one\nwith the stronger will wins.\n\nIf you wish to beat SABRINA, focus\nand will yourself to victory.",
+    "SaffronCity_Gym_Text_JohanIntro": "Does our unseen power scare you?",
+    "SaffronCity_Gym_Text_JohanDefeat": "I never foresaw this!",
+    "SaffronCity_Gym_Text_JohanPostBattle": "PSYCHIC POKéMON fear only ghosts\nand bugs!",
+    "SaffronCity_Gym_Text_StacyIntro": "POKéMON take on the appearance of\ntheir TRAINERS.\n\nYour POKéMON must be tough, then!",
+    "SaffronCity_Gym_Text_StacyDefeat": "I knew it!",
+    "SaffronCity_Gym_Text_StacyPostBattle": "I have much to learn still…\n\nI must master PSYCHIC and teach it\nto my POKéMON…",
+    "SaffronCity_Gym_Text_TyronIntro": "You understand, don't you?\n\nThat power alone isn't enough to\nwin in the world of POKéMON?",
+    "SaffronCity_Gym_Text_TyronDefeat": "I don't believe this!",
+    "SaffronCity_Gym_Text_TyronPostBattle": "SABRINA just wiped out the KARATE\nMASTER next door.",
+    "SaffronCity_Gym_Text_TashaIntro": "You and I, our POKéMON shall\nbattle!",
+    "SaffronCity_Gym_Text_TashaDefeat": "I lost after all!",
+    "SaffronCity_Gym_Text_TashaPostBattle": "I knew that this was going to take\nplace.",
+    "SaffronCity_Gym_Text_CameronIntro": "SABRINA is young, but she's also\nour highly skilled LEADER.\n\nYou won't reach her easily!",
+    "SaffronCity_Gym_Text_CameronDefeat": "Ow!\nDown and out!",
+    "SaffronCity_Gym_Text_CameronPostBattle": "There used to be two POKéMON GYMS\nin SAFFRON.\n\nThe FIGHTING DOJO next door lost\nits GYM status, though.\n\nWe simply creamed them when we\ndecided to have just one GYM.",
+    "SaffronCity_Gym_Text_PrestonIntro": "SAFFRON POKéMON GYM is famous for\ntraining psychics.\n\nYou want to see SABRINA, don't\nyou? I can tell!",
+    "SaffronCity_Gym_Text_PrestonDefeat": "Arrrgh!",
+    "SaffronCity_Gym_Text_PrestonPostBattle": "That's right! I used telepathy to\nread your mind!",
+    "SaffronCity_Gym_Text_GymGuyAdvice": "Yo!\nChamp in the making!\n\nSABRINA's POKéMON use psychic\npower instead of force.\n\nFIGHTING POKéMON are especially\nweak against PSYCHIC POKéMON.\n\nThey'll get destroyed before they\ncan even aim a punch!",
+    "SaffronCity_Gym_Text_GymGuyPostVictory": "Psychic power, huh?\n\nIf I had that, I'd make a bundle\nat the slots!",
+    "SaffronCity_Gym_Text_GymStatue": "SAFFRON POKéMON GYM\nLEADER: SABRINA\n\nWINNING TRAINERS:\n{RIVAL}",
+    "SaffronCity_Gym_Text_GymStatuePlayerWon": "SAFFRON POKéMON GYM\nLEADER: SABRINA\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}"
+  }
+}

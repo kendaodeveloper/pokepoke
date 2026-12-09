@@ -1,0 +1,135 @@
+[
+  {
+    "location_area": {
+      "name": "kanto-route-2-north-towards-pewter-city",
+      "url": "https://pokeapi.co/api/v2/location-area/320/"
+    },
+    "version_details": [
+      {
+        "version": {
+          "name": "red",
+          "url": "https://pokeapi.co/api/v2/version/1/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 8,
+            "max_level": 100,
+            "chance": 100,
+            "method": {
+              "name": "npc-trade",
+              "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+            },
+            "condition_values": [
+              {
+                "name": "trade-abra",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/145/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "blue",
+          "url": "https://pokeapi.co/api/v2/version/2/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 8,
+            "max_level": 100,
+            "chance": 100,
+            "method": {
+              "name": "npc-trade",
+              "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+            },
+            "condition_values": [
+              {
+                "name": "trade-abra",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/145/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "yellow",
+          "url": "https://pokeapi.co/api/v2/version/3/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 9,
+            "max_level": 100,
+            "chance": 100,
+            "method": {
+              "name": "npc-trade",
+              "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+            },
+            "condition_values": [
+              {
+                "name": "trade-clefairy",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/154/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "firered",
+          "url": "https://pokeapi.co/api/v2/version/10/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 5,
+            "max_level": 100,
+            "chance": 100,
+            "method": {
+              "name": "npc-trade",
+              "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+            },
+            "condition_values": [
+              {
+                "name": "trade-abra",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/145/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "leafgreen",
+          "url": "https://pokeapi.co/api/v2/version/11/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 5,
+            "max_level": 100,
+            "chance": 100,
+            "method": {
+              "name": "npc-trade",
+              "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+            },
+            "condition_values": [
+              {
+                "name": "trade-abra",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/145/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      }
+    ]
+  }
+]

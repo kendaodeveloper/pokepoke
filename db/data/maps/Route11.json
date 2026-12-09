@@ -1,0 +1,534 @@
+{
+  "id": "MAP_ROUTE11",
+  "name": "Route11",
+  "layout": "LAYOUT_ROUTE11",
+  "music": "MUS_ROUTE11",
+  "region_map_section": "MAPSEC_ROUTE_11",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_VERMILION_CITY",
+      "offset": -10,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE12",
+      "offset": -60,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 19,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route11_EventScript_Eddie",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route11_Text_EddieIntro",
+          "text": "Let's go, but don't cheat!"
+        },
+        {
+          "label": "Route11_Text_EddieDefeat",
+          "text": "Huh?\nThat's not right!"
+        },
+        {
+          "label": "Route11_Text_EddieRematchIntro",
+          "text": "You know, right?\nLet's go, but don't cheat!"
+        },
+        {
+          "label": "Route11_Text_EddiePostBattle",
+          "text": "I did my best.\nI have no regrets."
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNGSTER_EDDIE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 16,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route11_EventScript_Hugo",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route11_Text_HugoIntro",
+          "text": "Win, lose, or draw!"
+        },
+        {
+          "label": "Route11_Text_HugoDefeat",
+          "text": "Atcha!\nDidn't go my way!"
+        },
+        {
+          "label": "Route11_Text_HugoRematchIntro",
+          "text": "Win, lose, or draw!\nNow for our rematch!"
+        },
+        {
+          "label": "Route11_Text_HugoPostBattle",
+          "text": "POKéMON is life!\nAnd to live is to play games!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_GAMER_HUGO"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 31,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route11_EventScript_Dillon",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route11_Text_DillonIntro",
+          "text": "I just became a TRAINER.\nBut, I think I can win."
+        },
+        {
+          "label": "Route11_Text_DillonDefeat",
+          "text": "My POKéMON couldn't win…\nHaven't they grown enough?"
+        },
+        {
+          "label": "Route11_Text_DillonRematchIntro",
+          "text": "I became a TRAINER a while ago.\nBut, I think I can win."
+        },
+        {
+          "label": "Route11_Text_DillonPostBattle",
+          "text": "What now?\nLeave me alone!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNGSTER_DILLON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 28,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_LEFT_UP",
+      "movement_range_x": 8,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route11_EventScript_Dave",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route11_Text_DaveIntro",
+          "text": "I raised my POKéMON carefully.\nThey should be ready by now!"
+        },
+        {
+          "label": "Route11_Text_DaveDefeat",
+          "text": "Bye-bye!\nThank you, and good-bye!"
+        },
+        {
+          "label": "Route11_Text_DaveRematchIntro",
+          "text": "I raised my POKéMON carefully.\nThey should be ready by now.\nThis time, they should win, too."
+        },
+        {
+          "label": "Route11_Text_DavePostBattle",
+          "text": "Tch…\nI better go find stronger ones!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNGSTER_DAVE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 38,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route11_EventScript_Jasper",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route11_Text_JasperIntro",
+          "text": "Competition!\nI can't get enough!"
+        },
+        {
+          "label": "Route11_Text_JasperDefeat",
+          "text": "I had a chance!"
+        },
+        {
+          "label": "Route11_Text_JasperRematchIntro",
+          "text": "Competing is the ultimate thrill.\nI still can't get enough!"
+        },
+        {
+          "label": "Route11_Text_JasperPostBattle",
+          "text": "You can't be a coward in the world\nof POKéMON!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_GAMER_JASPER"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 50,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route11_EventScript_Darian",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route11_Text_DarianIntro",
+          "text": "I have never won before…"
+        },
+        {
+          "label": "Route11_Text_DarianDefeat",
+          "text": "I saw this coming…"
+        },
+        {
+          "label": "Route11_Text_DarianRematchIntro",
+          "text": "I have never won before…\n\nPerhaps I am destined to remain\nthat way…"
+        },
+        {
+          "label": "Route11_Text_DarianPostBattle",
+          "text": "I was unlucky, as always."
+        }
+      ],
+      "trainers": [
+        "TRAINER_GAMER_DARIAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 42,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route11_EventScript_Braxton",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route11_Text_BraxtonIntro",
+          "text": "Careful!\nI'm laying down some cables!"
+        },
+        {
+          "label": "Route11_Text_BraxtonDefeat",
+          "text": "That was electric!"
+        },
+        {
+          "label": "Route11_Text_BraxtonRematchIntro",
+          "text": "Hi, there!\n\nBut be careful!\nI'm still laying down some cables!"
+        },
+        {
+          "label": "Route11_Text_BraxtonPostBattle",
+          "text": "Spread the word to save energy!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_ENGINEER_BRAXTON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 50,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_UP_AND_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route11_EventScript_Yasu",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route11_Text_YasuIntro",
+          "text": "I'm the best in my class.\nI train every morning."
+        },
+        {
+          "label": "Route11_Text_YasuDefeat",
+          "text": "Darn!\nMy POKéMON need to be stronger!"
+        },
+        {
+          "label": "Route11_Text_YasuRematchIntro",
+          "text": "I'm the best in my class.\nI train every morning and night!"
+        },
+        {
+          "label": "Route11_Text_YasuPostBattle",
+          "text": "There's a fat POKéMON that comes\ndown from the mountains.\n\nI bet it'd be strong if you can\ncatch it."
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNGSTER_YASU"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 57,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route11_EventScript_Dirk",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route11_Text_DirkIntro",
+          "text": "Fwahaha!\nI have never lost!"
+        },
+        {
+          "label": "Route11_Text_DirkDefeat",
+          "text": "My first loss!"
+        },
+        {
+          "label": "Route11_Text_DirkRematchIntro",
+          "text": "Fwahaha!\nI have never lost!\n\n…And if I did, I've forgotten all\nabout it!"
+        },
+        {
+          "label": "Route11_Text_DirkPostBattle",
+          "text": "You were just lucky, that's all."
+        }
+      ],
+      "trainers": [
+        "TRAINER_GAMER_DIRK"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 32,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "6",
+      "script": "Route11_EventScript_Bernie",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route11_Text_BernieIntro",
+          "text": "Watch out for live wires!"
+        },
+        {
+          "label": "Route11_Text_BernieDefeat",
+          "text": "Whoa!\nYou spark plug!"
+        },
+        {
+          "label": "Route11_Text_BernieRematchIntro",
+          "text": "Keep your eyes out for live wires!"
+        },
+        {
+          "label": "Route11_Text_BerniePostBattle",
+          "text": "Well, better get back to work."
+        }
+      ],
+      "trainers": [
+        "TRAINER_ENGINEER_BERNIE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 42,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route11_EventScript_ItemXDefend",
+      "flag": "FLAG_HIDE_ROUTE11_X_DEFEND",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_X_DEFEND"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 63,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route11_EventScript_ItemGreatBall",
+      "flag": "FLAG_HIDE_ROUTE11_GREAT_BALL",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_GREAT_BALL"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 13,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route11_EventScript_ItemAwakening",
+      "flag": "FLAG_HIDE_ROUTE11_AWAKENING",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_AWAKENING"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_DIGLETTS_CAVE_SOUTH_ENTRANCE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 58,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE11_EAST_ENTRANCE_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 65,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE11_EAST_ENTRANCE_1F",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 7,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route11_EventScript_DiglettsCaveSign",
+      "text": [
+        "DIGLETT'S CAVE"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 58,
+      "y": 5,
+      "elevation": 0,
+      "item": "ITEM_ESCAPE_ROPE",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE11_ESCAPE_ROPE",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 72,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_VermilionCity"
+  },
+  "image": "assets/images/maps/Route11.png",
+  "texts": {
+    "Route11_Text_HugoIntro": "Win, lose, or draw!",
+    "Route11_Text_HugoDefeat": "Atcha!\nDidn't go my way!",
+    "Route11_Text_HugoPostBattle": "POKéMON is life!\nAnd to live is to play games!",
+    "Route11_Text_JasperIntro": "Competition!\nI can't get enough!",
+    "Route11_Text_JasperDefeat": "I had a chance!",
+    "Route11_Text_JasperPostBattle": "You can't be a coward in the world\nof POKéMON!",
+    "Route11_Text_EddieIntro": "Let's go, but don't cheat!",
+    "Route11_Text_EddieDefeat": "Huh?\nThat's not right!",
+    "Route11_Text_EddiePostBattle": "I did my best.\nI have no regrets.",
+    "Route11_Text_BraxtonIntro": "Careful!\nI'm laying down some cables!",
+    "Route11_Text_BraxtonDefeat": "That was electric!",
+    "Route11_Text_BraxtonPostBattle": "Spread the word to save energy!",
+    "Route11_Text_DillonIntro": "I just became a TRAINER.\nBut, I think I can win.",
+    "Route11_Text_DillonDefeat": "My POKéMON couldn't win…\nHaven't they grown enough?",
+    "Route11_Text_DillonPostBattle": "What now?\nLeave me alone!",
+    "Route11_Text_DirkIntro": "Fwahaha!\nI have never lost!",
+    "Route11_Text_DirkDefeat": "My first loss!",
+    "Route11_Text_DirkPostBattle": "You were just lucky, that's all.",
+    "Route11_Text_DarianIntro": "I have never won before…",
+    "Route11_Text_DarianDefeat": "I saw this coming…",
+    "Route11_Text_DarianPostBattle": "I was unlucky, as always.",
+    "Route11_Text_YasuIntro": "I'm the best in my class.\nI train every morning.",
+    "Route11_Text_YasuDefeat": "Darn!\nMy POKéMON need to be stronger!",
+    "Route11_Text_YasuPostBattle": "There's a fat POKéMON that comes\ndown from the mountains.\n\nI bet it'd be strong if you can\ncatch it.",
+    "Route11_Text_BernieIntro": "Watch out for live wires!",
+    "Route11_Text_BernieDefeat": "Whoa!\nYou spark plug!",
+    "Route11_Text_BerniePostBattle": "Well, better get back to work.",
+    "Route11_Text_DaveIntro": "I raised my POKéMON carefully.\nThey should be ready by now!",
+    "Route11_Text_DaveDefeat": "Bye-bye!\nThank you, and good-bye!",
+    "Route11_Text_DavePostBattle": "Tch…\nI better go find stronger ones!",
+    "Route11_Text_DiglettsCave": "DIGLETT'S CAVE"
+  }
+}

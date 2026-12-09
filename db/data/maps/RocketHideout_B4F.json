@@ -1,0 +1,322 @@
+{
+  "id": "MAP_ROCKET_HIDEOUT_B4F",
+  "name": "RocketHideout_B4F",
+  "layout": "LAYOUT_ROCKET_HIDEOUT_B4F",
+  "music": "MUS_ROCKET_HIDEOUT",
+  "region_map_section": "MAPSEC_ROCKET_HIDEOUT",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": -4,
+  "battle_scene": "MAP_BATTLE_SCENE_INDOOR_2",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_HIDEOUT_GIOVANNI",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GIOVANNI",
+      "x": 19,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RocketHideout_B4F_EventScript_Giovanni",
+      "flag": "FLAG_HIDE_HIDEOUT_GIOVANNI",
+      "dialog": [
+        {
+          "label": "RocketHideout_B4F_Text_GiovanniIntro",
+          "text": "So! I must say, I am impressed you\ngot here.\n\nTEAM ROCKET captures POKéMON from\naround the world.\n\nThey're important tools for keeping\nour criminal enterprise going.\n\nI am the leader, GIOVANNI!\n\nFor your insolence, you will feel a\nworld of pain!"
+        },
+        {
+          "label": "RocketHideout_B4F_Text_GiovanniDefeat",
+          "text": "WHAT!\nThis can't be!"
+        },
+        {
+          "label": "RocketHideout_B4F_Text_GiovanniPostBattle",
+          "text": "I see that you raise POKéMON with\nutmost care.\n\nA child like you would never\nunderstand what I hope to achieve.\n\nI shall step aside this time!\n\nI hope we meet again…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BOSS_GIOVANNI"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_SILPH_SCOPE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 20,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RocketHideout_B4F_EventScript_SilphScope",
+      "flag": "FLAG_HIDE_SILPH_SCOPE",
+      "dialog": [
+        {
+          "label": "Text_TooBadBagFull",
+          "text": "Too bad!\nThe BAG is full…"
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_SILPH_SCOPE"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 4,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "RocketHideout_B4F_EventScript_Grunt1",
+      "flag": "FLAG_HIDE_MISC_KANTO_ROCKETS",
+      "dialog": [
+        {
+          "label": "RocketHideout_B4F_Text_Grunt1Intro",
+          "text": "The elevator doesn't work?\nWho has the LIFT KEY?"
+        },
+        {
+          "label": "RocketHideout_B4F_Text_Grunt1Defeat",
+          "text": "No!"
+        },
+        {
+          "label": "RocketHideout_B4F_Text_Grunt1PostBattle",
+          "text": "Oh, no!\nI dropped the LIFT KEY!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_18"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_LIFT_KEY",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 3,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RocketHideout_B4F_EventScript_LiftKey",
+      "flag": "FLAG_HIDE_LIFT_KEY",
+      "dialog": [
+        {
+          "label": "Text_TooBadBagFull",
+          "text": "Too bad!\nThe BAG is full…"
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_LIFT_KEY"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 19,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RocketHideout_B4F_EventScript_Grunt3",
+      "flag": "FLAG_HIDE_MISC_KANTO_ROCKETS",
+      "dialog": [
+        {
+          "label": "RocketHideout_B4F_Text_Grunt3Intro",
+          "text": "How can you not see the beauty of\nour evil?"
+        },
+        {
+          "label": "RocketHideout_B4F_Text_Grunt3Defeat",
+          "text": "Ayaya!"
+        },
+        {
+          "label": "RocketHideout_B4F_Text_Grunt3PostBattle",
+          "text": "BOSS!\nI'm sorry I failed you!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_17"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 16,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RocketHideout_B4F_EventScript_Grunt2",
+      "flag": "FLAG_HIDE_MISC_KANTO_ROCKETS",
+      "dialog": [
+        {
+          "label": "RocketHideout_B4F_Text_Grunt2Intro",
+          "text": "I know you!\nYou ruined our plans at MT. MOON!"
+        },
+        {
+          "label": "RocketHideout_B4F_Text_Grunt2Defeat",
+          "text": "Burned again!"
+        },
+        {
+          "label": "RocketHideout_B4F_Text_Grunt2PostBattle",
+          "text": "Do you have something against TEAM\nROCKET?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_16"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 1,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RocketHideout_B4F_EventScript_ItemTM49",
+      "flag": "FLAG_HIDE_ROCKET_HIDEOUT_B4F_TM49",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TM49"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 4,
+      "y": 14,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RocketHideout_B4F_EventScript_ItemMaxEther",
+      "flag": "FLAG_HIDE_ROCKET_HIDEOUT_B4F_MAX_ETHER",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_MAX_ETHER"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 6,
+      "y": 23,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RocketHideout_B4F_EventScript_ItemCalcium",
+      "flag": "FLAG_HIDE_ROCKET_HIDEOUT_B4F_CALCIUM",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_CALCIUM"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_ROCKET_HIDEOUT_B3F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 20,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_ROCKET_HIDEOUT_ELEVATOR",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 21,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_ROCKET_HIDEOUT_ELEVATOR",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 22,
+      "y": 6,
+      "elevation": 3,
+      "item": "ITEM_NEST_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_ROCKET_HIDEOUT_B4F_NEST_BALL",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 16,
+      "y": 6,
+      "elevation": 3,
+      "item": "ITEM_NET_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_ROCKET_HIDEOUT_B4F_NET_BALL",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 26,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_SilphCo"
+  },
+  "image": "assets/images/maps/RocketHideout_B4F.png",
+  "texts": {
+    "RocketHideout_B4F_Text_GiovanniIntro": "So! I must say, I am impressed you\ngot here.\n\nTEAM ROCKET captures POKéMON from\naround the world.\n\nThey're important tools for keeping\nour criminal enterprise going.\n\nI am the leader, GIOVANNI!\n\nFor your insolence, you will feel a\nworld of pain!",
+    "RocketHideout_B4F_Text_GiovanniDefeat": "WHAT!\nThis can't be!",
+    "RocketHideout_B4F_Text_GiovanniPostBattle": "I see that you raise POKéMON with\nutmost care.\n\nA child like you would never\nunderstand what I hope to achieve.\n\nI shall step aside this time!\n\nI hope we meet again…",
+    "RocketHideout_B4F_Text_Grunt2Intro": "I know you!\nYou ruined our plans at MT. MOON!",
+    "RocketHideout_B4F_Text_Grunt2Defeat": "Burned again!",
+    "RocketHideout_B4F_Text_Grunt2PostBattle": "Do you have something against TEAM\nROCKET?",
+    "RocketHideout_B4F_Text_Grunt3Intro": "How can you not see the beauty of\nour evil?",
+    "RocketHideout_B4F_Text_Grunt3Defeat": "Ayaya!",
+    "RocketHideout_B4F_Text_Grunt3PostBattle": "BOSS!\nI'm sorry I failed you!",
+    "RocketHideout_B4F_Text_Grunt1Intro": "The elevator doesn't work?\nWho has the LIFT KEY?",
+    "RocketHideout_B4F_Text_Grunt1Defeat": "No!",
+    "RocketHideout_B4F_Text_Grunt1PostBattle": "Oh, no!\nI dropped the LIFT KEY!"
+  }
+}

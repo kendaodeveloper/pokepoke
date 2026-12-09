@@ -1,0 +1,119 @@
+{
+  "id": "MAP_ROUTE1",
+  "name": "Route1",
+  "layout": "LAYOUT_ROUTE1",
+  "music": "MUS_ROUTE1",
+  "region_map_section": "MAPSEC_ROUTE_1",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_VIRIDIAN_CITY",
+      "offset": -12,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_PALLET_TOWN",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CLERK",
+      "x": 6,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route1_EventScript_MartClerk",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route1_Text_ComeSeeUsIfYouNeedPokeBalls",
+          "text": "Please come see us if you need\nPOKé BALLS for catching POKéMON."
+        },
+        {
+          "label": "Route1_Text_WorkAtPokeMartTakeSample",
+          "text": "Hi!\nI work at a POKéMON MART.\n\nIt's part of a convenient chain\nselling all sorts of items.\n\nPlease, visit us in VIRIDIAN CITY.\n\nI know, I'll give you a sample.\nHere you go!"
+        },
+        {
+          "label": "Text_TooBadBagFull",
+          "text": "Too bad!\nThe BAG is full…"
+        },
+        {
+          "label": "Text_ObtainedTheX",
+          "text": "Obtained the {STR_VAR_2}!"
+        },
+        {
+          "label": "Route1_Text_PutPotionAway",
+          "text": "{PLAYER} put the POTION away in\nthe BAG's ITEMS POCKET."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 19,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route1_EventScript_Boy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route1_Text_CanJumpFromLedges",
+          "text": "See those ledges along the road?\n\nIt's a bit scary, but you can jump\nfrom them.\n\nYou can get back to PALLET TOWN\nquicker that way."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route1_EventScript_RouteSign",
+      "text": [
+        "ROUTE 1\nPALLET TOWN - VIRIDIAN CITY"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_PalletTown"
+  },
+  "image": "assets/images/maps/Route1.png",
+  "texts": {
+    "Route1_Text_WorkAtPokeMartTakeSample": "Hi!\nI work at a POKéMON MART.\n\nIt's part of a convenient chain\nselling all sorts of items.\n\nPlease, visit us in VIRIDIAN CITY.\n\nI know, I'll give you a sample.\nHere you go!",
+    "Route1_Text_ComeSeeUsIfYouNeedPokeBalls": "Please come see us if you need\nPOKé BALLS for catching POKéMON.",
+    "Route1_Text_PutPotionAway": "{PLAYER} put the POTION away in\nthe BAG's ITEMS POCKET.",
+    "Route1_Text_CanJumpFromLedges": "See those ledges along the road?\n\nIt's a bit scary, but you can jump\nfrom them.\n\nYou can get back to PALLET TOWN\nquicker that way.",
+    "Route1_Text_RouteSign": "ROUTE 1\nPALLET TOWN - VIRIDIAN CITY"
+  }
+}

@@ -1,0 +1,504 @@
+{
+  "id": "MAP_VICTORY_ROAD_2F",
+  "name": "VictoryRoad_2F",
+  "layout": "LAYOUT_VICTORY_ROAD_2F",
+  "music": "MUS_MT_MOON",
+  "region_map_section": "MAPSEC_KANTO_VICTORY_ROAD",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 7,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "VictoryRoad_2F_EventScript_Dawson",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VictoryRoad_2F_Text_DawsonIntro",
+          "text": "If you can get through here,\nyou can go meet the ELITE FOUR."
+        },
+        {
+          "label": "VictoryRoad_2F_Text_DawsonDefeat",
+          "text": "No!\nUnbelievable!"
+        },
+        {
+          "label": "VictoryRoad_2F_Text_DawsonPostBattle",
+          "text": "I can beat you when it comes to\nknowledge about POKéMON!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_POKEMANIAC_DAWSON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 20,
+      "y": 11,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "VictoryRoad_2F_EventScript_Daisuke",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VictoryRoad_2F_Text_DaisukeIntro",
+          "text": "This here is VICTORY ROAD.\nIt's the final test for TRAINERS!"
+        },
+        {
+          "label": "VictoryRoad_2F_Text_DaisukeDefeat",
+          "text": "Atcho!"
+        },
+        {
+          "label": "VictoryRoad_2F_Text_DaisukePostBattle",
+          "text": "If you get stuck, try moving some\nboulders around."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BLACK_BELT_DAISUKE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 31,
+      "y": 16,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "VictoryRoad_2F_EventScript_Nelson",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VictoryRoad_2F_Text_NelsonIntro",
+          "text": "Ah, so you wish to challenge the\nELITE FOUR?"
+        },
+        {
+          "label": "VictoryRoad_2F_Text_NelsonDefeat",
+          "text": "You got me!"
+        },
+        {
+          "label": "VictoryRoad_2F_Text_NelsonPostBattle",
+          "text": "{RIVAL} also came through here."
+        }
+      ],
+      "trainers": [
+        "TRAINER_JUGGLER_NELSON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 26,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_LEFT_UP",
+      "movement_range_x": 4,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "VictoryRoad_2F_EventScript_Vincent",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VictoryRoad_2F_Text_VincentIntro",
+          "text": "Come on!\nI'll whip you!"
+        },
+        {
+          "label": "VictoryRoad_2F_Text_VincentDefeat",
+          "text": "I got whipped!"
+        },
+        {
+          "label": "VictoryRoad_2F_Text_VincentPostBattle",
+          "text": "You earned the right to be on\nVICTORY ROAD…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TAMER_VINCENT"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 36,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "VictoryRoad_2F_EventScript_Gregory",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VictoryRoad_2F_Text_GregoryIntro",
+          "text": "Is VICTORY ROAD too tough?"
+        },
+        {
+          "label": "VictoryRoad_2F_Text_GregoryDefeat",
+          "text": "Well done!"
+        },
+        {
+          "label": "VictoryRoad_2F_Text_GregoryPostBattle",
+          "text": "Many TRAINERS give up their\nchallenge here and go home."
+        }
+      ],
+      "trainers": [
+        "TRAINER_JUGGLER_GREGORY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 17,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VictoryRoad_2F_EventScript_ItemGuardSpec",
+      "flag": "FLAG_HIDE_VICTORY_ROAD_2F_GUARD_SPEC",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_GUARD_SPEC"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 40,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VictoryRoad_2F_EventScript_ItemTM07",
+      "flag": "FLAG_HIDE_VICTORY_ROAD_2F_TM07",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TM07"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 25,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VictoryRoad_2F_EventScript_ItemFullHeal",
+      "flag": "FLAG_HIDE_VICTORY_ROAD_2F_FULL_HEAL",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_FULL_HEAL"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 14,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VictoryRoad_2F_EventScript_ItemTM37",
+      "flag": "FLAG_HIDE_VICTORY_ROAD_2F_TM37",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TM37"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 8,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_VICTORY_ROAD_2F_BOULDER1",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 6,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_VICTORY_ROAD_2F_BOULDER2",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 33,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "FLAG_HIDE_VICTORY_ROAD_2F_BOULDER",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 40,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VictoryRoad_2F_EventScript_DoubleEdgeTutor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_DoubleEdgeTaught",
+          "text": "Keep that drive going for the\nPOKéMON LEAGUE!\n\nTake a run at them and knock 'em\nout!"
+        },
+        {
+          "label": "Text_DoubleEdgeTeach",
+          "text": "You should be proud of yourself,\nhaving battled your way through\nVICTORY ROAD so courageously.\n\nIn recognition of your feat,\nI'll teach you DOUBLE-EDGE.\n\nWould you like me to teach that\ntechnique?"
+        },
+        {
+          "label": "Text_DoubleEdgeDeclined",
+          "text": "I'll teach you the technique\nanytime."
+        },
+        {
+          "label": "Text_DoubleEdgeWhichMon",
+          "text": "Which POKéMON should I teach\nDOUBLE-EDGE?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 1,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_VICTORY_ROAD_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_VICTORY_ROAD_3F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 34,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_VICTORY_ROAD_3F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 38,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_VICTORY_ROAD_3F",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 36,
+      "y": 17,
+      "elevation": 4,
+      "dest_map": "MAP_VICTORY_ROAD_3F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 49,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE23",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 48,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE23",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 47,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE23",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 34,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_VICTORY_ROAD_3F",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_VICTORY_ROAD_2F_BOULDER1",
+      "var_value": "99",
+      "script": "VictoryRoad_2F_EventScript_FloorSwitch1"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_VICTORY_ROAD_2F_BOULDER2",
+      "var_value": "99",
+      "script": "VictoryRoad_2F_EventScript_FloorSwitch2"
+    }
+  ],
+  "bg_events": [],
+  "layout_info": {
+    "width": 51,
+    "height": 22,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_Cave"
+  },
+  "image": "assets/images/maps/VictoryRoad_2F.png",
+  "texts": {
+    "VictoryRoad_2F_Text_DawsonIntro": "If you can get through here,\nyou can go meet the ELITE FOUR.",
+    "VictoryRoad_2F_Text_DawsonDefeat": "No!\nUnbelievable!",
+    "VictoryRoad_2F_Text_DawsonPostBattle": "I can beat you when it comes to\nknowledge about POKéMON!",
+    "VictoryRoad_2F_Text_DaisukeIntro": "This here is VICTORY ROAD.\nIt's the final test for TRAINERS!",
+    "VictoryRoad_2F_Text_DaisukeDefeat": "Atcho!",
+    "VictoryRoad_2F_Text_DaisukePostBattle": "If you get stuck, try moving some\nboulders around.",
+    "VictoryRoad_2F_Text_NelsonIntro": "Ah, so you wish to challenge the\nELITE FOUR?",
+    "VictoryRoad_2F_Text_NelsonDefeat": "You got me!",
+    "VictoryRoad_2F_Text_NelsonPostBattle": "{RIVAL} also came through here.",
+    "VictoryRoad_2F_Text_VincentIntro": "Come on!\nI'll whip you!",
+    "VictoryRoad_2F_Text_VincentDefeat": "I got whipped!",
+    "VictoryRoad_2F_Text_VincentPostBattle": "You earned the right to be on\nVICTORY ROAD…",
+    "VictoryRoad_2F_Text_GregoryIntro": "Is VICTORY ROAD too tough?",
+    "VictoryRoad_2F_Text_GregoryDefeat": "Well done!",
+    "VictoryRoad_2F_Text_GregoryPostBattle": "Many TRAINERS give up their\nchallenge here and go home.",
+    "VictoryRoad_2F_Text_Gyaoo": "ギヤーオ！"
+  }
+}

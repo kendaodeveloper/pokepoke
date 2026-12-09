@@ -1,0 +1,109 @@
+{
+  "id": "MAP_SSANNE_B1F_ROOM1",
+  "name": "SSAnne_B1F_Room1",
+  "layout": "LAYOUT_SSANNE_ROOM2",
+  "music": "MUS_SS_ANNE",
+  "region_map_section": "MAPSEC_S_S_ANNE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 5,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SSAnne_B1F_Room1_EventScript_Barny",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_B1F_Room1_Text_BarnyIntro",
+          "text": "Hello, stranger!\n\nI can't tell if you're from the seas\nor mountains, but stop and chat.\n\nAll my POKéMON are from the sea."
+        },
+        {
+          "label": "SSAnne_B1F_Room1_Text_BarnyDefeat",
+          "text": "Darn!\nI let that one get away!"
+        },
+        {
+          "label": "SSAnne_B1F_Room1_Text_BarnyPostBattle",
+          "text": "I was going to make you my\nassistant, too!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_FISHERMAN_BARNY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 3,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SSAnne_B1F_Room1_EventScript_Phillip",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SSAnne_B1F_Room1_Text_PhillipIntro",
+          "text": "Matey, you're walking the plank if\nyou lose!"
+        },
+        {
+          "label": "SSAnne_B1F_Room1_Text_PhillipDefeat",
+          "text": "Argh!\nBeaten by a kid!"
+        },
+        {
+          "label": "SSAnne_B1F_Room1_Text_PhillipPostBattle",
+          "text": "When we're out at sea, jellyfish\nPOKéMON sometimes drift by."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SAILOR_PHILLIP"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SSANNE_B1F_CORRIDOR",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 6,
+    "height": 9,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SSAnne"
+  },
+  "image": "assets/images/maps/SSAnne_B1F_Room1.png",
+  "texts": {
+    "SSAnne_B1F_Room1_Text_PhillipIntro": "Matey, you're walking the plank if\nyou lose!",
+    "SSAnne_B1F_Room1_Text_PhillipDefeat": "Argh!\nBeaten by a kid!",
+    "SSAnne_B1F_Room1_Text_PhillipPostBattle": "When we're out at sea, jellyfish\nPOKéMON sometimes drift by.",
+    "SSAnne_B1F_Room1_Text_BarnyIntro": "Hello, stranger!\n\nI can't tell if you're from the seas\nor mountains, but stop and chat.\n\nAll my POKéMON are from the sea.",
+    "SSAnne_B1F_Room1_Text_BarnyDefeat": "Darn!\nI let that one get away!",
+    "SSAnne_B1F_Room1_Text_BarnyPostBattle": "I was going to make you my\nassistant, too!"
+  }
+}

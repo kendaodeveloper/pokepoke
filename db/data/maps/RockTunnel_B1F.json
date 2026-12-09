@@ -1,0 +1,862 @@
+{
+  "id": "MAP_ROCK_TUNNEL_B1F",
+  "name": "RockTunnel_B1F",
+  "layout": "LAYOUT_ROCK_TUNNEL_B1F",
+  "music": "MUS_MT_MOON",
+  "region_map_section": "MAPSEC_ROCK_TUNNEL",
+  "requires_flash": true,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 2,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "RockTunnel_B1F_EventScript_Cooper",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "RockTunnel_B1F_Text_CooperIntro",
+          "text": "You have a POKéDEX?\nI want one, too."
+        },
+        {
+          "label": "RockTunnel_B1F_Text_CooperDefeat",
+          "text": "Shoot!\nI am so jealous!"
+        },
+        {
+          "label": "RockTunnel_B1F_Text_CooperPostBattle",
+          "text": "When you finish your POKéDEX,\ncan I have it?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_POKEMANIAC_COOPER"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 5,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "RockTunnel_B1F_EventScript_Dudley",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "RockTunnel_B1F_Text_DudleyIntro",
+          "text": "Hahaha!\nCan you beat my power?"
+        },
+        {
+          "label": "RockTunnel_B1F_Text_DudleyDefeat",
+          "text": "Oops!\nOutmuscled!"
+        },
+        {
+          "label": "RockTunnel_B1F_Text_DudleyPostBattle",
+          "text": "I go for power because I hate\nthinking."
+        }
+      ],
+      "trainers": [
+        "TRAINER_HIKER_DUDLEY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 11,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "RockTunnel_B1F_EventScript_Sofia",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "RockTunnel_B1F_Text_SofiaIntro",
+          "text": "Do you know how you can avoid\ngetting lost in the mountains?\n\nYou can bend twigs as trail\nmarkers."
+        },
+        {
+          "label": "RockTunnel_B1F_Text_SofiaDefeat",
+          "text": "Ohhh!\nI did my best!"
+        },
+        {
+          "label": "RockTunnel_B1F_Text_SofiaPostBattle",
+          "text": "I want to go home!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_SOFIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 36,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "RockTunnel_B1F_EventScript_Allen",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "RockTunnel_B1F_Text_AllenIntro",
+          "text": "My POKéMON techniques will leave\nyou crying!"
+        },
+        {
+          "label": "RockTunnel_B1F_Text_AllenDefeat",
+          "text": "I give!\nYou're a better technician!"
+        },
+        {
+          "label": "RockTunnel_B1F_Text_AllenPostBattle",
+          "text": "In mountains, you'll often find\nROCK-type POKéMON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_HIKER_ALLEN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 41,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "RockTunnel_B1F_EventScript_Eric",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "RockTunnel_B1F_Text_EricIntro",
+          "text": "Hit me with your best shot!"
+        },
+        {
+          "label": "RockTunnel_B1F_Text_EricDefeat",
+          "text": "Fired away!"
+        },
+        {
+          "label": "RockTunnel_B1F_Text_EricPostBattle",
+          "text": "I'll raise my POKéMON to beat\nyours, kid."
+        }
+      ],
+      "trainers": [
+        "TRAINER_HIKER_ERIC"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 23,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "RockTunnel_B1F_EventScript_Steve",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "RockTunnel_B1F_Text_SteveIntro",
+          "text": "Um… Do you know about POKéMON\ncosplay?"
+        },
+        {
+          "label": "RockTunnel_B1F_Text_SteveDefeat",
+          "text": "Well, that's that."
+        },
+        {
+          "label": "RockTunnel_B1F_Text_StevePostBattle",
+          "text": "POKéMON cosplay is dressing up as\nPOKéMON for fun.\n\nCLEFAIRY is a favorite."
+        }
+      ],
+      "trainers": [
+        "TRAINER_POKEMANIAC_STEVE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 15,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "RockTunnel_B1F_EventScript_Martha",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "RockTunnel_B1F_Text_MarthaIntro",
+          "text": "I don't often come here, but I will\nbattle you."
+        },
+        {
+          "label": "RockTunnel_B1F_Text_MarthaDefeat",
+          "text": "Oh!\nI lost!"
+        },
+        {
+          "label": "RockTunnel_B1F_Text_MarthaPostBattle",
+          "text": "I like tiny POKéMON.\nBig ones are too scary!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_MARTHA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 29,
+      "y": 35,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "RockTunnel_B1F_EventScript_Winston",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "RockTunnel_B1F_Text_WinstonIntro",
+          "text": "I draw illustrations of POKéMON\nwhen I'm home."
+        },
+        {
+          "label": "RockTunnel_B1F_Text_WinstonDefeat",
+          "text": "Whew…\nI'm exhausted…"
+        },
+        {
+          "label": "RockTunnel_B1F_Text_WinstonPostBattle",
+          "text": "I'm an artist, not a fighter.\nI'll go home to draw."
+        }
+      ],
+      "trainers": [
+        "TRAINER_POKEMANIAC_WINSTON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 2,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RockTunnel_B1F_EventScript_RockSlideTutor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_RockSlideTaught",
+          "text": "It might be scary to use it in this\ntunnel…"
+        },
+        {
+          "label": "Text_RockSlideTeach",
+          "text": "When you're up on a rocky mountain\nlike this, rockslides are a threat.\n\nCan you imagine?\nBoulders tumbling down on you?\n\nThat'd be, like, waaaaaaaaaaah!\nTotal terror!\n\nYou don't seem to be scared.\nWant to try using ROCK SLIDE?"
+        },
+        {
+          "label": "Text_RockSlideDeclined",
+          "text": "Oh, so you are scared after all."
+        },
+        {
+          "label": "Text_RockSlideWhichMon",
+          "text": "Which POKéMON should I teach\nROCK SLIDE?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 2,
+      "y": 37,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RockTunnel_B1F_EventScript_ItemRevive",
+      "flag": "FLAG_HIDE_ROCK_TUNNEL_B1F_REVIVE",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_REVIVE"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 9,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RockTunnel_B1F_EventScript_ItemMaxEther",
+      "flag": "FLAG_HIDE_ROCK_TUNNEL_B1F_MAX_ETHER",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_MAX_ETHER"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 1,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 1,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_13",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 4,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_14",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 2,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_15",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 39,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_16",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 42,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_17",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 43,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_18",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 45,
+      "y": 30,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_19",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 45,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_1A",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 25,
+      "y": 1,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_1B",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 27,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_1C",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 23,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_1D",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 26,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_1E",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 24,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_1F",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 27,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_11",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 38,
+      "y": 28,
+      "elevation": 3,
+      "dest_map": "MAP_ROCK_TUNNEL_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 33,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_ROCK_TUNNEL_1F",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 27,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_ROCK_TUNNEL_1F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_ROCK_TUNNEL_1F",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 48,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_RockTunnel"
+  },
+  "image": "assets/images/maps/RockTunnel_B1F.png",
+  "texts": {
+    "RockTunnel_B1F_Text_SofiaIntro": "Do you know how you can avoid\ngetting lost in the mountains?\n\nYou can bend twigs as trail\nmarkers.",
+    "RockTunnel_B1F_Text_SofiaDefeat": "Ohhh!\nI did my best!",
+    "RockTunnel_B1F_Text_SofiaPostBattle": "I want to go home!",
+    "RockTunnel_B1F_Text_DudleyIntro": "Hahaha!\nCan you beat my power?",
+    "RockTunnel_B1F_Text_DudleyDefeat": "Oops!\nOutmuscled!",
+    "RockTunnel_B1F_Text_DudleyPostBattle": "I go for power because I hate\nthinking.",
+    "RockTunnel_B1F_Text_CooperIntro": "You have a POKéDEX?\nI want one, too.",
+    "RockTunnel_B1F_Text_CooperDefeat": "Shoot!\nI am so jealous!",
+    "RockTunnel_B1F_Text_CooperPostBattle": "When you finish your POKéDEX,\ncan I have it?",
+    "RockTunnel_B1F_Text_SteveIntro": "Um… Do you know about POKéMON\ncosplay?",
+    "RockTunnel_B1F_Text_SteveDefeat": "Well, that's that.",
+    "RockTunnel_B1F_Text_StevePostBattle": "POKéMON cosplay is dressing up as\nPOKéMON for fun.\n\nCLEFAIRY is a favorite.",
+    "RockTunnel_B1F_Text_AllenIntro": "My POKéMON techniques will leave\nyou crying!",
+    "RockTunnel_B1F_Text_AllenDefeat": "I give!\nYou're a better technician!",
+    "RockTunnel_B1F_Text_AllenPostBattle": "In mountains, you'll often find\nROCK-type POKéMON.",
+    "RockTunnel_B1F_Text_MarthaIntro": "I don't often come here, but I will\nbattle you.",
+    "RockTunnel_B1F_Text_MarthaDefeat": "Oh!\nI lost!",
+    "RockTunnel_B1F_Text_MarthaPostBattle": "I like tiny POKéMON.\nBig ones are too scary!",
+    "RockTunnel_B1F_Text_EricIntro": "Hit me with your best shot!",
+    "RockTunnel_B1F_Text_EricDefeat": "Fired away!",
+    "RockTunnel_B1F_Text_EricPostBattle": "I'll raise my POKéMON to beat\nyours, kid.",
+    "RockTunnel_B1F_Text_WinstonIntro": "I draw illustrations of POKéMON\nwhen I'm home.",
+    "RockTunnel_B1F_Text_WinstonDefeat": "Whew…\nI'm exhausted…",
+    "RockTunnel_B1F_Text_WinstonPostBattle": "I'm an artist, not a fighter.\nI'll go home to draw."
+  }
+}

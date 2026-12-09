@@ -1,0 +1,158 @@
+{
+  "id": "MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF",
+  "name": "CeladonCity_DepartmentStore_Roof",
+  "layout": "LAYOUT_CELADON_CITY_DEPARTMENT_STORE_ROOF",
+  "music": "MUS_POKE_CENTER",
+  "region_map_section": "MAPSEC_CELADON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": true,
+  "floor_number": 127,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 9,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_DepartmentStore_Roof_EventScript_CooltrainerM",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_DepartmentStore_Roof_Text_MySisterIsImmature",
+          "text": "My sister is a TRAINER, believe it\nor not.\n\nBut, she's so immature, she drives\nme nuts!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_DepartmentStore_Roof_EventScript_ThirstyGirl",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_DepartmentStore_Roof_Text_ImThirstyIWantDrink",
+          "text": "I'm thirsty!\nI want something to drink!"
+        },
+        {
+          "label": "CeladonCity_DepartmentStore_Roof_Text_ImThirstyGiveHerDrink",
+          "text": "I'm thirsty!\nI want something to drink!\n\n{FONT_NORMAL}Give her a drink?"
+        },
+        {
+          "label": "CeladonCity_DepartmentStore_Roof_Text_GiveWhichDrink",
+          "text": "Give her which drink?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 15,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_CELADON_CITY_DEPARTMENT_STORE_5F",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_DepartmentStore_Roof_EventScript_FloorSign",
+      "text": [
+        "ROOFTOP SQUARE:\nVENDING MACHINES"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_DepartmentStore_Roof_EventScript_VendingMachine",
+      "text": [
+        "A vending machine!\nWhat does it have?",
+        "Not thirsty!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_DepartmentStore_Roof_EventScript_VendingMachine",
+      "text": [
+        "A vending machine!\nWhat does it have?",
+        "Not thirsty!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_DepartmentStore_Roof_EventScript_VendingMachine",
+      "text": [
+        "A vending machine!\nWhat does it have?",
+        "Not thirsty!"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 19,
+    "height": 14,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_DepartmentStore"
+  },
+  "image": "assets/images/maps/CeladonCity_DepartmentStore_Roof.png",
+  "texts": {
+    "CeladonCity_DepartmentStore_Roof_Text_ImThirstyGiveHerDrink": "I'm thirsty!\nI want something to drink!\n\n{FONT_NORMAL}Give her a drink?",
+    "CeladonCity_DepartmentStore_Roof_Text_GiveWhichDrink": "Give her which drink?",
+    "CeladonCity_DepartmentStore_Roof_Text_YayFreshWaterHaveThis": "Yay!\n\nFRESH WATER!\n\nThank you!\nYou can have this from me!",
+    "Text_ReceivedItemFromLittleGirl": "{PLAYER} received a {STR_VAR_2}\nfrom the little girl.",
+    "CeladonCity_DepartmentStore_Roof_Text_ExplainTM16": "TM16 contains LIGHT SCREEN.\n\nIt's a move that weakens the power\nof special attacks by your foe.",
+    "CeladonCity_DepartmentStore_Roof_Text_YaySodaPopHaveThis": "Yay!\n\nSODA POP!\n\nThank you!\nYou can have this from me!",
+    "CeladonCity_DepartmentStore_Roof_Text_ExplainTM20": "TM20 contains SAFEGUARD.\n\nIt's a move that prevents status\nproblems among your POKéMON.",
+    "CeladonCity_DepartmentStore_Roof_Text_YayLemonadeHaveThis": "Yay!\n\nLEMONADE!\n\nThank you!\nYou can have this from me!",
+    "CeladonCity_DepartmentStore_Roof_Text_ExplainTM33": "TM33 contains REFLECT.\n\nIt's a move that weakens the power\nof physical attacks by your foe.",
+    "CeladonCity_DepartmentStore_Roof_Text_DontHaveSpaceForThis": "You don't have space for this!",
+    "CeladonCity_DepartmentStore_Roof_Text_ImNotThirstyAfterAll": "No, thank you!\nI'm not thirsty after all!",
+    "CeladonCity_DepartmentStore_Roof_Text_MySisterIsImmature": "My sister is a TRAINER, believe it\nor not.\n\nBut, she's so immature, she drives\nme nuts!",
+    "CeladonCity_DepartmentStore_Roof_Text_ImThirstyIWantDrink": "I'm thirsty!\nI want something to drink!",
+    "CeladonCity_DepartmentStore_Roof_Text_FloorSign": "ROOFTOP SQUARE:\nVENDING MACHINES",
+    "CeladonCity_DepartmentStore_Roof_Text_VendingMachineWhatDoesItHave": "A vending machine!\nWhat does it have?",
+    "CeladonCity_DepartmentStore_Roof_Text_NotEnoughMoney": "Oops, not enough money!",
+    "CeladonCity_DepartmentStore_Roof_Text_DrinkCanPoppedOut": "A can of {STR_VAR_1} popped out!",
+    "CeladonCity_DepartmentStore_Roof_Text_NoMoreRoomForStuff": "There's no more room for stuff!",
+    "CeladonCity_DepartmentStore_Roof_Text_NotThirsty": "Not thirsty!"
+  }
+}

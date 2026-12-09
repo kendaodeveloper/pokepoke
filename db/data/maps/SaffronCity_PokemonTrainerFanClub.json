@@ -1,0 +1,417 @@
+{
+  "id": "MAP_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB",
+  "name": "SaffronCity_PokemonTrainerFanClub",
+  "layout": "LAYOUT_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_SAFFRON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_TRAINER_FAN_CLUB_BATTLE_GIRL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CRUSH_GIRL",
+      "x": 7,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_PokemonTrainerFanClub_EventScript_CrushGirl",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_TrainersCoolWhenBattling",
+          "text": "I think TRAINERS are so cool when\nthey're battling.\n\nDon't you think so, too?"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_IllAlwaysBelieveInYou",
+          "text": "I'll always believe in you,\n{PLAYER}.\n\nPlease show the others what you're\nlike when you battle seriously."
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_AlwaysCheerForYou",
+          "text": "I'll always be cheering for you!\n\nGo, {PLAYER}, go!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_EveryonesYourFanButICantBe",
+          "text": "Oh!\n{PLAYER}!\n\nEveryone's been all excited about\nyou recently.\n\nI can understand why.\nI know that you're strong.\n\nBut, do you know what?\n\nOnce I became {STR_VAR_1}'s fan,\nI can't just stop being a fan."
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_WasYourFanNotAnymore",
+          "text": "I'm sorry.\nI was your fan before.\n\nBut now, you seem to have lost\nthe drive you had before.\n\nLately, I think {STR_VAR_1} has been\na lot cooler."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_TRAINER_FAN_CLUB_LITTLE_GIRL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 6,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_PokemonTrainerFanClub_EventScript_LittleGirl",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_CanIBecomeCoolTrainerOneDay",
+          "text": "I wonder if I can become a cool\nTRAINER one day?"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_EveryoneButMeStoppedBeingYourFan",
+          "text": "Everyone stopped being {PLAYER}'s\nfan…\n\nBut that means I can have {PLAYER}\nall to myself!\n\nYay! Go for it!\nMy one and only {PLAYER}!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_WantToBeLikeYouOneDay",
+          "text": "It's {PLAYER}!\nIt's {PLAYER}!\n\nI want to be like {PLAYER} one day!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_WontStopBeingSabrinasFan",
+          "text": "Even if I'm the only one, I won't\nstop being SABRINA's fan.\n\nMy dream is to be like SABRINA,\ncute, but cool.\n\nI want to be a psychic girl just\nlike her!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_WantToBeLikeSabrina",
+          "text": "Do you know what?\nI want to be like SABRINA!\n\nI want to be a psychic girl just\nlike her!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_TRAINER_FAN_CLUB_YOUNGSTER",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 3,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_PokemonTrainerFanClub_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_BrocksLastWordOnCool",
+          "text": "BROCK's the last word on cool,\nend of story!\n\nNow there's a guy who I want to\nbe like!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_CountingOnYou",
+          "text": "However hot it's been…\n\nAnd however cold it may get…\n\nI've always believed in, and worn,\nshorts!\n\nI'm counting on you to keep\nwinning!\n\nI believe in you just as much as\nI believe in shorts!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_CanYouAutographShorts",
+          "text": "Oh! It's {PLAYER}!\nToo cool!\n\nOh!\nOh, yeah!\n\nCan you autograph something?\nHow about my shorts?"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_BrocksFanToBitterEnd",
+          "text": "…  …\n\n…  …\nI'm BROCK's fan!\n\nEven if I were his only fan,\nI swear it on my rock-hard will,\nand on my shorts!\n\nI'll be his fan to the bitter end!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_BrocksMyHero",
+          "text": "BROCK's my hero!\nHe's a man among men!\n\nHeheh, I got my mom to do\nsomething for me.\n\nI got her to embroider “BROCK”\non my shorts!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_TRAINER_FAN_CLUB_GENTLEMAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 3,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_PokemonTrainerFanClub_EventScript_Gentleman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_YoullBeTalkedAboutIfYouKeepWinning",
+          "text": "All of us gathered here are fans\nof POKéMON TRAINERS.\n\nThe way they look in battle…\nThey are the picture of coolness.\n\nPerhaps you will be talked about\nhere, too, if you keep winning."
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_NeverSeenTrainerOfYourMagnificence",
+          "text": "I have journeyed far and wide\nacross the lands.\n\nBut never have I seen a TRAINER\nof your magnificence.\n\nTake courage in your abilities\nand keep battling on!\n\nMake that a promise to me,\nmy young idol!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_HadPleasureOfWatchingYouBattle",
+          "text": "{PLAYER}, I've had the pleasure of\nwatching you battle.\n\nIt brings back sweet memories of\nmy own long-lost youth.\n\nMay you continue to find success.\nYou have a fan in me!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_YouveStillAWaysToGo",
+          "text": "Ah, so you are the much-\ntalked-about {PLAYER}.\n\nYou certainly do have the look of\na winner.\n\nBut for me to accept you as\na true POKéMON great…\n\n… …\n\nYou've still a ways to go!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_HmmAndYouAre",
+          "text": "Hmm…\nAnd you are?\n\nWere you hoping to sign up for\na membership in our FAN CLUB?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_TRAINER_FAN_CLUB_WOMAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "x": 9,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_PokemonTrainerFanClub_EventScript_Woman",
+      "flag": "FLAG_HIDE_SAFFRON_FAN_CLUB_WOMAN",
+      "dialog": [
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_ImYourNumberOneFan",
+          "text": "Oh, my goodness!\nIf it isn't {PLAYER}!\n\nIt's so disappointing… I realized\nI'm your number-one-and-only fan!\n\nWell, it can't be helped!\nLet me cheer you on, at least!\n\nHurray, hurray, {PLAYER}!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_AdoreWayYouBattle",
+          "text": "Oh, my goodness!\nIs it really you, {PLAYER}?\n\nI have to tell you, I adore the\nway you battle.\n\nI hope you'll keep at it.\nI'll be your number one fan!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_EveryoneTalksAboutYou",
+          "text": "Oh, hello!\nIf it isn't {PLAYER}!\n\nLately, all everyone talks about\nis you.\n\nI'm feeling lonesome because I\nprefer {STR_VAR_1}."
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_TrainerHasBeenOnFire",
+          "text": "Recently, {STR_VAR_1} has been on\nfire.\n\nThe way he battles… It's just \nthe way that I like it!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_TRAINER_FAN_CLUB_ROCKER",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 7,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_PokemonTrainerFanClub_EventScript_Rocker",
+      "flag": "FLAG_HIDE_SAFFRON_FAN_CLUB_ROCKER",
+      "dialog": [
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_ImOnlyOneLeftOfYourFans",
+          "text": "Yo, {PLAYER}!\n\nLooks like I'm the only one left\nout of your fans.\n\nBut, you know, I like being an only\nfan… It's less stressful.\n\nKeep up and at it!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_TheWayYouBattleIsCool",
+          "text": "Oh, man, oh, man!\nCool! Too cool!\n\n…Huh?\nNo, not you.\n\nJust the way you battle.\nThat's cool."
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_ImLoneTrainerFan",
+          "text": "Huh, can you believe it?\nEveryone turned into your fans.\n\nSo after all we've been through,\nI'm the lone {STR_VAR_1} fan?\n\nEh, being the one and only\n{STR_VAR_1} fan's my style, anyway."
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_LoveWayTrainerTalks",
+          "text": "{STR_VAR_1}'s cool, huh?\nI love the way he talks.\n\nI'd really relish a chance to meet\nhim in person once."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_TRAINER_FAN_CLUB_BEAUTY",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 9,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_PokemonTrainerFanClub_EventScript_Beauty",
+      "flag": "FLAG_HIDE_SAFFRON_FAN_CLUB_BEAUTY",
+      "dialog": [
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_ImYourOnlyFan",
+          "text": "I'm your only fan…\nSigh… This is lonely…\n\nCan't you try harder and make the\nothers take notice of you?"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_YouReallyAreAmazing",
+          "text": "Amazing!\n{PLAYER}, you really are amazing!\n\nInstead of just watching, maybe\nI should become a TRAINER, too."
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_BelieveInMasterWithAllMyHeart",
+          "text": "I believe in Master {STR_VAR_1}\nwith all my heart.\n\nEven if I am the only one to\nbelieve in him.\n\nI won't ever feel lonesome, though.\n\nNot if I keep thinking about Master\n{STR_VAR_1}."
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_WhyCantOthersSeeMastersDignity",
+          "text": "Master {STR_VAR_1} is so dignified…\nHe is so my type.\n\nWhy can't the others see the\ndignity he simply oozes?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_TRAINER_FAN_CLUB_BLACK_BELT",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 5,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_PokemonTrainerFanClub_EventScript_BlackBelt",
+      "flag": "FLAG_HIDE_SAFFRON_FAN_CLUB_BLACK_BELT",
+      "dialog": [
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_WontStopBeingYourFan",
+          "text": "Instead of just watching others\nbattle, battle yourself!\n\n…My DOJO's MASTER chewed me out\nlike that…\n\nBut I won't let that stop me from\nbeing your fan!\n\nI can't stop being your fan!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_YourBattleStyleIsEducational",
+          "text": "Hiyah!\n\nYour battling style is most\neducational.\n\nI hope that you will keep plugging\naway at success, hiyah!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_NeverBeFanOfAnyoneButMaster",
+          "text": "Hiyah! I respect my MASTER at the\nFIGHTING DOJO.\n\nI will never become a fan of\nanyone other than my MASTER!\n\nI will even sneak out of the DOJO\nto spread word of his greatness.\n\nHiyah!"
+        },
+        {
+          "label": "SaffronCity_PokemonTrainerFanClub_Text_OnlyMasterHasMyRespect",
+          "text": "Hiyah! There is but one TRAINER\nwho has my respect.\n\nAnd that is none other than my\nMASTER at the FIGHTING DOJO.\n\nYou should become a fan of my\nMASTER like me! Hiyah!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "0",
+      "x": 2,
+      "y": 1,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_PokemonTrainerFanClub_EventScript_PokemonJournalBruno",
+      "flag": "FLAG_HIDE_POSTGAME_GOSSIPERS",
+      "dialog": [
+        {
+          "label": "PokemonJournal_Text_SpecialFeatureBruno",
+          "text": "POKéMON JOURNAL\n\nSpecial Feature:\nELITE FOUR's BRUNO!\n\nBRUNO apparently joined the ELITE\nFOUR out of his burning ambition to\nbattle the best TRAINERS."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "0",
+      "x": 3,
+      "y": 1,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_PokemonTrainerFanClub_EventScript_PokemonJournalBruno",
+      "flag": "FLAG_HIDE_POSTGAME_GOSSIPERS",
+      "dialog": [
+        {
+          "label": "PokemonJournal_Text_SpecialFeatureBruno",
+          "text": "POKéMON JOURNAL\n\nSpecial Feature:\nELITE FOUR's BRUNO!\n\nBRUNO apparently joined the ELITE\nFOUR out of his burning ambition to\nbattle the best TRAINERS."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY",
+      "dest_warp_id": "14"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 11,
+    "height": 17,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_FanClubDaycare"
+  },
+  "image": "assets/images/maps/SaffronCity_PokemonTrainerFanClub.png",
+  "texts": {
+    "SaffronCity_PokemonTrainerFanClub_Text_HuhYou": "Huh?\nYou…",
+    "SaffronCity_PokemonTrainerFanClub_Text_YourePlayerWereYourFansNow": "Are you maybe…\n… …\n\nYou are!\nYou are {PLAYER}!\n\nWe were just talking about you!\n\nWe were talking about how an\nincredibly good TRAINER appeared.\n\nAnd that someone is you!\nYou're so cool!\n\nSo, we decided that we'll become\nyour FAN CLUB!\n\nWe all hope you'll keep battling\nand show us how cool you are.\n\nThat way, maybe other people will\nbecome fans just like me.",
+    "SaffronCity_PokemonTrainerFanClub_Text_AlwaysCheerForYou": "I'll always be cheering for you!\n\nGo, {PLAYER}, go!",
+    "SaffronCity_PokemonTrainerFanClub_Text_IllAlwaysBelieveInYou": "I'll always believe in you,\n{PLAYER}.\n\nPlease show the others what you're\nlike when you battle seriously.",
+    "SaffronCity_PokemonTrainerFanClub_Text_WasYourFanNotAnymore": "I'm sorry.\nI was your fan before.\n\nBut now, you seem to have lost\nthe drive you had before.\n\nLately, I think {STR_VAR_1} has been\na lot cooler.",
+    "SaffronCity_PokemonTrainerFanClub_Text_EveryonesYourFanButICantBe": "Oh!\n{PLAYER}!\n\nEveryone's been all excited about\nyou recently.\n\nI can understand why.\nI know that you're strong.\n\nBut, do you know what?\n\nOnce I became {STR_VAR_1}'s fan,\nI can't just stop being a fan.",
+    "SaffronCity_PokemonTrainerFanClub_Text_TrainersCoolWhenBattling": "I think TRAINERS are so cool when\nthey're battling.\n\nDon't you think so, too?",
+    "SaffronCity_PokemonTrainerFanClub_Text_CanYouAutographShorts": "Oh! It's {PLAYER}!\nToo cool!\n\nOh!\nOh, yeah!\n\nCan you autograph something?\nHow about my shorts?",
+    "SaffronCity_PokemonTrainerFanClub_Text_CountingOnYou": "However hot it's been…\n\nAnd however cold it may get…\n\nI've always believed in, and worn,\nshorts!\n\nI'm counting on you to keep\nwinning!\n\nI believe in you just as much as\nI believe in shorts!",
+    "SaffronCity_PokemonTrainerFanClub_Text_BrocksMyHero": "BROCK's my hero!\nHe's a man among men!\n\nHeheh, I got my mom to do\nsomething for me.\n\nI got her to embroider “BROCK”\non my shorts!",
+    "SaffronCity_PokemonTrainerFanClub_Text_BrocksFanToBitterEnd": "…  …\n\n…  …\nI'm BROCK's fan!\n\nEven if I were his only fan,\nI swear it on my rock-hard will,\nand on my shorts!\n\nI'll be his fan to the bitter end!",
+    "SaffronCity_PokemonTrainerFanClub_Text_BrocksLastWordOnCool": "BROCK's the last word on cool,\nend of story!\n\nNow there's a guy who I want to\nbe like!",
+    "SaffronCity_PokemonTrainerFanClub_Text_HadPleasureOfWatchingYouBattle": "{PLAYER}, I've had the pleasure of\nwatching you battle.\n\nIt brings back sweet memories of\nmy own long-lost youth.\n\nMay you continue to find success.\nYou have a fan in me!",
+    "SaffronCity_PokemonTrainerFanClub_Text_NeverSeenTrainerOfYourMagnificence": "I have journeyed far and wide\nacross the lands.\n\nBut never have I seen a TRAINER\nof your magnificence.\n\nTake courage in your abilities\nand keep battling on!\n\nMake that a promise to me,\nmy young idol!",
+    "SaffronCity_PokemonTrainerFanClub_Text_HmmAndYouAre": "Hmm…\nAnd you are?\n\nWere you hoping to sign up for\na membership in our FAN CLUB?",
+    "SaffronCity_PokemonTrainerFanClub_Text_YouveStillAWaysToGo": "Ah, so you are the much-\ntalked-about {PLAYER}.\n\nYou certainly do have the look of\na winner.\n\nBut for me to accept you as\na true POKéMON great…\n\n… …\n\nYou've still a ways to go!",
+    "SaffronCity_PokemonTrainerFanClub_Text_YoullBeTalkedAboutIfYouKeepWinning": "All of us gathered here are fans\nof POKéMON TRAINERS.\n\nThe way they look in battle…\nThey are the picture of coolness.\n\nPerhaps you will be talked about\nhere, too, if you keep winning.",
+    "SaffronCity_PokemonTrainerFanClub_Text_WantToBeLikeYouOneDay": "It's {PLAYER}!\nIt's {PLAYER}!\n\nI want to be like {PLAYER} one day!",
+    "SaffronCity_PokemonTrainerFanClub_Text_EveryoneButMeStoppedBeingYourFan": "Everyone stopped being {PLAYER}'s\nfan…\n\nBut that means I can have {PLAYER}\nall to myself!\n\nYay! Go for it!\nMy one and only {PLAYER}!",
+    "SaffronCity_PokemonTrainerFanClub_Text_WantToBeLikeSabrina": "Do you know what?\nI want to be like SABRINA!\n\nI want to be a psychic girl just\nlike her!",
+    "SaffronCity_PokemonTrainerFanClub_Text_WontStopBeingSabrinasFan": "Even if I'm the only one, I won't\nstop being SABRINA's fan.\n\nMy dream is to be like SABRINA,\ncute, but cool.\n\nI want to be a psychic girl just\nlike her!",
+    "SaffronCity_PokemonTrainerFanClub_Text_CanIBecomeCoolTrainerOneDay": "I wonder if I can become a cool\nTRAINER one day?",
+    "SaffronCity_PokemonTrainerFanClub_Text_TheWayYouBattleIsCool": "Oh, man, oh, man!\nCool! Too cool!\n\n…Huh?\nNo, not you.\n\nJust the way you battle.\nThat's cool.",
+    "SaffronCity_PokemonTrainerFanClub_Text_ImOnlyOneLeftOfYourFans": "Yo, {PLAYER}!\n\nLooks like I'm the only one left\nout of your fans.\n\nBut, you know, I like being an only\nfan… It's less stressful.\n\nKeep up and at it!",
+    "SaffronCity_PokemonTrainerFanClub_Text_LoveWayTrainerTalks": "{STR_VAR_1}'s cool, huh?\nI love the way he talks.\n\nI'd really relish a chance to meet\nhim in person once.",
+    "SaffronCity_PokemonTrainerFanClub_Text_ImLoneTrainerFan": "Huh, can you believe it?\nEveryone turned into your fans.\n\nSo after all we've been through,\nI'm the lone {STR_VAR_1} fan?\n\nEh, being the one and only\n{STR_VAR_1} fan's my style, anyway.",
+    "SaffronCity_PokemonTrainerFanClub_Text_AdoreWayYouBattle": "Oh, my goodness!\nIs it really you, {PLAYER}?\n\nI have to tell you, I adore the\nway you battle.\n\nI hope you'll keep at it.\nI'll be your number one fan!",
+    "SaffronCity_PokemonTrainerFanClub_Text_ImYourNumberOneFan": "Oh, my goodness!\nIf it isn't {PLAYER}!\n\nIt's so disappointing… I realized\nI'm your number-one-and-only fan!\n\nWell, it can't be helped!\nLet me cheer you on, at least!\n\nHurray, hurray, {PLAYER}!",
+    "SaffronCity_PokemonTrainerFanClub_Text_TrainerHasBeenOnFire": "Recently, {STR_VAR_1} has been on\nfire.\n\nThe way he battles… It's just \nthe way that I like it!",
+    "SaffronCity_PokemonTrainerFanClub_Text_EveryoneTalksAboutYou": "Oh, hello!\nIf it isn't {PLAYER}!\n\nLately, all everyone talks about\nis you.\n\nI'm feeling lonesome because I\nprefer {STR_VAR_1}.",
+    "SaffronCity_PokemonTrainerFanClub_Text_YouReallyAreAmazing": "Amazing!\n{PLAYER}, you really are amazing!\n\nInstead of just watching, maybe\nI should become a TRAINER, too.",
+    "SaffronCity_PokemonTrainerFanClub_Text_ImYourOnlyFan": "I'm your only fan…\nSigh… This is lonely…\n\nCan't you try harder and make the\nothers take notice of you?",
+    "SaffronCity_PokemonTrainerFanClub_Text_WhyCantOthersSeeMastersDignity": "Master {STR_VAR_1} is so dignified…\nHe is so my type.\n\nWhy can't the others see the\ndignity he simply oozes?",
+    "SaffronCity_PokemonTrainerFanClub_Text_BelieveInMasterWithAllMyHeart": "I believe in Master {STR_VAR_1}\nwith all my heart.\n\nEven if I am the only one to\nbelieve in him.\n\nI won't ever feel lonesome, though.\n\nNot if I keep thinking about Master\n{STR_VAR_1}.",
+    "SaffronCity_PokemonTrainerFanClub_Text_YourBattleStyleIsEducational": "Hiyah!\n\nYour battling style is most\neducational.\n\nI hope that you will keep plugging\naway at success, hiyah!",
+    "SaffronCity_PokemonTrainerFanClub_Text_WontStopBeingYourFan": "Instead of just watching others\nbattle, battle yourself!\n\n…My DOJO's MASTER chewed me out\nlike that…\n\nBut I won't let that stop me from\nbeing your fan!\n\nI can't stop being your fan!",
+    "SaffronCity_PokemonTrainerFanClub_Text_OnlyMasterHasMyRespect": "Hiyah! There is but one TRAINER\nwho has my respect.\n\nAnd that is none other than my\nMASTER at the FIGHTING DOJO.\n\nYou should become a fan of my\nMASTER like me! Hiyah!",
+    "SaffronCity_PokemonTrainerFanClub_Text_NeverBeFanOfAnyoneButMaster": "Hiyah! I respect my MASTER at the\nFIGHTING DOJO.\n\nI will never become a fan of\nanyone other than my MASTER!\n\nI will even sneak out of the DOJO\nto spread word of his greatness.\n\nHiyah!"
+  }
+}

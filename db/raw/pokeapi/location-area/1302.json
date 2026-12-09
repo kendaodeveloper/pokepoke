@@ -1,0 +1,94 @@
+{
+  "id": 1302,
+  "name": "kanto-underground-path-area",
+  "game_index": 0,
+  "encounter_method_rates": [],
+  "location": {
+    "name": "kanto-underground-path",
+    "url": "https://pokeapi.co/api/v2/location/1113/"
+  },
+  "names": [
+    {
+      "name": "Kanto Underground Path",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    },
+    {
+      "name": "Souterrain de Kanto",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    }
+  ],
+  "pokemon_encounters": [
+    {
+      "pokemon": {
+        "name": "nidoran-f",
+        "url": "https://pokeapi.co/api/v2/pokemon/29/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 100,
+              "chance": 100,
+              "method": {
+                "name": "npc-trade",
+                "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+              },
+              "condition_values": [
+                {
+                  "name": "trade-nidoran-m",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/146/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pokemon": {
+        "name": "nidoran-m",
+        "url": "https://pokeapi.co/api/v2/pokemon/32/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          },
+          "max_chance": 100,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 100,
+              "chance": 100,
+              "method": {
+                "name": "npc-trade",
+                "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+              },
+              "condition_values": [
+                {
+                  "name": "trade-nidoran-f",
+                  "url": "https://pokeapi.co/api/v2/encounter-condition-value/353/"
+                }
+              ],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": 17,
+  "name": "naughty",
+  "decreased_stat": {
+    "name": "special-defense",
+    "url": "https://pokeapi.co/api/v2/stat/5/"
+  },
+  "increased_stat": {
+    "name": "attack",
+    "url": "https://pokeapi.co/api/v2/stat/2/"
+  },
+  "likes_flavor": {
+    "name": "spicy",
+    "url": "https://pokeapi.co/api/v2/berry-flavor/1/"
+  },
+  "hates_flavor": {
+    "name": "bitter",
+    "url": "https://pokeapi.co/api/v2/berry-flavor/4/"
+  },
+  "pokeathlon_stat_changes": [
+    {
+      "max_change": 2,
+      "pokeathlon_stat": {
+        "name": "speed",
+        "url": "https://pokeapi.co/api/v2/pokeathlon-stat/1/"
+      }
+    },
+    {
+      "max_change": -2,
+      "pokeathlon_stat": {
+        "name": "power",
+        "url": "https://pokeapi.co/api/v2/pokeathlon-stat/2/"
+      }
+    }
+  ],
+  "move_battle_style_preferences": [
+    {
+      "low_hp_preference": 70,
+      "high_hp_preference": 20,
+      "move_battle_style": {
+        "name": "attack",
+        "url": "https://pokeapi.co/api/v2/move-battle-style/1/"
+      }
+    },
+    {
+      "low_hp_preference": 22,
+      "high_hp_preference": 70,
+      "move_battle_style": {
+        "name": "defense",
+        "url": "https://pokeapi.co/api/v2/move-battle-style/2/"
+      }
+    },
+    {
+      "low_hp_preference": 8,
+      "high_hp_preference": 10,
+      "move_battle_style": {
+        "name": "support",
+        "url": "https://pokeapi.co/api/v2/move-battle-style/3/"
+      }
+    }
+  ],
+  "names": [
+    {
+      "name": "やんちゃ",
+      "language": {
+        "name": "ja-hrkt",
+        "url": "https://pokeapi.co/api/v2/language/1/"
+      }
+    },
+    {
+      "name": "개구쟁이",
+      "language": {
+        "name": "ko",
+        "url": "https://pokeapi.co/api/v2/language/3/"
+      }
+    },
+    {
+      "name": "頑皮",
+      "language": {
+        "name": "zh-hant",
+        "url": "https://pokeapi.co/api/v2/language/4/"
+      }
+    },
+    {
+      "name": "Mauvais",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "Frech",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Pícara",
+      "language": {
+        "name": "es",
+        "url": "https://pokeapi.co/api/v2/language/7/"
+      }
+    },
+    {
+      "name": "Birbona",
+      "language": {
+        "name": "it",
+        "url": "https://pokeapi.co/api/v2/language/8/"
+      }
+    },
+    {
+      "name": "Naughty",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    },
+    {
+      "name": "やんちゃ",
+      "language": {
+        "name": "ja",
+        "url": "https://pokeapi.co/api/v2/language/11/"
+      }
+    },
+    {
+      "name": "顽皮",
+      "language": {
+        "name": "zh-hans",
+        "url": "https://pokeapi.co/api/v2/language/12/"
+      }
+    },
+    {
+      "name": "Pícara",
+      "language": {
+        "name": "es-419",
+        "url": "https://pokeapi.co/api/v2/language/14/"
+      }
+    }
+  ]
+}

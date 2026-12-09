@@ -1,0 +1,641 @@
+{
+  "id": "MAP_CERULEAN_CITY",
+  "name": "CeruleanCity",
+  "layout": "LAYOUT_CERULEAN_CITY",
+  "music": "MUS_FUCHSIA",
+  "region_map_section": "MAPSEC_CERULEAN_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE24",
+      "offset": 12,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE5",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE4",
+      "offset": 10,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE9",
+      "offset": 10,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_CERULEAN_POLICEMAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 31,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_EventScript_Policeman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Text_PeopleHereWereRobbed",
+          "text": "The people here were robbed.\n\nIt's obvious that TEAM ROCKET is\nbehind this most heinous crime!\n\nEven our POLICE FORCE has\ntrouble with the ROCKETS!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_CERULEAN_GRUNT",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 33,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_EventScript_Grunt",
+      "flag": "FLAG_HIDE_CERULEAN_ROCKET",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Text_OkayIllReturnStolenTM",
+          "text": "…Okay.\nI'll return the TM I stole."
+        },
+        {
+          "label": "CeruleanCity_Text_MakeRoomForThisCantRun",
+          "text": "Make room for this!\nI can't run until I give it to you!"
+        },
+        {
+          "label": "CeruleanCity_Text_RecoveredTM28FromGrunt",
+          "text": "{PLAYER} recovered TM28 from\nthe TEAM ROCKET GRUNT."
+        },
+        {
+          "label": "CeruleanCity_Text_BetterGetMovingBye",
+          "text": "I better get moving!\nBye!"
+        },
+        {
+          "label": "CeruleanCity_Text_GruntIntro",
+          "text": "Hey! Stay out!\nIt's not your yard!\n\n…Huh?\nMe?\n\nI'm an innocent bystander!\nDon't you believe me?{PLAY_BGM}{MUS_ENCOUNTER_ROCKET}"
+        },
+        {
+          "label": "CeruleanCity_Text_GruntDefeat",
+          "text": "GRUNT: Stop! I give up!\nI'll leave quietly!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_5"
+      ],
+      "items_given": [
+        "ITEM_TM28"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+      "x": 16,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_EventScript_LittleBoy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Text_YouCanCutDownSmallTrees",
+          "text": "Did you know that you can CUT down\nsmall trees?\n\nEven that small tree in front of\nthe shop can be CUT down.\n\nI think there's a way around it,\nthough."
+        },
+        {
+          "label": "CeruleanCity_Text_IfSlowbroWasntThereCouldCutTree",
+          "text": "If that SLOWBRO wasn't there, you\ncould CUT down the small tree.\n\nThat way, you could get to the\nother side.\n\nI think there's a way around it,\nthough."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 9,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_EventScript_BaldingMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Text_PokemonEncyclopediaAmusing",
+          "text": "You're making an encyclopedia on\nPOKéMON? That sounds amusing."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_CERULEAN_SLOWBRO",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SLOWBRO",
+      "x": 32,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_EventScript_Slowbro",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Text_SlowbroTookSnooze",
+          "text": "SLOWBRO took a snooze…"
+        },
+        {
+          "label": "CeruleanCity_Text_SlowbroLoafingAround",
+          "text": "SLOWBRO is loafing around…"
+        },
+        {
+          "label": "CeruleanCity_Text_SlowbroTurnedAway",
+          "text": "SLOWBRO turned away…"
+        },
+        {
+          "label": "CeruleanCity_Text_SlowbroIgnoredOrders",
+          "text": "SLOWBRO ignored orders…"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_CERULEAN_LASS",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 33,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_EventScript_Lass",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Text_SlowbroUseSonicboom",
+          "text": "Okay! SLOWBRO!\nUse SONICBOOM!"
+        },
+        {
+          "label": "CeruleanCity_Text_SlowbroPunch",
+          "text": "SLOWBRO, punch!"
+        },
+        {
+          "label": "CeruleanCity_Text_SlowbroWithdraw",
+          "text": "SLOWBRO, WITHDRAW!"
+        },
+        {
+          "label": "CeruleanCity_Text_SlowbroPayAttention",
+          "text": "Come on, SLOWBRO, pay attention!"
+        },
+        {
+          "label": "CeruleanCity_Text_NoYouBlewItAgain",
+          "text": "No!\nYou blew it again!"
+        },
+        {
+          "label": "CeruleanCity_Text_HardToControlMonsObedience",
+          "text": "No! That's wrong!\nIt's so hard to control POKéMON!\n\nYour POKéMON's obedience depends\non your abilities as a TRAINER."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 34,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Text_TrainerLifeIsToughIsntIt",
+          "text": "You're a TRAINER, too?\n\nCollecting, battling…\nIt's a tough life, isn't it?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_CERULEAN_RIVAL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "x": 22,
+      "y": 0,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_CERULEAN_RIVAL",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 26,
+      "y": 32,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_13",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "clone",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 50,
+      "y": 18,
+      "target_local_id": "LOCALID_ROUTE9_CUT_TREE",
+      "target_map": "MAP_ROUTE9",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_CERULEAN_WOMAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 12,
+      "y": 30,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_EventScript_Woman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Text_WantBrightRedBicycle",
+          "text": "I want a bright red bicycle.\n\nI'll keep it at home, so it won't\nget dirty."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_CERULEAN_CAVE_GUARD",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 1,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_EventScript_CeruleanCaveGuard",
+      "flag": "FLAG_HIDE_CERULEAN_CAVE_GUARD",
+      "dialog": [
+        {
+          "label": "CeruleanCity_Text_ThisIsCeruleanCave",
+          "text": "This is CERULEAN CAVE.\n\nHorribly strong POKéMON live inside\nthere.\n\nIt takes a very special TRAINER to\nbe allowed inside there.\n\nYou'd have to be strong enough to\nbecome the POKéMON LEAGUE\nCHAMPION for starters.\n\nAnd, you would have to have\nmade a great achievement."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY_HOUSE1",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 30,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY_HOUSE2",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 15,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY_HOUSE3",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 22,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY_POKEMON_CENTER_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 31,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY_GYM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 13,
+      "y": 28,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY_BIKE_SHOP",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 29,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY_MART",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 1,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CAVE_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY_HOUSE1",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 31,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY_HOUSE2",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 31,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY_HOUSE2",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 14,
+      "y": 28,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY_BIKE_SHOP",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 23,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY_HOUSE4",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY_HOUSE5",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_CERULEAN_CITY_RIVAL",
+      "var_value": "0",
+      "script": "CeruleanCity_EventScript_RivalTriggerLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_CERULEAN_CITY_RIVAL",
+      "var_value": "0",
+      "script": "CeruleanCity_EventScript_RivalTriggerMid"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_CERULEAN_CITY_RIVAL",
+      "var_value": "0",
+      "script": "CeruleanCity_EventScript_RivalTriggerRight"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_CERULEAN_CITY_ROCKET",
+      "var_value": "0",
+      "script": "CeruleanCity_EventScript_GruntTriggerTop"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_CERULEAN_CITY_ROCKET",
+      "var_value": "0",
+      "script": "CeruleanCity_EventScript_GruntTriggerBottom"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_EventScript_CitySign",
+      "text": [
+        "CERULEAN CITY\nA Mysterious, Blue Aura Surrounds\nIt"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 21,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_EventScript_GymSign",
+      "text": [
+        "CERULEAN CITY POKéMON GYM\nLEADER: MISTY\nThe Tomboyish Mermaid!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 28,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_EventScript_BikeShopSign",
+      "text": [
+        "Grass and caves handled easily!\nBIKE SHOP"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 32,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_EventScript_TrainerTips",
+      "text": [
+        "TRAINER TIPS\n\nA POKéMON can be made to hold\nan item.\n\nSome items can even be used by\nthe holding POKéMON in battle."
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 18,
+      "y": 7,
+      "elevation": 3,
+      "item": "ITEM_RARE_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_CERULEAN_CITY_RARE_CANDY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+      "text": [
+        "A shiny new BICYCLE!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+      "text": [
+        "A shiny new BICYCLE!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+      "text": [
+        "A shiny new BICYCLE!"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 48,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_CeruleanCity"
+  },
+  "image": "assets/images/maps/CeruleanCity.png",
+  "texts": {
+    "CeruleanCity_Text_RivalIntro": "{RIVAL}: Yo! {PLAYER}!\n\nYou're still struggling along back\nhere?\n\nI'm doing great! I caught a bunch\nof strong and smart POKéMON!\n\nHere, let me see what you caught,\n{PLAYER}!",
+    "CeruleanCity_Text_RivalDefeat": "Hey!\nTake it easy!\nYou won already!",
+    "CeruleanCity_Text_RivalPostBattle": "{RIVAL}: Hey, guess what?\n\nI went to BILL's and got him to\nshow me his rare POKéMON.\n\nThat added a lot of pages to my\nPOKéDEX!\n\nAfter all, BILL's world famous as a\nPOKéMANIAC.\n\nHe invented the POKéMON Storage\nSystem on PC, too.\n\nSince you're using his system,\nyou should go thank him.\n\nWell, I better get rolling!\nSmell ya later!",
+    "CeruleanCity_Text_OhRightLittlePresentAsFavor": "Oh, yeah, right.\n\nI feel sorry for you. No, really.\nYou're always plodding behind me.\n\nSo here, I'll give you a little\npresent as a favor.",
+    "CeruleanCity_Text_ExplainFameCheckerSmellYa": "A chatty gossip like you…\nThat thing's perfect.\n\nI don't need it because I don't\ngive a hoot about others.\n\nAll right, this time I really am\ngone. Smell ya!",
+    "CeruleanCity_Text_RivalVictory": "なんたって！\nおれは　てんさい　だからよ！",
+    "CeruleanCity_Text_GruntIntro": "Hey! Stay out!\nIt's not your yard!\n\n…Huh?\nMe?\n\nI'm an innocent bystander!\nDon't you believe me?{PLAY_BGM}{MUS_ENCOUNTER_ROCKET}",
+    "CeruleanCity_Text_GruntDefeat": "GRUNT: Stop! I give up!\nI'll leave quietly!",
+    "CeruleanCity_Text_OkayIllReturnStolenTM": "…Okay.\nI'll return the TM I stole.",
+    "CeruleanCity_Text_RecoveredTM28FromGrunt": "{PLAYER} recovered TM28 from\nthe TEAM ROCKET GRUNT.",
+    "CeruleanCity_Text_BetterGetMovingBye": "I better get moving!\nBye!",
+    "CeruleanCity_Text_MakeRoomForThisCantRun": "Make room for this!\nI can't run until I give it to you!",
+    "CeruleanCity_Text_TrainerLifeIsToughIsntIt": "You're a TRAINER, too?\n\nCollecting, battling…\nIt's a tough life, isn't it?",
+    "CeruleanCity_Text_YouCanCutDownSmallTrees": "Did you know that you can CUT down\nsmall trees?\n\nEven that small tree in front of\nthe shop can be CUT down.\n\nI think there's a way around it,\nthough.",
+    "CeruleanCity_Text_IfSlowbroWasntThereCouldCutTree": "If that SLOWBRO wasn't there, you\ncould CUT down the small tree.\n\nThat way, you could get to the\nother side.\n\nI think there's a way around it,\nthough.",
+    "CeruleanCity_Text_PokemonEncyclopediaAmusing": "You're making an encyclopedia on\nPOKéMON? That sounds amusing.",
+    "CeruleanCity_Text_PeopleHereWereRobbed": "The people here were robbed.\n\nIt's obvious that TEAM ROCKET is\nbehind this most heinous crime!\n\nEven our POLICE FORCE has\ntrouble with the ROCKETS!",
+    "CeruleanCity_Text_SlowbroUseSonicboom": "Okay! SLOWBRO!\nUse SONICBOOM!",
+    "CeruleanCity_Text_SlowbroPayAttention": "Come on, SLOWBRO, pay attention!",
+    "CeruleanCity_Text_SlowbroPunch": "SLOWBRO, punch!",
+    "CeruleanCity_Text_NoYouBlewItAgain": "No!\nYou blew it again!",
+    "CeruleanCity_Text_SlowbroWithdraw": "SLOWBRO, WITHDRAW!",
+    "CeruleanCity_Text_HardToControlMonsObedience": "No! That's wrong!\nIt's so hard to control POKéMON!\n\nYour POKéMON's obedience depends\non your abilities as a TRAINER.",
+    "CeruleanCity_Text_SlowbroTookSnooze": "SLOWBRO took a snooze…",
+    "CeruleanCity_Text_SlowbroLoafingAround": "SLOWBRO is loafing around…",
+    "CeruleanCity_Text_SlowbroTurnedAway": "SLOWBRO turned away…",
+    "CeruleanCity_Text_SlowbroIgnoredOrders": "SLOWBRO ignored orders…",
+    "CeruleanCity_Text_WantBrightRedBicycle": "I want a bright red bicycle.\n\nI'll keep it at home, so it won't\nget dirty.",
+    "CeruleanCity_Text_ThisIsCeruleanCave": "This is CERULEAN CAVE.\n\nHorribly strong POKéMON live inside\nthere.\n\nIt takes a very special TRAINER to\nbe allowed inside there.\n\nYou'd have to be strong enough to\nbecome the POKéMON LEAGUE\nCHAMPION for starters.\n\nAnd, you would have to have\nmade a great achievement.",
+    "CeruleanCity_Text_CitySign": "CERULEAN CITY\nA Mysterious, Blue Aura Surrounds\nIt",
+    "CeruleanCity_Text_TrainerTipsHeldItems": "TRAINER TIPS\n\nA POKéMON can be made to hold\nan item.\n\nSome items can even be used by\nthe holding POKéMON in battle.",
+    "CeruleanCity_Text_BikeShopSign": "Grass and caves handled easily!\nBIKE SHOP",
+    "CeruleanCity_Text_GymSign": "CERULEAN CITY POKéMON GYM\nLEADER: MISTY\nThe Tomboyish Mermaid!"
+  }
+}

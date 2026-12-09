@@ -1,0 +1,647 @@
+{
+  "id": "MAP_FUCHSIA_CITY",
+  "name": "FuchsiaCity",
+  "layout": "LAYOUT_FUCHSIA_CITY",
+  "music": "MUS_FUCHSIA",
+  "region_map_section": "MAPSEC_FUCHSIA_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE19",
+      "offset": 12,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE18",
+      "offset": 10,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE15",
+      "offset": 10,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 37,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_EventScript_Erik",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FuchsiaCity_Text_WheresSara",
+          "text": "ERIK: Where's SARA?\nI said I'd meet her here."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SLOWPOKE",
+      "x": 36,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND_SLOWER",
+      "movement_range_x": 4,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_VOLTORB",
+      "x": 33,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 33,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FuchsiaCity_Text_ItemBallInThere",
+          "text": "That item ball in there…\nWere you wanting that?\n\nMe, too!\n…Huh? That's a POKéMON?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHANSEY",
+      "x": 39,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 3,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+      "x": 14,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 3,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_EventScript_LittleBoy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FuchsiaCity_Text_DidYouTrySafariGame",
+          "text": "Did you try the SAFARI GAME?\n\nThere are some rare POKéMON that\ncan only be caught there."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LAPRAS",
+      "x": 12,
+      "y": 20,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 36,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 4,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_EventScript_OldMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FuchsiaCity_Text_SafariZoneZooInFront",
+          "text": "The SAFARI ZONE has a zoo in front\nof the entrance.\n\nOut back is the SAFARI GAME for\ncatching POKéMON."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 8,
+      "y": 8,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_KANGASKHAN",
+      "x": 16,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 4,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 30,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 21,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_13",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 32,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_14",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 24,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_15",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 15,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_EventScript_SubstituteTutor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_SubstituteTaught",
+          "text": "Boy, what I'd give to crawl inside\na KANGASKHAN belly pouch…"
+        },
+        {
+          "label": "Text_SubstituteTeach",
+          "text": "Aww, I wish I was a KANGASKHAN\nbaby.\n\nI'd love to be a substitute for the\nbaby…\n\nAnd snuggle in the mother\nKANGASKHAN's belly pouch.\n\nBut only POKéMON can use the\ntechnique SUBSTITUTE…\n\nWant me to teach SUBSTITUTE to\none of your POKéMON?"
+        },
+        {
+          "label": "Text_SubstituteDeclined",
+          "text": "Oh, really?\nSUBSTITUTE seems so fun…"
+        },
+        {
+          "label": "Text_SubstituteWhichMon",
+          "text": "Which POKéMON wants to learn\nSUBSTITUTE?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 40,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_EventScript_Lass",
+      "flag": "FLAG_HIDE_POSTGAME_GOSSIPERS",
+      "dialog": [
+        {
+          "label": "FuchsiaCity_Text_MyFatherIsGymLeader",
+          "text": "My father is the GYM LEADER of\nthis town.\n\nI'm training to use POISON POKéMON\nas well as my father."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 24,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 33,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_FUCHSIA_CITY_WARDENS_HOUSE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 11,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_FUCHSIA_CITY_MART",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 28,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_FUCHSIA_CITY_SAFARI_ZONE_OFFICE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 9,
+      "y": 32,
+      "elevation": 0,
+      "dest_map": "MAP_FUCHSIA_CITY_GYM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 14,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_FUCHSIA_CITY_HOUSE1",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 25,
+      "y": 31,
+      "elevation": 3,
+      "dest_map": "MAP_FUCHSIA_CITY_POKEMON_CENTER_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 38,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_FUCHSIA_CITY_HOUSE2",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 39,
+      "y": 28,
+      "elevation": 3,
+      "dest_map": "MAP_FUCHSIA_CITY_HOUSE2",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 39,
+      "y": 29,
+      "elevation": 3,
+      "dest_map": "MAP_FUCHSIA_CITY_HOUSE2",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 19,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_FUCHSIA_CITY_HOUSE3",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 18,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_EventScript_CitySign",
+      "text": [
+        "FUCHSIA CITY\nBehold! It's Passion Pink!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_EventScript_SafariZoneSign",
+      "text": [
+        "POKéMON PARADISE\nSAFARI ZONE"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 32,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_EventScript_GymSign",
+      "text": [
+        "FUCHSIA CITY POKéMON GYM\nLEADER: KOGA\nThe Poisonous Ninja Master"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_EventScript_WardensHomeSign",
+      "text": [
+        "SAFARI ZONE\nWARDEN'S HOME"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 35,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_EventScript_VoltorbSign",
+      "text": [
+        "Name: VOLTORB\nThe very image of a POKé BALL."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 38,
+      "y": 16,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_EventScript_SlowpokeSign",
+      "text": [
+        "Name: SLOWPOKE\nFriendly and very slow moving."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 41,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_EventScript_ChanseySign",
+      "text": [
+        "Name: CHANSEY\nCatching one is all up to chance."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_EventScript_KangaskhanSign",
+      "text": [
+        "Name: KANGASKHAN\n\nA maternal POKéMON that raises its\nyoung in a pouch on its belly."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_EventScript_FossilMonSign",
+      "text": [
+        "Name: OMANYTE\nAn extremely rare POKéMON that was\nregenerated from a fossil.",
+        "Name: KABUTO\nAn extremely rare POKéMON that was\nregenerated from a fossil."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 18,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_EventScript_LaprasSign",
+      "text": [
+        "Name: LAPRAS\nAKA the king of the seas."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_EventScript_SafariGameSign",
+      "text": [
+        "SAFARI GAME\nPOKéMON-U-CATCH!"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 33,
+      "y": 26,
+      "elevation": 3,
+      "item": "ITEM_MAX_REVIVE",
+      "flag": "FLAG_HIDDEN_ITEM_FUCHSIA_CITY_MAX_REVIVE",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 48,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_FuchsiaCity"
+  },
+  "image": "assets/images/maps/FuchsiaCity.png",
+  "texts": {
+    "FuchsiaCity_Text_DidYouTrySafariGame": "Did you try the SAFARI GAME?\n\nThere are some rare POKéMON that\ncan only be caught there.",
+    "FuchsiaCity_Text_SafariZoneZooInFront": "The SAFARI ZONE has a zoo in front\nof the entrance.\n\nOut back is the SAFARI GAME for\ncatching POKéMON.",
+    "FuchsiaCity_Text_WheresSara": "ERIK: Where's SARA?\nI said I'd meet her here.",
+    "FuchsiaCity_Text_ItemBallInThere": "That item ball in there…\nWere you wanting that?\n\nMe, too!\n…Huh? That's a POKéMON?",
+    "FuchsiaCity_Text_CitySign": "FUCHSIA CITY\nBehold! It's Passion Pink!",
+    "FuchsiaCity_Text_SafariZoneSign": "POKéMON PARADISE\nSAFARI ZONE",
+    "FuchsiaCity_Text_SafariGameSign": "SAFARI GAME\nPOKéMON-U-CATCH!",
+    "FuchsiaCity_Text_WardensHomeSign": "SAFARI ZONE\nWARDEN'S HOME",
+    "FuchsiaCity_Text_SafariZoneOfficeSign": "POKéMON PARADISE!\nWelcome to the SAFARI ZONE!\nSAFARI ZONE OFFICE",
+    "FuchsiaCity_Text_GymSign": "FUCHSIA CITY POKéMON GYM\nLEADER: KOGA\nThe Poisonous Ninja Master",
+    "FuchsiaCity_Text_ChanseySign": "Name: CHANSEY\nCatching one is all up to chance.",
+    "FuchsiaCity_Text_VoltorbSign": "Name: VOLTORB\nThe very image of a POKé BALL.",
+    "FuchsiaCity_Text_KangaskhanSign": "Name: KANGASKHAN\n\nA maternal POKéMON that raises its\nyoung in a pouch on its belly.",
+    "FuchsiaCity_Text_SlowpokeSign": "Name: SLOWPOKE\nFriendly and very slow moving.",
+    "FuchsiaCity_Text_LaprasSign": "Name: LAPRAS\nAKA the king of the seas.",
+    "FuchsiaCity_Text_OmanyteSign": "Name: OMANYTE\nAn extremely rare POKéMON that was\nregenerated from a fossil.",
+    "FuchsiaCity_Text_KabutoSign": "Name: KABUTO\nAn extremely rare POKéMON that was\nregenerated from a fossil.",
+    "FuchsiaCity_Text_Ellipsis": "……",
+    "Text_SubstituteTeach": "Aww, I wish I was a KANGASKHAN\nbaby.\n\nI'd love to be a substitute for the\nbaby…\n\nAnd snuggle in the mother\nKANGASKHAN's belly pouch.\n\nBut only POKéMON can use the\ntechnique SUBSTITUTE…\n\nWant me to teach SUBSTITUTE to\none of your POKéMON?",
+    "Text_SubstituteDeclined": "Oh, really?\nSUBSTITUTE seems so fun…",
+    "Text_SubstituteWhichMon": "Which POKéMON wants to learn\nSUBSTITUTE?",
+    "Text_SubstituteTaught": "Boy, what I'd give to crawl inside\na KANGASKHAN belly pouch…",
+    "FuchsiaCity_Text_MyFatherIsGymLeader": "My father is the GYM LEADER of\nthis town.\n\nI'm training to use POISON POKéMON\nas well as my father."
+  }
+}

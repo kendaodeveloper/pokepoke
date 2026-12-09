@@ -1,0 +1,673 @@
+{
+  "id": 3,
+  "name": "brown",
+  "names": [
+    {
+      "name": "ちゃいろ",
+      "language": {
+        "name": "ja-hrkt",
+        "url": "https://pokeapi.co/api/v2/language/1/"
+      }
+    },
+    {
+      "name": "갈색",
+      "language": {
+        "name": "ko",
+        "url": "https://pokeapi.co/api/v2/language/3/"
+      }
+    },
+    {
+      "name": "褐色",
+      "language": {
+        "name": "zh-hant",
+        "url": "https://pokeapi.co/api/v2/language/4/"
+      }
+    },
+    {
+      "name": "Brun",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "Braun",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Marrón",
+      "language": {
+        "name": "es",
+        "url": "https://pokeapi.co/api/v2/language/7/"
+      }
+    },
+    {
+      "name": "Marrone",
+      "language": {
+        "name": "it",
+        "url": "https://pokeapi.co/api/v2/language/8/"
+      }
+    },
+    {
+      "name": "Brown",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    },
+    {
+      "name": "茶色",
+      "language": {
+        "name": "ja",
+        "url": "https://pokeapi.co/api/v2/language/11/"
+      }
+    },
+    {
+      "name": "褐色",
+      "language": {
+        "name": "zh-hans",
+        "url": "https://pokeapi.co/api/v2/language/12/"
+      }
+    },
+    {
+      "name": "Marrón",
+      "language": {
+        "name": "es-419",
+        "url": "https://pokeapi.co/api/v2/language/14/"
+      }
+    }
+  ],
+  "pokemon_species": [
+    {
+      "name": "weedle",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/13/"
+    },
+    {
+      "name": "pidgey",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/16/"
+    },
+    {
+      "name": "pidgeotto",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/17/"
+    },
+    {
+      "name": "pidgeot",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/18/"
+    },
+    {
+      "name": "raticate",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/20/"
+    },
+    {
+      "name": "spearow",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/21/"
+    },
+    {
+      "name": "fearow",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/22/"
+    },
+    {
+      "name": "vulpix",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/37/"
+    },
+    {
+      "name": "diglett",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/50/"
+    },
+    {
+      "name": "dugtrio",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/51/"
+    },
+    {
+      "name": "mankey",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/56/"
+    },
+    {
+      "name": "primeape",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/57/"
+    },
+    {
+      "name": "growlithe",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/58/"
+    },
+    {
+      "name": "arcanine",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/59/"
+    },
+    {
+      "name": "abra",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/63/"
+    },
+    {
+      "name": "kadabra",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/64/"
+    },
+    {
+      "name": "alakazam",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/65/"
+    },
+    {
+      "name": "geodude",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/74/"
+    },
+    {
+      "name": "graveler",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/75/"
+    },
+    {
+      "name": "golem",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/76/"
+    },
+    {
+      "name": "farfetchd",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/83/"
+    },
+    {
+      "name": "doduo",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/84/"
+    },
+    {
+      "name": "dodrio",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/85/"
+    },
+    {
+      "name": "cubone",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/104/"
+    },
+    {
+      "name": "marowak",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/105/"
+    },
+    {
+      "name": "hitmonlee",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/106/"
+    },
+    {
+      "name": "hitmonchan",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/107/"
+    },
+    {
+      "name": "kangaskhan",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/115/"
+    },
+    {
+      "name": "staryu",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/120/"
+    },
+    {
+      "name": "pinsir",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/127/"
+    },
+    {
+      "name": "tauros",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/128/"
+    },
+    {
+      "name": "eevee",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/133/"
+    },
+    {
+      "name": "kabuto",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/140/"
+    },
+    {
+      "name": "kabutops",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/141/"
+    },
+    {
+      "name": "dragonite",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/149/"
+    },
+    {
+      "name": "sentret",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/161/"
+    },
+    {
+      "name": "furret",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/162/"
+    },
+    {
+      "name": "hoothoot",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/163/"
+    },
+    {
+      "name": "noctowl",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/164/"
+    },
+    {
+      "name": "sudowoodo",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/185/"
+    },
+    {
+      "name": "teddiursa",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/216/"
+    },
+    {
+      "name": "ursaring",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/217/"
+    },
+    {
+      "name": "swinub",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/220/"
+    },
+    {
+      "name": "piloswine",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/221/"
+    },
+    {
+      "name": "stantler",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/234/"
+    },
+    {
+      "name": "hitmontop",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/237/"
+    },
+    {
+      "name": "entei",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/244/"
+    },
+    {
+      "name": "zigzagoon",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/263/"
+    },
+    {
+      "name": "seedot",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/273/"
+    },
+    {
+      "name": "nuzleaf",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/274/"
+    },
+    {
+      "name": "shiftry",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/275/"
+    },
+    {
+      "name": "shroomish",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/285/"
+    },
+    {
+      "name": "slakoth",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/287/"
+    },
+    {
+      "name": "slaking",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/289/"
+    },
+    {
+      "name": "shedinja",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/292/"
+    },
+    {
+      "name": "hariyama",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/297/"
+    },
+    {
+      "name": "torkoal",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/324/"
+    },
+    {
+      "name": "spinda",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/327/"
+    },
+    {
+      "name": "trapinch",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/328/"
+    },
+    {
+      "name": "baltoy",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/343/"
+    },
+    {
+      "name": "feebas",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/349/"
+    },
+    {
+      "name": "regirock",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/377/"
+    },
+    {
+      "name": "chimchar",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/390/"
+    },
+    {
+      "name": "monferno",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/391/"
+    },
+    {
+      "name": "infernape",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/392/"
+    },
+    {
+      "name": "starly",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/396/"
+    },
+    {
+      "name": "staravia",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/397/"
+    },
+    {
+      "name": "staraptor",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/398/"
+    },
+    {
+      "name": "bidoof",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/399/"
+    },
+    {
+      "name": "bibarel",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/400/"
+    },
+    {
+      "name": "buizel",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/418/"
+    },
+    {
+      "name": "floatzel",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/419/"
+    },
+    {
+      "name": "buneary",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/427/"
+    },
+    {
+      "name": "lopunny",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/428/"
+    },
+    {
+      "name": "bonsly",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/438/"
+    },
+    {
+      "name": "hippopotas",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/449/"
+    },
+    {
+      "name": "hippowdon",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/450/"
+    },
+    {
+      "name": "mamoswine",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/473/"
+    },
+    {
+      "name": "heatran",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/485/"
+    },
+    {
+      "name": "patrat",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/504/"
+    },
+    {
+      "name": "watchog",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/505/"
+    },
+    {
+      "name": "lillipup",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/506/"
+    },
+    {
+      "name": "conkeldurr",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/534/"
+    },
+    {
+      "name": "sandile",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/551/"
+    },
+    {
+      "name": "krokorok",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/552/"
+    },
+    {
+      "name": "sawsbuck",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/586/"
+    },
+    {
+      "name": "beheeyem",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/606/"
+    },
+    {
+      "name": "stunfisk",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/618/"
+    },
+    {
+      "name": "bouffalant",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/626/"
+    },
+    {
+      "name": "vullaby",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/629/"
+    },
+    {
+      "name": "mandibuzz",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/630/"
+    },
+    {
+      "name": "landorus",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/645/"
+    },
+    {
+      "name": "bunnelby",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/659/"
+    },
+    {
+      "name": "diggersby",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/660/"
+    },
+    {
+      "name": "litleo",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/667/"
+    },
+    {
+      "name": "pyroar",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/668/"
+    },
+    {
+      "name": "skiddo",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/672/"
+    },
+    {
+      "name": "gogoat",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/673/"
+    },
+    {
+      "name": "honedge",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/679/"
+    },
+    {
+      "name": "doublade",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/680/"
+    },
+    {
+      "name": "aegislash",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/681/"
+    },
+    {
+      "name": "binacle",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/688/"
+    },
+    {
+      "name": "barbaracle",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/689/"
+    },
+    {
+      "name": "skrelp",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/690/"
+    },
+    {
+      "name": "dragalge",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/691/"
+    },
+    {
+      "name": "tyrunt",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/696/"
+    },
+    {
+      "name": "phantump",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/708/"
+    },
+    {
+      "name": "trevenant",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/709/"
+    },
+    {
+      "name": "pumpkaboo",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/710/"
+    },
+    {
+      "name": "gourgeist",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/711/"
+    },
+    {
+      "name": "volcanion",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/721/"
+    },
+    {
+      "name": "rowlet",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/722/"
+    },
+    {
+      "name": "dartrix",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/723/"
+    },
+    {
+      "name": "decidueye",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/724/"
+    },
+    {
+      "name": "yungoos",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/734/"
+    },
+    {
+      "name": "gumshoos",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/735/"
+    },
+    {
+      "name": "rockruff",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/744/"
+    },
+    {
+      "name": "lycanroc",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/745/"
+    },
+    {
+      "name": "mudbray",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/749/"
+    },
+    {
+      "name": "mudsdale",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/750/"
+    },
+    {
+      "name": "sandygast",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/769/"
+    },
+    {
+      "name": "palossand",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/770/"
+    },
+    {
+      "name": "minior",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/774/"
+    },
+    {
+      "name": "skwovet",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/819/"
+    },
+    {
+      "name": "greedent",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/820/"
+    },
+    {
+      "name": "nickit",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/827/"
+    },
+    {
+      "name": "thievul",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/828/"
+    },
+    {
+      "name": "arrokuda",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/846/"
+    },
+    {
+      "name": "barraskewda",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/847/"
+    },
+    {
+      "name": "clobbopus",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/852/"
+    },
+    {
+      "name": "perrserker",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/863/"
+    },
+    {
+      "name": "kleavor",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/900/"
+    },
+    {
+      "name": "ursaluna",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/901/"
+    },
+    {
+      "name": "dachsbun",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/927/"
+    },
+    {
+      "name": "nacli",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/932/"
+    },
+    {
+      "name": "naclstack",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/933/"
+    },
+    {
+      "name": "garganacl",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/934/"
+    },
+    {
+      "name": "maschiff",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/942/"
+    },
+    {
+      "name": "bramblin",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/946/"
+    },
+    {
+      "name": "brambleghast",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/947/"
+    },
+    {
+      "name": "rellor",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/953/"
+    },
+    {
+      "name": "clodsire",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/980/"
+    },
+    {
+      "name": "farigiraf",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/981/"
+    },
+    {
+      "name": "gimmighoul",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/999/"
+    },
+    {
+      "name": "wo-chien",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/1001/"
+    },
+    {
+      "name": "ting-lu",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/1003/"
+    },
+    {
+      "name": "gouging-fire",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/1020/"
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "id": "MAP_ROUTE6",
+  "name": "Route6",
+  "layout": "LAYOUT_ROUTE6",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_ROUTE_6",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_SAFFRON_CITY_CONNECTION",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_VERMILION_CITY",
+      "offset": -12,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 3,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "Route6_EventScript_Keigo",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route6_Text_KeigoIntro",
+          "text": "There aren't many bugs out here."
+        },
+        {
+          "label": "Route6_Text_KeigoDefeat",
+          "text": "No!\nYou're kidding!"
+        },
+        {
+          "label": "Route6_Text_KeigoRematchIntro",
+          "text": "I'm trying to find something good\nthat's not a BUG POKéMON, but…"
+        },
+        {
+          "label": "Route6_Text_KeigoPostBattle",
+          "text": "I like bugs, so I'm going back to\nVIRIDIAN FOREST."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_KEIGO"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 12,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route6_EventScript_Ricky",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route6_Text_RickyIntro",
+          "text": "Who's there?\nQuit listening in on us!"
+        },
+        {
+          "label": "Route6_Text_RickyDefeat",
+          "text": "I just can't win!"
+        },
+        {
+          "label": "Route6_Text_RickyRematchIntro",
+          "text": "Oh! You're that nosy kid who\neavesdropped on us!"
+        },
+        {
+          "label": "Route6_Text_RickyPostBattle",
+          "text": "Whisper…\nWhisper…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CAMPER_RICKY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 13,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route6_EventScript_Nancy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route6_Text_NancyIntro",
+          "text": "Excuse me!\nThis is a private conversation!"
+        },
+        {
+          "label": "Route6_Text_NancyDefeat",
+          "text": "Ugh!\nI hate losing."
+        },
+        {
+          "label": "Route6_Text_NancyRematchIntro",
+          "text": "Excuse me! Didn't I tell you that\nthis is a private conversation?\n\nYou shouldn't be listening in,\nyou uncouth person!"
+        },
+        {
+          "label": "Route6_Text_NancyPostBattle",
+          "text": "Whisper…\nWhisper…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_NANCY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 20,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route6_EventScript_Elijah",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route6_Text_ElijahIntro",
+          "text": "I've never seen you around.\nAre you good?"
+        },
+        {
+          "label": "Route6_Text_ElijahDefeat",
+          "text": "You're too good!"
+        },
+        {
+          "label": "Route6_Text_ElijahRematchIntro",
+          "text": "Hey, long time!\nHave you gotten better?"
+        },
+        {
+          "label": "Route6_Text_ElijahPostBattle",
+          "text": "Are my POKéMON weak?\nOr, am I just bad?\nWhich do you think?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_ELIJAH"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 13,
+      "y": 32,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route6_EventScript_Isabelle",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route6_Text_IsabelleIntro",
+          "text": "Me?\nWell, okay. I'll play!"
+        },
+        {
+          "label": "Route6_Text_IsabelleDefeat",
+          "text": "Things just didn't work…"
+        },
+        {
+          "label": "Route6_Text_IsabelleRematchIntro",
+          "text": "Me?\nWell, okay. I'll play this once."
+        },
+        {
+          "label": "Route6_Text_IsabellePostBattle",
+          "text": "I want to get stronger.\nWhat's your secret?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_ISABELLE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 13,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route6_EventScript_Jeff",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route6_Text_JeffIntro",
+          "text": "Huh?\nYou want to talk to me?"
+        },
+        {
+          "label": "Route6_Text_JeffDefeat",
+          "text": "This stinks…\nI couldn't beat your challenge…"
+        },
+        {
+          "label": "Route6_Text_JeffRematchIntro",
+          "text": "Huh?\nYou want to go with me again?"
+        },
+        {
+          "label": "Route6_Text_JeffPostBattle",
+          "text": "I should bring more POKéMON with\nme. I'll feel safer that way."
+        }
+      ],
+      "trainers": [
+        "TRAINER_CAMPER_JEFF"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 19,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_UNDERGROUND_PATH_SOUTH_ENTRANCE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE6_NORTH_ENTRANCE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE6_NORTH_ENTRANCE",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route6_EventScript_UndergroundPathSign",
+      "text": [
+        "UNDERGROUND PATH\nCERULEAN CITY - VERMILION CITY"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 5,
+      "y": 5,
+      "elevation": 3,
+      "item": "ITEM_SITRUS_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE6_SITRUS_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 19,
+      "y": 5,
+      "elevation": 3,
+      "item": "ITEM_RARE_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE6_RARE_CANDY",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_VermilionCity"
+  },
+  "image": "assets/images/maps/Route6.png",
+  "texts": {
+    "Route6_Text_RickyIntro": "Who's there?\nQuit listening in on us!",
+    "Route6_Text_RickyDefeat": "I just can't win!",
+    "Route6_Text_RickyPostBattle": "Whisper…\nWhisper…",
+    "Route6_Text_NancyIntro": "Excuse me!\nThis is a private conversation!",
+    "Route6_Text_NancyDefeat": "Ugh!\nI hate losing.",
+    "Route6_Text_NancyPostBattle": "Whisper…\nWhisper…",
+    "Route6_Text_KeigoIntro": "There aren't many bugs out here.",
+    "Route6_Text_KeigoDefeat": "No!\nYou're kidding!",
+    "Route6_Text_KeigoPostBattle": "I like bugs, so I'm going back to\nVIRIDIAN FOREST.",
+    "Route6_Text_JeffIntro": "Huh?\nYou want to talk to me?",
+    "Route6_Text_JeffDefeat": "This stinks…\nI couldn't beat your challenge…",
+    "Route6_Text_JeffPostBattle": "I should bring more POKéMON with\nme. I'll feel safer that way.",
+    "Route6_Text_IsabelleIntro": "Me?\nWell, okay. I'll play!",
+    "Route6_Text_IsabelleDefeat": "Things just didn't work…",
+    "Route6_Text_IsabellePostBattle": "I want to get stronger.\nWhat's your secret?",
+    "Route6_Text_ElijahIntro": "I've never seen you around.\nAre you good?",
+    "Route6_Text_ElijahDefeat": "You're too good!",
+    "Route6_Text_ElijahPostBattle": "Are my POKéMON weak?\nOr, am I just bad?\nWhich do you think?",
+    "Route6_Text_UndergroundPathSign": "UNDERGROUND PATH\nCERULEAN CITY - VERMILION CITY"
+  }
+}

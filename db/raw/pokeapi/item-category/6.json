@@ -1,0 +1,46 @@
+{
+  "id": 6,
+  "name": "picky-healing",
+  "items": [
+    {
+      "name": "figy-berry",
+      "url": "https://pokeapi.co/api/v2/item/136/"
+    },
+    {
+      "name": "wiki-berry",
+      "url": "https://pokeapi.co/api/v2/item/137/"
+    },
+    {
+      "name": "mago-berry",
+      "url": "https://pokeapi.co/api/v2/item/138/"
+    },
+    {
+      "name": "aguav-berry",
+      "url": "https://pokeapi.co/api/v2/item/139/"
+    },
+    {
+      "name": "iapapa-berry",
+      "url": "https://pokeapi.co/api/v2/item/140/"
+    }
+  ],
+  "names": [
+    {
+      "name": "Soin difficile",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "Picky healing",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "pocket": {
+    "name": "berries",
+    "url": "https://pokeapi.co/api/v2/item-pocket/5/"
+  }
+}

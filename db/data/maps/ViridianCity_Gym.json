@@ -1,0 +1,456 @@
+{
+  "id": "MAP_VIRIDIAN_CITY_GYM",
+  "name": "ViridianCity_Gym",
+  "layout": "LAYOUT_VIRIDIAN_CITY_GYM",
+  "music": "MUS_GYM",
+  "region_map_section": "MAPSEC_VIRIDIAN_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_GYM",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 10,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "ViridianCity_Gym_EventScript_Takashi",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Gym_Text_TakashiIntro",
+          "text": "I'm the KARATE KING!\nYour fate rests with me!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_TakashiDefeat",
+          "text": "Ayah!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_TakashiPostBattle",
+          "text": "The POKéMON LEAGUE?\nYou? Don't get cocky!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BLACK_BELT_TAKASHI"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 12,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "ViridianCity_Gym_EventScript_Yuji",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Gym_Text_YujiIntro",
+          "text": "Heh!\nYou must be running out of steam\nby now!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_YujiDefeat",
+          "text": "I ran out of gas!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_YujiPostBattle",
+          "text": "You'll need power to keep up with\nour GYM LEADER."
+        }
+      ],
+      "trainers": [
+        "TRAINER_COOLTRAINER_YUJI"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 11,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "ViridianCity_Gym_EventScript_Atsushi",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Gym_Text_AtsushiIntro",
+          "text": "Rrrroar!\nI'm working myself into a rage!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_AtsushiDefeat",
+          "text": "Wargh!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_AtsushiPostBattle",
+          "text": "I'm still not worthy!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BLACK_BELT_ATSUSHI"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 10,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "ViridianCity_Gym_EventScript_Jason",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Gym_Text_JasonIntro",
+          "text": "POKéMON and I, we make wonderful\nmusic together!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_JasonDefeat",
+          "text": "You are in perfect harmony!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_JasonPostBattle",
+          "text": "Do you know the identity of our\nGYM LEADER?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TAMER_JASON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 2,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "ViridianCity_Gym_EventScript_Cole",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Gym_Text_ColeIntro",
+          "text": "Your POKéMON will cower at the\ncrack of my whip!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_ColeDefeat",
+          "text": "Yowch!\nWhiplash!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_ColePostBattle",
+          "text": "Wait!\nI was just careless!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TAMER_COLE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 3,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "ViridianCity_Gym_EventScript_Kiyo",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Gym_Text_KiyoIntro",
+          "text": "Karate is the ultimate form of\nmartial arts!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_KiyoDefeat",
+          "text": "Aiyah!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_KiyoPostBattle",
+          "text": "If my POKéMON were as good at\nkarate as I…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BLACK_BELT_KIYO"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "ViridianCity_Gym_EventScript_Samuel",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Gym_Text_SamuelIntro",
+          "text": "VIRIDIAN GYM was closed for a\nlong time.\n\nBut now, our LEADER is back!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_SamuelDefeat",
+          "text": "I was beaten?"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_SamuelPostBattle",
+          "text": "You can go on to the POKéMON\nLEAGUE only by defeating our GYM\nLEADER!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_COOLTRAINER_SAMUEL"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_VIRIDIAN_GIOVANNI",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GIOVANNI",
+      "x": 2,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianCity_Gym_EventScript_Giovanni",
+      "flag": "FLAG_HIDE_VIRIDIAN_GIOVANNI",
+      "dialog": [
+        {
+          "label": "ViridianCity_Gym_Text_GiovanniIntro",
+          "text": "Fwahahaha!\nWelcome to my hideout!\n\nIt shall be so until I can restore\nTEAM ROCKET to its former glory.\n\nBut, you have found me again.\nSo be it.\nThis time, I'm not holding back!\n\nOnce more, you shall face\nGIOVANNI, the greatest TRAINER!{PLAY_BGM}{MUS_ENCOUNTER_ROCKET}"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_GiovanniDefeat",
+          "text": "Ha!\nThat was a truly intense fight.\nYou have won!\n\nAs proof, here is the EARTHBADGE!\n{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_ExplainEarthBadgeTakeThis",
+          "text": "The EARTHBADGE makes POKéMON of\nany level obey without question.\n\nIt is evidence of your mastery as\na POKéMON TRAINER.\n\nWith it, you can challenge the\nPOKéMON LEAGUE.\n\nAlso, take this TM.\n\nConsider it a gift for your POKéMON\nLEAGUE challenge."
+        },
+        {
+          "label": "ViridianCity_Gym_Text_YouDoNotHaveSpace",
+          "text": "You do not have space for this!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_ReceivedTM26FromGiovanni",
+          "text": "{PLAYER} received TM26\nfrom GIOVANNI."
+        },
+        {
+          "label": "ViridianCity_Gym_Text_ExplainTM26",
+          "text": "TM26 contains EARTHQUAKE.\n\nIt is a powerful attack that causes\na massive tremor.\n\nI made it when I ran the GYM here,\nfar too long ago… "
+        },
+        {
+          "label": "ViridianCity_Gym_Text_GiovanniPostBattle",
+          "text": "Having lost in this fashion, \nI can't face my followers.\nI have betrayed their trust.\n\nAs of today, TEAM ROCKET is\nfinished forever!\n\nAs for myself, I shall dedicate\nmy life to training again.\n\nLet us meet again someday!\nFarewell!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_LEADER_GIOVANNI"
+      ],
+      "items_given": [
+        "ITEM_TM26"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 13,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "ViridianCity_Gym_EventScript_Warren",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Gym_Text_WarrenIntro",
+          "text": "The truly talented win with style."
+        },
+        {
+          "label": "ViridianCity_Gym_Text_WarrenDefeat",
+          "text": "I lost my grip!"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_WarrenPostBattle",
+          "text": "The LEADER will scold me for\nlosing this way…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_COOLTRAINER_WARREN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "x": 16,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianCity_Gym_EventScript_GymGuy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Gym_Text_GymGuyPostVictory",
+          "text": "Blow me away! GIOVANNI was the\nGYM LEADER of VIRIDIAN?"
+        },
+        {
+          "label": "ViridianCity_Gym_Text_GymGuyAdvice",
+          "text": "Yo!\nChamp in the making!\n\nEven I don't know the VIRIDIAN\nLEADER's identity.\n\nBut one thing's certain.\nThis will be the toughest of all\nthe GYM LEADERS.\n\nAlso, I heard that the TRAINERS\nhere like GROUND-type POKéMON."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 16,
+      "y": 22,
+      "elevation": 3,
+      "dest_map": "MAP_VIRIDIAN_CITY",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 17,
+      "y": 22,
+      "elevation": 3,
+      "dest_map": "MAP_VIRIDIAN_CITY",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 18,
+      "y": 22,
+      "elevation": 3,
+      "dest_map": "MAP_VIRIDIAN_CITY",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianCity_Gym_EventScript_GymStatue",
+      "text": [
+        "VIRIDIAN POKéMON GYM\nLEADER: GIOVANNI\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "VIRIDIAN POKéMON GYM\nLEADER: ?\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianCity_Gym_EventScript_GymStatue",
+      "text": [
+        "VIRIDIAN POKéMON GYM\nLEADER: GIOVANNI\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "VIRIDIAN POKéMON GYM\nLEADER: ?\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 2,
+      "y": 2,
+      "elevation": 3,
+      "item": "ITEM_MACHO_BRACE",
+      "flag": "FLAG_HIDDEN_ITEM_VIRIDIAN_CITY_GYM_MACHO_BRACE",
+      "quantity": 1,
+      "underfoot": true
+    }
+  ],
+  "layout_info": {
+    "width": 20,
+    "height": 24,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_ViridianGym"
+  },
+  "image": "assets/images/maps/ViridianCity_Gym.png",
+  "texts": {
+    "ViridianCity_Gym_Text_GiovanniIntro": "Fwahahaha!\nWelcome to my hideout!\n\nIt shall be so until I can restore\nTEAM ROCKET to its former glory.\n\nBut, you have found me again.\nSo be it.\nThis time, I'm not holding back!\n\nOnce more, you shall face\nGIOVANNI, the greatest TRAINER!{PLAY_BGM}{MUS_ENCOUNTER_ROCKET}",
+    "ViridianCity_Gym_Text_GiovanniDefeat": "Ha!\nThat was a truly intense fight.\nYou have won!\n\nAs proof, here is the EARTHBADGE!\n{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}",
+    "ViridianCity_Gym_Text_GiovanniPostBattle": "Having lost in this fashion, \nI can't face my followers.\nI have betrayed their trust.\n\nAs of today, TEAM ROCKET is\nfinished forever!\n\nAs for myself, I shall dedicate\nmy life to training again.\n\nLet us meet again someday!\nFarewell!",
+    "ViridianCity_Gym_Text_ExplainEarthBadgeTakeThis": "The EARTHBADGE makes POKéMON of\nany level obey without question.\n\nIt is evidence of your mastery as\na POKéMON TRAINER.\n\nWith it, you can challenge the\nPOKéMON LEAGUE.\n\nAlso, take this TM.\n\nConsider it a gift for your POKéMON\nLEAGUE challenge.",
+    "ViridianCity_Gym_Text_ReceivedTM26FromGiovanni": "{PLAYER} received TM26\nfrom GIOVANNI.",
+    "ViridianCity_Gym_Text_ExplainTM26": "TM26 contains EARTHQUAKE.\n\nIt is a powerful attack that causes\na massive tremor.\n\nI made it when I ran the GYM here,\nfar too long ago… ",
+    "ViridianCity_Gym_Text_YouDoNotHaveSpace": "You do not have space for this!",
+    "ViridianCity_Gym_Text_YujiIntro": "Heh!\nYou must be running out of steam\nby now!",
+    "ViridianCity_Gym_Text_YujiDefeat": "I ran out of gas!",
+    "ViridianCity_Gym_Text_YujiPostBattle": "You'll need power to keep up with\nour GYM LEADER.",
+    "ViridianCity_Gym_Text_AtsushiIntro": "Rrrroar!\nI'm working myself into a rage!",
+    "ViridianCity_Gym_Text_AtsushiDefeat": "Wargh!",
+    "ViridianCity_Gym_Text_AtsushiPostBattle": "I'm still not worthy!",
+    "ViridianCity_Gym_Text_JasonIntro": "POKéMON and I, we make wonderful\nmusic together!",
+    "ViridianCity_Gym_Text_JasonDefeat": "You are in perfect harmony!",
+    "ViridianCity_Gym_Text_JasonPostBattle": "Do you know the identity of our\nGYM LEADER?",
+    "ViridianCity_Gym_Text_KiyoIntro": "Karate is the ultimate form of\nmartial arts!",
+    "ViridianCity_Gym_Text_KiyoDefeat": "Aiyah!",
+    "ViridianCity_Gym_Text_KiyoPostBattle": "If my POKéMON were as good at\nkarate as I…",
+    "ViridianCity_Gym_Text_WarrenIntro": "The truly talented win with style.",
+    "ViridianCity_Gym_Text_WarrenDefeat": "I lost my grip!",
+    "ViridianCity_Gym_Text_WarrenPostBattle": "The LEADER will scold me for\nlosing this way…",
+    "ViridianCity_Gym_Text_TakashiIntro": "I'm the KARATE KING!\nYour fate rests with me!",
+    "ViridianCity_Gym_Text_TakashiDefeat": "Ayah!",
+    "ViridianCity_Gym_Text_TakashiPostBattle": "The POKéMON LEAGUE?\nYou? Don't get cocky!",
+    "ViridianCity_Gym_Text_ColeIntro": "Your POKéMON will cower at the\ncrack of my whip!",
+    "ViridianCity_Gym_Text_ColeDefeat": "Yowch!\nWhiplash!",
+    "ViridianCity_Gym_Text_ColePostBattle": "Wait!\nI was just careless!",
+    "ViridianCity_Gym_Text_SamuelIntro": "VIRIDIAN GYM was closed for a\nlong time.\n\nBut now, our LEADER is back!",
+    "ViridianCity_Gym_Text_SamuelDefeat": "I was beaten?",
+    "ViridianCity_Gym_Text_SamuelPostBattle": "You can go on to the POKéMON\nLEAGUE only by defeating our GYM\nLEADER!",
+    "ViridianCity_Gym_Text_GymGuyAdvice": "Yo!\nChamp in the making!\n\nEven I don't know the VIRIDIAN\nLEADER's identity.\n\nBut one thing's certain.\nThis will be the toughest of all\nthe GYM LEADERS.\n\nAlso, I heard that the TRAINERS\nhere like GROUND-type POKéMON.",
+    "ViridianCity_Gym_Text_GymGuyPostVictory": "Blow me away! GIOVANNI was the\nGYM LEADER of VIRIDIAN?",
+    "ViridianCity_Gym_Text_GymStatue": "VIRIDIAN POKéMON GYM\nLEADER: ?\n\nWINNING TRAINERS:\n{RIVAL}",
+    "ViridianCity_Gym_Text_GymStatuePlayerWon": "VIRIDIAN POKéMON GYM\nLEADER: GIOVANNI\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}"
+  }
+}

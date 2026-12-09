@@ -1,0 +1,505 @@
+{
+  "id": "MAP_ROUTE16",
+  "name": "Route16",
+  "layout": "LAYOUT_ROUTE16",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_ROUTE_16",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE17",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_CELADON_CITY",
+      "offset": -10,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 16,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route16_EventScript_Lao",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route16_Text_LaoIntro",
+          "text": "What do you want?"
+        },
+        {
+          "label": "Route16_Text_LaoDefeat",
+          "text": "Don't you dare laugh!"
+        },
+        {
+          "label": "Route16_Text_LaoRematchIntro",
+          "text": "What do you want?"
+        },
+        {
+          "label": "Route16_Text_LaoPostBattle",
+          "text": "We like just hanging here.\nWhat's it to you?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_LAO"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 14,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route16_EventScript_Koji",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route16_Text_KojiIntro",
+          "text": "Nice BIKE!\nHand it over!"
+        },
+        {
+          "label": "Route16_Text_KojiDefeat",
+          "text": "Knockout!"
+        },
+        {
+          "label": "Route16_Text_KojiRematchIntro",
+          "text": "Nice BIKE!\nHand it over quick!"
+        },
+        {
+          "label": "Route16_Text_KojiPostBattle",
+          "text": "Forget it, who needs your BIKE!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CUE_BALL_KOJI"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 12,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route16_EventScript_Luke",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route16_Text_LukeIntro",
+          "text": "Come out and play, little mouse!"
+        },
+        {
+          "label": "Route16_Text_LukeDefeat",
+          "text": "You little rat!"
+        },
+        {
+          "label": "Route16_Text_LukeRematchIntro",
+          "text": "Come out and play, little mouse.\nI'll treat you right!"
+        },
+        {
+          "label": "Route16_Text_LukePostBattle",
+          "text": "I hate losing!\nGet out of my face!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CUE_BALL_LUKE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 8,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route16_EventScript_Ruben",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route16_Text_RubenIntro",
+          "text": "Hey, there!\nLet's have ourselves a good time!"
+        },
+        {
+          "label": "Route16_Text_RubenDefeat",
+          "text": "Don't make me mad!"
+        },
+        {
+          "label": "Route16_Text_RubenRematchIntro",
+          "text": "Hey, there!\nWe'll have ourselves a good time!"
+        },
+        {
+          "label": "Route16_Text_RubenPostBattle",
+          "text": "I get my kicks by harassing people\nwith my stinking POKéMON.\n\nThey're great for startling people.\nAnd, they bite, too."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_RUBEN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 10,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route16_EventScript_Hideo",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route16_Text_HideoIntro",
+          "text": "Hey, you just bumped me!"
+        },
+        {
+          "label": "Route16_Text_HideoDefeat",
+          "text": "Kaboom!"
+        },
+        {
+          "label": "Route16_Text_HideoRematchIntro",
+          "text": "Hey, wait a second!\nDon't call me and then run away!"
+        },
+        {
+          "label": "Route16_Text_HideoPostBattle",
+          "text": "We'll always be hanging around here\neven if you don't like it.\n\nYou can detour to VERMILION from\nFUCHSIA going along the coast."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_HIDEO"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 6,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route16_EventScript_Camron",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route16_Text_CamronIntro",
+          "text": "I'm feeling hungry and mean!\nI need a punching bag!"
+        },
+        {
+          "label": "Route16_Text_CamronDefeat",
+          "text": "Bad, bad, bad!"
+        },
+        {
+          "label": "Route16_Text_CamronRematchIntro",
+          "text": "I'm feeling hungry and mean!\nI really need a punching bag!"
+        },
+        {
+          "label": "Route16_Text_CamronPostBattle",
+          "text": "If I'm going to have POKéMON, they\nmay as well be ferocious.\n\nI'd use them to leave my enemies\nin tatters."
+        }
+      ],
+      "trainers": [
+        "TRAINER_CUE_BALL_CAMRON"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_ROUTE16_CUT_TREE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 41,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 30,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route16_EventScript_Lea",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route16_Text_LeaIntro",
+          "text": "LEA: Sometimes, the intensity of\nour love scares me."
+        },
+        {
+          "label": "Route16_Text_LeaDefeat",
+          "text": "LEA: Ohh! But JED looks cool\neven in a loss!"
+        },
+        {
+          "label": "Route16_Text_LeaNotEnoughMons",
+          "text": "LEA: Oh, you don't have two\nPOKéMON with you?\n\nDoesn't it feel lonely for you or\nyour POKéMON?"
+        },
+        {
+          "label": "Route16_Text_LeaRematchIntro",
+          "text": "LEA: Sometimes, the intensity of\nour love scares me."
+        },
+        {
+          "label": "Route16_Text_LeaPostBattle",
+          "text": "LEA: Ehehe, I'm sorry.\nJED is so cool."
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNG_COUPLE_LEA_JED"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 31,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route16_EventScript_Jed",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route16_Text_JedIntro",
+          "text": "JED: Our love knows no bounds.\nWe're in love and we show it!"
+        },
+        {
+          "label": "Route16_Text_JedDefeat",
+          "text": "JED: Oh, no!\nMy love has seen me as a loser!"
+        },
+        {
+          "label": "Route16_Text_JedNotEnoughMons",
+          "text": "JED: You have just one POKéMON?\nIs there no love in your heart?"
+        },
+        {
+          "label": "Route16_Text_JedRematchIntro",
+          "text": "JED: Are you here to see our\nlove, which knows no bounds?"
+        },
+        {
+          "label": "Route16_Text_JedPostBattle",
+          "text": "JED: Listen, LEA.\nYou need to focus less on me."
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNG_COUPLE_LEA_JED"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SNORLAX",
+      "x": 31,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route16_EventScript_Snorlax",
+      "flag": "FLAG_HIDE_ROUTE_16_SNORLAX",
+      "dialog": [
+        {
+          "label": "Route16_Text_MonSprawledOutInSlumber",
+          "text": "A POKéMON is sprawled out in\na deep and comfortable slumber."
+        },
+        {
+          "label": "Text_WantToUsePokeFlute",
+          "text": "Want to use the POKé FLUTE?"
+        },
+        {
+          "label": "Text_PlayedPokeFlute",
+          "text": "{PLAYER} played the POKé FLUTE."
+        },
+        {
+          "label": "Text_SnorlaxWokeUp",
+          "text": "SNORLAX woke up!\n\nIt attacked in a grumpy rage!"
+        },
+        {
+          "label": "Text_SnorlaxReturnedToMountains",
+          "text": "SNORLAX calmed down.\nIt gave a huge yawn…\nAnd returned to the mountains."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE16_HOUSE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 20,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE16_NORTH_ENTRANCE_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 27,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE16_NORTH_ENTRANCE_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 20,
+      "y": 13,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE16_NORTH_ENTRANCE_1F",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 27,
+      "y": 13,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE16_NORTH_ENTRANCE_1F",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route16_EventScript_RouteSign",
+      "text": [
+        "ROUTE 16\nCELADON CITY - FUCHSIA CITY"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route16_EventScript_CyclingRoadSign",
+      "text": [
+        "Enjoy the slope!\nCYCLING ROAD"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 31,
+      "y": 13,
+      "elevation": 3,
+      "item": "ITEM_LEFTOVERS",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE16_LEFTOVERS",
+      "quantity": 1,
+      "underfoot": true
+    }
+  ],
+  "layout_info": {
+    "width": 48,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_CeladonCity"
+  },
+  "image": "assets/images/maps/Route16.png",
+  "texts": {
+    "Route16_Text_LaoIntro": "What do you want?",
+    "Route16_Text_LaoDefeat": "Don't you dare laugh!",
+    "Route16_Text_LaoPostBattle": "We like just hanging here.\nWhat's it to you?",
+    "Route16_Text_KojiIntro": "Nice BIKE!\nHand it over!",
+    "Route16_Text_KojiDefeat": "Knockout!",
+    "Route16_Text_KojiPostBattle": "Forget it, who needs your BIKE!",
+    "Route16_Text_LukeIntro": "Come out and play, little mouse!",
+    "Route16_Text_LukeDefeat": "You little rat!",
+    "Route16_Text_LukePostBattle": "I hate losing!\nGet out of my face!",
+    "Route16_Text_HideoIntro": "Hey, you just bumped me!",
+    "Route16_Text_HideoDefeat": "Kaboom!",
+    "Route16_Text_HideoPostBattle": "We'll always be hanging around here\neven if you don't like it.\n\nYou can detour to VERMILION from\nFUCHSIA going along the coast.",
+    "Route16_Text_CamronIntro": "I'm feeling hungry and mean!\nI need a punching bag!",
+    "Route16_Text_CamronDefeat": "Bad, bad, bad!",
+    "Route16_Text_CamronPostBattle": "If I'm going to have POKéMON, they\nmay as well be ferocious.\n\nI'd use them to leave my enemies\nin tatters.",
+    "Route16_Text_RubenIntro": "Hey, there!\nLet's have ourselves a good time!",
+    "Route16_Text_RubenDefeat": "Don't make me mad!",
+    "Route16_Text_RubenPostBattle": "I get my kicks by harassing people\nwith my stinking POKéMON.\n\nThey're great for startling people.\nAnd, they bite, too.",
+    "Route16_Text_MonSprawledOutInSlumber": "A POKéMON is sprawled out in\na deep and comfortable slumber.",
+    "Route16_Text_CyclingRoadSign": "Enjoy the slope!\nCYCLING ROAD",
+    "Route16_Text_RouteSign": "ROUTE 16\nCELADON CITY - FUCHSIA CITY",
+    "Route16_Text_JedIntro": "JED: Our love knows no bounds.\nWe're in love and we show it!",
+    "Route16_Text_JedDefeat": "JED: Oh, no!\nMy love has seen me as a loser!",
+    "Route16_Text_JedPostBattle": "JED: Listen, LEA.\nYou need to focus less on me.",
+    "Route16_Text_JedNotEnoughMons": "JED: You have just one POKéMON?\nIs there no love in your heart?",
+    "Route16_Text_LeaIntro": "LEA: Sometimes, the intensity of\nour love scares me.",
+    "Route16_Text_LeaDefeat": "LEA: Ohh! But JED looks cool\neven in a loss!",
+    "Route16_Text_LeaPostBattle": "LEA: Ehehe, I'm sorry.\nJED is so cool.",
+    "Route16_Text_LeaNotEnoughMons": "LEA: Oh, you don't have two\nPOKéMON with you?\n\nDoesn't it feel lonely for you or\nyour POKéMON?"
+  }
+}

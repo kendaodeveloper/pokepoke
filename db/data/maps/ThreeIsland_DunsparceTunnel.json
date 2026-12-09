@@ -1,0 +1,98 @@
+{
+  "id": "MAP_THREE_ISLAND_DUNSPARCE_TUNNEL",
+  "name": "ThreeIsland_DunsparceTunnel",
+  "layout": "LAYOUT_THREE_ISLAND_DUNSPARCE_TUNNEL",
+  "music": "MUS_VIRIDIAN_FOREST",
+  "region_map_section": "MAPSEC_THREE_ISLE_PATH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_PROSPECTOR",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 23,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThreeIsland_DunsparceTunnel_EventScript_Prospector",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_DunsparceTunnel_Text_ThatsANugget",
+          "text": "That's a NUGGET!\n\nI can't give you any nuggets of\nwisdom, so that'll have to do!"
+        },
+        {
+          "label": "ThreeIsland_DunsparceTunnel_Text_StruckGoldThisIsForYou",
+          "text": "Hey, there! How's it going?\nDid you hear? I've struck gold!\n\nYou remembered that I was\nprospecting, didn't you?\n\nYou can't begin to imagine just\nhow happy I am.\n\nSo, I'll show you!\nThis is for you!"
+        },
+        {
+          "label": "ThreeIsland_DunsparceTunnel_Text_WhoopsBagCrammedFull",
+          "text": "Whoops, your BAG is crammed full!\nI'll give this to you later."
+        },
+        {
+          "label": "ThreeIsland_DunsparceTunnel_Text_ProspectingForGold",
+          "text": "Hey, there!\nHow's it going?\n\nWhat am I doing here, you ask?\nWhy, I'm prospecting for gold!\n\nWhen I strike it rich, I'm buying\na house in KANTO."
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_NUGGET"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_THREE_ISLAND_PORT",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 25,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_THREE_ISLAND_PORT",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 21,
+      "y": 3,
+      "elevation": 0,
+      "item": "ITEM_NUGGET",
+      "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_DUNSPARCE_TUNNEL_NUGGET",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 30,
+    "height": 7,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_Cave"
+  },
+  "image": "assets/images/maps/ThreeIsland_DunsparceTunnel.png",
+  "texts": {
+    "ThreeIsland_DunsparceTunnel_Text_ProspectingForGold": "Hey, there!\nHow's it going?\n\nWhat am I doing here, you ask?\nWhy, I'm prospecting for gold!\n\nWhen I strike it rich, I'm buying\na house in KANTO.",
+    "ThreeIsland_DunsparceTunnel_Text_StruckGoldThisIsForYou": "Hey, there! How's it going?\nDid you hear? I've struck gold!\n\nYou remembered that I was\nprospecting, didn't you?\n\nYou can't begin to imagine just\nhow happy I am.\n\nSo, I'll show you!\nThis is for you!",
+    "ThreeIsland_DunsparceTunnel_Text_ThatsANugget": "That's a NUGGET!\n\nI can't give you any nuggets of\nwisdom, so that'll have to do!",
+    "ThreeIsland_DunsparceTunnel_Text_WhoopsBagCrammedFull": "Whoops, your BAG is crammed full!\nI'll give this to you later."
+  }
+}

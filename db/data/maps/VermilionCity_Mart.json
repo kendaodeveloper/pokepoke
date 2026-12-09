@@ -1,0 +1,130 @@
+{
+  "id": "MAP_VERMILION_CITY_MART",
+  "name": "VermilionCity_Mart",
+  "layout": "LAYOUT_MART",
+  "music": "MUS_POKE_CENTER",
+  "region_map_section": "MAPSEC_VERMILION_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CLERK",
+      "x": 2,
+      "y": 3,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_Mart_EventScript_Clerk",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MayIHelpYou",
+          "text": "Hi, there!\nMay I help you?"
+        }
+      ],
+      "trainers": [],
+      "items_given": [],
+      "mart_items": [
+        "ITEM_POKE_BALL",
+        "ITEM_SUPER_POTION",
+        "ITEM_ANTIDOTE",
+        "ITEM_PARALYZE_HEAL",
+        "ITEM_AWAKENING",
+        "ITEM_ICE_HEAL",
+        "ITEM_REPEL"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 4,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_Mart_EventScript_CooltrainerF",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Mart_Text_MonsGoodOrBadDependingOnTrainer",
+          "text": "I think POKéMON can be good or\nbad. It depends on the TRAINER."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 9,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_Mart_EventScript_BaldingMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Mart_Text_TeamRocketAreWickedPeople",
+          "text": "There are wicked people who will\nuse POKéMON for criminal acts.\n\nTEAM ROCKET traffics in rare\nPOKéMON, for example.\n\nThey also abandon POKéMON that\nthey consider unpopular or useless.\n\nThat's the sort of horrid people\nthey are, TEAM ROCKET."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "7"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_Mart"
+  },
+  "image": "assets/images/maps/VermilionCity_Mart.png",
+  "texts": {
+    "VermilionCity_Mart_Text_TeamRocketAreWickedPeople": "There are wicked people who will\nuse POKéMON for criminal acts.\n\nTEAM ROCKET traffics in rare\nPOKéMON, for example.\n\nThey also abandon POKéMON that\nthey consider unpopular or useless.\n\nThat's the sort of horrid people\nthey are, TEAM ROCKET.",
+    "VermilionCity_Mart_Text_MonsGoodOrBadDependingOnTrainer": "I think POKéMON can be good or\nbad. It depends on the TRAINER."
+  }
+}

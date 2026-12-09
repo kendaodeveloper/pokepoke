@@ -1,0 +1,617 @@
+{
+  "id": "MAP_SIX_ISLAND_RUIN_VALLEY",
+  "name": "SixIsland_RuinValley",
+  "layout": "LAYOUT_SIX_ISLAND_RUIN_VALLEY",
+  "music": "MUS_SEVII_ROUTE",
+  "region_map_section": "MAPSEC_RUIN_VALLEY",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_SIX_ISLAND_WATER_PATH",
+      "offset": -80,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_RUIN_VALLEY_SCIENTIST",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 24,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_RuinValley_EventScript_Scientist",
+      "flag": "FLAG_HIDE_RUIN_VALLEY_SCIENTIST",
+      "dialog": [
+        {
+          "label": "SixIsland_RuinValley_Text_CantFigureOutHowToGetInside",
+          "text": "I can't figure out how I'm supposed\nto get inside."
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_IFoundThisPlace",
+          "text": "Let me tell you, I found this\nplace.\n\nDon't look so envious, will you?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 32,
+      "y": 11,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "SixIsland_RuinValley_EventScript_Stanly",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_RuinValley_Text_StanlyIntro",
+          "text": "There appear to be many secrets\nstill unsolved in this world."
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_StanlyDefeat",
+          "text": "Hmm…"
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_StanlyRematchIntro",
+          "text": "There appear to be many secrets\nstill unsolved in this world."
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_StanlyPostBattle",
+          "text": "I suggest to you that you, too,\ngive a thought to the secrets and\nmysteries of our world once a day."
+        }
+      ],
+      "trainers": [
+        "TRAINER_RUIN_MANIAC_STANLY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 33,
+      "y": 16,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SixIsland_RuinValley_EventScript_Foster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_RuinValley_Text_FosterIntro",
+          "text": "I'm curious, what compelled you to\ncome here?"
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_FosterDefeat",
+          "text": "It's been so long since I battled,\nmy instincts are off."
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_FosterRematchIntro",
+          "text": "Hi, didn't we meet before?\nWhat compelled you to come back?"
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_FosterPostBattle",
+          "text": "There are several ruins on the\nSEVII ISLANDS.\n\nThe majority of them date back\na long way."
+        }
+      ],
+      "trainers": [
+        "TRAINER_RUIN_MANIAC_FOSTER"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 31,
+      "y": 24,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_RuinValley_EventScript_Larry",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_RuinValley_Text_LarryIntro",
+          "text": "It's been said that there are\nmysterious stones on this island.\n\nI suspect it has something to do\nwith the ruins here."
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_LarryDefeat",
+          "text": "Oh, interesting."
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_LarryRematchIntro",
+          "text": "It's been said that there are\nmysterious stones on this island.\n\nHave you discovered anything since\nwe last met?"
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_LarryPostBattle",
+          "text": "Those ruins over there…\n\nI haven't had any luck in finding\nhow I can get inside."
+        }
+      ],
+      "trainers": [
+        "TRAINER_RUIN_MANIAC_LARRY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 14,
+      "y": 10,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SixIsland_RuinValley_EventScript_Daryl",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_RuinValley_Text_DarylIntro",
+          "text": "A battle with you, so high up!"
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_DarylDefeat",
+          "text": "Oh, the heartbreak of losing so\neasily to you!"
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_DarylRematchIntro",
+          "text": "A rematch with you, so high up!"
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_DarylPostBattle",
+          "text": "Experience the joy of climbing!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_HIKER_DARYL"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 21,
+      "y": 29,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_RuinValley_EventScript_Hector",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_RuinValley_Text_HectorIntro",
+          "text": "I'm pretty familiar with the land\naround these parts."
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_HectorDefeat",
+          "text": "You don't need to be so pushy.\nI'll be happy to tell you."
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_HectorRematchIntro",
+          "text": "I'm pretty familiar with the land\naround these parts."
+        },
+        {
+          "label": "SixIsland_RuinValley_Text_HectorPostBattle",
+          "text": "The door to the ruins…\nIt has these strange patterns\nengraved on the outside.\n\nI don't know what they mean,\nthough."
+        }
+      ],
+      "trainers": [
+        "TRAINER_POKEMANIAC_HECTOR"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 17,
+      "y": 10,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 17,
+      "y": 12,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 18,
+      "y": 11,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 6,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 6,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 41,
+      "y": 32,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 41,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 42,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 5,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_RuinValley_EventScript_ItemHPUp",
+      "flag": "FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_HP_UP",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_HP_UP"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 19,
+      "y": 11,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_RuinValley_EventScript_ItemFullRestore",
+      "flag": "FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_FULL_RESTORE",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_FULL_RESTORE"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 43,
+      "y": 32,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_RuinValley_EventScript_ItemSunStone",
+      "flag": "FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_SUN_STONE",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_SUN_STONE"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 24,
+      "y": 24,
+      "elevation": 3,
+      "dest_map": "MAP_SIX_ISLAND_DOTTED_HOLE_1F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 24,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SixIsland_RuinValley_EventScript_DottedHoleDoor",
+      "text": [
+        "The door is open.",
+        "The door doesn't budge at all.\nCheck it more thoroughly?",
+        "{PLAYER} left the door alone.",
+        "On closer inspection, there are\nseveral dots on the door…"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 48,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SeviiIslands67"
+  },
+  "image": "assets/images/maps/SixIsland_RuinValley.png",
+  "texts": {
+    "SixIsland_RuinValley_Text_CantFigureOutHowToGetInside": "I can't figure out how I'm supposed\nto get inside.",
+    "SixIsland_RuinValley_Text_IFoundThisPlace": "Let me tell you, I found this\nplace.\n\nDon't look so envious, will you?",
+    "SixIsland_RuinValley_Text_CheckDoorMoreThoroughly": "The door doesn't budge at all.\nCheck it more thoroughly?",
+    "SixIsland_RuinValley_Text_LeftDoorAlone": "{PLAYER} left the door alone.",
+    "SixIsland_RuinValley_Text_SeveralDotsOnTheDoor": "On closer inspection, there are\nseveral dots on the door…",
+    "SixIsland_RuinValley_Text_DoorIsOpen": "The door is open.",
+    "SixIsland_RuinValley_Text_StanlyIntro": "There appear to be many secrets\nstill unsolved in this world.",
+    "SixIsland_RuinValley_Text_StanlyDefeat": "Hmm…",
+    "SixIsland_RuinValley_Text_StanlyPostBattle": "I suggest to you that you, too,\ngive a thought to the secrets and\nmysteries of our world once a day.",
+    "SixIsland_RuinValley_Text_FosterIntro": "I'm curious, what compelled you to\ncome here?",
+    "SixIsland_RuinValley_Text_FosterDefeat": "It's been so long since I battled,\nmy instincts are off.",
+    "SixIsland_RuinValley_Text_FosterPostBattle": "There are several ruins on the\nSEVII ISLANDS.\n\nThe majority of them date back\na long way.",
+    "SixIsland_RuinValley_Text_LarryIntro": "It's been said that there are\nmysterious stones on this island.\n\nI suspect it has something to do\nwith the ruins here.",
+    "SixIsland_RuinValley_Text_LarryDefeat": "Oh, interesting.",
+    "SixIsland_RuinValley_Text_LarryPostBattle": "Those ruins over there…\n\nI haven't had any luck in finding\nhow I can get inside.",
+    "SixIsland_RuinValley_Text_DarylIntro": "A battle with you, so high up!",
+    "SixIsland_RuinValley_Text_DarylDefeat": "Oh, the heartbreak of losing so\neasily to you!",
+    "SixIsland_RuinValley_Text_DarylPostBattle": "Experience the joy of climbing!",
+    "SixIsland_RuinValley_Text_HectorIntro": "I'm pretty familiar with the land\naround these parts.",
+    "SixIsland_RuinValley_Text_HectorDefeat": "You don't need to be so pushy.\nI'll be happy to tell you.",
+    "SixIsland_RuinValley_Text_HectorPostBattle": "The door to the ruins…\nIt has these strange patterns\nengraved on the outside.\n\nI don't know what they mean,\nthough."
+  }
+}

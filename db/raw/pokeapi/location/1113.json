@@ -1,0 +1,39 @@
+{
+  "id": 1113,
+  "name": "kanto-underground-path",
+  "region": {
+    "name": "kanto",
+    "url": "https://pokeapi.co/api/v2/region/1/"
+  },
+  "names": [
+    {
+      "name": "Kanto Underground Path",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "game_indices": [
+    {
+      "game_index": 43,
+      "generation": {
+        "name": "generation-i",
+        "url": "https://pokeapi.co/api/v2/generation/1/"
+      }
+    },
+    {
+      "game_index": 59,
+      "generation": {
+        "name": "generation-ii",
+        "url": "https://pokeapi.co/api/v2/generation/2/"
+      }
+    }
+  ],
+  "areas": [
+    {
+      "name": "kanto-underground-path-area",
+      "url": "https://pokeapi.co/api/v2/location-area/1302/"
+    }
+  ]
+}

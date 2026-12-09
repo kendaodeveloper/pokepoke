@@ -1,0 +1,628 @@
+{
+  "id": "MAP_CINNABAR_ISLAND_GYM",
+  "name": "CinnabarIsland_Gym",
+  "layout": "LAYOUT_CINNABAR_ISLAND_GYM",
+  "music": "MUS_GYM",
+  "region_map_section": "MAPSEC_CINNABAR_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_GYM",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_QUINN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 25,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_Gym_EventScript_Quinn",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_Gym_Text_QuinnIntro",
+          "text": "I was a thief, but I went straight\nas a TRAINER."
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_QuinnDefeat",
+          "text": "I surrender!"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_QuinnPostBattle",
+          "text": "I get this uncontrollable urge to\nsteal other people's POKéMON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BURGLAR_QUINN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 25,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_Gym_EventScript_Erik",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_Gym_Text_ErikIntro",
+          "text": "Do you know how hot POKéMON fire\nbreath can get?"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_ErikDefeat",
+          "text": "Yow!\nHot, hot, hot!"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_ErikPostBattle",
+          "text": "Fire, or to be more precise,\ncombustion…\n\n…Oxygen in the air…\nBlah, blah, blah, blah…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SUPER_NERD_ERIK"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_AVERY",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 17,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_Gym_EventScript_Avery",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_Gym_Text_AveryIntro",
+          "text": "I've studied POKéMON thoroughly.\nYou can't win!"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_AveryDefeat",
+          "text": "Waah!\nMy studies were insufficient!"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_AveryPostBattle",
+          "text": "My theories are too complicated\nfor you to understand."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SUPER_NERD_AVERY"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_RAMON",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 16,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_Gym_EventScript_Ramon",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_Gym_Text_RamonIntro",
+          "text": "I like using FIRE-type POKéMON.\nI just do."
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_RamonDefeat",
+          "text": "Too hot to handle!"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_RamonPostBattle",
+          "text": "I wish there were a thief POKéMON.\nI'd use that!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BURGLAR_RAMON"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_DEREK",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 16,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_Gym_EventScript_Derek",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_Gym_Text_DerekIntro",
+          "text": "I know why BLAINE became a\nTRAINER."
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_DerekDefeat",
+          "text": "Ow!"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_DerekPostBattle",
+          "text": "Our LEADER, BLAINE, became lost\nin the mountains but good.\n\nNight fell when a fiery bird\nPOKéMON appeared.\n\nIts light allowed BLAINE to find\nhis way down safely."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SUPER_NERD_DEREK"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_DUSTY",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 4,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_Gym_EventScript_Dusty",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_Gym_Text_DustyIntro",
+          "text": "I've been to many GYMS, but this\none best suits my style."
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_DustyDefeat",
+          "text": "Yowza!\nToo hot!"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_DustyPostBattle",
+          "text": "PONYTA, NINETALES…\nThose are popular FIRE POKéMON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BURGLAR_DUSTY"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_ZAC",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 4,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_Gym_EventScript_Zac",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_Gym_Text_ZacIntro",
+          "text": "Fire is weak against H2O."
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_ZacDefeat",
+          "text": "Oh!\nSnuffed out!"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_ZacPostBattle",
+          "text": "Water beats fire, of course.\n\nBut fire melts ice, so the FIRE\ntype beats ICE-type POKéMON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SUPER_NERD_ZAC"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLAINE",
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_Gym_EventScript_Blaine",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_Gym_Text_BlaineIntro",
+          "text": "Hah!\n\nI am BLAINE, the red-hot LEADER\nof CINNABAR GYM!\n\nMy fiery POKéMON are all rough\nand ready with intense heat!\n\nThey incinerate all challengers!\n\nHah!\nYou better have BURN HEAL!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_BlaineDefeat",
+          "text": "I have burned down to nothing!\nNot even ashes remain!\n\nYou have earned the VOLCANOBADGE."
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_ExplainVolcanoBadge",
+          "text": "Hah!\n\nThe VOLCANOBADGE heightens the\nSPECIAL stats of your POKéMON.\n\nHere, you can have this, too!"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_MakeSpaceForThis",
+          "text": "Make space for this, child!"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_ReceivedTM38FromBlaine",
+          "text": "{PLAYER} received TM38\nfrom BLAINE."
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_FireBlastIsUltimateFireMove",
+          "text": "FIRE BLAST is the ultimate fire\ntechnique.\n\nDon't waste it on WATER POKéMON."
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_BlainePostBattle",
+          "text": "TM38 contains FIRE BLAST.\nTeach it to FIRE-type POKéMON.\n\nVULPIX or CHARMELEON would be\nideal for that move."
+        }
+      ],
+      "trainers": [
+        "TRAINER_LEADER_BLAINE"
+      ],
+      "items_given": [
+        "ITEM_TM38"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "x": 24,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CinnabarIsland_Gym_EventScript_GymGuy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CinnabarIsland_Gym_Text_GymGuyPostVictory",
+          "text": "{PLAYER}!\nYou beat that firebrand!"
+        },
+        {
+          "label": "CinnabarIsland_Gym_Text_GymGuyAdvice",
+          "text": "Yo!\nChamp in the making!\n\nThe hotheaded BLAINE is a FIRE\nPOKéMON pro.\n\nDouse his spirits with water!\n\nYou'd better take some\nBURN HEALS, too."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 24,
+      "y": 23,
+      "elevation": 3,
+      "dest_map": "MAP_CINNABAR_ISLAND",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 25,
+      "y": 23,
+      "elevation": 3,
+      "dest_map": "MAP_CINNABAR_ISLAND",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 26,
+      "y": 23,
+      "elevation": 3,
+      "dest_map": "MAP_CINNABAR_ISLAND",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CinnabarIsland_Gym_EventScript_GymStatue",
+      "text": [
+        "CINNABAR POKéMON GYM\nLEADER: BLAINE\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "CINNABAR POKéMON GYM\nLEADER: BLAINE\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CinnabarIsland_Gym_EventScript_GymStatue",
+      "text": [
+        "CINNABAR POKéMON GYM\nLEADER: BLAINE\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "CINNABAR POKéMON GYM\nLEADER: BLAINE\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_Quiz1Left",
+      "text": [
+        "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+        "CATERPIE evolves into METAPOD?",
+        "You're absolutely correct!\n\nGo on through!",
+        "Sorry!\nBad call!",
+        "I was a thief, but I went straight\nas a TRAINER.",
+        "I surrender!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_Quiz1Right",
+      "text": [
+        "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+        "CATERPIE evolves into METAPOD?",
+        "You're absolutely correct!\n\nGo on through!",
+        "Sorry!\nBad call!",
+        "I was a thief, but I went straight\nas a TRAINER.",
+        "I surrender!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_Quiz2Left",
+      "text": [
+        "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+        "There are nine certified POKéMON\nLEAGUE BADGES?",
+        "Sorry!\nBad call!",
+        "I've studied POKéMON thoroughly.\nYou can't win!",
+        "Waah!\nMy studies were insufficient!",
+        "You're absolutely correct!\n\nGo on through!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_Quiz2Right",
+      "text": [
+        "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+        "There are nine certified POKéMON\nLEAGUE BADGES?",
+        "Sorry!\nBad call!",
+        "I've studied POKéMON thoroughly.\nYou can't win!",
+        "Waah!\nMy studies were insufficient!",
+        "You're absolutely correct!\n\nGo on through!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_Quiz3Left",
+      "text": [
+        "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+        "POLIWAG evolves three times?",
+        "Sorry!\nBad call!",
+        "I like using FIRE-type POKéMON.\nI just do.",
+        "Too hot to handle!",
+        "You're absolutely correct!\n\nGo on through!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_Quiz3Right",
+      "text": [
+        "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+        "POLIWAG evolves three times?",
+        "Sorry!\nBad call!",
+        "I like using FIRE-type POKéMON.\nI just do.",
+        "Too hot to handle!",
+        "You're absolutely correct!\n\nGo on through!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_Quiz4Left",
+      "text": [
+        "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+        "Are electric moves effective\nagainst GROUND-type POKéMON?",
+        "Sorry!\nBad call!",
+        "I know why BLAINE became a\nTRAINER.",
+        "Ow!",
+        "You're absolutely correct!\n\nGo on through!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_Quiz4Right",
+      "text": [
+        "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+        "Are electric moves effective\nagainst GROUND-type POKéMON?",
+        "Sorry!\nBad call!",
+        "I know why BLAINE became a\nTRAINER.",
+        "Ow!",
+        "You're absolutely correct!\n\nGo on through!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_Quiz5Left",
+      "text": [
+        "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+        "POKéMON of the same kind and level\nare not identical?",
+        "You're absolutely correct!\n\nGo on through!",
+        "Sorry!\nBad call!",
+        "I've been to many GYMS, but this\none best suits my style.",
+        "Yowza!\nToo hot!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_Quiz5Right",
+      "text": [
+        "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+        "POKéMON of the same kind and level\nare not identical?",
+        "You're absolutely correct!\n\nGo on through!",
+        "Sorry!\nBad call!",
+        "I've been to many GYMS, but this\none best suits my style.",
+        "Yowza!\nToo hot!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_Quiz6Left",
+      "text": [
+        "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+        "TM28 contains TOMBSTONY?",
+        "Sorry!\nBad call!",
+        "Fire is weak against H2O.",
+        "Oh!\nSnuffed out!",
+        "You're absolutely correct!\n\nGo on through!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_Quiz6Right",
+      "text": [
+        "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+        "TM28 contains TOMBSTONY?",
+        "Sorry!\nBad call!",
+        "Fire is weak against H2O.",
+        "Oh!\nSnuffed out!",
+        "You're absolutely correct!\n\nGo on through!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CinnabarIsland_Gym_EventScript_BlaineFujiPhoto",
+      "text": [
+        "It's a photo of BLAINE and\nMR. FUJI.\n\nThey're standing shoulder to\nshoulder with big grins."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 30,
+    "height": 25,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_CinnabarGym"
+  },
+  "image": "assets/images/maps/CinnabarIsland_Gym.png",
+  "texts": {
+    "CinnabarIsland_Gym_Text_BlaineIntro": "Hah!\n\nI am BLAINE, the red-hot LEADER\nof CINNABAR GYM!\n\nMy fiery POKéMON are all rough\nand ready with intense heat!\n\nThey incinerate all challengers!\n\nHah!\nYou better have BURN HEAL!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}",
+    "CinnabarIsland_Gym_Text_BlaineDefeat": "I have burned down to nothing!\nNot even ashes remain!\n\nYou have earned the VOLCANOBADGE.",
+    "CinnabarIsland_Gym_Text_FireBlastIsUltimateFireMove": "FIRE BLAST is the ultimate fire\ntechnique.\n\nDon't waste it on WATER POKéMON.",
+    "CinnabarIsland_Gym_Text_ExplainVolcanoBadge": "Hah!\n\nThe VOLCANOBADGE heightens the\nSPECIAL stats of your POKéMON.\n\nHere, you can have this, too!",
+    "CinnabarIsland_Gym_Text_ReceivedTM38FromBlaine": "{PLAYER} received TM38\nfrom BLAINE.",
+    "CinnabarIsland_Gym_Text_BlainePostBattle": "TM38 contains FIRE BLAST.\nTeach it to FIRE-type POKéMON.\n\nVULPIX or CHARMELEON would be\nideal for that move.",
+    "CinnabarIsland_Gym_Text_MakeSpaceForThis": "Make space for this, child!",
+    "CinnabarIsland_Gym_Text_ErikIntro": "Do you know how hot POKéMON fire\nbreath can get?",
+    "CinnabarIsland_Gym_Text_ErikDefeat": "Yow!\nHot, hot, hot!",
+    "CinnabarIsland_Gym_Text_ErikPostBattle": "Fire, or to be more precise,\ncombustion…\n\n…Oxygen in the air…\nBlah, blah, blah, blah…",
+    "CinnabarIsland_Gym_Text_QuinnIntro": "I was a thief, but I went straight\nas a TRAINER.",
+    "CinnabarIsland_Gym_Text_QuinnDefeat": "I surrender!",
+    "CinnabarIsland_Gym_Text_QuinnPostBattle": "I get this uncontrollable urge to\nsteal other people's POKéMON.",
+    "CinnabarIsland_Gym_Text_AveryIntro": "I've studied POKéMON thoroughly.\nYou can't win!",
+    "CinnabarIsland_Gym_Text_AveryDefeat": "Waah!\nMy studies were insufficient!",
+    "CinnabarIsland_Gym_Text_AveryPostBattle": "My theories are too complicated\nfor you to understand.",
+    "CinnabarIsland_Gym_Text_RamonIntro": "I like using FIRE-type POKéMON.\nI just do.",
+    "CinnabarIsland_Gym_Text_RamonDefeat": "Too hot to handle!",
+    "CinnabarIsland_Gym_Text_RamonPostBattle": "I wish there were a thief POKéMON.\nI'd use that!",
+    "CinnabarIsland_Gym_Text_DerekIntro": "I know why BLAINE became a\nTRAINER.",
+    "CinnabarIsland_Gym_Text_DerekDefeat": "Ow!",
+    "CinnabarIsland_Gym_Text_DerekPostBattle": "Our LEADER, BLAINE, became lost\nin the mountains but good.\n\nNight fell when a fiery bird\nPOKéMON appeared.\n\nIts light allowed BLAINE to find\nhis way down safely.",
+    "CinnabarIsland_Gym_Text_DustyIntro": "I've been to many GYMS, but this\none best suits my style.",
+    "CinnabarIsland_Gym_Text_DustyDefeat": "Yowza!\nToo hot!",
+    "CinnabarIsland_Gym_Text_DustyPostBattle": "PONYTA, NINETALES…\nThose are popular FIRE POKéMON.",
+    "CinnabarIsland_Gym_Text_ZacIntro": "Fire is weak against H2O.",
+    "CinnabarIsland_Gym_Text_ZacDefeat": "Oh!\nSnuffed out!",
+    "CinnabarIsland_Gym_Text_ZacPostBattle": "Water beats fire, of course.\n\nBut fire melts ice, so the FIRE\ntype beats ICE-type POKéMON.",
+    "CinnabarIsland_Gym_Text_GymGuyAdvice": "Yo!\nChamp in the making!\n\nThe hotheaded BLAINE is a FIRE\nPOKéMON pro.\n\nDouse his spirits with water!\n\nYou'd better take some\nBURN HEALS, too.",
+    "CinnabarIsland_Gym_Text_GymGuyPostVictory": "{PLAYER}!\nYou beat that firebrand!",
+    "CinnabarIsland_Gym_Text_GymStatue": "CINNABAR POKéMON GYM\nLEADER: BLAINE\n\nWINNING TRAINERS:\n{RIVAL}",
+    "CinnabarIsland_Gym_Text_GymStatuePlayerWon": "CINNABAR POKéMON GYM\nLEADER: BLAINE\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+    "CinnabarIsland_Gym_Text_PokemonQuizRules": "POKéMON Quiz!\n\nGet it right, and the door opens to\nthe next room.\n\nGet it wrong, and face a TRAINER!\n\nIf you want to conserve your\nPOKéMON for the GYM LEADER…\n\nThen get it right!\nHere we go!",
+    "CinnabarIsland_Gym_Text_QuizQuestion1": "CATERPIE evolves into METAPOD?",
+    "CinnabarIsland_Gym_Text_QuizQuestion2": "There are nine certified POKéMON\nLEAGUE BADGES?",
+    "CinnabarIsland_Gym_Text_QuizQuestion3": "POLIWAG evolves three times?",
+    "CinnabarIsland_Gym_Text_QuizQuestion4": "Are electric moves effective\nagainst GROUND-type POKéMON?",
+    "CinnabarIsland_Gym_Text_QuizQuestion5": "POKéMON of the same kind and level\nare not identical?",
+    "CinnabarIsland_Gym_Text_QuizQuestion6": "TM28 contains TOMBSTONY?",
+    "CinnabarIsland_Gym_Text_CorrectGoOnThrough": "You're absolutely correct!\n\nGo on through!",
+    "CinnabarIsland_Gym_Text_SorryBadCall": "Sorry!\nBad call!"
+  }
+}

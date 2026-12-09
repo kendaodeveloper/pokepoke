@@ -1,0 +1,477 @@
+{
+  "id": "MAP_VICTORY_ROAD_3F",
+  "name": "VictoryRoad_3F",
+  "layout": "LAYOUT_VICTORY_ROAD_3F",
+  "music": "MUS_MT_MOON",
+  "region_map_section": "MAPSEC_KANTO_VICTORY_ROAD",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 40,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "VictoryRoad_3F_EventScript_George",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VictoryRoad_3F_Text_GeorgeIntro",
+          "text": "I heard rumors of a child prodigy."
+        },
+        {
+          "label": "VictoryRoad_3F_Text_GeorgeDefeat",
+          "text": "The rumors were true!"
+        },
+        {
+          "label": "VictoryRoad_3F_Text_GeorgePostBattle",
+          "text": "So, it was you who beat GIOVANNI\nof TEAM ROCKET?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_COOLTRAINER_GEORGE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 21,
+      "y": 5,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "VictoryRoad_3F_EventScript_Alexa",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VictoryRoad_3F_Text_AlexaIntro",
+          "text": "TRAINERS live to seek stronger\nopponents."
+        },
+        {
+          "label": "VictoryRoad_3F_Text_AlexaDefeat",
+          "text": "Oh!\nSo strong!"
+        },
+        {
+          "label": "VictoryRoad_3F_Text_AlexaPostBattle",
+          "text": "By fighting tough battles, you get\nstronger."
+        }
+      ],
+      "trainers": [
+        "TRAINER_COOLTRAINER_ALEXA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 10,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "VictoryRoad_3F_EventScript_Colby",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VictoryRoad_3F_Text_ColbyIntro",
+          "text": "Only the chosen can pass here!"
+        },
+        {
+          "label": "VictoryRoad_3F_Text_ColbyDefeat",
+          "text": "I don't believe it!"
+        },
+        {
+          "label": "VictoryRoad_3F_Text_ColbyPostBattle",
+          "text": "All TRAINERS here are headed to\nthe POKéMON LEAGUE.\n\nDon't let down your guard."
+        }
+      ],
+      "trainers": [
+        "TRAINER_COOLTRAINER_COLBY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 11,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "VictoryRoad_3F_EventScript_Caroline",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VictoryRoad_3F_Text_CarolineIntro",
+          "text": "I'll show you just how good you\nare. Not!"
+        },
+        {
+          "label": "VictoryRoad_3F_Text_CarolineDefeat",
+          "text": "I'm furious!"
+        },
+        {
+          "label": "VictoryRoad_3F_Text_CarolinePostBattle",
+          "text": "You showed me just how good\nI was…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_COOLTRAINER_CAROLINE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 38,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VictoryRoad_3F_EventScript_ItemMaxRevive",
+      "flag": "FLAG_HIDE_VICTORY_ROAD_3F_MAX_REVIVE",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_MAX_REVIVE"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 12,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VictoryRoad_3F_EventScript_ItemTM50",
+      "flag": "FLAG_HIDE_VICTORY_ROAD_3F_TM50",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TM50"
+      ]
+    },
+    {
+      "local_id": "LOCALID_VICTORY_ROAD_3F_BOULDER1",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 19,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 33,
+      "y": 18,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "FLAG_HIDE_VICTORY_ROAD_2F_BOULDER",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "FLAG_HIDE_VICTORY_ROAD_3F_BOULDER",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 35,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_VICTORY_ROAD_3F_BOULDER2",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 32,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 38,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "VictoryRoad_3F_EventScript_Ray",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VictoryRoad_3F_Text_RayIntro",
+          "text": "RAY: Together, the two of us are\ndestined for greatness!"
+        },
+        {
+          "label": "VictoryRoad_3F_Text_RayDefeat",
+          "text": "RAY: Ludicrous!\nThis can't be!"
+        },
+        {
+          "label": "VictoryRoad_3F_Text_RayNotEnoughMons",
+          "text": "RAY: Together, the two of us are\nstriving for the pinnacle.\n\nWe need you to bring two POKéMON\ninto battle with us."
+        },
+        {
+          "label": "VictoryRoad_3F_Text_RayPostBattle",
+          "text": "RAY: You've beaten us.\nGreatness remains elusive…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_COOL_COUPLE_RAY_TYRA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 39,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "VictoryRoad_3F_EventScript_Tyra",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VictoryRoad_3F_Text_TyraIntro",
+          "text": "TYRA: We're trying to become\nchampions together."
+        },
+        {
+          "label": "VictoryRoad_3F_Text_TyraDefeat",
+          "text": "TYRA: Oh, but…"
+        },
+        {
+          "label": "VictoryRoad_3F_Text_TyraNotEnoughMons",
+          "text": "TYRA: You can't battle with us if\nyou have only one POKéMON."
+        },
+        {
+          "label": "VictoryRoad_3F_Text_TyraPostBattle",
+          "text": "TYRA: You've taught me that power\ncan be infinite in shape and form."
+        }
+      ],
+      "trainers": [
+        "TRAINER_COOL_COUPLE_RAY_TYRA"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_VICTORY_ROAD_2F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 34,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_VICTORY_ROAD_2F",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 37,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_VICTORY_ROAD_2F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 39,
+      "y": 17,
+      "elevation": 3,
+      "dest_map": "MAP_VICTORY_ROAD_2F",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 34,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_VICTORY_ROAD_2F",
+      "dest_warp_id": "8"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_VICTORY_ROAD_3F",
+      "var_value": "99",
+      "script": "VictoryRoad_3F_EventScript_FloorSwitch"
+    }
+  ],
+  "bg_events": [],
+  "layout_info": {
+    "width": 45,
+    "height": 22,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_Cave"
+  },
+  "image": "assets/images/maps/VictoryRoad_3F.png",
+  "texts": {
+    "Text_DoubleEdgeTeach": "You should be proud of yourself,\nhaving battled your way through\nVICTORY ROAD so courageously.\n\nIn recognition of your feat,\nI'll teach you DOUBLE-EDGE.\n\nWould you like me to teach that\ntechnique?",
+    "Text_DoubleEdgeDeclined": "I'll teach you the technique\nanytime.",
+    "Text_DoubleEdgeWhichMon": "Which POKéMON should I teach\nDOUBLE-EDGE?",
+    "Text_DoubleEdgeTaught": "Keep that drive going for the\nPOKéMON LEAGUE!\n\nTake a run at them and knock 'em\nout!",
+    "VictoryRoad_3F_Text_GeorgeIntro": "I heard rumors of a child prodigy.",
+    "VictoryRoad_3F_Text_GeorgeDefeat": "The rumors were true!",
+    "VictoryRoad_3F_Text_GeorgePostBattle": "So, it was you who beat GIOVANNI\nof TEAM ROCKET?",
+    "VictoryRoad_3F_Text_AlexaIntro": "TRAINERS live to seek stronger\nopponents.",
+    "VictoryRoad_3F_Text_AlexaDefeat": "Oh!\nSo strong!",
+    "VictoryRoad_3F_Text_AlexaPostBattle": "By fighting tough battles, you get\nstronger.",
+    "VictoryRoad_3F_Text_CarolineIntro": "I'll show you just how good you\nare. Not!",
+    "VictoryRoad_3F_Text_CarolineDefeat": "I'm furious!",
+    "VictoryRoad_3F_Text_CarolinePostBattle": "You showed me just how good\nI was…",
+    "VictoryRoad_3F_Text_ColbyIntro": "Only the chosen can pass here!",
+    "VictoryRoad_3F_Text_ColbyDefeat": "I don't believe it!",
+    "VictoryRoad_3F_Text_ColbyPostBattle": "All TRAINERS here are headed to\nthe POKéMON LEAGUE.\n\nDon't let down your guard.",
+    "VictoryRoad_3F_Text_RayIntro": "RAY: Together, the two of us are\ndestined for greatness!",
+    "VictoryRoad_3F_Text_RayDefeat": "RAY: Ludicrous!\nThis can't be!",
+    "VictoryRoad_3F_Text_RayPostBattle": "RAY: You've beaten us.\nGreatness remains elusive…",
+    "VictoryRoad_3F_Text_RayNotEnoughMons": "RAY: Together, the two of us are\nstriving for the pinnacle.\n\nWe need you to bring two POKéMON\ninto battle with us.",
+    "VictoryRoad_3F_Text_TyraIntro": "TYRA: We're trying to become\nchampions together.",
+    "VictoryRoad_3F_Text_TyraDefeat": "TYRA: Oh, but…",
+    "VictoryRoad_3F_Text_TyraPostBattle": "TYRA: You've taught me that power\ncan be infinite in shape and form.",
+    "VictoryRoad_3F_Text_TyraNotEnoughMons": "TYRA: You can't battle with us if\nyou have only one POKéMON."
+  }
+}

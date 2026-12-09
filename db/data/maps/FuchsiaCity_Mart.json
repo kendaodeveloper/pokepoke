@@ -1,0 +1,129 @@
+{
+  "id": "MAP_FUCHSIA_CITY_MART",
+  "name": "FuchsiaCity_Mart",
+  "layout": "LAYOUT_MART",
+  "music": "MUS_POKE_CENTER",
+  "region_map_section": "MAPSEC_FUCHSIA_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CLERK",
+      "x": 2,
+      "y": 3,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_Mart_EventScript_Clerk",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MayIHelpYou",
+          "text": "Hi, there!\nMay I help you?"
+        }
+      ],
+      "trainers": [],
+      "items_given": [],
+      "mart_items": [
+        "ITEM_ULTRA_BALL",
+        "ITEM_GREAT_BALL",
+        "ITEM_SUPER_POTION",
+        "ITEM_REVIVE",
+        "ITEM_FULL_HEAL",
+        "ITEM_MAX_REPEL"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 6,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_Mart_EventScript_Gentleman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FuchsiaCity_Mart_Text_DontTheyHaveSafariZonePennants",
+          "text": "Don't they have any pennants\npromoting the SAFARI ZONE?\n\nHow about some paper lanterns?\nAren't there even any calendars?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 9,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_Mart_EventScript_CooltrainerF",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FuchsiaCity_Mart_Text_DidYouTryXSpeed",
+          "text": "Did you try X SPEED?\nIt speeds up a POKéMON in battle."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_FUCHSIA_CITY",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_FUCHSIA_CITY",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_FUCHSIA_CITY",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_Mart"
+  },
+  "image": "assets/images/maps/FuchsiaCity_Mart.png",
+  "texts": {
+    "FuchsiaCity_Mart_Text_DontTheyHaveSafariZonePennants": "Don't they have any pennants\npromoting the SAFARI ZONE?\n\nHow about some paper lanterns?\nAren't there even any calendars?",
+    "FuchsiaCity_Mart_Text_DidYouTryXSpeed": "Did you try X SPEED?\nIt speeds up a POKéMON in battle."
+  }
+}

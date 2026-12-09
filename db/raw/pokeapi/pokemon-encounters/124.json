@@ -1,0 +1,110 @@
+[
+  {
+    "location_area": {
+      "name": "cerulean-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/281/"
+    },
+    "version_details": [
+      {
+        "version": {
+          "name": "red",
+          "url": "https://pokeapi.co/api/v2/version/1/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 23,
+            "max_level": 100,
+            "chance": 100,
+            "method": {
+              "name": "npc-trade",
+              "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+            },
+            "condition_values": [
+              {
+                "name": "trade-poliwhirl",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/149/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "blue",
+          "url": "https://pokeapi.co/api/v2/version/2/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 23,
+            "max_level": 100,
+            "chance": 100,
+            "method": {
+              "name": "npc-trade",
+              "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+            },
+            "condition_values": [
+              {
+                "name": "trade-poliwhirl",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/149/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "firered",
+          "url": "https://pokeapi.co/api/v2/version/10/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 20,
+            "max_level": 100,
+            "chance": 100,
+            "method": {
+              "name": "npc-trade",
+              "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+            },
+            "condition_values": [
+              {
+                "name": "trade-poliwhirl",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/149/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "leafgreen",
+          "url": "https://pokeapi.co/api/v2/version/11/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 20,
+            "max_level": 100,
+            "chance": 100,
+            "method": {
+              "name": "npc-trade",
+              "url": "https://pokeapi.co/api/v2/encounter-method/36/"
+            },
+            "condition_values": [
+              {
+                "name": "trade-poliwhirl",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/149/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      }
+    ]
+  }
+]

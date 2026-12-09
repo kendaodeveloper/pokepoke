@@ -1,0 +1,199 @@
+{
+  "id": "MAP_ROUTE10_POKEMON_CENTER_1F",
+  "name": "Route10_PokemonCenter_1F",
+  "layout": "LAYOUT_POKEMON_CENTER_1F",
+  "music": "MUS_POKE_CENTER",
+  "region_map_section": "MAPSEC_ROUTE_10",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_ROUTE10_NURSE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_NURSE",
+      "x": 7,
+      "y": 2,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route10_PokemonCenter_1F_EventScript_Nurse",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 9,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route10_PokemonCenter_1F_EventScript_Gentleman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route10_PokemonCenter_1F_Text_EveryTypeStrongerThanOthers",
+          "text": "The types of POKéMON match up\ndifferently with each other.\n\nEvery type is stronger than some\ntypes and weaker than others."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 2,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route10_PokemonCenter_1F_EventScript_FatMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route10_PokemonCenter_1F_Text_NuggetUselessSoldFor5000",
+          "text": "A NUGGET is totally useless.\nSo I sold it for ¥5000."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 14,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route10_PokemonCenter_1F_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route10_PokemonCenter_1F_Text_HeardGhostsHauntLavender",
+          "text": "I heard that ghosts haunt\nLAVENDER TOWN."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 12,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route10_PokemonCenter_1F_EventScript_Aide",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route10_PokemonCenter_1F_Text_ExplainEverstone",
+          "text": "Making POKéMON evolve certainly\ncan add to the POKéDEX.\n\nHowever, at times, you may not\nwant a certain POKéMON to evolve.\n\nIn that case, give the EVERSTONE\nto that POKéMON.\n\nIt will prevent evolution according\nto the PROFESSOR."
+        },
+        {
+          "label": "Route10_PokemonCenter_1F_Text_GiveEverstoneIfCaught20Mons",
+          "text": "Oh… {PLAYER}!\nI've been looking for you!\n\nIt's me, one of the ever-present\nAIDES to PROF. OAK.\n\nIf your POKéDEX has complete data\non twenty species, I'm supposed to\ngive you a reward from PROF. OAK.\n\nHe entrusted me with this\nEVERSTONE.\n\nSo, {PLAYER}, let me ask you.\n\nHave you gathered data on at least\ntwenty kinds of POKéMON?"
+        },
+        {
+          "label": "Aide_Text_GetEnoughMonsComeBackForItem",
+          "text": "…Oh. I see.\n\nWhen you get {STR_VAR_1} kinds of POKéMON,\ncome back for the {STR_VAR_2}."
+        },
+        {
+          "label": "Aide_Text_HaventCaughtEnoughMonsForItem",
+          "text": "Let's see…\nUh-oh! You have caught only\n{STR_VAR_3} kinds of POKéMON!\n\nYou need {STR_VAR_1} kinds\nif you want the {STR_VAR_2}."
+        },
+        {
+          "label": "Route10_PokemonCenter_1F_Text_GreatHereYouGo",
+          "text": "Great! You have caught or owned\n{STR_VAR_3} kinds of POKéMON!\n\nCongratulations!\nHere you go!"
+        },
+        {
+          "label": "Aide_Text_DontHaveAnyRoomForItem",
+          "text": "Oh! I see you don't have any\nroom for the {STR_VAR_2}."
+        },
+        {
+          "label": "Route10_PokemonCenter_1F_Text_ReceivedEverstoneFromAide",
+          "text": "{PLAYER} received the EVERSTONE\nfrom the AIDE."
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_EVERSTONE"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE10",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE10",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE10",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "elevation": 4,
+      "dest_map": "MAP_ROUTE10_POKEMON_CENTER_2F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 15,
+    "height": 10,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonCenter"
+  },
+  "image": "assets/images/maps/Route10_PokemonCenter_1F.png",
+  "texts": {
+    "Route10_PokemonCenter_1F_Text_EveryTypeStrongerThanOthers": "The types of POKéMON match up\ndifferently with each other.\n\nEvery type is stronger than some\ntypes and weaker than others.",
+    "Route10_PokemonCenter_1F_Text_NuggetUselessSoldFor5000": "A NUGGET is totally useless.\nSo I sold it for ¥5000.",
+    "Route10_PokemonCenter_1F_Text_HeardGhostsHauntLavender": "I heard that ghosts haunt\nLAVENDER TOWN.",
+    "Route10_PokemonCenter_1F_Text_GiveEverstoneIfCaught20Mons": "Oh… {PLAYER}!\nI've been looking for you!\n\nIt's me, one of the ever-present\nAIDES to PROF. OAK.\n\nIf your POKéDEX has complete data\non twenty species, I'm supposed to\ngive you a reward from PROF. OAK.\n\nHe entrusted me with this\nEVERSTONE.\n\nSo, {PLAYER}, let me ask you.\n\nHave you gathered data on at least\ntwenty kinds of POKéMON?",
+    "Route10_PokemonCenter_1F_Text_GreatHereYouGo": "Great! You have caught or owned\n{STR_VAR_3} kinds of POKéMON!\n\nCongratulations!\nHere you go!",
+    "Route10_PokemonCenter_1F_Text_ReceivedEverstoneFromAide": "{PLAYER} received the EVERSTONE\nfrom the AIDE.",
+    "Route10_PokemonCenter_1F_Text_ExplainEverstone": "Making POKéMON evolve certainly\ncan add to the POKéDEX.\n\nHowever, at times, you may not\nwant a certain POKéMON to evolve.\n\nIn that case, give the EVERSTONE\nto that POKéMON.\n\nIt will prevent evolution according\nto the PROFESSOR."
+  }
+}

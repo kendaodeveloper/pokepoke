@@ -1,0 +1,169 @@
+{
+  "id": "MAP_LAVENDER_TOWN_POKEMON_CENTER_1F",
+  "name": "LavenderTown_PokemonCenter_1F",
+  "layout": "LAYOUT_POKEMON_CENTER_1F",
+  "music": "MUS_POKE_CENTER",
+  "region_map_section": "MAPSEC_LAVENDER_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_LAVENDER_NURSE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_NURSE",
+      "x": 7,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_PokemonCenter_1F_EventScript_Nurse",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 9,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_PokemonCenter_1F_EventScript_Gentleman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "LavenderTown_PokemonCenter_1F_Text_RocketsDoAnythingForMoney",
+          "text": "TEAM ROCKET will do anything for\nthe sake of money!\n\nThere is no job too dirty, no deed\ntoo heinous, no crime too wicked!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 5,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_PokemonCenter_1F_EventScript_Lass",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "LavenderTown_PokemonCenter_1F_Text_CubonesMotherKilledByRockets",
+          "text": "I saw CUBONE's mother trying to\nescape from TEAM ROCKET.\n\nShe was killed trying to get away…"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 2,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_PokemonCenter_1F_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "LavenderTown_PokemonCenter_1F_Text_PeoplePayForCuboneSkulls",
+          "text": "You know how the CUBONE species\nwears skulls, right?\n\nPeople will pay a lot for one."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 14,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LavenderTown_PokemonCenter_1F_EventScript_BaldingMan",
+      "flag": "FLAG_HIDE_POSTGAME_GOSSIPERS",
+      "dialog": [
+        {
+          "label": "LavenderTown_PokemonCenter_1F_Text_HearMrFujiNotFromAroundHere",
+          "text": "I recently moved to this town.\n\nI hear that MR. FUJI's not from\nthese parts originally, either."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_LAVENDER_TOWN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_LAVENDER_TOWN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_LAVENDER_TOWN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "elevation": 4,
+      "dest_map": "MAP_LAVENDER_TOWN_POKEMON_CENTER_2F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 15,
+    "height": 10,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonCenter"
+  },
+  "image": "assets/images/maps/LavenderTown_PokemonCenter_1F.png",
+  "texts": {
+    "LavenderTown_PokemonCenter_1F_Text_RocketsDoAnythingForMoney": "TEAM ROCKET will do anything for\nthe sake of money!\n\nThere is no job too dirty, no deed\ntoo heinous, no crime too wicked!",
+    "LavenderTown_PokemonCenter_1F_Text_CubonesMotherKilledByRockets": "I saw CUBONE's mother trying to\nescape from TEAM ROCKET.\n\nShe was killed trying to get away…",
+    "LavenderTown_PokemonCenter_1F_Text_PeoplePayForCuboneSkulls": "You know how the CUBONE species\nwears skulls, right?\n\nPeople will pay a lot for one."
+  }
+}

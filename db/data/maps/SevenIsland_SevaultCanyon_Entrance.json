@@ -1,0 +1,320 @@
+{
+  "id": "MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE",
+  "name": "SevenIsland_SevaultCanyon_Entrance",
+  "layout": "LAYOUT_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE",
+  "music": "MUS_SEVII_ROUTE",
+  "region_map_section": "MAPSEC_CANYON_ENTRANCE",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_SEVEN_ISLAND",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_SEVEN_ISLAND_SEVAULT_CANYON",
+      "offset": 20,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 12,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "SevenIsland_SevaultCanyon_Entrance_EventScript_Miah",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_MiahIntro",
+          "text": "Kyahaha!\nI'll flick you away effortlessly!"
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_MiahDefeat",
+          "text": "Tch!\nToo strong for me!"
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_MiahRematchIntro",
+          "text": "Kyahaha!\n\nComing back won't change a thing.\nI'll flick you away effortlessly!"
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_MiahPostBattle",
+          "text": "What's that?\nI don't act the way I look?\n\nHeh, that's a part of my strategy!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_AROMA_LADY_MIAH"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 3,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SevenIsland_SevaultCanyon_Entrance_EventScript_Eve",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_EveIntro",
+          "text": "EVE: I'll team up with JON and\nbattle together."
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_EveDefeat",
+          "text": "EVE: Me and JON, we lost.\nEhehe."
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_EveNotEnoughMons",
+          "text": "EVE: I want to team up with JON\nwhen I battle you.\n\nCome back with two POKéMON, okay?"
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_EveRematchIntro",
+          "text": "EVE: I'll team up with JON and\nbattle together again."
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_EvePostBattle",
+          "text": "EVE: I'm going to work harder with\nJON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNG_COUPLE_EVE_JON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 4,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SevenIsland_SevaultCanyon_Entrance_EventScript_Jon",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_JonIntro",
+          "text": "JON: When I'm with EVE, it feels\nlike we could never lose."
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_JonDefeat",
+          "text": "JON: When I'm with EVE,\nit doesn't feel like I've lost!"
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_JonNotEnoughMons",
+          "text": "JON: If it's with EVE, I'll be\nhappy to battle with you.\n\nSo, I'd like to make it a\ntwo-on-two battle, if I may."
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_JonRematchIntro",
+          "text": "JON: When I'm with EVE, it feels\nlike we could never lose, not ever."
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_JonPostBattle",
+          "text": "JON: When I'm with EVE, I feel\ngiddy whether I win or lose.\n\nIt's magical!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNG_COUPLE_EVE_JON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 11,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_UP_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SevenIsland_SevaultCanyon_Entrance_EventScript_Nicolas",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_NicolasIntro",
+          "text": "This island is too spread out…\nIt's not easy patrolling the place."
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_NicolasDefeat",
+          "text": "Uh-huh…"
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_NicolasRematchIntro",
+          "text": "This island is too spread out…\nPatrolling the place is a drag…"
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_NicolasPostBattle",
+          "text": "TRAINERS like you from cities,\nthey sure are tough.\n\nYou'll be headed for the TOWER,\nwon't you?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PKMN_RANGER_NICOLAS"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 10,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_UP_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SevenIsland_SevaultCanyon_Entrance_EventScript_Madeline",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_MadelineIntro",
+          "text": "I punish people who abuse\nPOKéMON!"
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_MadelineDefeat",
+          "text": "You don't seem to be a problem\nTRAINER."
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_MadelineRematchIntro",
+          "text": "I don't forgive people who abuse\nPOKéMON!"
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_MadelinePostBattle",
+          "text": "If you treat your POKéMON with\nkindness, they'll understand."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PKMN_RANGER_MADELINE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 11,
+      "y": 17,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_ROTATE_COUNTERCLOCKWISE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SevenIsland_SevaultCanyon_Entrance_EventScript_Mason",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_MasonIntro",
+          "text": "Howdy!\nAre you a member of my fan club?"
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_MasonDefeat",
+          "text": "Oh, so you're not a fan…\n\nWell, I can change that.\nLet me sing for you!"
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_MasonRematchIntro",
+          "text": "Howdy! You're a member of my\nfan club, isn't that right?"
+        },
+        {
+          "label": "SevenIsland_SevaultCanyon_Entrance_Text_MasonPostBattle",
+          "text": "Lalalah…\nMy POKéMON, I send them out,\nall the girls scream and shout!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_JUGGLER_MASON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "clone",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 7,
+      "y": -2,
+      "target_local_id": "LOCALID_SWORDS_DANCE_TUTOR",
+      "target_map": "MAP_SEVEN_ISLAND",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 8,
+      "y": 29,
+      "elevation": 5,
+      "item": "ITEM_RAWST_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE_RAWST_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SevenIsland_SevaultCanyon_Entrance_EventScript_RouteSign",
+      "text": [
+        "SEVAULT CANYON ENTRANCE\n\nTRAINERS are asked to refrain from\ndamaging plants in the CANYON."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SeviiIslands67"
+  },
+  "image": "assets/images/maps/SevenIsland_SevaultCanyon_Entrance.png",
+  "texts": {
+    "SevenIsland_SevaultCanyon_Entrance_Text_MiahIntro": "Kyahaha!\nI'll flick you away effortlessly!",
+    "SevenIsland_SevaultCanyon_Entrance_Text_MiahDefeat": "Tch!\nToo strong for me!",
+    "SevenIsland_SevaultCanyon_Entrance_Text_MiahPostBattle": "What's that?\nI don't act the way I look?\n\nHeh, that's a part of my strategy!",
+    "SevenIsland_SevaultCanyon_Entrance_Text_MasonIntro": "Howdy!\nAre you a member of my fan club?",
+    "SevenIsland_SevaultCanyon_Entrance_Text_MasonDefeat": "Oh, so you're not a fan…\n\nWell, I can change that.\nLet me sing for you!",
+    "SevenIsland_SevaultCanyon_Entrance_Text_MasonPostBattle": "Lalalah…\nMy POKéMON, I send them out,\nall the girls scream and shout!",
+    "SevenIsland_SevaultCanyon_Entrance_Text_NicolasIntro": "This island is too spread out…\nIt's not easy patrolling the place.",
+    "SevenIsland_SevaultCanyon_Entrance_Text_NicolasDefeat": "Uh-huh…",
+    "SevenIsland_SevaultCanyon_Entrance_Text_NicolasPostBattle": "TRAINERS like you from cities,\nthey sure are tough.\n\nYou'll be headed for the TOWER,\nwon't you?",
+    "SevenIsland_SevaultCanyon_Entrance_Text_MadelineIntro": "I punish people who abuse\nPOKéMON!",
+    "SevenIsland_SevaultCanyon_Entrance_Text_MadelineDefeat": "You don't seem to be a problem\nTRAINER.",
+    "SevenIsland_SevaultCanyon_Entrance_Text_MadelinePostBattle": "If you treat your POKéMON with\nkindness, they'll understand.",
+    "SevenIsland_SevaultCanyon_Entrance_Text_EveIntro": "EVE: I'll team up with JON and\nbattle together.",
+    "SevenIsland_SevaultCanyon_Entrance_Text_EveDefeat": "EVE: Me and JON, we lost.\nEhehe.",
+    "SevenIsland_SevaultCanyon_Entrance_Text_EvePostBattle": "EVE: I'm going to work harder with\nJON.",
+    "SevenIsland_SevaultCanyon_Entrance_Text_EveNotEnoughMons": "EVE: I want to team up with JON\nwhen I battle you.\n\nCome back with two POKéMON, okay?",
+    "SevenIsland_SevaultCanyon_Entrance_Text_JonIntro": "JON: When I'm with EVE, it feels\nlike we could never lose.",
+    "SevenIsland_SevaultCanyon_Entrance_Text_JonDefeat": "JON: When I'm with EVE,\nit doesn't feel like I've lost!",
+    "SevenIsland_SevaultCanyon_Entrance_Text_JonPostBattle": "JON: When I'm with EVE, I feel\ngiddy whether I win or lose.\n\nIt's magical!",
+    "SevenIsland_SevaultCanyon_Entrance_Text_JonNotEnoughMons": "JON: If it's with EVE, I'll be\nhappy to battle with you.\n\nSo, I'd like to make it a\ntwo-on-two battle, if I may.",
+    "SevenIsland_SevaultCanyon_Entrance_Text_RouteSign": "SEVAULT CANYON ENTRANCE\n\nTRAINERS are asked to refrain from\ndamaging plants in the CANYON."
+  }
+}

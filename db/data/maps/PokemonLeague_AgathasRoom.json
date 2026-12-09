@@ -1,0 +1,87 @@
+{
+  "id": "MAP_POKEMON_LEAGUE_AGATHAS_ROOM",
+  "name": "PokemonLeague_AgathasRoom",
+  "layout": "LAYOUT_POKEMON_LEAGUE_AGATHAS_ROOM",
+  "music": "MUS_POKE_TOWER",
+  "region_map_section": "MAPSEC_POKEMON_LEAGUE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_AGATHA",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_AGATHA",
+      "x": 6,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PokemonLeague_AgathasRoom_EventScript_Agatha",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PokemonLeague_AgathasRoom_Text_PostBattle",
+          "text": "You win!\n\nI see what the old duff sees in\nyou now.\n\nI have nothing else to say.\nRun along now, child!"
+        },
+        {
+          "label": "PokemonLeague_AgathasRoom_Text_Intro",
+          "text": "I am AGATHA of the ELITE FOUR.\n\nI hear OAK's taken a lot of\ninterest in you, child.\n\nThat old duff was once tough and\nhandsome.\n\nBut that was decades ago.\nHe's a shadow of his former self.\n\nNow he just wants to fiddle with\nhis POKéDEX.\n\nHe's wrong.\nPOKéMON are for battling!\n\n{PLAYER}! I'll show you how a real\nTRAINER battles!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+        },
+        {
+          "label": "PokemonLeague_AgathasRoom_Text_RematchIntro",
+          "text": "I am AGATHA of the ELITE FOUR.\n\nYou're the child that OAK's taken\nunder his wing, aren't you?\n\nThat old duff was once tough and\nhandsome.\n\nBut that was decades ago.\nHe's a shadow of his former self.\n\nNow he just wants to fiddle with\nhis POKéDEX.\n\nHe's wrong.\nPOKéMON are for battling!\n\n{PLAYER}! I'll show you how a real\nTRAINER battles!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+        },
+        {
+          "label": "PokemonLeague_AgathasRoom_Text_Defeat",
+          "text": "Oh, my!\nYou're something special, child!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_ELITE_FOUR_AGATHA",
+        "TRAINER_ELITE_FOUR_AGATHA_2"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_POKEMON_LEAGUE_BRUNOS_ROOM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_POKEMON_LEAGUE_LANCES_ROOM",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 13,
+    "height": 13,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonLeague"
+  },
+  "image": "assets/images/maps/PokemonLeague_AgathasRoom.png",
+  "texts": {
+    "PokemonLeague_AgathasRoom_Text_Intro": "I am AGATHA of the ELITE FOUR.\n\nI hear OAK's taken a lot of\ninterest in you, child.\n\nThat old duff was once tough and\nhandsome.\n\nBut that was decades ago.\nHe's a shadow of his former self.\n\nNow he just wants to fiddle with\nhis POKéDEX.\n\nHe's wrong.\nPOKéMON are for battling!\n\n{PLAYER}! I'll show you how a real\nTRAINER battles!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}",
+    "PokemonLeague_AgathasRoom_Text_RematchIntro": "I am AGATHA of the ELITE FOUR.\n\nYou're the child that OAK's taken\nunder his wing, aren't you?\n\nThat old duff was once tough and\nhandsome.\n\nBut that was decades ago.\nHe's a shadow of his former self.\n\nNow he just wants to fiddle with\nhis POKéDEX.\n\nHe's wrong.\nPOKéMON are for battling!\n\n{PLAYER}! I'll show you how a real\nTRAINER battles!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}",
+    "PokemonLeague_AgathasRoom_Text_Defeat": "Oh, my!\nYou're something special, child!",
+    "PokemonLeague_AgathasRoom_Text_PostBattle": "You win!\n\nI see what the old duff sees in\nyou now.\n\nI have nothing else to say.\nRun along now, child!"
+  }
+}

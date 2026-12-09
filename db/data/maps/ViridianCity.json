@@ -1,0 +1,470 @@
+{
+  "id": "MAP_VIRIDIAN_CITY",
+  "name": "ViridianCity",
+  "layout": "LAYOUT_VIRIDIAN_CITY",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_VIRIDIAN_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE2",
+      "offset": 12,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE1",
+      "offset": 12,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE22",
+      "offset": 10,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 8,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianCity_EventScript_DreamEaterTutor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_DreamEaterTaught",
+          "text": "…ZZZ…\nI…can't eat…anymore…"
+        },
+        {
+          "label": "Text_DreamEaterTeach",
+          "text": "Yawn!\nI must have dozed off in the sun.\n\nI had this weird dream about\na DROWZEE eating my dream.\n\nAnd…\nI learned how to eat dreams…\n\nOogh, this is too spooky!\n\nLet me teach it to a POKéMON so\nI can forget about it!"
+        },
+        {
+          "label": "Text_DreamEaterDeclined",
+          "text": "…Snore…"
+        },
+        {
+          "label": "Text_DreamEaterWhichMon",
+          "text": "Which POKéMON wants to learn\nDREAM EATER?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 11,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_11",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_VIRIDIAN_OLD_MAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 34,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianCity_EventScript_OldMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Text_ViridiansGymLeaderReturned",
+          "text": "VIRIDIAN GYM's LEADER returned!"
+        },
+        {
+          "label": "ViridianCity_Text_GymClosedWonderWhoLeaderIs",
+          "text": "This POKéMON GYM is always closed.\n\nI wonder who the LEADER is?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_TUTORIAL_MAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 21,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianCity_EventScript_TutorialOldMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Text_HowsTeachyTVHelping",
+          "text": "Well, now, I've had my coffee, and\nthat's what I need to get going!\n\nBut I made it too strong.\nIt gave me a headache…\n\nIncidentally, is my old TEACHY TV\nhelping you?"
+        },
+        {
+          "label": "ViridianCity_Text_TooBusyForTeachyTV",
+          "text": "Hm… You're too busy to not even\nhave the time for TEACHY TV…\n\nTime is money, and neither should\nbe ill spent…"
+        },
+        {
+          "label": "ViridianCity_Text_MyGrandsonOnTheShow",
+          "text": "Wahaha!\nIt's my grandson on the show!\n\nSince he's the one doing the\nteaching, you're bound to learn."
+        },
+        {
+          "label": "ViridianCity_Text_WeakenMonsFirstToCatch",
+          "text": "Well, now, I've had my coffee, and\nthat's what I need to get going!\n\nBut I made it too strong.\nIt gave me a headache…\n\nIncidentally, are you filling your\nPOKéDEX?\n\nAt first, focus on weakening the\nPOKéMON before trying to catch it."
+        },
+        {
+          "label": "ViridianCity_Text_ShowYouHowToCatchMons",
+          "text": "Well, now, I've had my coffee, and\nthat's what I need to get going!\n\nHm?\nWhat is that red box you have?\n\nAh, so you're working on your\nPOKéDEX.\n\nThen let me give you a word of\nadvice.\n\nWhenever you catch a POKéMON,\nthe POKéDEX automatically updates\nits data.\n\n…You don't know how to catch\na POKéMON?\n\nI suppose I had better show you\nthen!"
+        },
+        {
+          "label": "ViridianCity_Text_ThatWasEducationalTakeThis",
+          "text": "There! Now tell me, that was\neducational, was it not?\n\nAnd here, take this, too."
+        },
+        {
+          "label": "ViridianCity_Text_WatchThatToLearnBasics",
+          "text": "If there's something you don't\nunderstand, watch that.\n\nIt will teach you about the basics\nof being a POKéMON TRAINER."
+        },
+        {
+          "label": "ViridianCity_Text_ThisIsPrivateProperty",
+          "text": "I absolutely forbid you from\ngoing through here!\n\nThis is private property!"
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TEACHY_TV"
+      ]
+    },
+    {
+      "local_id": "LOCALID_VIRIDIAN_WOMAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "x": 20,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianCity_EventScript_Woman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Text_GrandpaHasntHadCoffeeYet",
+          "text": "Oh, Grandpa!\nDon't be so mean!\n\nI'm so sorry.\nHe hasn't had his coffee yet."
+        },
+        {
+          "label": "ViridianCity_Text_GoShoppingInPewterOccasionally",
+          "text": "I go shopping in PEWTER CITY\noccasionally.\n\nI have to take the winding trail in\nVIRIDIAN FOREST when I go."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 33,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianCity_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Text_WantToKnowAboutCaterpillarMons",
+          "text": "You want to know about the two\nkinds of caterpillar POKéMON?"
+        },
+        {
+          "label": "ViridianCity_Text_ExplainCaterpieWeedle",
+          "text": "CATERPIE has no poison,\nbut WEEDLE does.\n\nWatch that your POKéMON aren't\nstabbed by WEEDLE's POISON STING."
+        },
+        {
+          "label": "ViridianCity_Text_OhOkayThen",
+          "text": "Oh, okay then!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 16,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianCity_EventScript_Boy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ViridianCity_Text_CanCarryMonsAnywhere",
+          "text": "Those POKé BALLS at your waist!\nYou have POKéMON, don't you?\n\nIt's great that you can carry and\nuse POKéMON anytime, anywhere."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_VIRIDIAN_BORDER_TREE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 18,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 17,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ViridianCity_EventScript_ItemPotion",
+      "flag": "FLAG_HIDE_VIRIDIAN_CITY_POTION",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_POTION"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 26,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_VIRIDIAN_CITY_POKEMON_CENTER_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 25,
+      "y": 11,
+      "elevation": 3,
+      "dest_map": "MAP_VIRIDIAN_CITY_HOUSE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 36,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_VIRIDIAN_CITY_GYM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 25,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_VIRIDIAN_CITY_SCHOOL",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 36,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_VIRIDIAN_CITY_MART",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN",
+      "var_value": "0",
+      "script": "ViridianCity_EventScript_RoadBlocked"
+    },
+    {
+      "type": "trigger",
+      "x": 36,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR",
+      "var_value": "0",
+      "script": "ViridianCity_EventScript_GymDoorLocked"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN",
+      "var_value": "1",
+      "script": "ViridianCity_EventScript_TutorialTriggerLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN",
+      "var_value": "1",
+      "script": "ViridianCity_EventScript_TutorialTriggerRight"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 1,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianCity_EventScript_TrainerTips1",
+      "text": [
+        "TRAINER TIPS\n\nCatch POKéMON and expand your\ncollection.\n\nThe more you have, the easier it\nis to battle."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianCity_EventScript_GymSign",
+      "text": [
+        "VIRIDIAN CITY POKéMON GYM"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianCity_EventScript_TrainerTips2",
+      "text": [
+        "TRAINER TIPS\n\nThe battle moves of POKéMON are\nlimited by their POWER POINTS, PP.\n\nTo replenish PP, rest your tired\nPOKéMON at a POKéMON CENTER."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianCity_EventScript_CitySign",
+      "text": [
+        "VIRIDIAN CITY \nThe Eternally Green Paradise"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 36,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ViridianCity_EventScript_GymDoor",
+      "text": [
+        "VIRIDIAN GYM's doors are locked…"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 48,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_ViridianCity"
+  },
+  "image": "assets/images/maps/ViridianCity.png",
+  "texts": {
+    "ViridianCity_Text_CanCarryMonsAnywhere": "Those POKé BALLS at your waist!\nYou have POKéMON, don't you?\n\nIt's great that you can carry and\nuse POKéMON anytime, anywhere.",
+    "ViridianCity_Text_GymClosedWonderWhoLeaderIs": "This POKéMON GYM is always closed.\n\nI wonder who the LEADER is?",
+    "ViridianCity_Text_ViridiansGymLeaderReturned": "VIRIDIAN GYM's LEADER returned!",
+    "ViridianCity_Text_WantToKnowAboutCaterpillarMons": "You want to know about the two\nkinds of caterpillar POKéMON?",
+    "ViridianCity_Text_OhOkayThen": "Oh, okay then!",
+    "ViridianCity_Text_ExplainCaterpieWeedle": "CATERPIE has no poison,\nbut WEEDLE does.\n\nWatch that your POKéMON aren't\nstabbed by WEEDLE's POISON STING.",
+    "ViridianCity_Text_GrandpaHasntHadCoffeeYet": "Oh, Grandpa!\nDon't be so mean!\n\nI'm so sorry.\nHe hasn't had his coffee yet.",
+    "ViridianCity_Text_GoShoppingInPewterOccasionally": "I go shopping in PEWTER CITY\noccasionally.\n\nI have to take the winding trail in\nVIRIDIAN FOREST when I go.",
+    "ViridianCity_Text_ThisIsPrivateProperty": "I absolutely forbid you from\ngoing through here!\n\nThis is private property!",
+    "ViridianCity_Text_ShowYouHowToCatchMons": "Well, now, I've had my coffee, and\nthat's what I need to get going!\n\nHm?\nWhat is that red box you have?\n\nAh, so you're working on your\nPOKéDEX.\n\nThen let me give you a word of\nadvice.\n\nWhenever you catch a POKéMON,\nthe POKéDEX automatically updates\nits data.\n\n…You don't know how to catch\na POKéMON?\n\nI suppose I had better show you\nthen!",
+    "ViridianCity_Text_ThatWasEducationalTakeThis": "There! Now tell me, that was\neducational, was it not?\n\nAnd here, take this, too.",
+    "ViridianCity_Text_WatchThatToLearnBasics": "If there's something you don't\nunderstand, watch that.\n\nIt will teach you about the basics\nof being a POKéMON TRAINER.",
+    "ViridianCity_Text_WeakenMonsFirstToCatch": "Well, now, I've had my coffee, and\nthat's what I need to get going!\n\nBut I made it too strong.\nIt gave me a headache…\n\nIncidentally, are you filling your\nPOKéDEX?\n\nAt first, focus on weakening the\nPOKéMON before trying to catch it.",
+    "ViridianCity_Text_HowsTeachyTVHelping": "Well, now, I've had my coffee, and\nthat's what I need to get going!\n\nBut I made it too strong.\nIt gave me a headache…\n\nIncidentally, is my old TEACHY TV\nhelping you?",
+    "ViridianCity_Text_MyGrandsonOnTheShow": "Wahaha!\nIt's my grandson on the show!\n\nSince he's the one doing the\nteaching, you're bound to learn.",
+    "ViridianCity_Text_TooBusyForTeachyTV": "Hm… You're too busy to not even\nhave the time for TEACHY TV…\n\nTime is money, and neither should\nbe ill spent…",
+    "ViridianCity_Text_CitySign": "VIRIDIAN CITY \nThe Eternally Green Paradise",
+    "ViridianCity_Text_CatchMonsForEasierBattles": "TRAINER TIPS\n\nCatch POKéMON and expand your\ncollection.\n\nThe more you have, the easier it\nis to battle.",
+    "ViridianCity_Text_MovesLimitedByPP": "TRAINER TIPS\n\nThe battle moves of POKéMON are\nlimited by their POWER POINTS, PP.\n\nTo replenish PP, rest your tired\nPOKéMON at a POKéMON CENTER.",
+    "ViridianCity_Text_GymSign": "VIRIDIAN CITY POKéMON GYM",
+    "ViridianCity_Text_GymDoorsAreLocked": "VIRIDIAN GYM's doors are locked…"
+  }
+}

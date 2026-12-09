@@ -1,0 +1,566 @@
+{
+  "id": 283,
+  "name": "celadon-city-area",
+  "game_index": 100,
+  "encounter_method_rates": [
+    {
+      "encounter_method": {
+        "name": "old-rod",
+        "url": "https://pokeapi.co/api/v2/encounter-method/2/"
+      },
+      "version_details": [
+        {
+          "rate": 10,
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          }
+        },
+        {
+          "rate": 10,
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          }
+        }
+      ]
+    },
+    {
+      "encounter_method": {
+        "name": "good-rod",
+        "url": "https://pokeapi.co/api/v2/encounter-method/3/"
+      },
+      "version_details": [
+        {
+          "rate": 10,
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          }
+        },
+        {
+          "rate": 10,
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          }
+        }
+      ]
+    },
+    {
+      "encounter_method": {
+        "name": "super-rod",
+        "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+      },
+      "version_details": [
+        {
+          "rate": 10,
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          }
+        },
+        {
+          "rate": 10,
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          }
+        }
+      ]
+    },
+    {
+      "encounter_method": {
+        "name": "surf",
+        "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+      },
+      "version_details": [
+        {
+          "rate": 1,
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          }
+        },
+        {
+          "rate": 1,
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          }
+        }
+      ]
+    }
+  ],
+  "location": {
+    "name": "celadon-city",
+    "url": "https://pokeapi.co/api/v2/location/67/"
+  },
+  "names": [
+    {
+      "name": "Celadon City",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    },
+    {
+      "name": "Prismania City",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "Céladopole",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    }
+  ],
+  "pokemon_encounters": [
+    {
+      "pokemon": {
+        "name": "psyduck",
+        "url": "https://pokeapi.co/api/v2/pokemon/54/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          },
+          "max_chance": 99,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 10,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 20,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 30,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pokemon": {
+        "name": "slowpoke",
+        "url": "https://pokeapi.co/api/v2/pokemon/79/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          },
+          "max_chance": 99,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 10,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 20,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 30,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pokemon": {
+        "name": "grimer",
+        "url": "https://pokeapi.co/api/v2/pokemon/88/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          },
+          "max_chance": 1,
+          "encounter_details": [
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 1,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          },
+          "max_chance": 1,
+          "encounter_details": [
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 1,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pokemon": {
+        "name": "koffing",
+        "url": "https://pokeapi.co/api/v2/pokemon/109/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          },
+          "max_chance": 1,
+          "encounter_details": [
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          },
+          "max_chance": 1,
+          "encounter_details": [
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pokemon": {
+        "name": "magikarp",
+        "url": "https://pokeapi.co/api/v2/pokemon/129/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "firered",
+            "url": "https://pokeapi.co/api/v2/version/10/"
+          },
+          "max_chance": 299,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "good-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/3/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 20,
+              "method": {
+                "name": "good-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/3/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 20,
+              "method": {
+                "name": "good-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/3/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 5,
+              "chance": 70,
+              "method": {
+                "name": "old-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/2/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 5,
+              "chance": 30,
+              "method": {
+                "name": "old-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/2/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 25,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 25,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 25,
+              "chance": 15,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 35,
+              "chance": 4,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "leafgreen",
+            "url": "https://pokeapi.co/api/v2/version/11/"
+          },
+          "max_chance": 299,
+          "encounter_details": [
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "good-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/3/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 20,
+              "method": {
+                "name": "good-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/3/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 20,
+              "method": {
+                "name": "good-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/3/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 5,
+              "chance": 70,
+              "method": {
+                "name": "old-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/2/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 5,
+              "chance": 30,
+              "method": {
+                "name": "old-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/2/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 25,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 25,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 25,
+              "chance": 15,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 35,
+              "chance": 4,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "id": "MAP_POKEMON_MANSION_3F",
+  "name": "PokemonMansion_3F",
+  "layout": "LAYOUT_POKEMON_MANSION_3F",
+  "music": "MUS_POKE_MANSION",
+  "region_map_section": "MAPSEC_POKEMON_MANSION",
+  "requires_flash": false,
+  "weather": "WEATHER_SHADE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_INDOOR_2",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 7,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "PokemonMansion_3F_EventScript_Simon",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PokemonMansion_1F_Text_SimonIntro",
+          "text": "This place is, like, huge!"
+        },
+        {
+          "label": "PokemonMansion_1F_Text_SimonDefeat",
+          "text": "Ayah!"
+        },
+        {
+          "label": "PokemonMansion_1F_Text_SimonPostBattle",
+          "text": "I wonder where my partner went."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BURGLAR_SIMON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 22,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "PokemonMansion_3F_EventScript_Braydon",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PokemonMansion_1F_Text_BraydonIntro",
+          "text": "My mentor once lived here."
+        },
+        {
+          "label": "PokemonMansion_1F_Text_BraydonDefeat",
+          "text": "Whew!\nOverwhelming!"
+        },
+        {
+          "label": "PokemonMansion_1F_Text_BraydonPostBattle",
+          "text": "So, you're stuck?\nTry jumping off over there!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SCIENTIST_BRAYDON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 9,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PokemonMansion_3F_EventScript_ItemMaxPotion",
+      "flag": "FLAG_HIDE_POKEMON_MANSION_3F_MAX_POTION",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_MAX_POTION"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 32,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PokemonMansion_3F_EventScript_ItemIron",
+      "flag": "FLAG_HIDE_POKEMON_MANSION_3F_IRON",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_IRON"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 8,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_2F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 34,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_2F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 11,
+      "y": 11,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_2F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 18,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_1F",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 19,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_1F",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 23,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_2F",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 20,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_1F",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 24,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_MANSION_2F",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PokemonMansion_3F_EventScript_DiaryFeb6th",
+      "text": [
+        "Diary: Feb. 6\nMEW gave birth.\n\nWe named the newborn MEWTWO."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "PokemonMansion_3F_EventScript_Statue",
+      "text": [
+        "A secret switch!\n\nPress it?",
+        "Not quite yet!",
+        "Who wouldn't?"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 36,
+      "y": 13,
+      "elevation": 3,
+      "item": "ITEM_RARE_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_POKEMON_MANSION_3F_RARE_CANDY",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 38,
+    "height": 35,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonMansion"
+  },
+  "image": "assets/images/maps/PokemonMansion_3F.png",
+  "texts": {
+    "PokemonMansion_Text_PressSecretSwitchJP": "ひみつの　スイッチが　ある！\n\nおして　みますか？",
+    "PokemonMansion_Text_LetsTryIt": "おしてみよう！　‥ポチッとな",
+    "PokemonMansion_Text_GaveUpOnPressingSwitch": "おすのは　あきらめた",
+    "PokemonMansion_1F_Text_SimonIntro": "This place is, like, huge!",
+    "PokemonMansion_1F_Text_SimonDefeat": "Ayah!",
+    "PokemonMansion_1F_Text_SimonPostBattle": "I wonder where my partner went.",
+    "PokemonMansion_1F_Text_BraydonIntro": "My mentor once lived here.",
+    "PokemonMansion_1F_Text_BraydonDefeat": "Whew!\nOverwhelming!",
+    "PokemonMansion_1F_Text_BraydonPostBattle": "So, you're stuck?\nTry jumping off over there!",
+    "PokemonMansion_1F_Text_MewGaveBirthToMewtwo": "Diary: Feb. 6\nMEW gave birth.\n\nWe named the newborn MEWTWO."
+  }
+}

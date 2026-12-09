@@ -1,0 +1,438 @@
+{
+  "id": "MAP_SIX_ISLAND_WATER_PATH",
+  "name": "SixIsland_WaterPath",
+  "layout": "LAYOUT_SIX_ISLAND_WATER_PATH",
+  "music": "MUS_SEVII_ROUTE",
+  "region_map_section": "MAPSEC_WATER_PATH",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_SIX_ISLAND_GREEN_PATH",
+      "offset": 0,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_SIX_ISLAND",
+      "offset": 40,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_SIX_ISLAND_RUIN_VALLEY",
+      "offset": 80,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 12,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_UP_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SixIsland_WaterPath_EventScript_Rose",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_WaterPath_Text_RoseIntro",
+          "text": "I let a pleasant breeze lead me\nall the way here."
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_RoseDefeat",
+          "text": "Giggle… You're so cute when you're\ndetermined."
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_RoseRematchIntro",
+          "text": "Oh, hello.\nA pleasant breeze is blowing again."
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_RosePostBattle",
+          "text": "I want to go to the woods over\nthere, but…\n\nThere are lots of BUG POKéMON.\nThey scare me a little."
+        }
+      ],
+      "trainers": [
+        "TRAINER_AROMA_LADY_ROSE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 11,
+      "y": 52,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SixIsland_WaterPath_EventScript_Edward",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_WaterPath_Text_EdwardIntro",
+          "text": "I'm practicing in secret so no one\ncan see me."
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_EdwardDefeat",
+          "text": "Nobody saw me losing, right?"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_EdwardRematchIntro",
+          "text": "Hehehe, I'm practicing in secret\nagain."
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_EdwardPostBattle",
+          "text": "As a performer, I don't want people\nto know about the effort I put in."
+        }
+      ],
+      "trainers": [
+        "TRAINER_JUGGLER_EDWARD"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 13,
+      "y": 35,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "SixIsland_WaterPath_EventScript_Samir",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_WaterPath_Text_SamirIntro",
+          "text": "What, you're suggesting that you're\nsick of seeing SWIMMERS like me?\n\nAww, don't be hatin'!"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_SamirDefeat",
+          "text": "Oh, no, no, no."
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_SamirRematchIntro",
+          "text": "What, you're sick of seeing\nSWIMMERS like me?\n\nAww, don't be hatin'!\nBattle with me again."
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_SamirPostBattle",
+          "text": "I couldn't lift the stigma of being\na SWIMMER…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_SAMIR"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 15,
+      "y": 45,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_WaterPath_EventScript_Denise",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_WaterPath_Text_DeniseIntro",
+          "text": "My boyfriend's always busy, so I\ncome swimming by myself."
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_DeniseDefeat",
+          "text": "Awww, I knew this would happen!"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_DeniseRematchIntro",
+          "text": "Sigh…\nMy boyfriend's busy again…"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_DenisePostBattle",
+          "text": "When I can't be with my boyfriend,\nI spend time with the POKéMON he\ngave me."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_FEMALE_DENISE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 6,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_WaterPath_EventScript_Miu",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_WaterPath_Text_MiuIntro",
+          "text": "MIU: Hello, POKéMON!\nIt's time to play!"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_MiuDefeat",
+          "text": "MIU: Oh, no!\nMommy!"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_MiuNotEnoughMons",
+          "text": "MIU: MIA and I are TWINS.\nWe want to battle together."
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_MiuRematchIntro",
+          "text": "MIU: Hello, POKéMON!\nIt's time to play again!"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_MiuPostBattle",
+          "text": "MIU: It makes me all sad inside\nwhen we lose…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TWINS_MIU_MIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 7,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_WaterPath_EventScript_Mia",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_WaterPath_Text_MiaIntro",
+          "text": "MIA: Hello, POKéMON!\nIt's time to battle!"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_MiaDefeat",
+          "text": "MIA: You're mean!\nYou're bad for winning!"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_MiaNotEnoughMons",
+          "text": "MIA: Oh, you only have one\nPOKéMON?\n\nDon't you feel lonesome?"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_MiaRematchIntro",
+          "text": "MIA: Hello, POKéMON!\nIt's time to battle again!"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_MiaPostBattle",
+          "text": "MIA: Ohh…\nI'm sorry, my POKéMON…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TWINS_MIU_MIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 11,
+      "y": 76,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "SixIsland_WaterPath_EventScript_Earl",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_WaterPath_Text_EarlIntro",
+          "text": "Tell me, where are the mountains\naround these parts?"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_EarlDefeat",
+          "text": "I lost my way while I was busy\nbattling!"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_EarlRematchIntro",
+          "text": "Come on, tell me, where are the\nmountains around these parts?"
+        },
+        {
+          "label": "SixIsland_WaterPath_Text_EarlPostBattle",
+          "text": "Aren't there any mountains around\nthese parts?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_HIKER_EARL"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 17,
+      "y": 19,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_WaterPath_EventScript_ItemElixir",
+      "flag": "FLAG_HIDE_SIX_ISLAND_WATER_PATH_ELIXIR",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_ELIXIR"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 17,
+      "y": 87,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_WaterPath_EventScript_ItemDragonScale",
+      "flag": "FLAG_HIDE_SIX_ISLAND_WATER_PATH_DRAGON_SCALE",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_DRAGON_SCALE"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_SIX_ISLAND_WATER_PATH_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_SIX_ISLAND_WATER_PATH_HOUSE2",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SixIsland_WaterPath_EventScript_HornWantedSign",
+      "text": [
+        "Wanted!\nThe Ultimate Horn!"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 15,
+      "y": 76,
+      "elevation": 3,
+      "item": "ITEM_ASPEAR_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_ASPEAR_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 3,
+      "y": 8,
+      "elevation": 3,
+      "item": "ITEM_ORAN_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_ORAN_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 13,
+      "y": 63,
+      "elevation": 3,
+      "item": "ITEM_PINAP_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_PINAP_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 54,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SixIsland_WaterPath_EventScript_RouteSign",
+      "text": [
+        "WATER PATH\nLeads to RUIN VALLEY"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 100,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SeviiIslands67"
+  },
+  "image": "assets/images/maps/SixIsland_WaterPath.png",
+  "texts": {
+    "SixIsland_WaterPath_Text_RoseIntro": "I let a pleasant breeze lead me\nall the way here.",
+    "SixIsland_WaterPath_Text_RoseDefeat": "Giggle… You're so cute when you're\ndetermined.",
+    "SixIsland_WaterPath_Text_RosePostBattle": "I want to go to the woods over\nthere, but…\n\nThere are lots of BUG POKéMON.\nThey scare me a little.",
+    "SixIsland_WaterPath_Text_EdwardIntro": "I'm practicing in secret so no one\ncan see me.",
+    "SixIsland_WaterPath_Text_EdwardDefeat": "Nobody saw me losing, right?",
+    "SixIsland_WaterPath_Text_EdwardPostBattle": "As a performer, I don't want people\nto know about the effort I put in.",
+    "SixIsland_WaterPath_Text_SamirIntro": "What, you're suggesting that you're\nsick of seeing SWIMMERS like me?\n\nAww, don't be hatin'!",
+    "SixIsland_WaterPath_Text_SamirDefeat": "Oh, no, no, no.",
+    "SixIsland_WaterPath_Text_SamirPostBattle": "I couldn't lift the stigma of being\na SWIMMER…",
+    "SixIsland_WaterPath_Text_DeniseIntro": "My boyfriend's always busy, so I\ncome swimming by myself.",
+    "SixIsland_WaterPath_Text_DeniseDefeat": "Awww, I knew this would happen!",
+    "SixIsland_WaterPath_Text_DenisePostBattle": "When I can't be with my boyfriend,\nI spend time with the POKéMON he\ngave me.",
+    "SixIsland_WaterPath_Text_EarlIntro": "Tell me, where are the mountains\naround these parts?",
+    "SixIsland_WaterPath_Text_EarlDefeat": "I lost my way while I was busy\nbattling!",
+    "SixIsland_WaterPath_Text_EarlPostBattle": "Aren't there any mountains around\nthese parts?",
+    "SixIsland_WaterPath_Text_MiuIntro": "MIU: Hello, POKéMON!\nIt's time to play!",
+    "SixIsland_WaterPath_Text_MiuDefeat": "MIU: Oh, no!\nMommy!",
+    "SixIsland_WaterPath_Text_MiuPostBattle": "MIU: It makes me all sad inside\nwhen we lose…",
+    "SixIsland_WaterPath_Text_MiuNotEnoughMons": "MIU: MIA and I are TWINS.\nWe want to battle together.",
+    "SixIsland_WaterPath_Text_MiaIntro": "MIA: Hello, POKéMON!\nIt's time to battle!",
+    "SixIsland_WaterPath_Text_MiaDefeat": "MIA: You're mean!\nYou're bad for winning!",
+    "SixIsland_WaterPath_Text_MiaPostBattle": "MIA: Ohh…\nI'm sorry, my POKéMON…",
+    "SixIsland_WaterPath_Text_MiaNotEnoughMons": "MIA: Oh, you only have one\nPOKéMON?\n\nDon't you feel lonesome?",
+    "SixIsland_WaterPath_Text_WantedUltimateHorn": "Wanted!\nThe Ultimate Horn!",
+    "SixIsland_WaterPath_Text_RouteSign": "WATER PATH\nLeads to RUIN VALLEY"
+  }
+}

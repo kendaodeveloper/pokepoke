@@ -1,0 +1,459 @@
+{
+  "id": "MAP_VERMILION_CITY",
+  "name": "VermilionCity",
+  "layout": "LAYOUT_VERMILION_CITY",
+  "music": "MUS_VERMILLION",
+  "region_map_section": "MAPSEC_VERMILION_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE6",
+      "offset": 12,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE11",
+      "offset": 10,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 22,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 4,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_EventScript_Woman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Text_GrimerMultipliesInSludge",
+          "text": "We're careful about pollution here.\n\nWe've heard GRIMER multiplies in\ntoxic sludge."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 17,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_EventScript_OldMan1",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Text_SSAnneHasDepartedForYear",
+          "text": "So, the S.S. ANNE has departed?\n\nShe'll be back in VERMILION about\nthis time next year."
+        },
+        {
+          "label": "VermilionCity_Text_DidYouSeeSSAnneInHarbor",
+          "text": "Did you see the S.S. ANNE moored\nin the harbor?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_2",
+      "x": 36,
+      "y": 10,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_EventScript_OldMan2",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Text_BuildingOnThisLand",
+          "text": "I'm putting up a building on this\nplot of land. I own it all.\n\nMy POKéMON is tamping the land\nto lay the foundation."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MACHOP",
+      "x": 35,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_EventScript_Machop",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Text_Machop",
+          "text": "MACHOP: Guoh! Gogogoh!"
+        },
+        {
+          "label": "VermilionCity_Text_MachopStompingLandFlat",
+          "text": "A MACHOP is stomping the land flat."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 31,
+      "y": 30,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 4,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_EventScript_Sailor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Text_SSAnneVisitsOnceAYear",
+          "text": "The S.S. ANNE is a famous luxury\ncruise ship.\n\nIt visits VERMILION once a year."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_VERMILION_FERRY_SAILOR",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 24,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_EventScript_FerrySailor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Text_BoardSeagallopFerry",
+          "text": "Would you like to board\na SEAGALLOP ferry?"
+        },
+        {
+          "label": "VermilionCity_Text_OhMysticTicketTakeYouToNavelRock",
+          "text": "Oh! That's a MYSTICTICKET!\nNow that is rare.\n\nWe'll be happy to take you to\nNAVEL ROCK anytime."
+        },
+        {
+          "label": "VermilionCity_Text_OhAuroraTicketTakeYouToBirthIsland",
+          "text": "Oh! That's an AURORATICKET!\nNow that is rare.\n\nWe'll be happy to take you to\nBIRTH ISLAND anytime."
+        },
+        {
+          "label": "VermilionCity_Text_BoardSeagallopRainbowPass",
+          "text": "Ah, you have a RAINBOW PASS.\n\nWould you like to board\na SEAGALLOP ferry?"
+        },
+        {
+          "label": "VermilionCity_Text_BoardSeagallopTriPass",
+          "text": "Ah, you have a TRI-PASS.\n\nWould you like to board\na SEAGALLOP ferry?"
+        },
+        {
+          "label": "VermilionCity_Text_TheShipSetSail",
+          "text": "The ship set sail."
+        },
+        {
+          "label": "VermilionCity_Text_WelcomeToTheSSAnne",
+          "text": "Welcome to the S.S. ANNE!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 19,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 25,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 4,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_EventScript_OaksAide",
+      "flag": "FLAG_HIDE_VERMILION_CITY_OAKS_AIDE",
+      "dialog": [
+        {
+          "label": "VermilionCity_Text_Route2AideHasPackageForYou",
+          "text": "Oh, hello, {PLAYER}!\nHow are you doing?\n\nIt's me, one of PROF. OAK's AIDES.\n\nDid you meet the other AIDE?\n\nHe had a package from PROF. OAK\nfor you, {PLAYER}.\n\nHe said he'd look for you around\nROUTE 2, {PLAYER}.\n\nIf you're in the ROUTE 2 area,\nplease look for him."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 22,
+      "y": 34,
+      "elevation": 3,
+      "dest_map": "MAP_SSANNE_EXTERIOR",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 23,
+      "y": 34,
+      "elevation": 3,
+      "dest_map": "MAP_SSANNE_EXTERIOR",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 24,
+      "y": 34,
+      "elevation": 3,
+      "dest_map": "MAP_SSANNE_EXTERIOR",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_VERMILION_CITY_HOUSE1",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 15,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY_POKEMON_CENTER_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 12,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_VERMILION_CITY_POKEMON_FAN_CLUB",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 19,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_VERMILION_CITY_HOUSE2",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 29,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_VERMILION_CITY_MART",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 28,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_VERMILION_CITY_HOUSE3",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 14,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_VERMILION_CITY_GYM",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 33,
+      "elevation": 0,
+      "var": "VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER",
+      "var_value": "0",
+      "script": "VermilionCity_EventScript_CheckTicketLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 33,
+      "elevation": 0,
+      "var": "VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER",
+      "var_value": "0",
+      "script": "VermilionCity_EventScript_CheckTicketRight"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 32,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "VermilionCity_EventScript_ExitedTicketCheck"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 32,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "VermilionCity_EventScript_ExitedTicketCheck"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_EventScript_CitySign",
+      "text": [
+        "VERMILION CITY\nThe Port of Exquisite Sunsets"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 17,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_EventScript_PokemonFanClubSign",
+      "text": [
+        "POKéMON FAN CLUB\nAll POKéMON fans welcome!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_EventScript_GymSign",
+      "text": [
+        "VERMILION CITY POKéMON GYM\nLEADER: LT. SURGE\nThe Lightning American!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 34,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_EventScript_HarborSign",
+      "text": [
+        "VERMILION HARBOR"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 45,
+      "y": 17,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_EventScript_SnorlaxNotice",
+      "text": [
+        "NOTICE!\n\nROUTE 12 may be blocked off by a\nsleeping POKéMON.\n\nDetour through ROCK TUNNEL to\nLAVENDER TOWN.\n\nVERMILION POLICE"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 14,
+      "y": 11,
+      "elevation": 3,
+      "item": "ITEM_MAX_ETHER",
+      "flag": "FLAG_HIDDEN_ITEM_VERMILION_CITY_MAX_ETHER",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 48,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_VermilionCity"
+  },
+  "image": "assets/images/maps/VermilionCity.png",
+  "texts": {
+    "VermilionCity_Text_GrimerMultipliesInSludge": "We're careful about pollution here.\n\nWe've heard GRIMER multiplies in\ntoxic sludge.",
+    "VermilionCity_Text_DidYouSeeSSAnneInHarbor": "Did you see the S.S. ANNE moored\nin the harbor?",
+    "VermilionCity_Text_SSAnneHasDepartedForYear": "So, the S.S. ANNE has departed?\n\nShe'll be back in VERMILION about\nthis time next year.",
+    "VermilionCity_Text_BuildingOnThisLand": "I'm putting up a building on this\nplot of land. I own it all.\n\nMy POKéMON is tamping the land\nto lay the foundation.",
+    "VermilionCity_Text_Machop": "MACHOP: Guoh! Gogogoh!",
+    "VermilionCity_Text_MachopStompingLandFlat": "A MACHOP is stomping the land flat.",
+    "VermilionCity_Text_SSAnneVisitsOnceAYear": "The S.S. ANNE is a famous luxury\ncruise ship.\n\nIt visits VERMILION once a year.",
+    "VermilionCity_Text_CitySign": "VERMILION CITY\nThe Port of Exquisite Sunsets",
+    "VermilionCity_Text_SnorlaxBlockingRoute12": "NOTICE!\n\nROUTE 12 may be blocked off by a\nsleeping POKéMON.\n\nDetour through ROCK TUNNEL to\nLAVENDER TOWN.\n\nVERMILION POLICE",
+    "VermilionCity_Text_PokemonFanClubSign": "POKéMON FAN CLUB\nAll POKéMON fans welcome!",
+    "VermilionCity_Text_GymSign": "VERMILION CITY POKéMON GYM\nLEADER: LT. SURGE\nThe Lightning American!",
+    "VermilionCity_Text_VermilionHarbor": "VERMILION HARBOR",
+    "VermilionCity_Text_WelcomeToTheSSAnne": "Welcome to the S.S. ANNE!",
+    "VermilionCity_Text_DoYouHaveATicket": "Welcome to the S.S. ANNE!\n\nExcuse me, do you have a ticket?",
+    "VermilionCity_Text_FlashedSSTicket": "{FONT_NORMAL}{PLAYER} flashed the S.S. TICKET!\n\n{FONT_MALE}Great!\nWelcome to the S.S. ANNE!",
+    "VermilionCity_Text_DontHaveNeededSSTicket": "{FONT_NORMAL}{PLAYER} doesn't have the needed\nS.S. TICKET.\n\n{FONT_MALE}Sorry!\n\nYou need a ticket to get aboard.",
+    "VermilionCity_Text_TheShipSetSail": "The ship set sail.",
+    "VermilionCity_Text_BoardSeagallopTriPass": "Ah, you have a TRI-PASS.\n\nWould you like to board\na SEAGALLOP ferry?",
+    "VermilionCity_Text_Seagallop7Departing": "Okay, everything's in order.\n\nSEAGALLOP HI-SPEED 7 will be\ndeparting immediately.",
+    "VermilionCity_Text_BoardSeagallopRainbowPass": "Ah, you have a RAINBOW PASS.\n\nWould you like to board\na SEAGALLOP ferry?",
+    "VermilionCity_Text_OhMysticTicketTakeYouToNavelRock": "Oh! That's a MYSTICTICKET!\nNow that is rare.\n\nWe'll be happy to take you to\nNAVEL ROCK anytime.",
+    "VermilionCity_Text_OhAuroraTicketTakeYouToBirthIsland": "Oh! That's an AURORATICKET!\nNow that is rare.\n\nWe'll be happy to take you to\nBIRTH ISLAND anytime.",
+    "VermilionCity_Text_BoardSeagallopFerry": "Would you like to board\na SEAGALLOP ferry?",
+    "VermilionCity_Text_Seagallop10Departing": "Okay, everything's in order for you\nto board a special ferry.\n\nSEAGALLOP HI-SPEED 10 will be\ndeparting immediately.",
+    "VermilionCity_Text_Seagallop12Departing": "Okay, everything's in order for you\nto board a special ferry.\n\nSEAGALLOP HI-SPEED 12 will be\ndeparting immediately.",
+    "VermilionCity_Text_Route2AideHasPackageForYou": "Oh, hello, {PLAYER}!\nHow are you doing?\n\nIt's me, one of PROF. OAK's AIDES.\n\nDid you meet the other AIDE?\n\nHe had a package from PROF. OAK\nfor you, {PLAYER}.\n\nHe said he'd look for you around\nROUTE 2, {PLAYER}.\n\nIf you're in the ROUTE 2 area,\nplease look for him."
+  }
+}

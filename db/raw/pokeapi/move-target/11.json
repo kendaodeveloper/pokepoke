@@ -1,0 +1,296 @@
+{
+  "id": 11,
+  "name": "all-opponents",
+  "descriptions": [
+    {
+      "description": "Tous les Pokémon adverses.",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "description": "Alle gegnerischen Pokémon.",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "description": "All opposing Pokémon.",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "moves": [
+    {
+      "name": "razor-wind",
+      "url": "https://pokeapi.co/api/v2/move/13/"
+    },
+    {
+      "name": "tail-whip",
+      "url": "https://pokeapi.co/api/v2/move/39/"
+    },
+    {
+      "name": "leer",
+      "url": "https://pokeapi.co/api/v2/move/43/"
+    },
+    {
+      "name": "growl",
+      "url": "https://pokeapi.co/api/v2/move/45/"
+    },
+    {
+      "name": "acid",
+      "url": "https://pokeapi.co/api/v2/move/51/"
+    },
+    {
+      "name": "blizzard",
+      "url": "https://pokeapi.co/api/v2/move/59/"
+    },
+    {
+      "name": "razor-leaf",
+      "url": "https://pokeapi.co/api/v2/move/75/"
+    },
+    {
+      "name": "string-shot",
+      "url": "https://pokeapi.co/api/v2/move/81/"
+    },
+    {
+      "name": "swift",
+      "url": "https://pokeapi.co/api/v2/move/129/"
+    },
+    {
+      "name": "poison-gas",
+      "url": "https://pokeapi.co/api/v2/move/139/"
+    },
+    {
+      "name": "bubble",
+      "url": "https://pokeapi.co/api/v2/move/145/"
+    },
+    {
+      "name": "rock-slide",
+      "url": "https://pokeapi.co/api/v2/move/157/"
+    },
+    {
+      "name": "cotton-spore",
+      "url": "https://pokeapi.co/api/v2/move/178/"
+    },
+    {
+      "name": "powder-snow",
+      "url": "https://pokeapi.co/api/v2/move/181/"
+    },
+    {
+      "name": "icy-wind",
+      "url": "https://pokeapi.co/api/v2/move/196/"
+    },
+    {
+      "name": "sweet-scent",
+      "url": "https://pokeapi.co/api/v2/move/230/"
+    },
+    {
+      "name": "twister",
+      "url": "https://pokeapi.co/api/v2/move/239/"
+    },
+    {
+      "name": "heat-wave",
+      "url": "https://pokeapi.co/api/v2/move/257/"
+    },
+    {
+      "name": "eruption",
+      "url": "https://pokeapi.co/api/v2/move/284/"
+    },
+    {
+      "name": "hyper-voice",
+      "url": "https://pokeapi.co/api/v2/move/304/"
+    },
+    {
+      "name": "air-cutter",
+      "url": "https://pokeapi.co/api/v2/move/314/"
+    },
+    {
+      "name": "water-spout",
+      "url": "https://pokeapi.co/api/v2/move/323/"
+    },
+    {
+      "name": "muddy-water",
+      "url": "https://pokeapi.co/api/v2/move/330/"
+    },
+    {
+      "name": "heal-block",
+      "url": "https://pokeapi.co/api/v2/move/377/"
+    },
+    {
+      "name": "captivate",
+      "url": "https://pokeapi.co/api/v2/move/445/"
+    },
+    {
+      "name": "dark-void",
+      "url": "https://pokeapi.co/api/v2/move/464/"
+    },
+    {
+      "name": "incinerate",
+      "url": "https://pokeapi.co/api/v2/move/510/"
+    },
+    {
+      "name": "struggle-bug",
+      "url": "https://pokeapi.co/api/v2/move/522/"
+    },
+    {
+      "name": "electroweb",
+      "url": "https://pokeapi.co/api/v2/move/527/"
+    },
+    {
+      "name": "relic-song",
+      "url": "https://pokeapi.co/api/v2/move/547/"
+    },
+    {
+      "name": "glaciate",
+      "url": "https://pokeapi.co/api/v2/move/549/"
+    },
+    {
+      "name": "snarl",
+      "url": "https://pokeapi.co/api/v2/move/555/"
+    },
+    {
+      "name": "disarming-voice",
+      "url": "https://pokeapi.co/api/v2/move/574/"
+    },
+    {
+      "name": "diamond-storm",
+      "url": "https://pokeapi.co/api/v2/move/591/"
+    },
+    {
+      "name": "venom-drench",
+      "url": "https://pokeapi.co/api/v2/move/599/"
+    },
+    {
+      "name": "dazzling-gleam",
+      "url": "https://pokeapi.co/api/v2/move/605/"
+    },
+    {
+      "name": "thousand-arrows",
+      "url": "https://pokeapi.co/api/v2/move/614/"
+    },
+    {
+      "name": "thousand-waves",
+      "url": "https://pokeapi.co/api/v2/move/615/"
+    },
+    {
+      "name": "lands-wrath",
+      "url": "https://pokeapi.co/api/v2/move/616/"
+    },
+    {
+      "name": "origin-pulse",
+      "url": "https://pokeapi.co/api/v2/move/618/"
+    },
+    {
+      "name": "precipice-blades",
+      "url": "https://pokeapi.co/api/v2/move/619/"
+    },
+    {
+      "name": "core-enforcer",
+      "url": "https://pokeapi.co/api/v2/move/687/"
+    },
+    {
+      "name": "clanging-scales",
+      "url": "https://pokeapi.co/api/v2/move/691/"
+    },
+    {
+      "name": "shell-trap",
+      "url": "https://pokeapi.co/api/v2/move/704/"
+    },
+    {
+      "name": "clangorous-soulblaze",
+      "url": "https://pokeapi.co/api/v2/move/728/"
+    },
+    {
+      "name": "splishy-splash",
+      "url": "https://pokeapi.co/api/v2/move/730/"
+    },
+    {
+      "name": "breaking-swipe",
+      "url": "https://pokeapi.co/api/v2/move/784/"
+    },
+    {
+      "name": "overdrive",
+      "url": "https://pokeapi.co/api/v2/move/786/"
+    },
+    {
+      "name": "burning-jealousy",
+      "url": "https://pokeapi.co/api/v2/move/807/"
+    },
+    {
+      "name": "dragon-energy",
+      "url": "https://pokeapi.co/api/v2/move/820/"
+    },
+    {
+      "name": "fiery-wrath",
+      "url": "https://pokeapi.co/api/v2/move/822/"
+    },
+    {
+      "name": "glacial-lance",
+      "url": "https://pokeapi.co/api/v2/move/824/"
+    },
+    {
+      "name": "astral-barrage",
+      "url": "https://pokeapi.co/api/v2/move/825/"
+    },
+    {
+      "name": "springtide-storm",
+      "url": "https://pokeapi.co/api/v2/move/831/"
+    },
+    {
+      "name": "bleakwind-storm",
+      "url": "https://pokeapi.co/api/v2/move/846/"
+    },
+    {
+      "name": "wildbolt-storm",
+      "url": "https://pokeapi.co/api/v2/move/847/"
+    },
+    {
+      "name": "sandsear-storm",
+      "url": "https://pokeapi.co/api/v2/move/848/"
+    },
+    {
+      "name": "mortal-spin",
+      "url": "https://pokeapi.co/api/v2/move/866/"
+    },
+    {
+      "name": "make-it-rain",
+      "url": "https://pokeapi.co/api/v2/move/874/"
+    },
+    {
+      "name": "tera-starstorm",
+      "url": "https://pokeapi.co/api/v2/move/906/"
+    },
+    {
+      "name": "nihil-light",
+      "url": "https://pokeapi.co/api/v2/move/920/"
+    }
+  ],
+  "names": [
+    {
+      "name": "Tous les adversaires",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "Alle Gegner",
+      "language": {
+        "name": "de",
+        "url": "https://pokeapi.co/api/v2/language/6/"
+      }
+    },
+    {
+      "name": "All opponents",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ]
+}

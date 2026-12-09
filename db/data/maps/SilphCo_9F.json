@@ -1,0 +1,382 @@
+{
+  "id": "MAP_SILPH_CO_9F",
+  "name": "SilphCo_9F",
+  "layout": "LAYOUT_SILPH_CO_9F",
+  "music": "MUS_SILPH",
+  "region_map_section": "MAPSEC_SILPH_CO",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 9,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 26,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SilphCo_9F_EventScript_Ed",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_9F_Text_EdIntro",
+          "text": "Your POKéMON have weak points!\nI can nail them!"
+        },
+        {
+          "label": "SilphCo_9F_Text_EdDefeat",
+          "text": "You hammered me!"
+        },
+        {
+          "label": "SilphCo_9F_Text_EdPostBattle",
+          "text": "Exploiting weak spots does work.\nThink about type advantages."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SCIENTIST_ED"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 15,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SilphCo_9F_EventScript_Grunt2",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_9F_Text_Grunt2Intro",
+          "text": "I am one of the four ROCKET\nBROTHERS!"
+        },
+        {
+          "label": "SilphCo_9F_Text_Grunt2Defeat",
+          "text": "Warg!\nBrothers, I lost!"
+        },
+        {
+          "label": "SilphCo_9F_Text_Grunt2PostBattle",
+          "text": "My brothers will avenge me!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_38"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 2,
+      "y": 16,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SilphCo_9F_EventScript_HealWoman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SilphCo_9F_Text_ThankYouSoMuch",
+          "text": "Thank you so much."
+        },
+        {
+          "label": "SilphCo_9F_Text_YouShouldTakeQuickNap",
+          "text": "You look tired.\nYou should take a quick nap."
+        },
+        {
+          "label": "SilphCo_9F_Text_DontGiveUp",
+          "text": "Don't give up!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 1,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "SilphCo_9F_EventScript_Grunt1",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_9F_Text_Grunt1Intro",
+          "text": "Your POKéMON seem to adore you,\nkid!"
+        },
+        {
+          "label": "SilphCo_9F_Text_Grunt1Defeat",
+          "text": "Ghaaah!"
+        },
+        {
+          "label": "SilphCo_9F_Text_Grunt1PostBattle",
+          "text": "If I had started as a TRAINER at\nyour age…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_37"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 16,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_SILPH_CO_8F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_5F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_3F",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 18,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_10F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 24,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_SILPH_CO_ELEVATOR",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 11,
+      "y": 14,
+      "elevation": 3,
+      "item": "ITEM_MAX_POTION",
+      "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_9F_MAX_POTION",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door1",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door1",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door2",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door2",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door3",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door3",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door3",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door3",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door4",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door4",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door4",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door4",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door1",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door1",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door2",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_Door2",
+      "text": []
+    },
+    {
+      "type": "hidden_item",
+      "x": 5,
+      "y": 8,
+      "elevation": 0,
+      "item": "ITEM_CALCIUM",
+      "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_9F_CALCIUM",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_9F_EventScript_FloorSign",
+      "text": [
+        "SILPH CO. HEAD OFFICE\n9F"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 31,
+    "height": 19,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_SilphCo"
+  },
+  "image": "assets/images/maps/SilphCo_9F.png",
+  "texts": {
+    "SilphCo_9F_Text_YouShouldTakeQuickNap": "You look tired.\nYou should take a quick nap.",
+    "SilphCo_9F_Text_DontGiveUp": "Don't give up!",
+    "SilphCo_9F_Text_ThankYouSoMuch": "Thank you so much.",
+    "SilphCo_9F_Text_Grunt1Intro": "Your POKéMON seem to adore you,\nkid!",
+    "SilphCo_9F_Text_Grunt1Defeat": "Ghaaah!",
+    "SilphCo_9F_Text_Grunt1PostBattle": "If I had started as a TRAINER at\nyour age…",
+    "SilphCo_9F_Text_EdIntro": "Your POKéMON have weak points!\nI can nail them!",
+    "SilphCo_9F_Text_EdDefeat": "You hammered me!",
+    "SilphCo_9F_Text_EdPostBattle": "Exploiting weak spots does work.\nThink about type advantages.",
+    "SilphCo_9F_Text_Grunt2Intro": "I am one of the four ROCKET\nBROTHERS!",
+    "SilphCo_9F_Text_Grunt2Defeat": "Warg!\nBrothers, I lost!",
+    "SilphCo_9F_Text_Grunt2PostBattle": "My brothers will avenge me!",
+    "SilphCo_9F_Text_FloorSign": "SILPH CO. HEAD OFFICE\n9F"
+  }
+}

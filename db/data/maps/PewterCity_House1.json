@@ -1,0 +1,127 @@
+{
+  "id": "MAP_PEWTER_CITY_HOUSE1",
+  "name": "PewterCity_House1",
+  "layout": "LAYOUT_HOUSE2",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_PEWTER_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 1,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_House1_EventScript_BaldingMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_House1_Text_TradeMonsAreFinicky",
+          "text": "Our POKéMON's an outsider, so it's\nfinicky and hard to handle.\n\nAn outsider is a POKéMON that you\nget in a trade.\n\nIt grows fast, but it may ignore an\nunskilled TRAINER in battle.\n\nIf only we had some BADGES…"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+      "x": 5,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_House1_EventScript_LittleBoy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_House1_Text_NidoranSit",
+          "text": "NIDORAN, sit!"
+        },
+        {
+          "label": "PewterCity_House1_Text_Nidoran",
+          "text": "NIDORAN♂: Bowbow!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_PEWTER_HOUSE_NIDORAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_NIDORAN_M",
+      "x": 6,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_House1_EventScript_Nidoran",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_House1_Text_Nidoran",
+          "text": "NIDORAN♂: Bowbow!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_PEWTER_CITY",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_PEWTER_CITY",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_PEWTER_CITY",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding2"
+  },
+  "image": "assets/images/maps/PewterCity_House1.png",
+  "texts": {
+    "PewterCity_House1_Text_Nidoran": "NIDORAN♂: Bowbow!",
+    "PewterCity_House1_Text_NidoranSit": "NIDORAN, sit!",
+    "PewterCity_House1_Text_TradeMonsAreFinicky": "Our POKéMON's an outsider, so it's\nfinicky and hard to handle.\n\nAn outsider is a POKéMON that you\nget in a trade.\n\nIt grows fast, but it may ignore an\nunskilled TRAINER in battle.\n\nIf only we had some BADGES…"
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "id": "MAP_PEWTER_CITY",
+  "name": "PewterCity",
+  "layout": "LAYOUT_PEWTER_CITY",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_PEWTER_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE2",
+      "offset": 12,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE3",
+      "offset": 10,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 6,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_EventScript_Lass",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Text_ClefairyCameFromMoon",
+          "text": "CLEFAIRY came from the moon.\nThat's what the rumor is.\n\nThey appeared after MOON STONES\nfell on MT. MOON."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_PEWTER_MUSEUM_GUIDE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 33,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_EventScript_MuseumGuide",
+      "flag": "FLAG_HIDE_PEWTER_MUSEUM_GUIDE",
+      "dialog": [
+        {
+          "label": "PewterCity_Text_DidYouCheckOutMuseum",
+          "text": "Did you check out the MUSEUM?"
+        },
+        {
+          "label": "PewterCity_Text_WerentThoseFossilsAmazing",
+          "text": "Weren't those fossils from MT. MOON\namazing?"
+        },
+        {
+          "label": "PewterCity_Text_ReallyYouHaveToGo",
+          "text": "Really?\nYou absolutely have to go!"
+        },
+        {
+          "label": "PewterCity_Text_ThisIsTheMuseum",
+          "text": "This is it, the MUSEUM.\n\nYou have to pay to get in, but it's\nworth it. See you around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 21,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_EventScript_FatMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Text_BrockOnlySeriousTrainerHere",
+          "text": "There aren't many serious POKéMON\nTRAINERS here.\n\nThey're all like BUG CATCHERS,\nyou know, just hobbyists.\n\nBut PEWTER GYM's BROCK isn't like\nthat, not one bit."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 33,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_EventScript_BugCatcher",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Text_DoYouKnowWhatImDoing",
+          "text": "Psssst!\nDo you know what I'm doing?"
+        },
+        {
+          "label": "PewterCity_Text_ThatsRightItsHardWork",
+          "text": "That's right!\nIt's hard work!"
+        },
+        {
+          "label": "PewterCity_Text_SprayingRepelToKeepWildMonsOut",
+          "text": "I'm spraying REPEL to keep wild\nPOKéMON out of my garden!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_PEWTER_GYM_GUIDE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 42,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_EventScript_GymGuide",
+      "flag": "FLAG_HIDE_PEWTER_CITY_GYM_GUIDE",
+      "dialog": [
+        {
+          "label": "PewterCity_Text_BrocksLookingForChallengersFollowMe",
+          "text": "You're a TRAINER, right?\n\nBROCK's looking for new\nchallengers. Follow me!"
+        },
+        {
+          "label": "PewterCity_Text_GoTakeOnBrock",
+          "text": "If you have the right stuff,\ngo take on BROCK!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 30,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_PEWTER_AIDE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 46,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_EventScript_RunningShoesAide",
+      "flag": "FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY",
+      "dialog": [
+        {
+          "label": "PewterCity_Text_OhPlayer",
+          "text": "Oh, {PLAYER}{KUN}!"
+        },
+        {
+          "label": "PewterCity_Text_AskedToDeliverThis",
+          "text": "I'm glad I caught up to you.\nI'm PROF. OAK's AIDE.\n\nI've been asked to deliver this,\nso here you go."
+        },
+        {
+          "label": "PewterCity_Text_ReceivedRunningShoesFromAide",
+          "text": "{PLAYER} received the\nRUNNING SHOES from the AIDE."
+        },
+        {
+          "label": "PewterCity_Text_SwitchedShoesWithRunningShoes",
+          "text": "{PLAYER} switched shoes with the\nRUNNING SHOES."
+        },
+        {
+          "label": "PewterCity_Text_ExplainRunningShoes",
+          "text": "Press the B Button to run.\nBut only where there's room to run!"
+        },
+        {
+          "label": "PewterCity_Text_MustBeGoingBackToLab",
+          "text": "Well, I must be going back to\nthe LAB.\n\nBye-bye!"
+        },
+        {
+          "label": "PewterCity_Text_RunningShoesLetterFromMom",
+          "text": "There's a letter attached…\n\nDear {PLAYER},\n\nHere is a pair of RUNNING SHOES\nfor my beloved challenger.\n\nRemember, I'll always cheer for\nyou! Don't ever give up!\n\nFrom Mom"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 17,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_PEWTER_CITY_MUSEUM_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 25,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_PEWTER_CITY_MUSEUM_1F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 15,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_PEWTER_CITY_GYM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 28,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_PEWTER_CITY_MART",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 33,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_PEWTER_CITY_HOUSE1",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 17,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_PEWTER_CITY_POKEMON_CENTER_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 9,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_PEWTER_CITY_HOUSE2",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 42,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PEWTER_CITY",
+      "var_value": "0",
+      "script": "PewterCity_EventScript_GymGuideTriggerTop"
+    },
+    {
+      "type": "trigger",
+      "x": 42,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PEWTER_CITY",
+      "var_value": "0",
+      "script": "PewterCity_EventScript_GymGuideTriggerMid"
+    },
+    {
+      "type": "trigger",
+      "x": 42,
+      "y": 23,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PEWTER_CITY",
+      "var_value": "0",
+      "script": "PewterCity_EventScript_GymGuideTriggerBottom"
+    },
+    {
+      "type": "trigger",
+      "x": 43,
+      "y": 23,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PEWTER_CITY",
+      "var_value": "0",
+      "script": "PewterCity_EventScript_GymGuideTriggerRight"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PEWTER_CITY",
+      "var_value": "1",
+      "script": "PewterCity_EventScript_RunningShoesAideTriggerTop"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PEWTER_CITY",
+      "var_value": "1",
+      "script": "PewterCity_EventScript_RunningShoesAideTriggerMid"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 23,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PEWTER_CITY",
+      "var_value": "1",
+      "script": "PewterCity_EventScript_RunningShoesAideTriggerBottom"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_EventScript_MuseumSign",
+      "text": [
+        "PEWTER MUSEUM OF SCIENCE"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 39,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_EventScript_PoliceNotice",
+      "text": [
+        "NOTICE!\n\nThieves have been stealing POKéMON\nfossils from MT. MOON.\n\nPlease call the PEWTER POLICE if\nyou have any information."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_EventScript_GymSign",
+      "text": [
+        "PEWTER CITY POKéMON GYM\nLEADER: BROCK\nThe Rock-Solid POKéMON TRAINER!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 30,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_EventScript_TrainerTips",
+      "text": [
+        "TRAINER TIPS\n\nAll POKéMON that appear in battle,\nhowever briefly, earn EXP Points."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_EventScript_CitySign",
+      "text": [
+        "PEWTER CITY\nA Stone Gray City"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 6,
+      "y": 3,
+      "elevation": 3,
+      "item": "ITEM_POKE_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_PEWTER_CITY_POKE_BALL",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 48,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_PewterCity"
+  },
+  "image": "assets/images/maps/PewterCity.png",
+  "texts": {
+    "Text_DreamEaterTeach": "Yawn!\nI must have dozed off in the sun.\n\nI had this weird dream about\na DROWZEE eating my dream.\n\nAnd…\nI learned how to eat dreams…\n\nOogh, this is too spooky!\n\nLet me teach it to a POKéMON so\nI can forget about it!",
+    "Text_DreamEaterDeclined": "…Snore…",
+    "Text_DreamEaterWhichMon": "Which POKéMON wants to learn\nDREAM EATER?",
+    "Text_DreamEaterTaught": "…ZZZ…\nI…can't eat…anymore…",
+    "PewterCity_Text_ClefairyCameFromMoon": "CLEFAIRY came from the moon.\nThat's what the rumor is.\n\nThey appeared after MOON STONES\nfell on MT. MOON.",
+    "PewterCity_Text_BrockOnlySeriousTrainerHere": "There aren't many serious POKéMON\nTRAINERS here.\n\nThey're all like BUG CATCHERS,\nyou know, just hobbyists.\n\nBut PEWTER GYM's BROCK isn't like\nthat, not one bit.",
+    "PewterCity_Text_DidYouCheckOutMuseum": "Did you check out the MUSEUM?",
+    "PewterCity_Text_WerentThoseFossilsAmazing": "Weren't those fossils from MT. MOON\namazing?",
+    "PewterCity_Text_ReallyYouHaveToGo": "Really?\nYou absolutely have to go!",
+    "PewterCity_Text_ThisIsTheMuseum": "This is it, the MUSEUM.\n\nYou have to pay to get in, but it's\nworth it. See you around!",
+    "PewterCity_Text_DoYouKnowWhatImDoing": "Psssst!\nDo you know what I'm doing?",
+    "PewterCity_Text_ThatsRightItsHardWork": "That's right!\nIt's hard work!",
+    "PewterCity_Text_SprayingRepelToKeepWildMonsOut": "I'm spraying REPEL to keep wild\nPOKéMON out of my garden!",
+    "PewterCity_Text_BrocksLookingForChallengersFollowMe": "You're a TRAINER, right?\n\nBROCK's looking for new\nchallengers. Follow me!",
+    "PewterCity_Text_GoTakeOnBrock": "If you have the right stuff,\ngo take on BROCK!",
+    "PewterCity_Text_TrainerTipsEarningEXP": "TRAINER TIPS\n\nAll POKéMON that appear in battle,\nhowever briefly, earn EXP Points.",
+    "PewterCity_Text_CallPoliceIfInfoOnThieves": "NOTICE!\n\nThieves have been stealing POKéMON\nfossils from MT. MOON.\n\nPlease call the PEWTER POLICE if\nyou have any information.",
+    "PewterCity_Text_MuseumOfScience": "PEWTER MUSEUM OF SCIENCE",
+    "PewterCity_Text_GymSign": "PEWTER CITY POKéMON GYM\nLEADER: BROCK\nThe Rock-Solid POKéMON TRAINER!",
+    "PewterCity_Text_CitySign": "PEWTER CITY\nA Stone Gray City",
+    "PewterCity_Text_DefeatedBrockYouCanHaveTreasure": "あッれー！\nその　ジムバッジ‥‥\nすげえな　タケシに　かったのかよ！\n\nかんどう　したから\nおれの　たからもの　やるよ！",
+    "PewterCity_Text_BerriesInsideUseCarefully": "なかには　きのみが　はいってるぜ\n\nやくに　たつ　きのみも\nはいって　いるから\nだいじに　つかって　くれよ！",
+    "PewterCity_Text_MonsWillUseHeldBerriesOnTheirOwn": "ポケモンに　きのみを\nもたせて　おけば\nたたかっている　ときに\nかってに　つかって　くれるんだ\n\nキズぐすり　とか　どくけし　より\nてがるで　べんり　だろ？",
+    "PewterCity_Text_OhPlayer": "Oh, {PLAYER}{KUN}!",
+    "PewterCity_Text_AskedToDeliverThis": "I'm glad I caught up to you.\nI'm PROF. OAK's AIDE.\n\nI've been asked to deliver this,\nso here you go.",
+    "PewterCity_Text_ReceivedRunningShoesFromAide": "{PLAYER} received the\nRUNNING SHOES from the AIDE.",
+    "PewterCity_Text_SwitchedShoesWithRunningShoes": "{PLAYER} switched shoes with the\nRUNNING SHOES.",
+    "PewterCity_Text_ExplainRunningShoes": "Press the B Button to run.\nBut only where there's room to run!",
+    "PewterCity_Text_MustBeGoingBackToLab": "Well, I must be going back to\nthe LAB.\n\nBye-bye!",
+    "PewterCity_Text_RunningShoesLetterFromMom": "There's a letter attached…\n\nDear {PLAYER},\n\nHere is a pair of RUNNING SHOES\nfor my beloved challenger.\n\nRemember, I'll always cheer for\nyou! Don't ever give up!\n\nFrom Mom"
+  }
+}

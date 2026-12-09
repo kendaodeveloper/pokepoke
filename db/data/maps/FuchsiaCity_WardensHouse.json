@@ -1,0 +1,241 @@
+{
+  "id": "MAP_FUCHSIA_CITY_WARDENS_HOUSE",
+  "name": "FuchsiaCity_WardensHouse",
+  "layout": "LAYOUT_FUCHSIA_CITY_WARDENS_HOUSE",
+  "music": "MUS_FUCHSIA",
+  "region_map_section": "MAPSEC_FUCHSIA_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_2",
+      "x": 3,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_WardensHouse_EventScript_Warden",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FuchsiaCity_WardensHouse_Text_ExplainStrength",
+          "text": "WARDEN: Inside HM04 you'll find\nSTRENGTH.\n\nIt lets POKéMON move boulders when\nyou're outside of battle.\n\nOh yes, did you find the SECRET\nHOUSE in the SAFARI ZONE?"
+        },
+        {
+          "label": "FuchsiaCity_WardensHouse_Text_GaveGoldTeethToWarden",
+          "text": "{PLAYER} gave the GOLD TEETH\nto the WARDEN."
+        },
+        {
+          "label": "FuchsiaCity_WardensHouse_Text_WardenPoppedInHisTeeth",
+          "text": "The WARDEN popped in his teeth!"
+        },
+        {
+          "label": "FuchsiaCity_WardensHouse_Text_ThanksSonGiveYouSomething",
+          "text": "WARDEN: Thanks, son!\nYou're a real lifesaver!\n\nNo one could understand a word\nthat I said, not a one!\n\nI was too ashamed to show my face\naround the OFFICE, even.\n\nLet me give you something for your\ntrouble."
+        },
+        {
+          "label": "FuchsiaCity_WardensHouse_Text_ThanksLassieGiveYouSomething",
+          "text": "WARDEN: Thank you, lassie!\nYou're a real lifesaver!\n\nNo one could understand a word\nthat I said, not a one!\n\nI was too ashamed to show my face\naround the OFFICE, even.\n\nLet me give you something for your\ntrouble."
+        },
+        {
+          "label": "FuchsiaCity_WardensHouse_Text_ReceivedHM04FromWarden",
+          "text": "{PLAYER} received HM04\nfrom the WARDEN."
+        },
+        {
+          "label": "FuchsiaCity_WardensHouse_Text_HifFuffHefifoo",
+          "text": "WARDEN: Hif fuff hefifoo!\n\nHa lof ha feef ee hafahi ho.\nHeff hee fwee!"
+        },
+        {
+          "label": "FuchsiaCity_WardensHouse_Text_AhHowheeHoHoo",
+          "text": "Ah howhee ho hoo!\nEef ee hafahi ho!"
+        },
+        {
+          "label": "FuchsiaCity_WardensHouse_Text_HeOhayHeHaHoo",
+          "text": "Ha?\nHe ohay heh ha hoo ee haheh!"
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_HM04"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 11,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 11,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_WardensHouse_EventScript_ItemRareCandy",
+      "flag": "FLAG_HIDE_FUCHSIA_CITY_WARDENS_HOUSE_RARE_CANDY",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_RARE_CANDY"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "0",
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_WardensHouse_EventScript_PokemonJournalKoga",
+      "flag": "FLAG_HIDE_FAME_CHECKER_KOGA_JOURNAL",
+      "dialog": [
+        {
+          "label": "PokemonJournal_Text_SpecialFeatureKoga",
+          "text": "POKéMON JOURNAL\n\nSpecial Feature: FUCHSIA GYM\nLEADER KOGA!\n\nKOGA is said to have a thorough\nknowledge of medicine.\n\nHe even concocts medicine to nurse\nhis POKéMON to health."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_FUCHSIA_CITY",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_FUCHSIA_CITY",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_FUCHSIA_CITY",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_WardensHouse_EventScript_DisplaySign2",
+      "text": [
+        "Old POKéMON merchandise is on\ndisplay."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_WardensHouse_EventScript_DisplaySign1",
+      "text": [
+        "POKéMON photos and fossils are on\ndisplay."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_WardensHouse_EventScript_DisplaySign1",
+      "text": [
+        "POKéMON photos and fossils are on\ndisplay."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FuchsiaCity_WardensHouse_EventScript_DisplaySign2",
+      "text": [
+        "Old POKéMON merchandise is on\ndisplay."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 13,
+    "height": 11,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_Museum"
+  },
+  "image": "assets/images/maps/FuchsiaCity_WardensHouse.png",
+  "texts": {
+    "FuchsiaCity_WardensHouse_Text_HifFuffHefifoo": "WARDEN: Hif fuff hefifoo!\n\nHa lof ha feef ee hafahi ho.\nHeff hee fwee!",
+    "FuchsiaCity_WardensHouse_Text_AhHowheeHoHoo": "Ah howhee ho hoo!\nEef ee hafahi ho!",
+    "FuchsiaCity_WardensHouse_Text_HeOhayHeHaHoo": "Ha?\nHe ohay heh ha hoo ee haheh!",
+    "FuchsiaCity_WardensHouse_Text_GaveGoldTeethToWarden": "{PLAYER} gave the GOLD TEETH\nto the WARDEN.",
+    "FuchsiaCity_WardensHouse_Text_WardenPoppedInHisTeeth": "The WARDEN popped in his teeth!",
+    "FuchsiaCity_WardensHouse_Text_ThanksSonGiveYouSomething": "WARDEN: Thanks, son!\nYou're a real lifesaver!\n\nNo one could understand a word\nthat I said, not a one!\n\nI was too ashamed to show my face\naround the OFFICE, even.\n\nLet me give you something for your\ntrouble.",
+    "FuchsiaCity_WardensHouse_Text_ThanksLassieGiveYouSomething": "WARDEN: Thank you, lassie!\nYou're a real lifesaver!\n\nNo one could understand a word\nthat I said, not a one!\n\nI was too ashamed to show my face\naround the OFFICE, even.\n\nLet me give you something for your\ntrouble.",
+    "FuchsiaCity_WardensHouse_Text_ReceivedHM04FromWarden": "{PLAYER} received HM04\nfrom the WARDEN.",
+    "FuchsiaCity_WardensHouse_Text_ExplainStrength": "WARDEN: Inside HM04 you'll find\nSTRENGTH.\n\nIt lets POKéMON move boulders when\nyou're outside of battle.\n\nOh yes, did you find the SECRET\nHOUSE in the SAFARI ZONE?",
+    "FuchsiaCity_WardensHouse_Text_YouHaveTooMuchStuff": "なんや　にもつ\nいっぱいやんけ！",
+    "FuchsiaCity_WardensHouse_Text_MonPhotosFossilsOnDisplay": "POKéMON photos and fossils are on\ndisplay.",
+    "FuchsiaCity_WardensHouse_Text_OldMonMerchandiseOnDisplay": "Old POKéMON merchandise is on\ndisplay."
+  }
+}

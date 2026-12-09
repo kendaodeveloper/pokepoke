@@ -1,0 +1,103 @@
+{
+  "id": "MAP_TWO_ISLAND_CAPE_BRINK_HOUSE",
+  "name": "TwoIsland_CapeBrink_House",
+  "layout": "LAYOUT_HOUSE3",
+  "music": "MUS_SEVII_123",
+  "region_map_section": "MAPSEC_CAPE_BRINK",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_CAPE_BRINK_TUTOR",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHANNELER",
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TwoIsland_CapeBrink_House_EventScript_StarterTutor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_FeelRejuvenated",
+          "text": "After I passed on my knowledge to\nyou, I felt so much relief.\n\nIn fact, I feel rejuvenated,\nas if I were younger again!"
+        },
+        {
+          "label": "Text_MakeBestUseOfMove",
+          "text": "I implore you to make the best\nuse of that move and gain power!"
+        },
+        {
+          "label": "Text_UltimateMoveThatMon",
+          "text": "I perfected the ultimate move of\nits type…\n\nBut will no one take it for\nfuture use?\n\n…Hm? Hmmm!\n\nY-you…\nTh-that {STR_VAR_1}…"
+        },
+        {
+          "label": "Text_JustMistaken",
+          "text": "…No…\nI was just mistaken."
+        },
+        {
+          "label": "Text_AllowMeToTeachMonUltimateMove",
+          "text": "Oh! This is the one!\nThis is the POKéMON!\n\nThis {STR_VAR_1} is worthy of\nlearning my ultimate move!\n\nWill you allow it?\n\nWill you allow your {STR_VAR_1} to\nlearn my {STR_VAR_2}?"
+        },
+        {
+          "label": "Text_YouRejectIt",
+          "text": "Gaah! You reject it?\nNo, I won't be dissuaded!"
+        },
+        {
+          "label": "Text_LetMeConferUltimateMove",
+          "text": "You will allow it?\n\nThen, let me confer my ultimate\n{STR_VAR_2} on your {STR_VAR_1}.\n\nGgggrah-awooo!"
+        },
+        {
+          "label": "Text_PassedOnEverythingIKnow",
+          "text": "Gasp, gasp, gasp…\n\nI have no regrets now.\nI've passed on everything I know.\n\nNow I can live out my life knowing\nmy work is done."
+        },
+        {
+          "label": "Text_TaughtMove",
+          "text": "Gasp, gasp, gasp…\n\nI didn't think I could teach that\nmove while I still lived…"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_TWO_ISLAND_CAPE_BRINK",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding2"
+  },
+  "image": "assets/images/maps/TwoIsland_CapeBrink_House.png",
+  "texts": {
+    "Text_UltimateMoveThatMon": "I perfected the ultimate move of\nits type…\n\nBut will no one take it for\nfuture use?\n\n…Hm? Hmmm!\n\nY-you…\nTh-that {STR_VAR_1}…",
+    "Text_JustMistaken": "…No…\nI was just mistaken.",
+    "Text_AllowMeToTeachMonUltimateMove": "Oh! This is the one!\nThis is the POKéMON!\n\nThis {STR_VAR_1} is worthy of\nlearning my ultimate move!\n\nWill you allow it?\n\nWill you allow your {STR_VAR_1} to\nlearn my {STR_VAR_2}?",
+    "Text_YouRejectIt": "Gaah! You reject it?\nNo, I won't be dissuaded!",
+    "Text_LetMeConferUltimateMove": "You will allow it?\n\nThen, let me confer my ultimate\n{STR_VAR_2} on your {STR_VAR_1}.\n\nGgggrah-awooo!",
+    "Text_TaughtMove": "Gasp, gasp, gasp…\n\nI didn't think I could teach that\nmove while I still lived…",
+    "Text_MakeBestUseOfMove": "I implore you to make the best\nuse of that move and gain power!",
+    "Text_PassedOnEverythingIKnow": "Gasp, gasp, gasp…\n\nI have no regrets now.\nI've passed on everything I know.\n\nNow I can live out my life knowing\nmy work is done.",
+    "Text_FeelRejuvenated": "After I passed on my knowledge to\nyou, I felt so much relief.\n\nIn fact, I feel rejuvenated,\nas if I were younger again!"
+  }
+}

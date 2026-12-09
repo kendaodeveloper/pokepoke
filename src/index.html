@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PokéPoke</title>
+  <meta name="description" content="Escolha seu nickname e seu treinador.">
+  <link rel="icon" href="assets/trainers/red/front.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="title">
+      <h1>PokéPoke</h1>
+      <p>Escolha seu nome e seu treinador.</p>
+    </header>
+
+    <section class="card" aria-label="Cartão do treinador">
+      <div id="portrait" class="card-portrait"></div>
+      <div class="card-body">
+        <label for="nickname" class="label">Nickname</label>
+        <input id="nickname" maxlength="12" autocomplete="off" spellcheck="false" placeholder="RED">
+        <div class="card-meta">
+          <div id="walker" class="walker" role="img"></div>
+          <span id="trainer-name"></span>
+        </div>
+        <button id="save" type="button">Salvar</button>
+        <p id="status" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section aria-label="Escolha do treinador">
+      <div id="picker"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

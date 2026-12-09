@@ -1,0 +1,2862 @@
+[
+  {
+    "map": "PewterCity_Gym",
+    "leader": "TRAINER_LEADER_BROCK",
+    "leader_data": {
+      "trainerClass": "TRAINER_CLASS_LEADER",
+      "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "trainerPic": "TRAINER_PIC_LEADER_BROCK",
+      "trainerName": "BROCK",
+      "items": [],
+      "doubleBattle": "FALSE",
+      "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY",
+      "party": [
+        {
+          "iv": 0,
+          "lvl": 12,
+          "species": "SPECIES_GEODUDE",
+          "moves": [
+            "MOVE_TACKLE",
+            "MOVE_DEFENSE_CURL",
+            "MOVE_NONE",
+            "MOVE_NONE"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 14,
+          "species": "SPECIES_ONIX",
+          "moves": [
+            "MOVE_TACKLE",
+            "MOVE_BIND",
+            "MOVE_ROCK_TOMB",
+            "MOVE_NONE"
+          ]
+        }
+      ],
+      "id": "TRAINER_LEADER_BROCK",
+      "index": 414,
+      "locations": [
+        {
+          "map": "PewterCity_Gym",
+          "x": 6,
+          "y": 5,
+          "graphics_id": "OBJ_EVENT_GFX_BROCK",
+          "dialog": [
+            {
+              "label": "PewterCity_Gym_Text_BrockIntro",
+              "text": "So, you're here. I'm BROCK.\nI'm PEWTER's GYM LEADER.\n\nMy rock-hard willpower is evident\neven in my POKéMON.\n\nMy POKéMON are all rock hard, and\nhave true-grit determination.\n\nThat's right - my POKéMON are all\nthe ROCK type!\n\nFuhaha! You're going to challenge\nme knowing that you'll lose?\n\nThat's the TRAINER's honor that\ncompels you to challenge me.\n\nFine, then!\nShow me your best!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+            },
+            {
+              "label": "PewterCity_Gym_Text_BrockDefeat",
+              "text": "I took you for granted, and so\nI lost.\n\nAs proof of your victory, I confer\non you this…the official POKéMON\nLEAGUE BOULDERBADGE.\n\n{FONT_NORMAL}{PLAYER} received the BOULDERBADGE\nfrom BROCK!{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}\n\n{FONT_MALE}Just having the BOULDERBADGE makes\nyour POKéMON more powerful.\n\nIt also enables the use of the\nmove FLASH outside of battle.\n\nOf course, a POKéMON must know the\nmove FLASH to use it."
+            },
+            {
+              "label": "PewterCity_Gym_Text_TakeThisWithYou",
+              "text": "Wait!\nTake this with you."
+            },
+            {
+              "label": "PewterCity_Gym_Text_DontHaveRoomForThis",
+              "text": "You don't have room for this."
+            },
+            {
+              "label": "PewterCity_Gym_Text_ReceivedTM39FromBrock",
+              "text": "{PLAYER} received TM39\nfrom BROCK."
+            },
+            {
+              "label": "PewterCity_Gym_Text_ExplainTM39",
+              "text": "A TM, Technical Machine, contains a\ntechnique for POKéMON.\n\nUsing a TM teaches the move it\ncontains to a POKéMON.\n\nA TM is good for only one use.\n\nSo, when you use one, pick the\nPOKéMON carefully.\n\nAnyways…\nTM39 contains ROCK TOMB.\n\nIt hurls boulders at the foe and\nlowers its SPEED."
+            },
+            {
+              "label": "PewterCity_Gym_Text_BrockPostBattle",
+              "text": "There are all kinds of TRAINERS in\nthis huge world of ours.\n\nYou appear to be very gifted as a\nPOKéMON TRAINER.\n\nSo let me make a suggestion.\n\nGo to the GYM in CERULEAN and test\nyour abilities."
+            }
+          ]
+        }
+      ]
+    },
+    "badge_flag": "FLAG_BADGE01_GET",
+    "tm_reward": "ITEM_TM39",
+    "gym_trainers": [
+      {
+        "trainerClass": "TRAINER_CLASS_CAMPER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_MALE",
+        "trainerPic": "TRAINER_PIC_CAMPER",
+        "trainerName": "LIAM",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 10,
+            "species": "SPECIES_GEODUDE",
+            "moves": [
+              "MOVE_TACKLE",
+              "MOVE_DEFENSE_CURL",
+              "MOVE_NONE",
+              "MOVE_NONE"
+            ]
+          },
+          {
+            "iv": 0,
+            "lvl": 11,
+            "species": "SPECIES_SANDSHREW",
+            "moves": [
+              "MOVE_SCRATCH",
+              "MOVE_DEFENSE_CURL",
+              "MOVE_SAND_ATTACK",
+              "MOVE_NONE"
+            ]
+          }
+        ],
+        "id": "TRAINER_CAMPER_LIAM",
+        "index": 142,
+        "locations": [
+          {
+            "map": "PewterCity_Gym",
+            "x": 3,
+            "y": 8,
+            "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+            "dialog": [
+              {
+                "label": "PewterCity_Gym_Text_LiamIntro",
+                "text": "Stop right there, kid!\n\nYou're ten thousand light-years \nfrom facing BROCK!"
+              },
+              {
+                "label": "PewterCity_Gym_Text_LiamDefeat",
+                "text": "Darn!\n\nLight-years isn't time…\nIt measures distance!"
+              },
+              {
+                "label": "PewterCity_Gym_Text_LiamPostBattle",
+                "text": "You're pretty hot.\n…But not as hot as BROCK!"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "map": "CeruleanCity_Gym",
+    "leader": "TRAINER_LEADER_MISTY",
+    "leader_data": {
+      "trainerClass": "TRAINER_CLASS_LEADER",
+      "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_FEMALE | F_TRAINER_FEMALE",
+      "trainerPic": "TRAINER_PIC_LEADER_MISTY",
+      "trainerName": "MISTY",
+      "items": [
+        "ITEM_SUPER_POTION"
+      ],
+      "doubleBattle": "FALSE",
+      "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY",
+      "party": [
+        {
+          "iv": 0,
+          "lvl": 18,
+          "species": "SPECIES_STARYU",
+          "moves": [
+            "MOVE_TACKLE",
+            "MOVE_HARDEN",
+            "MOVE_RECOVER",
+            "MOVE_WATER_PULSE"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 21,
+          "species": "SPECIES_STARMIE",
+          "moves": [
+            "MOVE_SWIFT",
+            "MOVE_RECOVER",
+            "MOVE_RAPID_SPIN",
+            "MOVE_WATER_PULSE"
+          ]
+        }
+      ],
+      "id": "TRAINER_LEADER_MISTY",
+      "index": 415,
+      "locations": [
+        {
+          "map": "CeruleanCity_Gym",
+          "x": 8,
+          "y": 6,
+          "graphics_id": "OBJ_EVENT_GFX_MISTY",
+          "dialog": [
+            {
+              "label": "CeruleanCity_Gym_Text_MistyIntro",
+              "text": "Hi, you're a new face!\n\nOnly those TRAINERS who have a\npolicy about POKéMON can turn pro.\n\nWhat is your approach when you\ncatch and train POKéMON?\n\nMy policy is an all-out offensive\nwith WATER-type POKéMON!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+            },
+            {
+              "label": "CeruleanCity_Gym_Text_MistyDefeat",
+              "text": "Wow!\nYou're too much!\n\nAll right!\n\nYou can have the CASCADEBADGE to\nshow you beat me."
+            },
+            {
+              "label": "CeruleanCity_Gym_Text_ExplainCascadeBadge",
+              "text": "The CASCADEBADGE makes all\nPOKéMON up to Lv. 30 obey.\n\nThat includes even outsiders you\ngot in trades.\n\nThere's more. You can now use CUT\nanytime, even out of battle.\n\nYou can CUT down small trees to\nopen new pathways.\n\nYou can also have my favorite TM."
+            },
+            {
+              "label": "CeruleanCity_Gym_Text_BetterMakeRoomForThis",
+              "text": "You better make room for this!"
+            },
+            {
+              "label": "CeruleanCity_Gym_Text_ReceivedTM03FromMisty",
+              "text": "{PLAYER} received TM03\nfrom MISTY."
+            },
+            {
+              "label": "CeruleanCity_Gym_Text_ExplainTM03",
+              "text": "TM03 teaches WATER PULSE.\n\nUse it on an aquatic POKéMON!"
+            }
+          ]
+        }
+      ]
+    },
+    "badge_flag": "FLAG_BADGE02_GET",
+    "tm_reward": "ITEM_TM03",
+    "gym_trainers": [
+      {
+        "trainerClass": "TRAINER_CLASS_PICNICKER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_GIRL | F_TRAINER_FEMALE",
+        "trainerPic": "TRAINER_PIC_PICNICKER",
+        "trainerName": "DIANA",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 19,
+            "species": "SPECIES_GOLDEEN"
+          }
+        ],
+        "id": "TRAINER_PICNICKER_DIANA",
+        "index": 150,
+        "locations": [
+          {
+            "map": "CeruleanCity_Gym",
+            "x": 4,
+            "y": 7,
+            "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+            "dialog": [
+              {
+                "label": "CeruleanCity_Gym_Text_DianaIntro",
+                "text": "What? You?\nI'm more than good enough for you!\n\nMISTY won't have to be bothered."
+              },
+              {
+                "label": "CeruleanCity_Gym_Text_DianaDefeat",
+                "text": "You overwhelmed me!"
+              },
+              {
+                "label": "CeruleanCity_Gym_Text_DianaPostBattle",
+                "text": "You have to face other TRAINERS\nto see how good you really are."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_SWIMMER_M",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+        "trainerPic": "TRAINER_PIC_SWIMMER_M",
+        "trainerName": "LUIS",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 16,
+            "species": "SPECIES_HORSEA"
+          },
+          {
+            "iv": 0,
+            "lvl": 16,
+            "species": "SPECIES_SHELLDER"
+          }
+        ],
+        "id": "TRAINER_SWIMMER_MALE_LUIS",
+        "index": 234,
+        "locations": [
+          {
+            "map": "CeruleanCity_Gym",
+            "x": 10,
+            "y": 12,
+            "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+            "dialog": [
+              {
+                "label": "CeruleanCity_Gym_Text_LuisIntro",
+                "text": "Splash!\n\nI'm first up!\nLet's do it!"
+              },
+              {
+                "label": "CeruleanCity_Gym_Text_LuisDefeat",
+                "text": "That can't be!"
+              },
+              {
+                "label": "CeruleanCity_Gym_Text_LuisPostBattle",
+                "text": "MISTY is a TRAINER who's going to\nkeep improving.\n\nShe won't lose to someone like you!"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "map": "VermilionCity_Gym",
+    "leader": "TRAINER_LEADER_LT_SURGE",
+    "leader_data": {
+      "trainerClass": "TRAINER_CLASS_LEADER",
+      "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "trainerPic": "TRAINER_PIC_LEADER_LT_SURGE",
+      "trainerName": "LT. SURGE",
+      "items": [
+        "ITEM_SUPER_POTION",
+        "ITEM_FULL_HEAL"
+      ],
+      "doubleBattle": "FALSE",
+      "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY",
+      "party": [
+        {
+          "iv": 0,
+          "lvl": 21,
+          "species": "SPECIES_VOLTORB",
+          "moves": [
+            "MOVE_SONIC_BOOM",
+            "MOVE_TACKLE",
+            "MOVE_SCREECH",
+            "MOVE_SHOCK_WAVE"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 18,
+          "species": "SPECIES_PIKACHU",
+          "moves": [
+            "MOVE_QUICK_ATTACK",
+            "MOVE_THUNDER_WAVE",
+            "MOVE_DOUBLE_TEAM",
+            "MOVE_SHOCK_WAVE"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 24,
+          "species": "SPECIES_RAICHU",
+          "moves": [
+            "MOVE_QUICK_ATTACK",
+            "MOVE_THUNDER_WAVE",
+            "MOVE_DOUBLE_TEAM",
+            "MOVE_SHOCK_WAVE"
+          ]
+        }
+      ],
+      "id": "TRAINER_LEADER_LT_SURGE",
+      "index": 416,
+      "locations": [
+        {
+          "map": "VermilionCity_Gym",
+          "x": 5,
+          "y": 2,
+          "graphics_id": "OBJ_EVENT_GFX_LT_SURGE",
+          "dialog": [
+            {
+              "label": "VermilionCity_Gym_Text_LtSurgeIntro",
+              "text": "Hey, kid! What do you think you're\ndoing here?\n\nYou won't live long in combat!\nNot with your puny power!\n\nI tell you, kid, electric POKéMON\nsaved me during the war!\n\nThey zapped my enemies into\nparalysis!\n\nThe same as I'll do to you!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+            },
+            {
+              "label": "VermilionCity_Gym_Text_LtSurgeDefeat",
+              "text": "Now that's a shocker!\n\nYou're the real deal, kid!\n\nFine, then, take the THUNDERBADGE!"
+            },
+            {
+              "label": "VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis",
+              "text": "The THUNDERBADGE cranks up your\nPOKéMON's SPEED!\n\nIt also lets your POKéMON FLY\nlightning-quick anytime, kid!\n\nYou're special, kid!\nTake this!"
+            },
+            {
+              "label": "VermilionCity_Gym_Text_MakeRoomInYourBag",
+              "text": "Yo, kid, make room in your BAG!"
+            },
+            {
+              "label": "VermilionCity_Gym_Text_ReceivedTM34FromLtSurge",
+              "text": "{PLAYER} received TM34\nfrom LT. SURGE."
+            },
+            {
+              "label": "VermilionCity_Gym_Text_ExplainTM34",
+              "text": "TM34 contains SHOCK WAVE!\n\nTeach it to an ELECTRIC POKéMON!"
+            },
+            {
+              "label": "VermilionCity_Gym_Text_LtSurgePostBattle",
+              "text": "A little word of advice, kid!\n\nElectricity is sure powerful!\n\nBut, it's useless against GROUND-\ntype POKéMON!"
+            }
+          ]
+        }
+      ]
+    },
+    "badge_flag": "FLAG_BADGE03_GET",
+    "tm_reward": "ITEM_TM34",
+    "gym_trainers": [
+      {
+        "trainerClass": "TRAINER_CLASS_SAILOR",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_MALE",
+        "trainerPic": "TRAINER_PIC_SAILOR",
+        "trainerName": "DWAYNE",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 21,
+            "species": "SPECIES_PIKACHU"
+          },
+          {
+            "iv": 0,
+            "lvl": 21,
+            "species": "SPECIES_PIKACHU"
+          }
+        ],
+        "id": "TRAINER_SAILOR_DWAYNE",
+        "index": 141,
+        "locations": [
+          {
+            "map": "VermilionCity_Gym",
+            "x": 8,
+            "y": 13,
+            "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+            "dialog": [
+              {
+                "label": "VermilionCity_Gym_Text_DwayneIntro",
+                "text": "This is no place for kids!\nNot even if you're good!"
+              },
+              {
+                "label": "VermilionCity_Gym_Text_DwayneDefeat",
+                "text": "Wow!\nSurprised me!"
+              },
+              {
+                "label": "VermilionCity_Gym_Text_DwaynePostBattle",
+                "text": "LT. SURGE installed the traps in\nthe GYM himself.\n\nHe set up double locks everywhere.\nLet me give you a hint.\n\nWhen you open the first lock, the\nsecond lock is right next to it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_ENGINEER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_MALE",
+        "trainerPic": "TRAINER_PIC_ENGINEER",
+        "trainerName": "BAILY",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 21,
+            "species": "SPECIES_VOLTORB"
+          },
+          {
+            "iv": 0,
+            "lvl": 21,
+            "species": "SPECIES_MAGNEMITE"
+          }
+        ],
+        "id": "TRAINER_ENGINEER_BAILY",
+        "index": 220,
+        "locations": [
+          {
+            "map": "VermilionCity_Gym",
+            "x": 2,
+            "y": 11,
+            "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+            "dialog": [
+              {
+                "label": "VermilionCity_Gym_Text_BailyIntro",
+                "text": "I'm a lightweight, but I'm good\nwith electricity!\n\nThat's why I joined this GYM."
+              },
+              {
+                "label": "VermilionCity_Gym_Text_BailyDefeat",
+                "text": "Fried!"
+              },
+              {
+                "label": "VermilionCity_Gym_Text_BailyPostBattle",
+                "text": "Okay, I'll talk!\n\nLT. SURGE said he hid door\nswitches inside something."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_GENTLEMAN",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_RICH",
+        "trainerPic": "TRAINER_PIC_GENTLEMAN",
+        "trainerName": "TUCKER",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 23,
+            "species": "SPECIES_PIKACHU"
+          }
+        ],
+        "id": "TRAINER_GENTLEMAN_TUCKER",
+        "index": 423,
+        "locations": [
+          {
+            "map": "VermilionCity_Gym",
+            "x": 7,
+            "y": 8,
+            "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+            "dialog": [
+              {
+                "label": "VermilionCity_Gym_Text_TuckerIntro",
+                "text": "When I was in the Army, LT. SURGE\nwas my strict CO.\n\nHe was a hard taskmaster."
+              },
+              {
+                "label": "VermilionCity_Gym_Text_TuckerDefeat",
+                "text": "Stop!\nYou're very good!"
+              },
+              {
+                "label": "VermilionCity_Gym_Text_TuckerPostBattle",
+                "text": "It's not easy opening that door.\n\nLT. SURGE was always famous for\nhis cautious nature in the Army."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "map": "CeladonCity_Gym",
+    "leader": "TRAINER_LEADER_ERIKA",
+    "leader_data": {
+      "trainerClass": "TRAINER_CLASS_LEADER",
+      "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_FEMALE | F_TRAINER_FEMALE",
+      "trainerPic": "TRAINER_PIC_LEADER_ERIKA",
+      "trainerName": "ERIKA",
+      "items": [
+        "ITEM_HYPER_POTION",
+        "ITEM_FULL_HEAL"
+      ],
+      "doubleBattle": "FALSE",
+      "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY",
+      "party": [
+        {
+          "iv": 0,
+          "lvl": 29,
+          "species": "SPECIES_VICTREEBEL",
+          "moves": [
+            "MOVE_STUN_SPORE",
+            "MOVE_ACID",
+            "MOVE_POISON_POWDER",
+            "MOVE_GIGA_DRAIN"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 24,
+          "species": "SPECIES_TANGELA",
+          "moves": [
+            "MOVE_POISON_POWDER",
+            "MOVE_CONSTRICT",
+            "MOVE_INGRAIN",
+            "MOVE_GIGA_DRAIN"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 29,
+          "species": "SPECIES_VILEPLUME",
+          "moves": [
+            "MOVE_SLEEP_POWDER",
+            "MOVE_ACID",
+            "MOVE_STUN_SPORE",
+            "MOVE_GIGA_DRAIN"
+          ]
+        }
+      ],
+      "id": "TRAINER_LEADER_ERIKA",
+      "index": 417,
+      "locations": [
+        {
+          "map": "CeladonCity_Gym",
+          "x": 6,
+          "y": 4,
+          "graphics_id": "OBJ_EVENT_GFX_ERIKA",
+          "dialog": [
+            {
+              "label": "CeladonCity_Gym_Text_ErikaIntro",
+              "text": "Hello…\nLovely weather, isn't it?\nIt's so pleasant…\n\n…Oh, dear…\nI must have dozed off. Welcome.\n\nMy name is ERIKA.\nI am the LEADER of CELADON GYM.\n\nI am a student of the art of\nflower arranging.\n\nMy POKéMON are solely of the\nGRASS type.\n\n…Oh, I'm sorry, I had no idea that\nyou wished to challenge me.\n\nVery well, but I shall not lose.{PLAY_BGM MUS_ENCOUNTER_GYM_LEADER}"
+            },
+            {
+              "label": "CeladonCity_Gym_Text_ErikaDefeat",
+              "text": "Oh!\nI concede defeat.\nYou are remarkably strong.\n\nI must confer on you the\nRAINBOWBADGE."
+            },
+            {
+              "label": "CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis",
+              "text": "The RAINBOWBADGE will make\nPOKéMON up to Lv. 50 obey.\n\nIt also allows POKéMON to use\nSTRENGTH in and out of battle.\n\nPlease also take this with you."
+            },
+            {
+              "label": "CeladonCity_Gym_Text_ShouldMakeRoomForThis",
+              "text": "You should make room for this."
+            },
+            {
+              "label": "CeladonCity_Gym_Text_ReceivedTM19FromErika",
+              "text": "{PLAYER} received TM19\nfrom ERIKA."
+            },
+            {
+              "label": "CeladonCity_Gym_Text_ExplainTM19",
+              "text": "TM19 contains GIGA DRAIN.\n\nHalf the damage it inflicts is\ndrained to heal your POKéMON.\n\nWouldn't you agree that it's a\nwonderful move?"
+            },
+            {
+              "label": "CeladonCity_Gym_Text_ErikaPostBattle",
+              "text": "You are cataloging POKéMON?\nI must say I'm impressed.\n\nI would never collect POKéMON if\nthey were unattractive."
+            }
+          ]
+        }
+      ]
+    },
+    "badge_flag": "FLAG_BADGE04_GET",
+    "tm_reward": "ITEM_TM19",
+    "gym_trainers": [
+      {
+        "trainerClass": "TRAINER_CLASS_LASS",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_FEMALE | F_TRAINER_FEMALE",
+        "trainerPic": "TRAINER_PIC_LASS",
+        "trainerName": "KAY",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 23,
+            "species": "SPECIES_BELLSPROUT"
+          },
+          {
+            "iv": 0,
+            "lvl": 23,
+            "species": "SPECIES_WEEPINBELL"
+          }
+        ],
+        "id": "TRAINER_LASS_KAY",
+        "index": 132,
+        "locations": [
+          {
+            "map": "CeladonCity_Gym",
+            "x": 3,
+            "y": 11,
+            "graphics_id": "OBJ_EVENT_GFX_LASS",
+            "dialog": [
+              {
+                "label": "CeladonCity_Gym_Text_KayIntro",
+                "text": "I should tell you about this GYM.\n\nOnly real ladies are allowed in\nhere!"
+              },
+              {
+                "label": "CeladonCity_Gym_Text_KayDefeat",
+                "text": "You're too rough!"
+              },
+              {
+                "label": "CeladonCity_Gym_Text_KayPostBattle",
+                "text": "Bleaah!\nI hope ERIKA wipes you out!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_LASS",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_FEMALE | F_TRAINER_FEMALE",
+        "trainerPic": "TRAINER_PIC_LASS",
+        "trainerName": "LISA",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 23,
+            "species": "SPECIES_ODDISH"
+          },
+          {
+            "iv": 0,
+            "lvl": 23,
+            "species": "SPECIES_GLOOM"
+          }
+        ],
+        "id": "TRAINER_LASS_LISA",
+        "index": 133,
+        "locations": [
+          {
+            "map": "CeladonCity_Gym",
+            "x": 7,
+            "y": 4,
+            "graphics_id": "OBJ_EVENT_GFX_LASS",
+            "dialog": [
+              {
+                "label": "CeladonCity_Gym_Text_LisaIntro",
+                "text": "Oh, hey!\n\nWe don't like BUG- or FIRE-type\nPOKéMON in here!"
+              },
+              {
+                "label": "CeladonCity_Gym_Text_LisaDefeat",
+                "text": "Oh!\nYou!"
+              },
+              {
+                "label": "CeladonCity_Gym_Text_LisaPostBattle",
+                "text": "Our LEADER ERIKA might be quiet,\nbut she's famous around here."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_PICNICKER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_GIRL | F_TRAINER_FEMALE",
+        "trainerPic": "TRAINER_PIC_PICNICKER",
+        "trainerName": "TINA",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 24,
+            "species": "SPECIES_BULBASAUR"
+          },
+          {
+            "iv": 0,
+            "lvl": 24,
+            "species": "SPECIES_IVYSAUR"
+          }
+        ],
+        "id": "TRAINER_PICNICKER_TINA",
+        "index": 160,
+        "locations": [
+          {
+            "map": "CeladonCity_Gym",
+            "x": 10,
+            "y": 7,
+            "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+            "dialog": [
+              {
+                "label": "CeladonCity_Gym_Text_TinaIntro",
+                "text": "…Weren't you peeking in here\nearlier?"
+              },
+              {
+                "label": "CeladonCity_Gym_Text_TinaDefeat",
+                "text": "You're an eye-opener!"
+              },
+              {
+                "label": "CeladonCity_Gym_Text_TinaPostBattle",
+                "text": "Oh, you were looking at ERIKA…\nYou weren't looking at me…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_BEAUTY",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_FEMALE | F_TRAINER_FEMALE",
+        "trainerPic": "TRAINER_PIC_BEAUTY",
+        "trainerName": "BRIDGET",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 21,
+            "species": "SPECIES_ODDISH"
+          },
+          {
+            "iv": 0,
+            "lvl": 21,
+            "species": "SPECIES_BELLSPROUT"
+          },
+          {
+            "iv": 0,
+            "lvl": 21,
+            "species": "SPECIES_ODDISH"
+          },
+          {
+            "iv": 0,
+            "lvl": 21,
+            "species": "SPECIES_BELLSPROUT"
+          }
+        ],
+        "id": "TRAINER_BEAUTY_BRIDGET",
+        "index": 265,
+        "locations": [
+          {
+            "map": "CeladonCity_Gym",
+            "x": 9,
+            "y": 10,
+            "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+            "dialog": [
+              {
+                "label": "CeladonCity_Gym_Text_BridgetIntro",
+                "text": "Oh, welcome.\nI was getting bored."
+              },
+              {
+                "label": "CeladonCity_Gym_Text_BridgetDefeat",
+                "text": "My makeup!"
+              },
+              {
+                "label": "CeladonCity_Gym_Text_BridgetPostBattle",
+                "text": "GRASS-type POKéMON are tough\nagainst the WATER type.\n\nThey also have an edge on ROCK-\nand GROUND-type POKéMON."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_BEAUTY",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_FEMALE | F_TRAINER_FEMALE",
+        "trainerPic": "TRAINER_PIC_BEAUTY",
+        "trainerName": "TAMIA",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 24,
+            "species": "SPECIES_BELLSPROUT"
+          },
+          {
+            "iv": 0,
+            "lvl": 24,
+            "species": "SPECIES_BELLSPROUT"
+          }
+        ],
+        "id": "TRAINER_BEAUTY_TAMIA",
+        "index": 266,
+        "locations": [
+          {
+            "map": "CeladonCity_Gym",
+            "x": 2,
+            "y": 6,
+            "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+            "dialog": [
+              {
+                "label": "CeladonCity_Gym_Text_TamiaIntro",
+                "text": "Look, look!\nSee my POKéMON!\n\nI like the GRASS type.\nI like how they're easy to raise."
+              },
+              {
+                "label": "CeladonCity_Gym_Text_TamiaDefeat",
+                "text": "No!"
+              },
+              {
+                "label": "CeladonCity_Gym_Text_TamiaPostBattle",
+                "text": "We only use GRASS-type POKéMON at\nour GYM.\n\nWhy? We also use them for making\nflower arrangements!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_BEAUTY",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_FEMALE | F_TRAINER_FEMALE",
+        "trainerPic": "TRAINER_PIC_BEAUTY",
+        "trainerName": "LORI",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 24,
+            "species": "SPECIES_EXEGGCUTE"
+          }
+        ],
+        "id": "TRAINER_BEAUTY_LORI",
+        "index": 267,
+        "locations": [
+          {
+            "map": "CeladonCity_Gym",
+            "x": 5,
+            "y": 4,
+            "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+            "dialog": [
+              {
+                "label": "CeladonCity_Gym_Text_LoriIntro",
+                "text": "Pleased to meet you.\nMy hobby is POKéMON training."
+              },
+              {
+                "label": "CeladonCity_Gym_Text_LoriDefeat",
+                "text": "Oh!\nSplendid!"
+              },
+              {
+                "label": "CeladonCity_Gym_Text_LoriPostBattle",
+                "text": "I have a blind date coming up.\nI have to learn to be polite,\nespecially if I have to battle."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_COOLTRAINER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_COOL | F_TRAINER_FEMALE",
+        "trainerPic": "TRAINER_PIC_COOLTRAINER_F",
+        "trainerName": "MARY",
+        "items": [
+          "ITEM_SUPER_POTION"
+        ],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY",
+        "party": [
+          {
+            "iv": 100,
+            "lvl": 22,
+            "species": "SPECIES_BELLSPROUT",
+            "moves": [
+              "MOVE_WRAP",
+              "MOVE_STUN_SPORE",
+              "MOVE_POISON_POWDER",
+              "MOVE_GROWTH"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 22,
+            "species": "SPECIES_ODDISH",
+            "moves": [
+              "MOVE_POISON_POWDER",
+              "MOVE_STUN_SPORE",
+              "MOVE_ABSORB",
+              "MOVE_SWEET_SCENT"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 22,
+            "species": "SPECIES_WEEPINBELL",
+            "moves": [
+              "MOVE_VINE_WHIP",
+              "MOVE_STUN_SPORE",
+              "MOVE_POISON_POWDER",
+              "MOVE_GROWTH"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 22,
+            "species": "SPECIES_GLOOM",
+            "moves": [
+              "MOVE_ABSORB",
+              "MOVE_STUN_SPORE",
+              "MOVE_POISON_POWDER",
+              "MOVE_SWEET_SCENT"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 22,
+            "species": "SPECIES_IVYSAUR",
+            "moves": [
+              "MOVE_RAZOR_LEAF",
+              "MOVE_SLEEP_POWDER",
+              "MOVE_VINE_WHIP",
+              "MOVE_LEECH_SEED"
+            ]
+          }
+        ],
+        "id": "TRAINER_COOLTRAINER_MARY",
+        "index": 402,
+        "locations": [
+          {
+            "map": "CeladonCity_Gym",
+            "x": 8,
+            "y": 7,
+            "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+            "dialog": [
+              {
+                "label": "CeladonCity_Gym_Text_MaryIntro",
+                "text": "Welcome to CELADON GYM!\n\nYou'd better not underestimate\nthe nice ladies here."
+              },
+              {
+                "label": "CeladonCity_Gym_Text_MaryDefeat",
+                "text": "Oh!\nBeaten!"
+              },
+              {
+                "label": "CeladonCity_Gym_Text_MaryPostBattle",
+                "text": "I didn't bring my best POKéMON.\nWait until next time!"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "map": "FuchsiaCity_Gym",
+    "leader": "TRAINER_LEADER_KOGA",
+    "leader_data": {
+      "trainerClass": "TRAINER_CLASS_LEADER",
+      "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "trainerPic": "TRAINER_PIC_LEADER_KOGA",
+      "trainerName": "KOGA",
+      "items": [
+        "ITEM_HYPER_POTION",
+        "ITEM_HYPER_POTION",
+        "ITEM_FULL_HEAL"
+      ],
+      "doubleBattle": "FALSE",
+      "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY",
+      "party": [
+        {
+          "iv": 0,
+          "lvl": 37,
+          "species": "SPECIES_KOFFING",
+          "moves": [
+            "MOVE_SELF_DESTRUCT",
+            "MOVE_SLUDGE",
+            "MOVE_SMOKESCREEN",
+            "MOVE_TOXIC"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 39,
+          "species": "SPECIES_MUK",
+          "moves": [
+            "MOVE_MINIMIZE",
+            "MOVE_SLUDGE",
+            "MOVE_ACID_ARMOR",
+            "MOVE_TOXIC"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 37,
+          "species": "SPECIES_KOFFING",
+          "moves": [
+            "MOVE_SELF_DESTRUCT",
+            "MOVE_SLUDGE",
+            "MOVE_SMOKESCREEN",
+            "MOVE_TOXIC"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 43,
+          "species": "SPECIES_WEEZING",
+          "moves": [
+            "MOVE_TACKLE",
+            "MOVE_SLUDGE",
+            "MOVE_SMOKESCREEN",
+            "MOVE_TOXIC"
+          ]
+        }
+      ],
+      "id": "TRAINER_LEADER_KOGA",
+      "index": 418,
+      "locations": [
+        {
+          "map": "FuchsiaCity_Gym",
+          "x": 7,
+          "y": 13,
+          "graphics_id": "OBJ_EVENT_GFX_KOGA",
+          "dialog": [
+            {
+              "label": "FuchsiaCity_Gym_Text_KogaIntro",
+              "text": "KOGA: Fwahahaha!\n\nA mere child like you dares to\nchallenge me?\n\nThe very idea makes me shiver\nwith mirth!\n\nVery well, I shall show you true\nterror as a ninja master.\n\nPoison brings steady doom.\nSleep renders foes helpless.\n\nDespair to the creeping horror of\nPOISON-type POKéMON!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+            },
+            {
+              "label": "FuchsiaCity_Gym_Text_KogaDefeat",
+              "text": "Humph!\nYou have proven your worth!\n\nHere!\nTake the SOULBADGE!"
+            },
+            {
+              "label": "FuchsiaCity_Gym_Text_KogaExplainSoulBadge",
+              "text": "Now that you have the SOULBADGE,\nthe DEFENSE of your POKéMON rises.\n\nIt also lets you SURF outside of\nbattle.\n\nAh!\nTake this, too!"
+            },
+            {
+              "label": "FuchsiaCity_Gym_Text_MakeSpaceForThis",
+              "text": "Make space for this, child!"
+            },
+            {
+              "label": "FuchsiaCity_Gym_Text_ReceivedTM06FromKoga",
+              "text": "{PLAYER} received TM06\nfrom KOGA."
+            },
+            {
+              "label": "FuchsiaCity_Gym_Text_KogaExplainTM06",
+              "text": "Sealed within that TM06 lies\nTOXIC!\n\nIt is a secret technique dating\nback some four hundred years."
+            },
+            {
+              "label": "FuchsiaCity_Gym_Text_KogaPostBattle",
+              "text": "When afflicted by TOXIC, a POKéMON\nsuffers more and more.\n\nIt suffers worsening damage as the\nbattle wears on!\n\nIt will surely terrorize foes!"
+            }
+          ]
+        }
+      ]
+    },
+    "badge_flag": "FLAG_BADGE05_GET",
+    "tm_reward": "ITEM_TM06",
+    "gym_trainers": [
+      {
+        "trainerClass": "TRAINER_CLASS_JUGGLER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+        "trainerPic": "TRAINER_PIC_JUGGLER",
+        "trainerName": "KIRK",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 31,
+            "species": "SPECIES_DROWZEE"
+          },
+          {
+            "iv": 0,
+            "lvl": 31,
+            "species": "SPECIES_DROWZEE"
+          },
+          {
+            "iv": 0,
+            "lvl": 31,
+            "species": "SPECIES_KADABRA"
+          },
+          {
+            "iv": 0,
+            "lvl": 31,
+            "species": "SPECIES_DROWZEE"
+          }
+        ],
+        "id": "TRAINER_JUGGLER_KIRK",
+        "index": 288,
+        "locations": [
+          {
+            "map": "FuchsiaCity_Gym",
+            "x": 11,
+            "y": 11,
+            "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+            "dialog": [
+              {
+                "label": "FuchsiaCity_Gym_Text_KirkIntro",
+                "text": "I was a magician once upon a time.\n\nBut I dreamt of becoming a ninja,\nso I joined this GYM."
+              },
+              {
+                "label": "FuchsiaCity_Gym_Text_KirkDefeat",
+                "text": "I'm done for!"
+              },
+              {
+                "label": "FuchsiaCity_Gym_Text_KirkPostBattle",
+                "text": "Even though I've lost, I will keep\ntraining according to the teachings\nof KOGA, my ninja master."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_JUGGLER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+        "trainerPic": "TRAINER_PIC_JUGGLER",
+        "trainerName": "SHAWN",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 34,
+            "species": "SPECIES_DROWZEE"
+          },
+          {
+            "iv": 0,
+            "lvl": 34,
+            "species": "SPECIES_HYPNO"
+          }
+        ],
+        "id": "TRAINER_JUGGLER_SHAWN",
+        "index": 289,
+        "locations": [
+          {
+            "map": "FuchsiaCity_Gym",
+            "x": 2,
+            "y": 9,
+            "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+            "dialog": [
+              {
+                "label": "FuchsiaCity_Gym_Text_ShawnIntro",
+                "text": "Master KOGA comes from a long line\nof ninjas.\n\nWhat did you descend from?"
+              },
+              {
+                "label": "FuchsiaCity_Gym_Text_ShawnDefeat",
+                "text": "You're more skilled than I'd\nthought!"
+              },
+              {
+                "label": "FuchsiaCity_Gym_Text_ShawnPostBattle",
+                "text": "Where there is light, there is\nshadow!\n\nLight and shadow!\nWhich do you choose?"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_JUGGLER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+        "trainerPic": "TRAINER_PIC_JUGGLER",
+        "trainerName": "KAYDEN",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 38,
+            "species": "SPECIES_HYPNO"
+          }
+        ],
+        "id": "TRAINER_JUGGLER_KAYDEN",
+        "index": 292,
+        "locations": [
+          {
+            "map": "FuchsiaCity_Gym",
+            "x": 12,
+            "y": 16,
+            "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+            "dialog": [
+              {
+                "label": "FuchsiaCity_Gym_Text_KaydenIntro",
+                "text": "Strength isn't the key for POKéMON.\nDo you understand this?\n\nPOKéMON is about strategy!\n\nI'll show you how strategy can\nbeat brute strength."
+              },
+              {
+                "label": "FuchsiaCity_Gym_Text_KaydenDefeat",
+                "text": "What?\nExtraordinary!"
+              },
+              {
+                "label": "FuchsiaCity_Gym_Text_KaydenPostBattle",
+                "text": "So, you mix brawn with brains?\nGood strategy!\n\nThat's remarkable for a child\nTRAINER."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_JUGGLER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+        "trainerPic": "TRAINER_PIC_JUGGLER",
+        "trainerName": "NATE",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 34,
+            "species": "SPECIES_DROWZEE"
+          },
+          {
+            "iv": 0,
+            "lvl": 34,
+            "species": "SPECIES_KADABRA"
+          }
+        ],
+        "id": "TRAINER_JUGGLER_NATE",
+        "index": 293,
+        "locations": [
+          {
+            "map": "FuchsiaCity_Gym",
+            "x": 2,
+            "y": 16,
+            "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+            "dialog": [
+              {
+                "label": "FuchsiaCity_Gym_Text_NateIntro",
+                "text": "Let's see you beat my special\ntechniques!"
+              },
+              {
+                "label": "FuchsiaCity_Gym_Text_NateDefeat",
+                "text": "You had me fooled!"
+              },
+              {
+                "label": "FuchsiaCity_Gym_Text_NatePostBattle",
+                "text": "I like poison and sleep techniques,\nas they linger after battle!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_TAMER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+        "trainerPic": "TRAINER_PIC_TAMER",
+        "trainerName": "PHIL",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 40,
+            "lvl": 34,
+            "species": "SPECIES_SANDSLASH"
+          },
+          {
+            "iv": 40,
+            "lvl": 34,
+            "species": "SPECIES_ARBOK"
+          }
+        ],
+        "id": "TRAINER_TAMER_PHIL",
+        "index": 294,
+        "locations": [
+          {
+            "map": "FuchsiaCity_Gym",
+            "x": 4,
+            "y": 6,
+            "graphics_id": "OBJ_EVENT_GFX_MAN",
+            "dialog": [
+              {
+                "label": "FuchsiaCity_Gym_Text_PhilIntro",
+                "text": "Stop right there!\n\nThe famed invisible walls of\nFUCHSIA GYM have you frustrated?"
+              },
+              {
+                "label": "FuchsiaCity_Gym_Text_PhilDefeat",
+                "text": "Whoa!\nYou've got it!"
+              },
+              {
+                "label": "FuchsiaCity_Gym_Text_PhilPostBattle",
+                "text": "You impressed me!\nHere's a hint!\n\nLook very closely for gaps in the\ninvisible walls!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_TAMER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+        "trainerPic": "TRAINER_PIC_TAMER",
+        "trainerName": "EDGAR",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 40,
+            "lvl": 33,
+            "species": "SPECIES_ARBOK"
+          },
+          {
+            "iv": 40,
+            "lvl": 33,
+            "species": "SPECIES_SANDSLASH"
+          },
+          {
+            "iv": 40,
+            "lvl": 33,
+            "species": "SPECIES_ARBOK"
+          }
+        ],
+        "id": "TRAINER_TAMER_EDGAR",
+        "index": 295,
+        "locations": [
+          {
+            "map": "FuchsiaCity_Gym",
+            "x": 13,
+            "y": 4,
+            "graphics_id": "OBJ_EVENT_GFX_MAN",
+            "dialog": [
+              {
+                "label": "FuchsiaCity_Gym_Text_EdgarIntro",
+                "text": "I also study the way of the ninja\nwith Master KOGA!\n\nNinja have a long history of using\nanimals!"
+              },
+              {
+                "label": "FuchsiaCity_Gym_Text_EdgarDefeat",
+                "text": "Awoo!"
+              },
+              {
+                "label": "FuchsiaCity_Gym_Text_EdgarPostBattle",
+                "text": "I still have much to learn."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "map": "SaffronCity_Gym",
+    "leader": "TRAINER_LEADER_SABRINA",
+    "leader_data": {
+      "trainerClass": "TRAINER_CLASS_LEADER",
+      "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_FEMALE | F_TRAINER_FEMALE",
+      "trainerPic": "TRAINER_PIC_LEADER_SABRINA",
+      "trainerName": "SABRINA",
+      "items": [
+        "ITEM_HYPER_POTION",
+        "ITEM_HYPER_POTION",
+        "ITEM_FULL_HEAL"
+      ],
+      "doubleBattle": "FALSE",
+      "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY",
+      "party": [
+        {
+          "iv": 0,
+          "lvl": 38,
+          "species": "SPECIES_KADABRA",
+          "moves": [
+            "MOVE_PSYBEAM",
+            "MOVE_REFLECT",
+            "MOVE_FUTURE_SIGHT",
+            "MOVE_CALM_MIND"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 37,
+          "species": "SPECIES_MR_MIME",
+          "moves": [
+            "MOVE_BARRIER",
+            "MOVE_PSYBEAM",
+            "MOVE_BATON_PASS",
+            "MOVE_CALM_MIND"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 38,
+          "species": "SPECIES_VENOMOTH",
+          "moves": [
+            "MOVE_PSYBEAM",
+            "MOVE_GUST",
+            "MOVE_LEECH_LIFE",
+            "MOVE_SUPERSONIC"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 43,
+          "species": "SPECIES_ALAKAZAM",
+          "moves": [
+            "MOVE_PSYCHIC",
+            "MOVE_RECOVER",
+            "MOVE_FUTURE_SIGHT",
+            "MOVE_CALM_MIND"
+          ]
+        }
+      ],
+      "id": "TRAINER_LEADER_SABRINA",
+      "index": 420,
+      "locations": [
+        {
+          "map": "SaffronCity_Gym",
+          "x": 14,
+          "y": 11,
+          "graphics_id": "OBJ_EVENT_GFX_SABRINA",
+          "dialog": [
+            {
+              "label": "SaffronCity_Gym_Text_SabrinaIntro",
+              "text": "I had a vision of your arrival.\n\nI have had psychic powers since\nI was a child.\n\nIt started when a spoon I\ncarelessly tossed, bent.\n\nI dislike battling, but if you wish,\nI will show you my powers!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+            },
+            {
+              "label": "SaffronCity_Gym_Text_SabrinaDefeat",
+              "text": "This loss shocks me!\nBut, a loss is a loss.\n\nI admit, I didn't work hard enough\nto win.\n\nYour victory has earned you the\nMARSHBADGE."
+            },
+            {
+              "label": "SaffronCity_Gym_Text_ExplainMarshBadgeTakeThis",
+              "text": "The MARSHBADGE makes POKéMON up\nto Lv. 70 obey you.\n\nStronger POKéMON will become wild,\nignoring your orders in battle.\n\nJust don't raise your POKéMON too\nmuch to avoid that problem.\n\nWait, please take this TM with you."
+            },
+            {
+              "label": "SaffronCity_Gym_Text_BagFullOfOtherItems",
+              "text": "Your BAG is full of other items."
+            },
+            {
+              "label": "SaffronCity_Gym_Text_ReceivedTM04FromSabrina",
+              "text": "{PLAYER} received TM04 from\nSABRINA."
+            },
+            {
+              "label": "SaffronCity_Gym_Text_SabrinaPostBattle",
+              "text": "Psychic power isn't something that\nonly a few people have.\n\nEveryone has psychic power.\nPeople just don't realize it."
+            },
+            {
+              "label": "SaffronCity_Gym_Text_ExplainTM04",
+              "text": "TM04 is CALM MIND.\n\nIt makes the POKéMON concentrate\nto raise both SP. ATK and SP. DEF."
+            }
+          ]
+        }
+      ]
+    },
+    "badge_flag": "FLAG_BADGE06_GET",
+    "tm_reward": "ITEM_TM04",
+    "gym_trainers": [
+      {
+        "trainerClass": "TRAINER_CLASS_PSYCHIC",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+        "trainerPic": "TRAINER_PIC_PSYCHIC_M",
+        "trainerName": "JOHAN",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 50,
+            "lvl": 31,
+            "species": "SPECIES_KADABRA"
+          },
+          {
+            "iv": 50,
+            "lvl": 31,
+            "species": "SPECIES_SLOWPOKE"
+          },
+          {
+            "iv": 50,
+            "lvl": 31,
+            "species": "SPECIES_MR_MIME"
+          },
+          {
+            "iv": 50,
+            "lvl": 31,
+            "species": "SPECIES_KADABRA"
+          }
+        ],
+        "id": "TRAINER_PSYCHIC_JOHAN",
+        "index": 280,
+        "locations": [
+          {
+            "map": "SaffronCity_Gym",
+            "x": 24,
+            "y": 2,
+            "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+            "dialog": [
+              {
+                "label": "SaffronCity_Gym_Text_JohanIntro",
+                "text": "Does our unseen power scare you?"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_JohanDefeat",
+                "text": "I never foresaw this!"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_JohanPostBattle",
+                "text": "PSYCHIC POKéMON fear only ghosts\nand bugs!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_PSYCHIC",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+        "trainerPic": "TRAINER_PIC_PSYCHIC_M",
+        "trainerName": "TYRON",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 50,
+            "lvl": 34,
+            "species": "SPECIES_MR_MIME"
+          },
+          {
+            "iv": 50,
+            "lvl": 34,
+            "species": "SPECIES_KADABRA"
+          }
+        ],
+        "id": "TRAINER_PSYCHIC_TYRON",
+        "index": 281,
+        "locations": [
+          {
+            "map": "SaffronCity_Gym",
+            "x": 24,
+            "y": 10,
+            "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+            "dialog": [
+              {
+                "label": "SaffronCity_Gym_Text_TyronIntro",
+                "text": "You understand, don't you?\n\nThat power alone isn't enough to\nwin in the world of POKéMON?"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_TyronDefeat",
+                "text": "I don't believe this!"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_TyronPostBattle",
+                "text": "SABRINA just wiped out the KARATE\nMASTER next door."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_PSYCHIC",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+        "trainerPic": "TRAINER_PIC_PSYCHIC_M",
+        "trainerName": "CAMERON",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 50,
+            "lvl": 33,
+            "species": "SPECIES_SLOWPOKE"
+          },
+          {
+            "iv": 50,
+            "lvl": 33,
+            "species": "SPECIES_SLOWPOKE"
+          },
+          {
+            "iv": 50,
+            "lvl": 33,
+            "species": "SPECIES_SLOWBRO"
+          }
+        ],
+        "id": "TRAINER_PSYCHIC_CAMERON",
+        "index": 282,
+        "locations": [
+          {
+            "map": "SaffronCity_Gym",
+            "x": 24,
+            "y": 18,
+            "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+            "dialog": [
+              {
+                "label": "SaffronCity_Gym_Text_CameronIntro",
+                "text": "SABRINA is young, but she's also\nour highly skilled LEADER.\n\nYou won't reach her easily!"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_CameronDefeat",
+                "text": "Ow!\nDown and out!"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_CameronPostBattle",
+                "text": "There used to be two POKéMON GYMS\nin SAFFRON.\n\nThe FIGHTING DOJO next door lost\nits GYM status, though.\n\nWe simply creamed them when we\ndecided to have just one GYM."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_PSYCHIC",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+        "trainerPic": "TRAINER_PIC_PSYCHIC_M",
+        "trainerName": "PRESTON",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 50,
+            "lvl": 38,
+            "species": "SPECIES_SLOWBRO"
+          }
+        ],
+        "id": "TRAINER_PSYCHIC_PRESTON",
+        "index": 283,
+        "locations": [
+          {
+            "map": "SaffronCity_Gym",
+            "x": 4,
+            "y": 2,
+            "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+            "dialog": [
+              {
+                "label": "SaffronCity_Gym_Text_PrestonIntro",
+                "text": "SAFFRON POKéMON GYM is famous for\ntraining psychics.\n\nYou want to see SABRINA, don't\nyou? I can tell!"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_PrestonDefeat",
+                "text": "Arrrgh!"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_PrestonPostBattle",
+                "text": "That's right! I used telepathy to\nread your mind!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_CHANNELER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS | F_TRAINER_FEMALE",
+        "trainerPic": "TRAINER_PIC_CHANNELER",
+        "trainerName": "AMANDA",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 34,
+            "species": "SPECIES_GASTLY"
+          },
+          {
+            "iv": 0,
+            "lvl": 34,
+            "species": "SPECIES_HAUNTER"
+          }
+        ],
+        "id": "TRAINER_CHANNELER_AMANDA",
+        "index": 462,
+        "locations": [
+          {
+            "map": "SaffronCity_Gym",
+            "x": 14,
+            "y": 2,
+            "graphics_id": "OBJ_EVENT_GFX_CHANNELER",
+            "dialog": [
+              {
+                "label": "SaffronCity_Gym_Text_AmandaIntro",
+                "text": "SABRINA is far younger than I,\nbut she has earned my respect."
+              },
+              {
+                "label": "SaffronCity_Gym_Text_AmandaDefeat",
+                "text": "Not good enough!"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_AmandaPostBattle",
+                "text": "In a battle of equals, the one\nwith the stronger will wins.\n\nIf you wish to beat SABRINA, focus\nand will yourself to victory."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_CHANNELER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS | F_TRAINER_FEMALE",
+        "trainerPic": "TRAINER_PIC_CHANNELER",
+        "trainerName": "STACY",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 38,
+            "species": "SPECIES_HAUNTER"
+          }
+        ],
+        "id": "TRAINER_CHANNELER_STACY",
+        "index": 463,
+        "locations": [
+          {
+            "map": "SaffronCity_Gym",
+            "x": 4,
+            "y": 10,
+            "graphics_id": "OBJ_EVENT_GFX_CHANNELER",
+            "dialog": [
+              {
+                "label": "SaffronCity_Gym_Text_StacyIntro",
+                "text": "POKéMON take on the appearance of\ntheir TRAINERS.\n\nYour POKéMON must be tough, then!"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_StacyDefeat",
+                "text": "I knew it!"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_StacyPostBattle",
+                "text": "I have much to learn still…\n\nI must master PSYCHIC and teach it\nto my POKéMON…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_CHANNELER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS | F_TRAINER_FEMALE",
+        "trainerPic": "TRAINER_PIC_CHANNELER",
+        "trainerName": "TASHA",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 33,
+            "species": "SPECIES_GASTLY"
+          },
+          {
+            "iv": 0,
+            "lvl": 33,
+            "species": "SPECIES_GASTLY"
+          },
+          {
+            "iv": 0,
+            "lvl": 33,
+            "species": "SPECIES_HAUNTER"
+          }
+        ],
+        "id": "TRAINER_CHANNELER_TASHA",
+        "index": 464,
+        "locations": [
+          {
+            "map": "SaffronCity_Gym",
+            "x": 4,
+            "y": 18,
+            "graphics_id": "OBJ_EVENT_GFX_CHANNELER",
+            "dialog": [
+              {
+                "label": "SaffronCity_Gym_Text_TashaIntro",
+                "text": "You and I, our POKéMON shall\nbattle!"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_TashaDefeat",
+                "text": "I lost after all!"
+              },
+              {
+                "label": "SaffronCity_Gym_Text_TashaPostBattle",
+                "text": "I knew that this was going to take\nplace."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "map": "CinnabarIsland_Gym",
+    "leader": "TRAINER_LEADER_BLAINE",
+    "leader_data": {
+      "trainerClass": "TRAINER_CLASS_LEADER",
+      "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "trainerPic": "TRAINER_PIC_LEADER_BLAINE",
+      "trainerName": "BLAINE",
+      "items": [
+        "ITEM_HYPER_POTION",
+        "ITEM_HYPER_POTION",
+        "ITEM_FULL_HEAL"
+      ],
+      "doubleBattle": "FALSE",
+      "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY",
+      "party": [
+        {
+          "iv": 0,
+          "lvl": 42,
+          "species": "SPECIES_GROWLITHE",
+          "moves": [
+            "MOVE_BITE",
+            "MOVE_ROAR",
+            "MOVE_TAKE_DOWN",
+            "MOVE_FIRE_BLAST"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 40,
+          "species": "SPECIES_PONYTA",
+          "moves": [
+            "MOVE_STOMP",
+            "MOVE_BOUNCE",
+            "MOVE_FIRE_SPIN",
+            "MOVE_FIRE_BLAST"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 42,
+          "species": "SPECIES_RAPIDASH",
+          "moves": [
+            "MOVE_STOMP",
+            "MOVE_BOUNCE",
+            "MOVE_FIRE_SPIN",
+            "MOVE_FIRE_BLAST"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 47,
+          "species": "SPECIES_ARCANINE",
+          "moves": [
+            "MOVE_BITE",
+            "MOVE_ROAR",
+            "MOVE_TAKE_DOWN",
+            "MOVE_FIRE_BLAST"
+          ]
+        }
+      ],
+      "id": "TRAINER_LEADER_BLAINE",
+      "index": 419,
+      "locations": [
+        {
+          "map": "CinnabarIsland_Gym",
+          "x": 5,
+          "y": 4,
+          "graphics_id": "OBJ_EVENT_GFX_BLAINE",
+          "dialog": [
+            {
+              "label": "CinnabarIsland_Gym_Text_BlaineIntro",
+              "text": "Hah!\n\nI am BLAINE, the red-hot LEADER\nof CINNABAR GYM!\n\nMy fiery POKéMON are all rough\nand ready with intense heat!\n\nThey incinerate all challengers!\n\nHah!\nYou better have BURN HEAL!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+            },
+            {
+              "label": "CinnabarIsland_Gym_Text_BlaineDefeat",
+              "text": "I have burned down to nothing!\nNot even ashes remain!\n\nYou have earned the VOLCANOBADGE."
+            },
+            {
+              "label": "CinnabarIsland_Gym_Text_ExplainVolcanoBadge",
+              "text": "Hah!\n\nThe VOLCANOBADGE heightens the\nSPECIAL stats of your POKéMON.\n\nHere, you can have this, too!"
+            },
+            {
+              "label": "CinnabarIsland_Gym_Text_MakeSpaceForThis",
+              "text": "Make space for this, child!"
+            },
+            {
+              "label": "CinnabarIsland_Gym_Text_ReceivedTM38FromBlaine",
+              "text": "{PLAYER} received TM38\nfrom BLAINE."
+            },
+            {
+              "label": "CinnabarIsland_Gym_Text_FireBlastIsUltimateFireMove",
+              "text": "FIRE BLAST is the ultimate fire\ntechnique.\n\nDon't waste it on WATER POKéMON."
+            },
+            {
+              "label": "CinnabarIsland_Gym_Text_BlainePostBattle",
+              "text": "TM38 contains FIRE BLAST.\nTeach it to FIRE-type POKéMON.\n\nVULPIX or CHARMELEON would be\nideal for that move."
+            }
+          ]
+        }
+      ]
+    },
+    "badge_flag": "FLAG_BADGE07_GET",
+    "tm_reward": "ITEM_TM38",
+    "gym_trainers": [
+      {
+        "trainerClass": "TRAINER_CLASS_SUPER_NERD",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+        "trainerPic": "TRAINER_PIC_SUPER_NERD",
+        "trainerName": "ERIK",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 36,
+            "species": "SPECIES_VULPIX"
+          },
+          {
+            "iv": 0,
+            "lvl": 36,
+            "species": "SPECIES_VULPIX"
+          },
+          {
+            "iv": 0,
+            "lvl": 36,
+            "species": "SPECIES_NINETALES"
+          }
+        ],
+        "id": "TRAINER_SUPER_NERD_ERIK",
+        "index": 177,
+        "locations": [
+          {
+            "map": "CinnabarIsland_Gym",
+            "x": 25,
+            "y": 4,
+            "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+            "dialog": [
+              {
+                "label": "CinnabarIsland_Gym_Text_ErikIntro",
+                "text": "Do you know how hot POKéMON fire\nbreath can get?"
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_ErikDefeat",
+                "text": "Yow!\nHot, hot, hot!"
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_ErikPostBattle",
+                "text": "Fire, or to be more precise,\ncombustion…\n\n…Oxygen in the air…\nBlah, blah, blah, blah…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_SUPER_NERD",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+        "trainerPic": "TRAINER_PIC_SUPER_NERD",
+        "trainerName": "AVERY",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 34,
+            "species": "SPECIES_PONYTA"
+          },
+          {
+            "iv": 0,
+            "lvl": 34,
+            "species": "SPECIES_CHARMANDER"
+          },
+          {
+            "iv": 0,
+            "lvl": 34,
+            "species": "SPECIES_VULPIX"
+          },
+          {
+            "iv": 0,
+            "lvl": 34,
+            "species": "SPECIES_GROWLITHE"
+          }
+        ],
+        "id": "TRAINER_SUPER_NERD_AVERY",
+        "index": 178,
+        "locations": [
+          {
+            "map": "CinnabarIsland_Gym",
+            "x": 17,
+            "y": 5,
+            "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+            "dialog": [
+              {
+                "label": "CinnabarIsland_Gym_Text_AveryIntro",
+                "text": "I've studied POKéMON thoroughly.\nYou can't win!"
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_AveryDefeat",
+                "text": "Waah!\nMy studies were insufficient!"
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_AveryPostBattle",
+                "text": "My theories are too complicated\nfor you to understand."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_SUPER_NERD",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+        "trainerPic": "TRAINER_PIC_SUPER_NERD",
+        "trainerName": "DEREK",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 41,
+            "species": "SPECIES_RAPIDASH"
+          }
+        ],
+        "id": "TRAINER_SUPER_NERD_DEREK",
+        "index": 179,
+        "locations": [
+          {
+            "map": "CinnabarIsland_Gym",
+            "x": 16,
+            "y": 18,
+            "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+            "dialog": [
+              {
+                "label": "CinnabarIsland_Gym_Text_DerekIntro",
+                "text": "I know why BLAINE became a\nTRAINER."
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_DerekDefeat",
+                "text": "Ow!"
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_DerekPostBattle",
+                "text": "Our LEADER, BLAINE, became lost\nin the mountains but good.\n\nNight fell when a fiery bird\nPOKéMON appeared.\n\nIts light allowed BLAINE to find\nhis way down safely."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_SUPER_NERD",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+        "trainerPic": "TRAINER_PIC_SUPER_NERD",
+        "trainerName": "ZAC",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 37,
+            "species": "SPECIES_GROWLITHE"
+          },
+          {
+            "iv": 0,
+            "lvl": 37,
+            "species": "SPECIES_VULPIX"
+          }
+        ],
+        "id": "TRAINER_SUPER_NERD_ZAC",
+        "index": 180,
+        "locations": [
+          {
+            "map": "CinnabarIsland_Gym",
+            "x": 4,
+            "y": 11,
+            "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+            "dialog": [
+              {
+                "label": "CinnabarIsland_Gym_Text_ZacIntro",
+                "text": "Fire is weak against H2O."
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_ZacDefeat",
+                "text": "Oh!\nSnuffed out!"
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_ZacPostBattle",
+                "text": "Water beats fire, of course.\n\nBut fire melts ice, so the FIRE\ntype beats ICE-type POKéMON."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_BURGLAR",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+        "trainerPic": "TRAINER_PIC_BURGLAR",
+        "trainerName": "QUINN",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 36,
+            "species": "SPECIES_GROWLITHE"
+          },
+          {
+            "iv": 0,
+            "lvl": 36,
+            "species": "SPECIES_VULPIX"
+          },
+          {
+            "iv": 0,
+            "lvl": 36,
+            "species": "SPECIES_NINETALES"
+          }
+        ],
+        "id": "TRAINER_BURGLAR_QUINN",
+        "index": 213,
+        "locations": [
+          {
+            "map": "CinnabarIsland_Gym",
+            "x": 25,
+            "y": 11,
+            "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+            "dialog": [
+              {
+                "label": "CinnabarIsland_Gym_Text_QuinnIntro",
+                "text": "I was a thief, but I went straight\nas a TRAINER."
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_QuinnDefeat",
+                "text": "I surrender!"
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_QuinnPostBattle",
+                "text": "I get this uncontrollable urge to\nsteal other people's POKéMON."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_BURGLAR",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+        "trainerPic": "TRAINER_PIC_BURGLAR",
+        "trainerName": "RAMON",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 41,
+            "species": "SPECIES_PONYTA"
+          }
+        ],
+        "id": "TRAINER_BURGLAR_RAMON",
+        "index": 214,
+        "locations": [
+          {
+            "map": "CinnabarIsland_Gym",
+            "x": 16,
+            "y": 11,
+            "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+            "dialog": [
+              {
+                "label": "CinnabarIsland_Gym_Text_RamonIntro",
+                "text": "I like using FIRE-type POKéMON.\nI just do."
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_RamonDefeat",
+                "text": "Too hot to handle!"
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_RamonPostBattle",
+                "text": "I wish there were a thief POKéMON.\nI'd use that!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_BURGLAR",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+        "trainerPic": "TRAINER_PIC_BURGLAR",
+        "trainerName": "DUSTY",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 0,
+            "lvl": 37,
+            "species": "SPECIES_VULPIX"
+          },
+          {
+            "iv": 0,
+            "lvl": 37,
+            "species": "SPECIES_GROWLITHE"
+          }
+        ],
+        "id": "TRAINER_BURGLAR_DUSTY",
+        "index": 215,
+        "locations": [
+          {
+            "map": "CinnabarIsland_Gym",
+            "x": 4,
+            "y": 19,
+            "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+            "dialog": [
+              {
+                "label": "CinnabarIsland_Gym_Text_DustyIntro",
+                "text": "I've been to many GYMS, but this\none best suits my style."
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_DustyDefeat",
+                "text": "Yowza!\nToo hot!"
+              },
+              {
+                "label": "CinnabarIsland_Gym_Text_DustyPostBattle",
+                "text": "PONYTA, NINETALES…\nThose are popular FIRE POKéMON."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "map": "ViridianCity_Gym",
+    "leader": "TRAINER_LEADER_GIOVANNI",
+    "leader_data": {
+      "trainerClass": "TRAINER_CLASS_LEADER",
+      "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_AQUA",
+      "trainerPic": "TRAINER_PIC_LEADER_GIOVANNI",
+      "trainerName": "GIOVANNI",
+      "items": [
+        "ITEM_HYPER_POTION",
+        "ITEM_HYPER_POTION",
+        "ITEM_FULL_HEAL"
+      ],
+      "doubleBattle": "FALSE",
+      "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY",
+      "party": [
+        {
+          "iv": 0,
+          "lvl": 45,
+          "species": "SPECIES_RHYHORN",
+          "moves": [
+            "MOVE_TAKE_DOWN",
+            "MOVE_ROCK_BLAST",
+            "MOVE_SCARY_FACE",
+            "MOVE_EARTHQUAKE"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 42,
+          "species": "SPECIES_DUGTRIO",
+          "moves": [
+            "MOVE_SLASH",
+            "MOVE_SAND_TOMB",
+            "MOVE_MUD_SLAP",
+            "MOVE_EARTHQUAKE"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 44,
+          "species": "SPECIES_NIDOQUEEN",
+          "moves": [
+            "MOVE_BODY_SLAM",
+            "MOVE_DOUBLE_KICK",
+            "MOVE_POISON_STING",
+            "MOVE_EARTHQUAKE"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 45,
+          "species": "SPECIES_NIDOKING",
+          "moves": [
+            "MOVE_THRASH",
+            "MOVE_DOUBLE_KICK",
+            "MOVE_POISON_STING",
+            "MOVE_EARTHQUAKE"
+          ]
+        },
+        {
+          "iv": 0,
+          "lvl": 50,
+          "species": "SPECIES_RHYHORN",
+          "moves": [
+            "MOVE_TAKE_DOWN",
+            "MOVE_ROCK_BLAST",
+            "MOVE_SCARY_FACE",
+            "MOVE_EARTHQUAKE"
+          ]
+        }
+      ],
+      "id": "TRAINER_LEADER_GIOVANNI",
+      "index": 350,
+      "locations": [
+        {
+          "map": "ViridianCity_Gym",
+          "x": 2,
+          "y": 2,
+          "graphics_id": "OBJ_EVENT_GFX_GIOVANNI",
+          "dialog": [
+            {
+              "label": "ViridianCity_Gym_Text_GiovanniIntro",
+              "text": "Fwahahaha!\nWelcome to my hideout!\n\nIt shall be so until I can restore\nTEAM ROCKET to its former glory.\n\nBut, you have found me again.\nSo be it.\nThis time, I'm not holding back!\n\nOnce more, you shall face\nGIOVANNI, the greatest TRAINER!{PLAY_BGM}{MUS_ENCOUNTER_ROCKET}"
+            },
+            {
+              "label": "ViridianCity_Gym_Text_GiovanniDefeat",
+              "text": "Ha!\nThat was a truly intense fight.\nYou have won!\n\nAs proof, here is the EARTHBADGE!\n{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}"
+            },
+            {
+              "label": "ViridianCity_Gym_Text_ExplainEarthBadgeTakeThis",
+              "text": "The EARTHBADGE makes POKéMON of\nany level obey without question.\n\nIt is evidence of your mastery as\na POKéMON TRAINER.\n\nWith it, you can challenge the\nPOKéMON LEAGUE.\n\nAlso, take this TM.\n\nConsider it a gift for your POKéMON\nLEAGUE challenge."
+            },
+            {
+              "label": "ViridianCity_Gym_Text_YouDoNotHaveSpace",
+              "text": "You do not have space for this!"
+            },
+            {
+              "label": "ViridianCity_Gym_Text_ReceivedTM26FromGiovanni",
+              "text": "{PLAYER} received TM26\nfrom GIOVANNI."
+            },
+            {
+              "label": "ViridianCity_Gym_Text_ExplainTM26",
+              "text": "TM26 contains EARTHQUAKE.\n\nIt is a powerful attack that causes\na massive tremor.\n\nI made it when I ran the GYM here,\nfar too long ago… "
+            },
+            {
+              "label": "ViridianCity_Gym_Text_GiovanniPostBattle",
+              "text": "Having lost in this fashion, \nI can't face my followers.\nI have betrayed their trust.\n\nAs of today, TEAM ROCKET is\nfinished forever!\n\nAs for myself, I shall dedicate\nmy life to training again.\n\nLet us meet again someday!\nFarewell!"
+            }
+          ]
+        }
+      ]
+    },
+    "badge_flag": "FLAG_BADGE08_GET",
+    "tm_reward": "ITEM_TM26",
+    "gym_trainers": [
+      {
+        "trainerClass": "TRAINER_CLASS_TAMER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+        "trainerPic": "TRAINER_PIC_TAMER",
+        "trainerName": "JASON",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 40,
+            "lvl": 43,
+            "species": "SPECIES_RHYHORN"
+          }
+        ],
+        "id": "TRAINER_TAMER_JASON",
+        "index": 296,
+        "locations": [
+          {
+            "map": "ViridianCity_Gym",
+            "x": 10,
+            "y": 10,
+            "graphics_id": "OBJ_EVENT_GFX_MAN",
+            "dialog": [
+              {
+                "label": "ViridianCity_Gym_Text_JasonIntro",
+                "text": "POKéMON and I, we make wonderful\nmusic together!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_JasonDefeat",
+                "text": "You are in perfect harmony!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_JasonPostBattle",
+                "text": "Do you know the identity of our\nGYM LEADER?"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_TAMER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+        "trainerPic": "TRAINER_PIC_TAMER",
+        "trainerName": "COLE",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 40,
+            "lvl": 39,
+            "species": "SPECIES_ARBOK"
+          },
+          {
+            "iv": 40,
+            "lvl": 39,
+            "species": "SPECIES_TAUROS"
+          }
+        ],
+        "id": "TRAINER_TAMER_COLE",
+        "index": 297,
+        "locations": [
+          {
+            "map": "ViridianCity_Gym",
+            "x": 2,
+            "y": 21,
+            "graphics_id": "OBJ_EVENT_GFX_MAN",
+            "dialog": [
+              {
+                "label": "ViridianCity_Gym_Text_ColeIntro",
+                "text": "Your POKéMON will cower at the\ncrack of my whip!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_ColeDefeat",
+                "text": "Yowch!\nWhiplash!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_ColePostBattle",
+                "text": "Wait!\nI was just careless!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_BLACK_BELT",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+        "trainerPic": "TRAINER_PIC_BLACK_BELT",
+        "trainerName": "ATSUSHI",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 100,
+            "lvl": 40,
+            "species": "SPECIES_MACHOP",
+            "heldItem": "ITEM_BLACK_BELT"
+          },
+          {
+            "iv": 100,
+            "lvl": 40,
+            "species": "SPECIES_MACHOKE",
+            "heldItem": "ITEM_BLACK_BELT"
+          }
+        ],
+        "id": "TRAINER_BLACK_BELT_ATSUSHI",
+        "index": 322,
+        "locations": [
+          {
+            "map": "ViridianCity_Gym",
+            "x": 11,
+            "y": 14,
+            "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+            "dialog": [
+              {
+                "label": "ViridianCity_Gym_Text_AtsushiIntro",
+                "text": "Rrrroar!\nI'm working myself into a rage!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_AtsushiDefeat",
+                "text": "Wargh!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_AtsushiPostBattle",
+                "text": "I'm still not worthy!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_BLACK_BELT",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+        "trainerPic": "TRAINER_PIC_BLACK_BELT",
+        "trainerName": "KIYO",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 100,
+            "lvl": 43,
+            "species": "SPECIES_MACHOKE",
+            "heldItem": "ITEM_BLACK_BELT"
+          }
+        ],
+        "id": "TRAINER_BLACK_BELT_KIYO",
+        "index": 323,
+        "locations": [
+          {
+            "map": "ViridianCity_Gym",
+            "x": 3,
+            "y": 11,
+            "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+            "dialog": [
+              {
+                "label": "ViridianCity_Gym_Text_KiyoIntro",
+                "text": "Karate is the ultimate form of\nmartial arts!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_KiyoDefeat",
+                "text": "Aiyah!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_KiyoPostBattle",
+                "text": "If my POKéMON were as good at\nkarate as I…"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_BLACK_BELT",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+        "trainerPic": "TRAINER_PIC_BLACK_BELT",
+        "trainerName": "TAKASHI",
+        "items": [],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE",
+        "party": [
+          {
+            "iv": 100,
+            "lvl": 38,
+            "species": "SPECIES_MACHOKE",
+            "heldItem": "ITEM_BLACK_BELT"
+          },
+          {
+            "iv": 100,
+            "lvl": 38,
+            "species": "SPECIES_MACHOP",
+            "heldItem": "ITEM_BLACK_BELT"
+          },
+          {
+            "iv": 100,
+            "lvl": 38,
+            "species": "SPECIES_MACHOKE",
+            "heldItem": "ITEM_BLACK_BELT"
+          }
+        ],
+        "id": "TRAINER_BLACK_BELT_TAKASHI",
+        "index": 324,
+        "locations": [
+          {
+            "map": "ViridianCity_Gym",
+            "x": 10,
+            "y": 2,
+            "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+            "dialog": [
+              {
+                "label": "ViridianCity_Gym_Text_TakashiIntro",
+                "text": "I'm the KARATE KING!\nYour fate rests with me!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_TakashiDefeat",
+                "text": "Ayah!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_TakashiPostBattle",
+                "text": "The POKéMON LEAGUE?\nYou? Don't get cocky!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_COOLTRAINER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_COOL",
+        "trainerPic": "TRAINER_PIC_COOLTRAINER_M",
+        "trainerName": "SAMUEL",
+        "items": [
+          "ITEM_SUPER_POTION"
+        ],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY",
+        "party": [
+          {
+            "iv": 100,
+            "lvl": 37,
+            "species": "SPECIES_SANDSLASH",
+            "moves": [
+              "MOVE_SLASH",
+              "MOVE_SWIFT",
+              "MOVE_SAND_ATTACK",
+              "MOVE_POISON_STING"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 37,
+            "species": "SPECIES_SANDSLASH",
+            "moves": [
+              "MOVE_SLASH",
+              "MOVE_SWIFT",
+              "MOVE_SAND_ATTACK",
+              "MOVE_POISON_STING"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 38,
+            "species": "SPECIES_RHYHORN",
+            "moves": [
+              "MOVE_TAKE_DOWN",
+              "MOVE_ROCK_BLAST",
+              "MOVE_FURY_ATTACK",
+              "MOVE_SCARY_FACE"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 39,
+            "species": "SPECIES_NIDORINO",
+            "moves": [
+              "MOVE_FURY_ATTACK",
+              "MOVE_HORN_ATTACK",
+              "MOVE_POISON_STING",
+              "MOVE_DOUBLE_KICK"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 39,
+            "species": "SPECIES_NIDOKING",
+            "moves": [
+              "MOVE_THRASH",
+              "MOVE_DOUBLE_KICK",
+              "MOVE_POISON_STING",
+              "MOVE_FOCUS_ENERGY"
+            ]
+          }
+        ],
+        "id": "TRAINER_COOLTRAINER_SAMUEL",
+        "index": 392,
+        "locations": [
+          {
+            "map": "ViridianCity_Gym",
+            "x": 6,
+            "y": 8,
+            "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+            "dialog": [
+              {
+                "label": "ViridianCity_Gym_Text_SamuelIntro",
+                "text": "VIRIDIAN GYM was closed for a\nlong time.\n\nBut now, our LEADER is back!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_SamuelDefeat",
+                "text": "I was beaten?"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_SamuelPostBattle",
+                "text": "You can go on to the POKéMON\nLEAGUE only by defeating our GYM\nLEADER!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_COOLTRAINER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_COOL",
+        "trainerPic": "TRAINER_PIC_COOLTRAINER_M",
+        "trainerName": "YUJI",
+        "items": [
+          "ITEM_HYPER_POTION"
+        ],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY",
+        "party": [
+          {
+            "iv": 100,
+            "lvl": 38,
+            "species": "SPECIES_SANDSLASH",
+            "moves": [
+              "MOVE_SLASH",
+              "MOVE_SWIFT",
+              "MOVE_SAND_ATTACK",
+              "MOVE_POISON_STING"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 38,
+            "species": "SPECIES_GRAVELER",
+            "moves": [
+              "MOVE_ROCK_BLAST",
+              "MOVE_MAGNITUDE",
+              "MOVE_MUD_SPORT",
+              "MOVE_DEFENSE_CURL"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 38,
+            "species": "SPECIES_ONIX",
+            "moves": [
+              "MOVE_DRAGON_BREATH",
+              "MOVE_SANDSTORM",
+              "MOVE_ROCK_THROW",
+              "MOVE_BIND"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 38,
+            "species": "SPECIES_GRAVELER",
+            "moves": [
+              "MOVE_ROCK_BLAST",
+              "MOVE_MAGNITUDE",
+              "MOVE_ROLLOUT",
+              "MOVE_DEFENSE_CURL"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 38,
+            "species": "SPECIES_MAROWAK",
+            "moves": [
+              "MOVE_BONEMERANG",
+              "MOVE_HEADBUTT",
+              "MOVE_LEER",
+              "MOVE_GROWL"
+            ]
+          }
+        ],
+        "id": "TRAINER_COOLTRAINER_YUJI",
+        "index": 400,
+        "locations": [
+          {
+            "map": "ViridianCity_Gym",
+            "x": 12,
+            "y": 10,
+            "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+            "dialog": [
+              {
+                "label": "ViridianCity_Gym_Text_YujiIntro",
+                "text": "Heh!\nYou must be running out of steam\nby now!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_YujiDefeat",
+                "text": "I ran out of gas!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_YujiPostBattle",
+                "text": "You'll need power to keep up with\nour GYM LEADER."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "trainerClass": "TRAINER_CLASS_COOLTRAINER",
+        "encounterMusic_gender": "TRAINER_ENCOUNTER_MUSIC_COOL",
+        "trainerPic": "TRAINER_PIC_COOLTRAINER_M",
+        "trainerName": "WARREN",
+        "items": [
+          "ITEM_HYPER_POTION"
+        ],
+        "doubleBattle": "FALSE",
+        "aiFlags": "AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY",
+        "party": [
+          {
+            "iv": 100,
+            "lvl": 37,
+            "species": "SPECIES_MAROWAK",
+            "moves": [
+              "MOVE_BONEMERANG",
+              "MOVE_HEADBUTT",
+              "MOVE_LEER",
+              "MOVE_GROWL"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 37,
+            "species": "SPECIES_MAROWAK",
+            "moves": [
+              "MOVE_BONEMERANG",
+              "MOVE_HEADBUTT",
+              "MOVE_LEER",
+              "MOVE_GROWL"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 38,
+            "species": "SPECIES_RHYHORN",
+            "moves": [
+              "MOVE_TAKE_DOWN",
+              "MOVE_ROCK_BLAST",
+              "MOVE_FURY_ATTACK",
+              "MOVE_SCARY_FACE"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 39,
+            "species": "SPECIES_NIDORINA",
+            "moves": [
+              "MOVE_FURY_SWIPES",
+              "MOVE_BITE",
+              "MOVE_POISON_STING",
+              "MOVE_DOUBLE_KICK"
+            ]
+          },
+          {
+            "iv": 100,
+            "lvl": 39,
+            "species": "SPECIES_NIDOQUEEN",
+            "moves": [
+              "MOVE_BODY_SLAM",
+              "MOVE_BITE",
+              "MOVE_POISON_STING",
+              "MOVE_DOUBLE_KICK"
+            ]
+          }
+        ],
+        "id": "TRAINER_COOLTRAINER_WARREN",
+        "index": 401,
+        "locations": [
+          {
+            "map": "ViridianCity_Gym",
+            "x": 13,
+            "y": 7,
+            "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+            "dialog": [
+              {
+                "label": "ViridianCity_Gym_Text_WarrenIntro",
+                "text": "The truly talented win with style."
+              },
+              {
+                "label": "ViridianCity_Gym_Text_WarrenDefeat",
+                "text": "I lost my grip!"
+              },
+              {
+                "label": "ViridianCity_Gym_Text_WarrenPostBattle",
+                "text": "The LEADER will scold me for\nlosing this way…"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

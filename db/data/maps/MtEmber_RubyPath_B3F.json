@@ -1,0 +1,370 @@
+{
+  "id": "MAP_MT_EMBER_RUBY_PATH_B3F",
+  "name": "MtEmber_RubyPath_B3F",
+  "layout": "LAYOUT_MT_EMBER_RUBY_PATH_B3F",
+  "music": "MUS_SEVII_CAVE",
+  "region_map_section": "MAPSEC_MT_EMBER",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 10,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 26,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 28,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 7,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 4,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_13",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 6,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_14",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 7,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_15",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 4,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_16",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 5,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_17",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
+      "x": 15,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_StrengthBoulder",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MonMayPushBoulder",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside."
+        },
+        {
+          "label": "Text_StrengthMadeMovingBouldersPossible",
+          "text": "STRENGTH made it possible to move\nboulders around."
+        },
+        {
+          "label": "Text_UseStrength",
+          "text": "It's a big boulder, but a POKéMON\nmay be able to push it aside.\n\nWould you like to use STRENGTH?"
+        },
+        {
+          "label": "Text_MonUsedStrengthCanMoveBoulders",
+          "text": "{STR_VAR_1} used STRENGTH!\n\n{STR_VAR_1}'s STRENGTH made it\npossible to move boulders around!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 1,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_MT_EMBER_RUBY_PATH_B2F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 19,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_MT_EMBER_RUBY_PATH_B1F_STAIRS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 5,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_MT_EMBER_RUBY_PATH_B4F",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 31,
+    "height": 23,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_MtEmber"
+  },
+  "image": "assets/images/maps/MtEmber_RubyPath_B3F.png",
+  "texts": {
+    "MtEmber_RubyPath_B3F_Text_FoundARuby": "{PLAYER} found a RUBY!"
+  }
+}

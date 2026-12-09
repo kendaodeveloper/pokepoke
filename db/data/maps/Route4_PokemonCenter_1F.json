@@ -1,0 +1,223 @@
+{
+  "id": "MAP_ROUTE4_POKEMON_CENTER_1F",
+  "name": "Route4_PokemonCenter_1F",
+  "layout": "LAYOUT_POKEMON_CENTER_1F",
+  "music": "MUS_POKE_CENTER",
+  "region_map_section": "MAPSEC_ROUTE_4",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_ROUTE4_NURSE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_NURSE",
+      "x": 7,
+      "y": 2,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route4_PokemonCenter_1F_EventScript_Nurse",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 1,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route4_PokemonCenter_1F_EventScript_MagikarpSalesman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route4_PokemonCenter_1F_Text_IDontGiveRefunds",
+          "text": "MAN: Well, I don't give refunds.\nYou knew what you were getting!"
+        },
+        {
+          "label": "Route4_PokemonCenter_1F_Text_LaddieBuyMagikarpForJust500",
+          "text": "MAN: Hello there, laddie!\nHave I got a deal just for you!\n\nI'll let you have a secret POKéMON\n- a MAGIKARP - for just ¥500!\n\nSo, you'll buy it, am I right?"
+        },
+        {
+          "label": "Route4_PokemonCenter_1F_Text_OnlyDoingThisAsFavorToYou",
+          "text": "No? You say no? I'm only doing this\nas a favor to you!"
+        },
+        {
+          "label": "Route4_PokemonCenter_1F_Text_YoullNeedMoreMoney",
+          "text": "You'll need more money than that!"
+        },
+        {
+          "label": "Route4_PokemonCenter_1F_Text_PaidOutrageouslyForMagikarp",
+          "text": "{PLAYER} paid an outrageous ¥500\nand bought the MAGIKARP…"
+        },
+        {
+          "label": "Route4_PokemonCenter_1F_Text_NoRoomForMorePokemon",
+          "text": "There's no more room for any more\nPOKéMON, it looks like."
+        },
+        {
+          "label": "Route4_PokemonCenter_1F_Text_SweetieBuyMagikarpForJust500",
+          "text": "MAN: Hello there, sweetie pie!\nHave I got a deal just for you!\n\nI'll let you have a secret POKéMON\n- a MAGIKARP - for just ¥500!\n\nSo, you'll buy it, am I right?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 12,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route4_PokemonCenter_1F_EventScript_Gentleman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route4_PokemonCenter_1F_Text_TeamRocketAttacksCerulean",
+          "text": "TEAM ROCKET attacks CERULEAN\ncitizens…\n\nNot a day goes by without TEAM\nROCKET being in the news."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route4_PokemonCenter_1F_EventScript_Boy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route4_PokemonCenter_1F_Text_CanHaveSixMonsWithYou",
+          "text": "Okay, set six POKé BALLS in my\nbelt…\n\nYeah, that'll do it. At most, you\ncan have six POKéMON with you."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 14,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route4_PokemonCenter_1F_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route4_PokemonCenter_1F_Text_ShouldStoreMonsUsingPC",
+          "text": "Sometimes, you'll have too many\nPOKéMON with you to add any more.\n\nIn that case, you should just\nstore some using any PC."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CLIPBOARD",
+      "x": 12,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route4_PokemonCenter_1F_EventScript_Newspaper",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route4_PokemonCenter_1F_Text_ItsANewspaper",
+          "text": "It's a newspaper."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE4",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE4",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE4",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "elevation": 4,
+      "dest_map": "MAP_ROUTE4_POKEMON_CENTER_2F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 15,
+    "height": 10,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonCenter"
+  },
+  "image": "assets/images/maps/Route4_PokemonCenter_1F.png",
+  "texts": {
+    "Route4_PokemonCenter_1F_Text_CanHaveSixMonsWithYou": "Okay, set six POKé BALLS in my\nbelt…\n\nYeah, that'll do it. At most, you\ncan have six POKéMON with you.",
+    "Route4_PokemonCenter_1F_Text_TeamRocketAttacksCerulean": "TEAM ROCKET attacks CERULEAN\ncitizens…\n\nNot a day goes by without TEAM\nROCKET being in the news.",
+    "Route4_PokemonCenter_1F_Text_LaddieBuyMagikarpForJust500": "MAN: Hello there, laddie!\nHave I got a deal just for you!\n\nI'll let you have a secret POKéMON\n- a MAGIKARP - for just ¥500!\n\nSo, you'll buy it, am I right?",
+    "Route4_PokemonCenter_1F_Text_SweetieBuyMagikarpForJust500": "MAN: Hello there, sweetie pie!\nHave I got a deal just for you!\n\nI'll let you have a secret POKéMON\n- a MAGIKARP - for just ¥500!\n\nSo, you'll buy it, am I right?",
+    "Route4_PokemonCenter_1F_Text_PaidOutrageouslyForMagikarp": "{PLAYER} paid an outrageous ¥500\nand bought the MAGIKARP…",
+    "Route4_PokemonCenter_1F_Text_OnlyDoingThisAsFavorToYou": "No? You say no? I'm only doing this\nas a favor to you!",
+    "Route4_PokemonCenter_1F_Text_NoRoomForMorePokemon": "There's no more room for any more\nPOKéMON, it looks like.",
+    "Route4_PokemonCenter_1F_Text_YoullNeedMoreMoney": "You'll need more money than that!",
+    "Route4_PokemonCenter_1F_Text_IDontGiveRefunds": "MAN: Well, I don't give refunds.\nYou knew what you were getting!",
+    "Route4_PokemonCenter_1F_Text_ShouldStoreMonsUsingPC": "Sometimes, you'll have too many\nPOKéMON with you to add any more.\n\nIn that case, you should just\nstore some using any PC.",
+    "Route4_PokemonCenter_1F_Text_ItsANewspaper": "It's a newspaper."
+  }
+}

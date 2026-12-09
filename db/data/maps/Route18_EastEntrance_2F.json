@@ -1,0 +1,102 @@
+{
+  "id": "MAP_ROUTE18_EAST_ENTRANCE_2F",
+  "name": "Route18_EastEntrance_2F",
+  "layout": "LAYOUT_ENTRANCE_2F",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_ROUTE_18",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 5,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route18_EastEntrance_2F_EventScript_Haden",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Trade_Text_IsntMyOldMonGreat",
+          "text": "Isn't my old {STR_VAR_2} great?"
+        },
+        {
+          "label": "Trade_Text_LookingForMonWannaTradeForMon",
+          "text": "I'm looking for the POKéMON\n{STR_VAR_1}!\n\nWanna trade one for my\n{STR_VAR_2}?"
+        },
+        {
+          "label": "Trade_Text_AwwOhWell",
+          "text": "Awww!\nOh, well…"
+        },
+        {
+          "label": "Trade_Text_WhatThatsNoMon",
+          "text": "What?\nThat's no {STR_VAR_1}!"
+        },
+        {
+          "label": "Trade_Text_HeyThanks",
+          "text": "Hey, thanks!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE18_EAST_ENTRANCE_1F",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route18_EastEntrance_2F_EventScript_LeftBinoculars",
+      "text": [
+        "Let's see what the binoculars have\nto show…\n\nPALLET TOWN is in the west."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route18_EastEntrance_2F_EventScript_RightBinoculars",
+      "text": [
+        "Let's see what the binoculars have\nto show…\n\nThere are people swimming."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 13,
+    "height": 11,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding2"
+  },
+  "image": "assets/images/maps/Route18_EastEntrance_2F.png",
+  "texts": {
+    "Route18_EastEntrance_2F_Text_PalletTownInWest": "Let's see what the binoculars have\nto show…\n\nPALLET TOWN is in the west.",
+    "Route18_EastEntrance_2F_Text_PeopleSwimming": "Let's see what the binoculars have\nto show…\n\nThere are people swimming."
+  }
+}

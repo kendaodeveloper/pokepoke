@@ -1,0 +1,240 @@
+{
+  "id": "MAP_CERULEAN_CITY_BIKE_SHOP",
+  "name": "CeruleanCity_BikeShop",
+  "layout": "LAYOUT_CERULEAN_CITY_BIKE_SHOP",
+  "music": "MUS_FUCHSIA",
+  "region_map_section": "MAPSEC_CERULEAN_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 9,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_BikeShop_EventScript_Clerk",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_BikeShop_Text_HowDoYouLikeNewBicycle",
+          "text": "How do you like your new BICYCLE?\nDo you like how it rides?\n\nYou can take it out on CYCLING\nROAD and even into caves!"
+        },
+        {
+          "label": "CeruleanCity_BikeShop_Text_OhBikeVoucherHereYouGo",
+          "text": "Oh, that's…\n\nA BIKE VOUCHER!\n\nOkay!\nHere you go!"
+        },
+        {
+          "label": "CeruleanCity_BikeShop_Text_ExchangedVoucherForBicycle",
+          "text": "{PLAYER} exchanged the\nBIKE VOUCHER for a BICYCLE."
+        },
+        {
+          "label": "CeruleanCity_BikeShop_Text_ThankYouComeAgain",
+          "text": "Thank you!\nCome back again sometime!"
+        },
+        {
+          "label": "CeruleanCity_BikeShop_Text_WelcomeToBikeShop",
+          "text": "Hi!\nWelcome to our BIKE SHOP.\n\nHave we got just the BIKE for\nyou!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 9,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_BikeShop_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_BikeShop_Text_WowYourBikeIsCool",
+          "text": "Wow.\nYour BIKE is really cool!"
+        },
+        {
+          "label": "CeruleanCity_BikeShop_Text_BikesCoolButExpensive",
+          "text": "These bikes are cool, but they're\nway expensive!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 5,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_BikeShop_EventScript_Woman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_BikeShop_Text_CityBikeGoodEnoughForMe",
+          "text": "A plain city bike is good enough\nfor me.\n\nAfter all, you can't put a shopping\nbasket on a mountain bike."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY",
+      "dest_warp_id": "5"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+      "text": [
+        "A shiny new BICYCLE!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+      "text": [
+        "A shiny new BICYCLE!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+      "text": [
+        "A shiny new BICYCLE!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+      "text": [
+        "A shiny new BICYCLE!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+      "text": [
+        "A shiny new BICYCLE!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+      "text": [
+        "A shiny new BICYCLE!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+      "text": [
+        "A shiny new BICYCLE!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_BikeShop_EventScript_Bicycle",
+      "text": [
+        "A shiny new BICYCLE!"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 11,
+    "height": 10,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_BikeShop"
+  },
+  "image": "assets/images/maps/CeruleanCity_BikeShop.png",
+  "texts": {
+    "CeruleanCity_BikeShop_Text_WelcomeToBikeShop": "Hi!\nWelcome to our BIKE SHOP.\n\nHave we got just the BIKE for\nyou!",
+    "CeruleanCity_BikeShop_Text_SorryYouCantAffordIt": "Sorry!\nYou can't afford it!",
+    "CeruleanCity_BikeShop_Text_OhBikeVoucherHereYouGo": "Oh, that's…\n\nA BIKE VOUCHER!\n\nOkay!\nHere you go!",
+    "CeruleanCity_BikeShop_Text_ExchangedVoucherForBicycle": "{PLAYER} exchanged the\nBIKE VOUCHER for a BICYCLE.",
+    "CeruleanCity_BikeShop_Text_ThankYouComeAgain": "Thank you!\nCome back again sometime!",
+    "CeruleanCity_BikeShop_Text_HowDoYouLikeNewBicycle": "How do you like your new BICYCLE?\nDo you like how it rides?\n\nYou can take it out on CYCLING\nROAD and even into caves!",
+    "CeruleanCity_BikeShop_Text_MakeRoomForBicycle": "You better make room for your\nBICYCLE!",
+    "CeruleanCity_BikeShop_Text_CityBikeGoodEnoughForMe": "A plain city bike is good enough\nfor me.\n\nAfter all, you can't put a shopping\nbasket on a mountain bike.",
+    "CeruleanCity_BikeShop_Text_BikesCoolButExpensive": "These bikes are cool, but they're\nway expensive!",
+    "CeruleanCity_BikeShop_Text_WowYourBikeIsCool": "Wow.\nYour BIKE is really cool!",
+    "CeruleanCity_BikeShop_Text_GermanFoldableBicyleFinallyOnMarket": "ついに　はつばい！\n\nドイツ　せい　さいこうきゅう\nおりたたみ　じてんしゃ！",
+    "CeruleanCity_BikeShop_Text_ShinyNewBicycle": "A shiny new BICYCLE!"
+  }
+}

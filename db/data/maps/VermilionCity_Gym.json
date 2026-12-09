@@ -1,0 +1,485 @@
+{
+  "id": "MAP_VERMILION_CITY_GYM",
+  "name": "VermilionCity_Gym",
+  "layout": "LAYOUT_VERMILION_CITY_GYM",
+  "music": "MUS_GYM",
+  "region_map_section": "MAPSEC_VERMILION_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_GYM",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LT_SURGE",
+      "x": 5,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_Gym_EventScript_LtSurge",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Gym_Text_LtSurgeIntro",
+          "text": "Hey, kid! What do you think you're\ndoing here?\n\nYou won't live long in combat!\nNot with your puny power!\n\nI tell you, kid, electric POKéMON\nsaved me during the war!\n\nThey zapped my enemies into\nparalysis!\n\nThe same as I'll do to you!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+        },
+        {
+          "label": "VermilionCity_Gym_Text_LtSurgeDefeat",
+          "text": "Now that's a shocker!\n\nYou're the real deal, kid!\n\nFine, then, take the THUNDERBADGE!"
+        },
+        {
+          "label": "VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis",
+          "text": "The THUNDERBADGE cranks up your\nPOKéMON's SPEED!\n\nIt also lets your POKéMON FLY\nlightning-quick anytime, kid!\n\nYou're special, kid!\nTake this!"
+        },
+        {
+          "label": "VermilionCity_Gym_Text_MakeRoomInYourBag",
+          "text": "Yo, kid, make room in your BAG!"
+        },
+        {
+          "label": "VermilionCity_Gym_Text_ReceivedTM34FromLtSurge",
+          "text": "{PLAYER} received TM34\nfrom LT. SURGE."
+        },
+        {
+          "label": "VermilionCity_Gym_Text_ExplainTM34",
+          "text": "TM34 contains SHOCK WAVE!\n\nTeach it to an ELECTRIC POKéMON!"
+        },
+        {
+          "label": "VermilionCity_Gym_Text_LtSurgePostBattle",
+          "text": "A little word of advice, kid!\n\nElectricity is sure powerful!\n\nBut, it's useless against GROUND-\ntype POKéMON!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_LEADER_LT_SURGE"
+      ],
+      "items_given": [
+        "ITEM_TM34"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 2,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "VermilionCity_Gym_EventScript_Baily",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Gym_Text_BailyIntro",
+          "text": "I'm a lightweight, but I'm good\nwith electricity!\n\nThat's why I joined this GYM."
+        },
+        {
+          "label": "VermilionCity_Gym_Text_BailyDefeat",
+          "text": "Fried!"
+        },
+        {
+          "label": "VermilionCity_Gym_Text_BailyPostBattle",
+          "text": "Okay, I'll talk!\n\nLT. SURGE said he hid door\nswitches inside something."
+        }
+      ],
+      "trainers": [
+        "TRAINER_ENGINEER_BAILY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 8,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "VermilionCity_Gym_EventScript_Dwayne",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Gym_Text_DwayneIntro",
+          "text": "This is no place for kids!\nNot even if you're good!"
+        },
+        {
+          "label": "VermilionCity_Gym_Text_DwayneDefeat",
+          "text": "Wow!\nSurprised me!"
+        },
+        {
+          "label": "VermilionCity_Gym_Text_DwaynePostBattle",
+          "text": "LT. SURGE installed the traps in\nthe GYM himself.\n\nHe set up double locks everywhere.\nLet me give you a hint.\n\nWhen you open the first lock, the\nsecond lock is right next to it."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SAILOR_DWAYNE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "x": 4,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_Gym_EventScript_GymGuy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Gym_Text_GymGuyPostVictory",
+          "text": "Whew!\nThat match was electric!"
+        },
+        {
+          "label": "VermilionCity_Gym_Text_GymGuyAdvice",
+          "text": "Yo!\nChamp in the making!\n\nLT. SURGE has a nickname.\n\nPeople refer to him as the\nLightning American!\n\nHe's an expert on electric\nPOKéMON.\n\nBIRD/WATER-type POKéMON match\npoorly against the ELECTRIC type.\n\nBeware of paralysis, too.\n\nLT. SURGE is very cautious.\n\nHe's locked himself in, so it won't\nbe easy getting to him."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "VermilionCity_Gym_EventScript_Tucker",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_Gym_Text_TuckerIntro",
+          "text": "When I was in the Army, LT. SURGE\nwas my strict CO.\n\nHe was a hard taskmaster."
+        },
+        {
+          "label": "VermilionCity_Gym_Text_TuckerDefeat",
+          "text": "Stop!\nYou're very good!"
+        },
+        {
+          "label": "VermilionCity_Gym_Text_TuckerPostBattle",
+          "text": "It's not easy opening that door.\n\nLT. SURGE was always famous for\nhis cautious nature in the Army."
+        }
+      ],
+      "trainers": [
+        "TRAINER_GENTLEMAN_TUCKER"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 5,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 6,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "9"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_GymStatue",
+      "text": [
+        "VERMILION POKéMON GYM\nLEADER: LT. SURGE\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "VERMILION POKéMON GYM\nLEADER: LT. SURGE\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_GymStatue",
+      "text": [
+        "VERMILION POKéMON GYM\nLEADER: LT. SURGE\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "VERMILION POKéMON GYM\nLEADER: LT. SURGE\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan1",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan2",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan3",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan4",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan5",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan6",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan7",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan8",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan9",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan10",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan11",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan12",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan13",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan14",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VermilionCity_Gym_EventScript_TrashCan15",
+      "text": [
+        "Nope!\nThere's only trash here.",
+        "The second electric lock opened!\nThe motorized door opened!",
+        "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!",
+        "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 11,
+    "height": 21,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_VermilionGym"
+  },
+  "image": "assets/images/maps/VermilionCity_Gym.png",
+  "texts": {
+    "VermilionCity_Gym_Text_LtSurgeIntro": "Hey, kid! What do you think you're\ndoing here?\n\nYou won't live long in combat!\nNot with your puny power!\n\nI tell you, kid, electric POKéMON\nsaved me during the war!\n\nThey zapped my enemies into\nparalysis!\n\nThe same as I'll do to you!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}",
+    "VermilionCity_Gym_Text_LtSurgePostBattle": "A little word of advice, kid!\n\nElectricity is sure powerful!\n\nBut, it's useless against GROUND-\ntype POKéMON!",
+    "VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis": "The THUNDERBADGE cranks up your\nPOKéMON's SPEED!\n\nIt also lets your POKéMON FLY\nlightning-quick anytime, kid!\n\nYou're special, kid!\nTake this!",
+    "VermilionCity_Gym_Text_ReceivedTM34FromLtSurge": "{PLAYER} received TM34\nfrom LT. SURGE.",
+    "VermilionCity_Gym_Text_ExplainTM34": "TM34 contains SHOCK WAVE!\n\nTeach it to an ELECTRIC POKéMON!",
+    "VermilionCity_Gym_Text_MakeRoomInYourBag": "Yo, kid, make room in your BAG!",
+    "VermilionCity_Gym_Text_LtSurgeDefeat": "Now that's a shocker!\n\nYou're the real deal, kid!\n\nFine, then, take the THUNDERBADGE!",
+    "VermilionCity_Gym_Text_TuckerIntro": "When I was in the Army, LT. SURGE\nwas my strict CO.\n\nHe was a hard taskmaster.",
+    "VermilionCity_Gym_Text_TuckerDefeat": "Stop!\nYou're very good!",
+    "VermilionCity_Gym_Text_TuckerPostBattle": "It's not easy opening that door.\n\nLT. SURGE was always famous for\nhis cautious nature in the Army.",
+    "VermilionCity_Gym_Text_BailyIntro": "I'm a lightweight, but I'm good\nwith electricity!\n\nThat's why I joined this GYM.",
+    "VermilionCity_Gym_Text_BailyDefeat": "Fried!",
+    "VermilionCity_Gym_Text_BailyPostBattle": "Okay, I'll talk!\n\nLT. SURGE said he hid door\nswitches inside something.",
+    "VermilionCity_Gym_Text_DwayneIntro": "This is no place for kids!\nNot even if you're good!",
+    "VermilionCity_Gym_Text_DwayneDefeat": "Wow!\nSurprised me!",
+    "VermilionCity_Gym_Text_DwaynePostBattle": "LT. SURGE installed the traps in\nthe GYM himself.\n\nHe set up double locks everywhere.\nLet me give you a hint.\n\nWhen you open the first lock, the\nsecond lock is right next to it.",
+    "VermilionCity_Gym_Text_GymGuyAdvice": "Yo!\nChamp in the making!\n\nLT. SURGE has a nickname.\n\nPeople refer to him as the\nLightning American!\n\nHe's an expert on electric\nPOKéMON.\n\nBIRD/WATER-type POKéMON match\npoorly against the ELECTRIC type.\n\nBeware of paralysis, too.\n\nLT. SURGE is very cautious.\n\nHe's locked himself in, so it won't\nbe easy getting to him.",
+    "VermilionCity_Gym_Text_GymGuyPostVictory": "Whew!\nThat match was electric!",
+    "VermilionCity_Gym_Text_GymStatue": "VERMILION POKéMON GYM\nLEADER: LT. SURGE\n\nWINNING TRAINERS:\n{RIVAL}",
+    "VermilionCity_Gym_Text_GymStatuePlayerWon": "VERMILION POKéMON GYM\nLEADER: LT. SURGE\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+    "VermilionCity_Gym_Text_NopeOnlyTrashHere": "Nope!\nThere's only trash here.",
+    "VermilionCity_Gym_Text_SwitchUnderTrashFirstLockOpened": "Hey! There's a switch under the\ntrash! Turn it on!\n\nThe first electric lock opened!",
+    "VermilionCity_Gym_Text_AnotherSwitchInTrash": "ガサゴソ‥！\nおっと！　ゴミばこの　そこに\nまた　スイッチが　あった！\nおして　みよう！　‥　ポチッとな",
+    "VermilionCity_Gym_Text_SecondLockOpened": "The second electric lock opened!\nThe motorized door opened!",
+    "VermilionCity_Gym_Text_OnlyTrashLocksWereReset": "Nope!\nThere's only trash here.\n\nHey!\nThe electric locks were reset!"
+  }
+}

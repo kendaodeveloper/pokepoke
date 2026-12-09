@@ -1,0 +1,160 @@
+{
+  "id": "MAP_FIVE_ISLAND_RESORT_GORGEOUS_HOUSE",
+  "name": "FiveIsland_ResortGorgeous_House",
+  "layout": "LAYOUT_FIVE_ISLAND_RESORT_GORGEOUS_HOUSE",
+  "music": "MUS_SEVII_45",
+  "region_map_section": "MAPSEC_RESORT_GORGEOUS",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_RESORT_GORGEOUS_HOUSE_SELPHY",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_ResortGorgeous_House_EventScript_Selphy",
+      "flag": "FLAG_HIDE_RESORT_GORGEOUS_INSIDE_SELPHY",
+      "dialog": [
+        {
+          "label": "FiveIsland_ResortGorgeous_House_Text_SelphyWishYouBestOfLuck",
+          "text": "SELPHY: I wish you the best of\nluck."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_House_Text_OhImTiredOfWaiting",
+          "text": "SELPHY: Oh, I'm tired of this.\nI'm tired of waiting for you.\n\nI'll forgive you this time, but\nplease don't fail me next time."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_House_Text_WishToSeeMonPlease",
+          "text": "I wish to see a POKéMON.\nA darling {STR_VAR_1}.\n\nI want to see one right away.\nPlease, make my wish come true."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_House_Text_MonYouCaughtForMeThankYou",
+          "text": "SELPHY: Oh, hello, there.\n\nOh, my gracious. That must be the\n{STR_VAR_1} you caught for me.\n\nGiggle…\nI see a resemblance to you.\n\nThank you so kindly.\n\n… …  … …  … …\nIs something the matter?\n\nYou may leave.\n\n… …  … …  … …\nOh, fine. I understand now.\n\nSEBASTIAN!\nI need you here this instant!"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_House_Text_ButlerYesMyLady",
+          "text": "Butler: Yes, my lady."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_House_Text_SelphyGiveTokenOfAppreciation",
+          "text": "SELPHY: See to it that this person\nis given a token of appreciation."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_House_Text_ButlerIShallDoAsYouBid",
+          "text": "Butler: I shall do as you bid,\nmy lady."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_House_Text_ButlerPleaseAcceptThisAsHerThanks",
+          "text": "Butler: I sincerely thank you for\npleasing Lady SELPHY.\n\nPlease accept this as her thanks…"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_House_Text_ButlerBagAppearsToBeFull",
+          "text": "Butler: Your BAG appears to be\nunfortunately full."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_House_Text_OhHowDisappointing",
+          "text": "Oh…\nHow disappointing."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_House_Text_PleaseHearMyWish",
+          "text": "SELPHY: Oh?\nDo I know you from somewhere?\n\nOh, but that doesn't matter.\n\nI am exquisitely bored.\nPlease, hear my wish."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_RESORT_GORGEOUS_HOUSE_BUTLER",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 6,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_ResortGorgeous_House_EventScript_Butler",
+      "flag": "FLAG_HIDE_SELPHYS_BUTLER",
+      "dialog": [
+        {
+          "label": "FiveIsland_ResortGorgeous_House_Text_LadySelphySmileHasBrillianceOfSun",
+          "text": "Butler: The smile of Lady SELPHY\nhas the brilliance of the sun.\n\nPlease, I beg you to bring joy\nto Lady SELPHY."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_FIVE_ISLAND_RESORT_GORGEOUS",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "FiveIsland_ResortGorgeous_House_EventScript_PokemonJournal",
+      "text": [
+        "POKéMON JOURNAL\n\nSpecial Feature: CINNABAR GYM\nLEADER BLAINE!\n\nBLAINE is said to remove his dark\nshades only when he is thinking up\nnew quiz questions."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "FiveIsland_ResortGorgeous_House_EventScript_PokemonJournal",
+      "text": [
+        "POKéMON JOURNAL\n\nSpecial Feature: CINNABAR GYM\nLEADER BLAINE!\n\nBLAINE is said to remove his dark\nshades only when he is thinking up\nnew quiz questions."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_Museum"
+  },
+  "image": "assets/images/maps/FiveIsland_ResortGorgeous_House.png",
+  "texts": {
+    "FiveIsland_ResortGorgeous_House_Text_PleaseHearMyWish": "SELPHY: Oh?\nDo I know you from somewhere?\n\nOh, but that doesn't matter.\n\nI am exquisitely bored.\nPlease, hear my wish.",
+    "FiveIsland_ResortGorgeous_House_Text_WishToSeeMonPlease": "I wish to see a POKéMON.\nA darling {STR_VAR_1}.\n\nI want to see one right away.\nPlease, make my wish come true.",
+    "FiveIsland_ResortGorgeous_House_Text_OhImTiredOfWaiting": "SELPHY: Oh, I'm tired of this.\nI'm tired of waiting for you.\n\nI'll forgive you this time, but\nplease don't fail me next time.",
+    "FiveIsland_ResortGorgeous_House_Text_MonYouCaughtForMeThankYou": "SELPHY: Oh, hello, there.\n\nOh, my gracious. That must be the\n{STR_VAR_1} you caught for me.\n\nGiggle…\nI see a resemblance to you.\n\nThank you so kindly.\n\n… …  … …  … …\nIs something the matter?\n\nYou may leave.\n\n… …  … …  … …\nOh, fine. I understand now.\n\nSEBASTIAN!\nI need you here this instant!",
+    "FiveIsland_ResortGorgeous_House_Text_ButlerYesMyLady": "Butler: Yes, my lady.",
+    "FiveIsland_ResortGorgeous_House_Text_SelphyGiveTokenOfAppreciation": "SELPHY: See to it that this person\nis given a token of appreciation.",
+    "FiveIsland_ResortGorgeous_House_Text_ButlerIShallDoAsYouBid": "Butler: I shall do as you bid,\nmy lady.",
+    "FiveIsland_ResortGorgeous_House_Text_ButlerPleaseAcceptThisAsHerThanks": "Butler: I sincerely thank you for\npleasing Lady SELPHY.\n\nPlease accept this as her thanks…",
+    "FiveIsland_ResortGorgeous_House_Text_ButlerBagAppearsToBeFull": "Butler: Your BAG appears to be\nunfortunately full.",
+    "FiveIsland_ResortGorgeous_House_Text_OhHowDisappointing": "Oh…\nHow disappointing.",
+    "FiveIsland_ResortGorgeous_House_Text_SelphyWishYouBestOfLuck": "SELPHY: I wish you the best of\nluck.",
+    "FiveIsland_ResortGorgeous_House_Text_LadySelphySmileHasBrillianceOfSun": "Butler: The smile of Lady SELPHY\nhas the brilliance of the sun.\n\nPlease, I beg you to bring joy\nto Lady SELPHY."
+  }
+}

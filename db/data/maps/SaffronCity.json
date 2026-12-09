@@ -1,0 +1,619 @@
+{
+  "id": "MAP_SAFFRON_CITY",
+  "name": "SaffronCity",
+  "layout": "LAYOUT_SAFFRON_CITY",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_SAFFRON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE5",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE6",
+      "offset": 12,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE7",
+      "offset": 10,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE8",
+      "offset": 10,
+      "direction": "right"
+    }
+  ],
+  "connections_no_include": true,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 22,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_RocketGrunt1",
+      "flag": "FLAG_HIDE_SAFFRON_ROCKETS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_WhatDoYouWantGetLost",
+          "text": "What do you want?\nGet lost!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 26,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 4,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_RocketGrunt2",
+      "flag": "FLAG_HIDE_SAFFRON_ROCKETS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_BossTakeTownForTeamRocket",
+          "text": "BOSS said he'll take this town\nin the name of TEAM ROCKET!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 46,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_RocketGrunt3",
+      "flag": "FLAG_HIDE_SAFFRON_ROCKETS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_DontGetDefiantOrIllHurtYou",
+          "text": "Don't get defiant!\nOr I'll have to hurt you!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 27,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_RocketGrunt4",
+      "flag": "FLAG_HIDE_SAFFRON_ROCKETS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_SaffronBelongsToTeamRocket",
+          "text": "SAFFRON belongs to TEAM ROCKET!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 25,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 7,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_RocketGrunt5",
+      "flag": "FLAG_HIDE_SAFFRON_ROCKETS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_CriminalLifeMakesMeFeelAlive",
+          "text": "My life as a criminal makes me feel\nso alive!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_SAFFRON_DOOR_GUARD_GRUNT",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 34,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_DoorGuardGrunt",
+      "flag": "FLAG_HIDE_SAFFRON_ROCKETS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_HesTakingASnooze",
+          "text": "…\nSnore…\n\nHah! He's taking a snooze!"
+        },
+        {
+          "label": "SaffronCity_Text_ImASecurityGuard",
+          "text": "I'm a security guard.\n\nSuspicious kids I don't allow in!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 30,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 5,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_RocketGrunt7",
+      "flag": "FLAG_HIDE_SAFFRON_ROCKETS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_WeCanExploitMonsAroundWorld",
+          "text": "With SILPH under control, we can\nexploit POKéMON around the world!\n\nWe'll get stinking rich, yeahah!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 48,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 4,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_RocketGrunt6",
+      "flag": "FLAG_HIDE_SAFFRON_ROCKETS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_WatchWhereYoureWalking",
+          "text": "Ow!\nWatch where you're walking!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 37,
+      "y": 32,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_Youngster",
+      "flag": "FLAG_HIDE_SAFFRON_CIVILIANS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_SafeToGoOutAgain",
+          "text": "Yeah! TEAM ROCKET is gone!\nIt's safe to go out again!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
+      "x": 21,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_WorkerM",
+      "flag": "FLAG_HIDE_SAFFRON_CIVILIANS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_YouBeatTeamRocket",
+          "text": "You beat TEAM ROCKET all alone?\nThat's amazing!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 39,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_Man",
+      "flag": "FLAG_HIDE_SAFFRON_CIVILIANS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_SawRocketBossEscaping",
+          "text": "I saw the ROCKET BOSS escaping\nSILPH's building."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 44,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_Boy",
+      "flag": "FLAG_HIDE_SAFFRON_CIVILIANS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_FlewHereOnPidgeot",
+          "text": "I flew here on my PIDGEOT when\nI read about SILPH.\n\nIt's already over?\nI missed the media action…"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PIDGEOT",
+      "x": 45,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_Pidgeot",
+      "flag": "FLAG_HIDE_SAFFRON_CIVILIANS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_Pidgeot",
+          "text": "PIDGEOT: Bi bibii!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 32,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 5,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_Lass",
+      "flag": "FLAG_HIDE_SAFFRON_CIVILIANS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_PeopleComingBackToSaffron",
+          "text": "People fled from here in droves\nwhen those ROCKETS came.\n\nThey should be flocking back to\nSAFFRON now."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CRUSH_GIRL",
+      "x": 47,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_EventScript_CrushGirl",
+      "flag": "FLAG_HIDE_POSTGAME_GOSSIPERS",
+      "dialog": [
+        {
+          "label": "SaffronCity_Text_HowCanClubNotRecognizeLance",
+          "text": "This FAN CLUB…\nNo one here has a clue!\n\nHow could they not recognize\nthe brilliance that is LANCE?\n\nHe stands for justice!\nHe's cool, and yet passionate!\nHe's the greatest, LANCE!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 33,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_SILPH_CO_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 22,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_COPYCATS_HOUSE_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 40,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_DOJO",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 46,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_GYM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 27,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_HOUSE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 40,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_MART",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 24,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_POKEMON_CENTER_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 43,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_MR_PSYCHICS_HOUSE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 8,
+      "y": 27,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE7_EAST_ENTRANCE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 34,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE5_SOUTH_ENTRANCE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 58,
+      "y": 27,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE8_WEST_ENTRANCE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 34,
+      "y": 46,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE6_NORTH_ENTRANCE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 35,
+      "y": 46,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE6_NORTH_ENTRANCE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 35,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE5_SOUTH_ENTRANCE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 47,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_EventScript_CitySign",
+      "text": [
+        "SAFFRON CITY\nShining, Golden Land of Commerce"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 42,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_EventScript_DojoSign",
+      "text": [
+        "FIGHTING DOJO"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_EventScript_SilphProductSign",
+      "text": [
+        "SILPH's latest product!\nRelease to be determined…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 30,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_EventScript_TrainerTips2",
+      "text": [
+        "TRAINER TIPS\n\nThe new GREAT BALL offers improved\ncatching rates.\n\nTry it on those hard-to-catch\nPOKéMON."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_EventScript_SilphCoSign",
+      "text": [
+        "SILPH CO. OFFICE BUILDING"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 54,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_EventScript_TrainerTips1",
+      "text": [
+        "TRAINER TIPS\n\nFULL HEAL cures all ailments like\nburns, paralysis, poisoning,\nfreezing, and sleep.\n\nIt costs a bit more, but it's more\nconvenient than buying other items."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 50,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_EventScript_GymSign",
+      "text": [
+        "SAFFRON CITY POKéMON GYM\nLEADER: SABRINA\nThe Master of PSYCHIC POKéMON!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 40,
+      "y": 38,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_EventScript_MrPsychicsHouseSign",
+      "text": [
+        "MR. PSYCHIC'S HOUSE"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 49,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_EventScript_TrainerFanClubSign",
+      "text": [
+        "POKéMON TRAINER FAN CLUB\n\nMany TRAINERS have scribbled their\nnames on this sign."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 66,
+    "height": 55,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SaffronCity"
+  },
+  "image": "assets/images/maps/SaffronCity.png",
+  "texts": {
+    "SaffronCity_Text_WhatDoYouWantGetLost": "What do you want?\nGet lost!",
+    "SaffronCity_Text_BossTakeTownForTeamRocket": "BOSS said he'll take this town\nin the name of TEAM ROCKET!",
+    "SaffronCity_Text_DontGetDefiantOrIllHurtYou": "Don't get defiant!\nOr I'll have to hurt you!",
+    "SaffronCity_Text_SaffronBelongsToTeamRocket": "SAFFRON belongs to TEAM ROCKET!",
+    "SaffronCity_Text_CriminalLifeMakesMeFeelAlive": "My life as a criminal makes me feel\nso alive!",
+    "SaffronCity_Text_WatchWhereYoureWalking": "Ow!\nWatch where you're walking!",
+    "SaffronCity_Text_WeCanExploitMonsAroundWorld": "With SILPH under control, we can\nexploit POKéMON around the world!\n\nWe'll get stinking rich, yeahah!",
+    "SaffronCity_Text_YouBeatTeamRocket": "You beat TEAM ROCKET all alone?\nThat's amazing!",
+    "SaffronCity_Text_SafeToGoOutAgain": "Yeah! TEAM ROCKET is gone!\nIt's safe to go out again!",
+    "SaffronCity_Text_PeopleComingBackToSaffron": "People fled from here in droves\nwhen those ROCKETS came.\n\nThey should be flocking back to\nSAFFRON now.",
+    "SaffronCity_Text_FlewHereOnPidgeot": "I flew here on my PIDGEOT when\nI read about SILPH.\n\nIt's already over?\nI missed the media action…",
+    "SaffronCity_Text_Pidgeot": "PIDGEOT: Bi bibii!",
+    "SaffronCity_Text_SawRocketBossEscaping": "I saw the ROCKET BOSS escaping\nSILPH's building.",
+    "SaffronCity_Text_ImASecurityGuard": "I'm a security guard.\n\nSuspicious kids I don't allow in!",
+    "SaffronCity_Text_HesTakingASnooze": "…\nSnore…\n\nHah! He's taking a snooze!",
+    "SaffronCity_Text_CitySign": "SAFFRON CITY\nShining, Golden Land of Commerce",
+    "SaffronCity_Text_FightingDojo": "FIGHTING DOJO",
+    "SaffronCity_Text_GymSign": "SAFFRON CITY POKéMON GYM\nLEADER: SABRINA\nThe Master of PSYCHIC POKéMON!",
+    "SaffronCity_Text_FullHealCuresStatus": "TRAINER TIPS\n\nFULL HEAL cures all ailments like\nburns, paralysis, poisoning,\nfreezing, and sleep.\n\nIt costs a bit more, but it's more\nconvenient than buying other items.",
+    "SaffronCity_Text_GreatBallImprovedCatchRate": "TRAINER TIPS\n\nThe new GREAT BALL offers improved\ncatching rates.\n\nTry it on those hard-to-catch\nPOKéMON.",
+    "SaffronCity_Text_SilphCoSign": "SILPH CO. OFFICE BUILDING",
+    "SaffronCity_Text_MrPsychicsHouse": "MR. PSYCHIC'S HOUSE",
+    "SaffronCity_Text_SilphsLatestProduct": "SILPH's latest product!\nRelease to be determined…",
+    "SaffronCity_Text_TrainerFanClubSign": "POKéMON TRAINER FAN CLUB\n\nMany TRAINERS have scribbled their\nnames on this sign.",
+    "SaffronCity_Text_HowCanClubNotRecognizeLance": "This FAN CLUB…\nNo one here has a clue!\n\nHow could they not recognize\nthe brilliance that is LANCE?\n\nHe stands for justice!\nHe's cool, and yet passionate!\nHe's the greatest, LANCE!"
+  }
+}

@@ -1,0 +1,578 @@
+{
+  "id": "MAP_ROUTE15",
+  "name": "Route15",
+  "layout": "LAYOUT_ROUTE15",
+  "music": "MUS_ROUTE11",
+  "region_map_section": "MAPSEC_ROUTE_15",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_FUCHSIA_CITY",
+      "offset": -10,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE14",
+      "offset": -40,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 22,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route15_EventScript_Yazmin",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route15_Text_YazminIntro",
+          "text": "Want to play with my POKéMON?"
+        },
+        {
+          "label": "Route15_Text_YazminDefeat",
+          "text": "I was too impatient!"
+        },
+        {
+          "label": "Route15_Text_YazminRematchIntro",
+          "text": "Want to play with my POKéMON\nagain?"
+        },
+        {
+          "label": "Route15_Text_YazminPostBattle",
+          "text": "I'll go train with weaker people."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_YAZMIN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 31,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "Route15_EventScript_Edwin",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route15_Text_EdwinIntro",
+          "text": "When I whistle, I can summon bird\nPOKéMON."
+        },
+        {
+          "label": "Route15_Text_EdwinDefeat",
+          "text": "Ow!\nThat's tragic!"
+        },
+        {
+          "label": "Route15_Text_EdwinRematchIntro",
+          "text": "When I whistle, bird POKéMON\ngather around.\n\nThey're amazingly cute!"
+        },
+        {
+          "label": "Route15_Text_EdwinPostBattle",
+          "text": "Maybe I'm not cut out for battles.\nI'm not the right type, I guess."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_EDWIN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 37,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route15_EventScript_Chester",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route15_Text_ChesterIntro",
+          "text": "Hmm? My birds are shivering!\nYou're good, aren't you?"
+        },
+        {
+          "label": "Route15_Text_ChesterDefeat",
+          "text": "Just as I thought!"
+        },
+        {
+          "label": "Route15_Text_ChesterRematchIntro",
+          "text": "Hmm? My birds are shivering!\nWait, aren't you that TRAINER…"
+        },
+        {
+          "label": "Route15_Text_ChesterPostBattle",
+          "text": "This is so obvious, you should know\nthis, but…\n\nMoves like EARTHQUAKE and FISSURE\nhave no effect on bird POKéMON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_CHESTER"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 44,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route15_EventScript_Kindra",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route15_Text_KindraIntro",
+          "text": "I just got some POKéMON in trades.\nCan I try them out on you?"
+        },
+        {
+          "label": "Route15_Text_KindraDefeat",
+          "text": "Not good enough!"
+        },
+        {
+          "label": "Route15_Text_KindraRematchIntro",
+          "text": "I'm going to keep battling with the\nPOKéMON I got in trades."
+        },
+        {
+          "label": "Route15_Text_KindraPostBattle",
+          "text": "You can't change the nickname of\nany POKéMON you get in a trade.\n\nOnly the Original TRAINER can get\nthe nickname changed."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_KINDRA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 50,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route15_EventScript_Olivia",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route15_Text_OliviaIntro",
+          "text": "I raise POKéMON for protection\nbecause I live alone."
+        },
+        {
+          "label": "Route15_Text_OliviaDefeat",
+          "text": "POKéMON isn't about winning or\nlosing for me."
+        },
+        {
+          "label": "Route15_Text_OliviaRematchIntro",
+          "text": "I raise POKéMON for protection\nbecause I live alone.\n\nThat hasn't changed."
+        },
+        {
+          "label": "Route15_Text_OliviaPostBattle",
+          "text": "I love having my POKéMON greet me\nwhen I get home.\n\nIt's so reassuring."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BEAUTY_OLIVIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 59,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route15_EventScript_Alex",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route15_Text_AlexIntro",
+          "text": "Fork over all your cash when you\nlose to me, kid!"
+        },
+        {
+          "label": "Route15_Text_AlexDefeat",
+          "text": "That can't be true!"
+        },
+        {
+          "label": "Route15_Text_AlexRematchIntro",
+          "text": "Fork over all your cash when you\nlose to me, kid!"
+        },
+        {
+          "label": "Route15_Text_AlexPostBattle",
+          "text": "I was just joking about the money.\nDon't take me all serious."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_ALEX"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 63,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route15_EventScript_Ernest",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route15_Text_ErnestIntro",
+          "text": "Hey, kid! C'mon!\nI just got these off some loser!"
+        },
+        {
+          "label": "Route15_Text_ErnestDefeat",
+          "text": "Why not?"
+        },
+        {
+          "label": "Route15_Text_ErnestRematchIntro",
+          "text": "Hey, kid! C'mon!\nI got these off some loser!"
+        },
+        {
+          "label": "Route15_Text_ErnestPostBattle",
+          "text": "Life's too short.\nIt's cool to live as an outlaw.\nTEAM ROCKET RULES!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_ERNEST"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 52,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route15_EventScript_Becky",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route15_Text_BeckyIntro",
+          "text": "You look gentle, so I think I can\nbeat you.\n\nI'll give it a go!"
+        },
+        {
+          "label": "Route15_Text_BeckyDefeat",
+          "text": "No, wrong!"
+        },
+        {
+          "label": "Route15_Text_BeckyRematchIntro",
+          "text": "You look gentle, so I think I can\nbeat you.\n\nI'll give it one more go!"
+        },
+        {
+          "label": "Route15_Text_BeckyPostBattle",
+          "text": "I'm afraid of BIKERS. They look so\nugly and mean!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_BECKY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 54,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route15_EventScript_Grace",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route15_Text_GraceIntro",
+          "text": "Oh, you're a little cutie!\nSo like a darling POKéMON!"
+        },
+        {
+          "label": "Route15_Text_GraceDefeat",
+          "text": "You looked so cute, too!"
+        },
+        {
+          "label": "Route15_Text_GraceRematchIntro",
+          "text": "Oh, you're a little cutie!\nSo like a darling POKéMON!\nI remember you now!"
+        },
+        {
+          "label": "Route15_Text_GracePostBattle",
+          "text": "I forgive you.\nI can take it.\nI'm a big girl now."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BEAUTY_GRACE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 28,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route15_EventScript_Celia",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route15_Text_CeliaIntro",
+          "text": "What's cool and happening?\nTrading POKéMON!"
+        },
+        {
+          "label": "Route15_Text_CeliaDefeat",
+          "text": "I said trade!"
+        },
+        {
+          "label": "Route15_Text_CeliaRematchIntro",
+          "text": "What's cool and happening?\nTrading POKéMON, of course."
+        },
+        {
+          "label": "Route15_Text_CeliaPostBattle",
+          "text": "I trade POKéMON with my friends\nall the time."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_CELIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 20,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route15_EventScript_ItemTM18",
+      "flag": "FLAG_HIDE_ROUTE15_TM18",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TM18"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 39,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route15_EventScript_Ron",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route15_Text_RonIntro",
+          "text": "RON: My sister gets scary when we\nlose."
+        },
+        {
+          "label": "Route15_Text_RonDefeat",
+          "text": "RON: Oh, no, no…\nSis, I'm sorry!"
+        },
+        {
+          "label": "Route15_Text_RonNotEnoughMons",
+          "text": "RON: Did you want to battle with\nmy sister and me?\n\nYou need two POKéMON, then."
+        },
+        {
+          "label": "Route15_Text_RonRematchIntro",
+          "text": "RON: My sister's gotten more\npowerful…"
+        },
+        {
+          "label": "Route15_Text_RonPostBattle",
+          "text": "RON: Oh, bleah…\nI wish I had a nice sister…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CRUSH_KIN_RON_MYA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CRUSH_GIRL",
+      "x": 40,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route15_EventScript_Mya",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route15_Text_MyaIntro",
+          "text": "MYA: You're perfect.\nHelp me train my little brother?"
+        },
+        {
+          "label": "Route15_Text_MyaDefeat",
+          "text": "MYA: RON, you have to focus!\nConcentrate on what you're doing!"
+        },
+        {
+          "label": "Route15_Text_MyaNotEnoughMons",
+          "text": "MYA: Do you want to challenge us?\nYou'll need two POKéMON, though."
+        },
+        {
+          "label": "Route15_Text_MyaRematchIntro",
+          "text": "MYA: Hi, we keep meeting,\ndon't we?\n\nHelp me train my little brother\nagain?"
+        },
+        {
+          "label": "Route15_Text_MyaPostBattle",
+          "text": "MYA: Okay, we'll turn it up.\nI'll add to our training menu!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CRUSH_KIN_RON_MYA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "clone",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 73,
+      "y": 7,
+      "target_local_id": "LOCALID_ROUTE14_BORDER_TREE",
+      "target_map": "MAP_ROUTE14",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 9,
+      "y": 11,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE15_WEST_ENTRANCE_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 11,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE15_WEST_ENTRANCE_1F",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 41,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route15_EventScript_RouteSign",
+      "text": [
+        "ROUTE 15\nWest to FUCHSIA CITY"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 72,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_FuchsiaCity"
+  },
+  "image": "assets/images/maps/Route15.png",
+  "texts": {
+    "Route15_Text_KindraIntro": "I just got some POKéMON in trades.\nCan I try them out on you?",
+    "Route15_Text_KindraDefeat": "Not good enough!",
+    "Route15_Text_KindraPostBattle": "You can't change the nickname of\nany POKéMON you get in a trade.\n\nOnly the Original TRAINER can get\nthe nickname changed.",
+    "Route15_Text_BeckyIntro": "You look gentle, so I think I can\nbeat you.\n\nI'll give it a go!",
+    "Route15_Text_BeckyDefeat": "No, wrong!",
+    "Route15_Text_BeckyPostBattle": "I'm afraid of BIKERS. They look so\nugly and mean!",
+    "Route15_Text_EdwinIntro": "When I whistle, I can summon bird\nPOKéMON.",
+    "Route15_Text_EdwinDefeat": "Ow!\nThat's tragic!",
+    "Route15_Text_EdwinPostBattle": "Maybe I'm not cut out for battles.\nI'm not the right type, I guess.",
+    "Route15_Text_ChesterIntro": "Hmm? My birds are shivering!\nYou're good, aren't you?",
+    "Route15_Text_ChesterDefeat": "Just as I thought!",
+    "Route15_Text_ChesterPostBattle": "This is so obvious, you should know\nthis, but…\n\nMoves like EARTHQUAKE and FISSURE\nhave no effect on bird POKéMON.",
+    "Route15_Text_GraceIntro": "Oh, you're a little cutie!\nSo like a darling POKéMON!",
+    "Route15_Text_GraceDefeat": "You looked so cute, too!",
+    "Route15_Text_GracePostBattle": "I forgive you.\nI can take it.\nI'm a big girl now.",
+    "Route15_Text_OliviaIntro": "I raise POKéMON for protection\nbecause I live alone.",
+    "Route15_Text_OliviaDefeat": "POKéMON isn't about winning or\nlosing for me.",
+    "Route15_Text_OliviaPostBattle": "I love having my POKéMON greet me\nwhen I get home.\n\nIt's so reassuring.",
+    "Route15_Text_ErnestIntro": "Hey, kid! C'mon!\nI just got these off some loser!",
+    "Route15_Text_ErnestDefeat": "Why not?",
+    "Route15_Text_ErnestPostBattle": "Life's too short.\nIt's cool to live as an outlaw.\nTEAM ROCKET RULES!",
+    "Route15_Text_AlexIntro": "Fork over all your cash when you\nlose to me, kid!",
+    "Route15_Text_AlexDefeat": "That can't be true!",
+    "Route15_Text_AlexPostBattle": "I was just joking about the money.\nDon't take me all serious.",
+    "Route15_Text_CeliaIntro": "What's cool and happening?\nTrading POKéMON!",
+    "Route15_Text_CeliaDefeat": "I said trade!",
+    "Route15_Text_CeliaPostBattle": "I trade POKéMON with my friends\nall the time.",
+    "Route15_Text_YazminIntro": "Want to play with my POKéMON?",
+    "Route15_Text_YazminDefeat": "I was too impatient!",
+    "Route15_Text_YazminPostBattle": "I'll go train with weaker people.",
+    "Route15_Text_RouteSign": "ROUTE 15\nWest to FUCHSIA CITY",
+    "Route15_Text_MyaIntro": "MYA: You're perfect.\nHelp me train my little brother?",
+    "Route15_Text_MyaDefeat": "MYA: RON, you have to focus!\nConcentrate on what you're doing!",
+    "Route15_Text_MyaPostBattle": "MYA: Okay, we'll turn it up.\nI'll add to our training menu!",
+    "Route15_Text_MyaNotEnoughMons": "MYA: Do you want to challenge us?\nYou'll need two POKéMON, though.",
+    "Route15_Text_RonIntro": "RON: My sister gets scary when we\nlose.",
+    "Route15_Text_RonDefeat": "RON: Oh, no, no…\nSis, I'm sorry!",
+    "Route15_Text_RonPostBattle": "RON: Oh, bleah…\nI wish I had a nice sister…",
+    "Route15_Text_RonNotEnoughMons": "RON: Did you want to battle with\nmy sister and me?\n\nYou need two POKéMON, then."
+  }
+}

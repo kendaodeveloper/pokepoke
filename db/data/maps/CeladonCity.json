@@ -1,0 +1,602 @@
+{
+  "id": "MAP_CELADON_CITY",
+  "name": "CeladonCity",
+  "layout": "LAYOUT_CELADON_CITY",
+  "music": "MUS_CELADON",
+  "region_map_section": "MAPSEC_CELADON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE16",
+      "offset": 10,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE7",
+      "offset": 10,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 48,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 4,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_EventScript_RocketGrunt1",
+      "flag": "FLAG_HIDE_CELADON_ROCKETS",
+      "dialog": [
+        {
+          "label": "CeladonCity_Text_KeepOutOfTeamRocketsWay",
+          "text": "Keep out of TEAM ROCKET's way!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_CELADON_FAT_MAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 38,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_EventScript_FatMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Text_MyTrustedPalPoliwrath",
+          "text": "This is my trusted pal, POLIWRATH.\n\nIt evolved from a POLIWHIRL when\nI used a WATER STONE."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_CELADON_POLIWRATH",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POLIWRATH",
+      "x": 36,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_EventScript_Poliwrath",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Text_Poliwrath",
+          "text": "POLIWRATH: Ribi ribit!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 11,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP",
+      "movement_range_x": 4,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_EventScript_LittleGirl",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Text_GotMyKoffingInCinnabar",
+          "text": "I got my KOFFING in CINNABAR.\n\nIt's usually nice, but it breathes\npoison when it's angry."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 18,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 5,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_EventScript_Woman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Text_GameCornerIsBadForCitysImage",
+          "text": "CELADON takes pride in its efforts\nto keep the city beautiful.\n\nThat's why the new GAME CORNER is\nbad for our city's image."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 30,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_EventScript_OldMan2",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Text_BlewItAllAtSlots",
+          "text": "Moan…\nI blew it all at the slots!\n\nI knew I should have cashed in my\nCOINS for prizes!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_2",
+      "x": 26,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_EventScript_SoftboiledTutor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_SoftboiledTaught",
+          "text": "I wish you the best of luck!"
+        },
+        {
+          "label": "Text_SoftboiledTeach",
+          "text": "Hello, there!\n\nI've seen you about, but I never\nhad a chance to chat.\n\nIt must be good luck that brought\nus together finally.\n\nI'd like to celebrate by teaching\nyou the move SOFTBOILED."
+        },
+        {
+          "label": "Text_SoftboiledDeclined",
+          "text": "I'll always be keeping an eye out\nfor you.\n\nI hope we can chat again."
+        },
+        {
+          "label": "Text_SoftboiledWhichMon",
+          "text": "So, who's the POKéMON that gets\nthe chance to learn SOFTBOILED?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 38,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 5,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_EventScript_RocketGrunt2",
+      "flag": "FLAG_HIDE_CELADON_ROCKETS",
+      "dialog": [
+        {
+          "label": "CeladonCity_Text_GetLostOrIllPunchYou",
+          "text": "What are you staring at?\nGet lost, or I'll punch you."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 9,
+      "y": 30,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_EventScript_OldMan1",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Text_GymIsGreatFullOfWomen",
+          "text": "Heheh! This GYM is great!\nIt's full of women!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_CELADON_BORDER_TREE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 52,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_14",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 40,
+      "y": 35,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_13",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 25,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_EventScript_Boy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Text_ScaldedTongueOnTea",
+          "text": "Aaaagh, ow…\nI scalded my tongue!\n\nThis nice old lady in the MANSION\ngave me some TEA.\n\nBut it was boiling hot!\nGotta cool it to drink it."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "clone",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": -7,
+      "y": 21,
+      "target_local_id": "LOCALID_ROUTE16_CUT_TREE",
+      "target_map": "MAP_ROUTE16",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 5,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_EventScript_ItemEther",
+      "flag": "FLAG_HIDE_CELADON_CITY_ETHER",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_ETHER"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 47,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_EventScript_SilphCoScientist",
+      "flag": "FLAG_HIDE_CELADON_ROCKETS",
+      "dialog": [
+        {
+          "label": "CeladonCity_Text_SomeoneStoleSilphScope",
+          "text": "Oh, what am I to do…\n\nSomeone stole our SILPH SCOPE.\n\nThe thief came running this way,\nI'm sure of it.\n\nBut I lost sight of him!\nWhere'd he go?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 34,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_GAME_CORNER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_DEPARTMENT_STORE_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 15,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_DEPARTMENT_STORE_1F",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 30,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_CONDOMINIUMS_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 48,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_POKEMON_CENTER_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 39,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_GAME_CORNER_PRIZE_ROOM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 11,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_GYM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 37,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_RESTAURANT",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 41,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_HOUSE1",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 49,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_HOTEL",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 29,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_CONDOMINIUMS_1F",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 30,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_CELADON_CITY_CONDOMINIUMS_1F",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 31,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_CONDOMINIUMS_1F",
+      "dest_warp_id": "5"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 45,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_EventScript_TrainerTips2",
+      "text": [
+        "TRAINER TIPS\n\nGUARD SPEC. protects POKéMON\nfrom status-reduction moves during\nbattle.\n\nGet your items at the\nCELADON DEPT. STORE!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 38,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_EventScript_PrizeExchangeSign",
+      "text": [
+        "COINS exchanged for prizes!\nPRIZE EXCHANGE"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_EventScript_GameCornerSign",
+      "text": [
+        "ROCKET GAME CORNER\nThe playground for grown-ups!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 18,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_EventScript_CitySign",
+      "text": [
+        "CELADON CITY\nThe City of Rainbow Dreams"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_EventScript_MansionSign",
+      "text": [
+        "CELADON MANSION"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_EventScript_TrainerTips1",
+      "text": [
+        "TRAINER TIPS\n\nX ACCURACY boosts the accuracy of\ntechniques.\n\nDIRE HIT jacks up the likelihood\nof critical hits.\n\nGet your items at the CELADON\nDEPT. STORE!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 14,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_EventScript_DeptStoreSign",
+      "text": [
+        "Find what you need at the\nCELADON DEPT. STORE!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_EventScript_GymSign",
+      "text": [
+        "CELADON CITY POKéMON GYM\nLEADER: ERIKA\nThe Nature-Loving Princess!"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 55,
+      "y": 20,
+      "elevation": 3,
+      "item": "ITEM_PP_UP",
+      "flag": "FLAG_HIDDEN_ITEM_CELADON_CITY_PP_UP",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 60,
+    "height": 40,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_CeladonCity"
+  },
+  "image": "assets/images/maps/CeladonCity.png",
+  "texts": {
+    "CeladonCity_Text_GotMyKoffingInCinnabar": "I got my KOFFING in CINNABAR.\n\nIt's usually nice, but it breathes\npoison when it's angry.",
+    "CeladonCity_Text_GymIsGreatFullOfWomen": "Heheh! This GYM is great!\nIt's full of women!",
+    "CeladonCity_Text_GameCornerIsBadForCitysImage": "CELADON takes pride in its efforts\nto keep the city beautiful.\n\nThat's why the new GAME CORNER is\nbad for our city's image.",
+    "CeladonCity_Text_BlewItAllAtSlots": "Moan…\nI blew it all at the slots!\n\nI knew I should have cashed in my\nCOINS for prizes!",
+    "CeladonCity_Text_MyTrustedPalPoliwrath": "This is my trusted pal, POLIWRATH.\n\nIt evolved from a POLIWHIRL when\nI used a WATER STONE.",
+    "CeladonCity_Text_Poliwrath": "POLIWRATH: Ribi ribit!",
+    "CeladonCity_Text_GetLostOrIllPunchYou": "What are you staring at?\nGet lost, or I'll punch you.",
+    "CeladonCity_Text_KeepOutOfTeamRocketsWay": "Keep out of TEAM ROCKET's way!",
+    "CeladonCity_Text_ExplainXAccuracyDireHit": "TRAINER TIPS\n\nX ACCURACY boosts the accuracy of\ntechniques.\n\nDIRE HIT jacks up the likelihood\nof critical hits.\n\nGet your items at the CELADON\nDEPT. STORE!",
+    "CeladonCity_Text_CitySign": "CELADON CITY\nThe City of Rainbow Dreams",
+    "CeladonCity_Text_GymSign": "CELADON CITY POKéMON GYM\nLEADER: ERIKA\nThe Nature-Loving Princess!",
+    "CeladonCity_Text_MansionSign": "CELADON MANSION",
+    "CeladonCity_Text_DeptStoreSign": "Find what you need at the\nCELADON DEPT. STORE!",
+    "CeladonCity_Text_GuardSpecProtectsFromStatus": "TRAINER TIPS\n\nGUARD SPEC. protects POKéMON\nfrom status-reduction moves during\nbattle.\n\nGet your items at the\nCELADON DEPT. STORE!",
+    "CeladonCity_Text_PrizeExchangeSign": "COINS exchanged for prizes!\nPRIZE EXCHANGE",
+    "CeladonCity_Text_GameCornerSign": "ROCKET GAME CORNER\nThe playground for grown-ups!",
+    "CeladonCity_Text_ScaldedTongueOnTea": "Aaaagh, ow…\nI scalded my tongue!\n\nThis nice old lady in the MANSION\ngave me some TEA.\n\nBut it was boiling hot!\nGotta cool it to drink it.",
+    "Text_SoftboiledTeach": "Hello, there!\n\nI've seen you about, but I never\nhad a chance to chat.\n\nIt must be good luck that brought\nus together finally.\n\nI'd like to celebrate by teaching\nyou the move SOFTBOILED.",
+    "Text_SoftboiledDeclined": "I'll always be keeping an eye out\nfor you.\n\nI hope we can chat again.",
+    "Text_SoftboiledWhichMon": "So, who's the POKéMON that gets\nthe chance to learn SOFTBOILED?",
+    "Text_SoftboiledTaught": "I wish you the best of luck!",
+    "CeladonCity_Text_SomeoneStoleSilphScope": "Oh, what am I to do…\n\nSomeone stole our SILPH SCOPE.\n\nThe thief came running this way,\nI'm sure of it.\n\nBut I lost sight of him!\nWhere'd he go?"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "MAP_ROUTE12_NORTH_ENTRANCE_2F",
+  "name": "Route12_NorthEntrance_2F",
+  "layout": "LAYOUT_ENTRANCE_2F",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_ROUTE_12",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 7,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route12_NorthEntrance_2F_EventScript_Lass",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route12_NorthEntrance_2F_Text_ExplainTM27",
+          "text": "TM27 is a move called RETURN…\n\nIf you treat your POKéMON good,\nit will return your love by working\nits hardest in battle."
+        },
+        {
+          "label": "Route12_NorthEntrance_2F_Text_TakeTMDontNeedAnymoreMale",
+          "text": "My POKéMON's ashes are stored in\nPOKéMON TOWER.\n\nYou can have this TM.\nI don't need it anymore…"
+        },
+        {
+          "label": "Route12_NorthEntrance_2F_Text_TakeTMDontNeedAnymoreFemale",
+          "text": "My POKéMON's ashes are stored in\nPOKéMON TOWER.\n\nYou can have this TM.\nI don't need it anymore…"
+        },
+        {
+          "label": "Route12_NorthEntrance_2F_Text_DontHaveRoomForThis",
+          "text": "You don't have room for this."
+        },
+        {
+          "label": "Route12_NorthEntrance_2F_Text_ReceivedTM27FromLittleGirl",
+          "text": "{PLAYER} received TM27\nfrom the little girl."
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TM27"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE12_NORTH_ENTRANCE_1F",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route12_NorthEntrance_2F_EventScript_LeftBinoculars",
+      "text": [
+        "Let's see what the binoculars have\nto show…\n\nThere's a man fishing!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route12_NorthEntrance_2F_EventScript_RightBinoculars",
+      "text": [
+        "Let's see what the binoculars have\nto show…\n\nIt's POKéMON TOWER!"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 13,
+    "height": 11,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding2"
+  },
+  "image": "assets/images/maps/Route12_NorthEntrance_2F.png",
+  "texts": {
+    "Route12_NorthEntrance_2F_Text_TakeTMDontNeedAnymoreMale": "My POKéMON's ashes are stored in\nPOKéMON TOWER.\n\nYou can have this TM.\nI don't need it anymore…",
+    "Route12_NorthEntrance_2F_Text_TakeTMDontNeedAnymoreFemale": "My POKéMON's ashes are stored in\nPOKéMON TOWER.\n\nYou can have this TM.\nI don't need it anymore…",
+    "Route12_NorthEntrance_2F_Text_ReceivedTM27FromLittleGirl": "{PLAYER} received TM27\nfrom the little girl.",
+    "Route12_NorthEntrance_2F_Text_ExplainTM27": "TM27 is a move called RETURN…\n\nIf you treat your POKéMON good,\nit will return your love by working\nits hardest in battle.",
+    "Route12_NorthEntrance_2F_Text_DontHaveRoomForThis": "You don't have room for this.",
+    "Route12_NorthEntrance_2F_Text_TheresManFishing": "Let's see what the binoculars have\nto show…\n\nThere's a man fishing!",
+    "Route12_NorthEntrance_2F_Text_ItsPokemonTower": "Let's see what the binoculars have\nto show…\n\nIt's POKéMON TOWER!"
+  }
+}

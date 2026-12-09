@@ -1,0 +1,677 @@
+{
+  "id": "MAP_ROUTE8",
+  "name": "Route8",
+  "layout": "LAYOUT_ROUTE8",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_ROUTE_8",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_SAFFRON_CITY_CONNECTION",
+      "offset": -10,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_LAVENDER_TOWN",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 62,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "6",
+      "script": "Route8_EventScript_Julia",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_JuliaIntro",
+          "text": "What's a cute, round, and fluffy\nPOKéMON?"
+        },
+        {
+          "label": "Route8_Text_JuliaDefeat",
+          "text": "Stop!\n\nDon't be so mean to my CLEFAIRY!"
+        },
+        {
+          "label": "Route8_Text_JuliaRematchIntro",
+          "text": "What's a cute, round, and fluffy\nPOKéMON?\n\nYou already know, don't you?"
+        },
+        {
+          "label": "Route8_Text_JuliaPostBattle",
+          "text": "I read that CLEFAIRY evolves when\nit's exposed to a MOON STONE.\n\nI read that in a POKéMON JOURNAL.\nI wonder if it's true?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_JULIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 55,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route8_EventScript_Rich",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_RichIntro",
+          "text": "I'm a rambling, gaming dude!"
+        },
+        {
+          "label": "Route8_Text_RichDefeat",
+          "text": "Missed the big chance!"
+        },
+        {
+          "label": "Route8_Text_RichRematchIntro",
+          "text": "I'm a rambling, gaming dude!\nI'm on a winning streak!"
+        },
+        {
+          "label": "Route8_Text_RichPostBattle",
+          "text": "Playing games and POKéMON are like\neating peanuts! I just can't stop!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_GAMER_RICH"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 51,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route8_EventScript_Glenn",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_GlennIntro",
+          "text": "You should be informed.\nYou need strategy to win at this!"
+        },
+        {
+          "label": "Route8_Text_GlennDefeat",
+          "text": "It's not logical!"
+        },
+        {
+          "label": "Route8_Text_GlennRematchIntro",
+          "text": "You need strategy to win at\nbattling.\n\nAre you following my advice?"
+        },
+        {
+          "label": "Route8_Text_GlennPostBattle",
+          "text": "Go with GRIMER first…and…\n…and…then…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SUPER_NERD_GLENN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 29,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route8_EventScript_Paige",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_PaigeIntro",
+          "text": "I like NIDORAN, so I collect them!"
+        },
+        {
+          "label": "Route8_Text_PaigeDefeat",
+          "text": "Why?\nWhy??"
+        },
+        {
+          "label": "Route8_Text_PaigeRematchIntro",
+          "text": "I've collected many NIDORAN.\nI don't want them to evolve, but…"
+        },
+        {
+          "label": "Route8_Text_PaigePostBattle",
+          "text": "When POKéMON grow up, they get\nugly! They shouldn't evolve."
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_PAIGE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 29,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "6",
+      "script": "Route8_EventScript_Leslie",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_LeslieIntro",
+          "text": "School is fun, but so are POKéMON."
+        },
+        {
+          "label": "Route8_Text_LeslieDefeat",
+          "text": "You made it clear to me that\nI should stick with school."
+        },
+        {
+          "label": "Route8_Text_LeslieRematchIntro",
+          "text": "School is fun, but I still think\nPOKéMON are fun, too."
+        },
+        {
+          "label": "Route8_Text_LesliePostBattle",
+          "text": "I was planning on getting some\nfresh air for a change, but…\n\nWe're stuck here because of the\ngates at SAFFRON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SUPER_NERD_LESLIE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 29,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route8_EventScript_Andrea",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_AndreaIntro",
+          "text": "MEOWTH is so cute, meow, meow,\nmeow!"
+        },
+        {
+          "label": "Route8_Text_AndreaDefeat",
+          "text": "Meeeeyow!"
+        },
+        {
+          "label": "Route8_Text_AndreaRematchIntro",
+          "text": "MEOWTH and PERSIAN are so cute,\nmeow, meow, meow!"
+        },
+        {
+          "label": "Route8_Text_AndreaPostBattle",
+          "text": "I think PIDGEY and RATTATA are\ncute, too!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_ANDREA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 29,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "6",
+      "script": "Route8_EventScript_Megan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_MeganIntro",
+          "text": "We must look silly standing here\nlike this."
+        },
+        {
+          "label": "Route8_Text_MeganDefeat",
+          "text": "Look what you did to my poor, cute\nPOKéMON!"
+        },
+        {
+          "label": "Route8_Text_MeganRematchIntro",
+          "text": "We may look silly standing here\nlike this, but I can still battle."
+        },
+        {
+          "label": "Route8_Text_MeganPostBattle",
+          "text": "SAFFRON's gatekeeper won't let us\ngo through.\n\nI know he's doing his job, but I\nthink he's mean."
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_MEGAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 21,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route8_EventScript_Stan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_StanIntro",
+          "text": "All right!\nLet's play a game!"
+        },
+        {
+          "label": "Route8_Text_StanDefeat",
+          "text": "Drat!\nCame up short!"
+        },
+        {
+          "label": "Route8_Text_StanRematchIntro",
+          "text": "All right!\nLet's play another game!"
+        },
+        {
+          "label": "Route8_Text_StanPostBattle",
+          "text": "Things didn't work today."
+        }
+      ],
+      "trainers": [
+        "TRAINER_GAMER_STAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 9,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route8_EventScript_Aidan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_AidanIntro",
+          "text": "You look good at POKéMON, but how\nis your chemistry grade?"
+        },
+        {
+          "label": "Route8_Text_AidanDefeat",
+          "text": "Ow!\nMeltdown!"
+        },
+        {
+          "label": "Route8_Text_AidanRematchIntro",
+          "text": "You are good at POKéMON, but how\nis your chemistry grade?"
+        },
+        {
+          "label": "Route8_Text_AidanPostBattle",
+          "text": "I am better at school than this!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SUPER_NERD_AIDAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 33,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 47,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_13",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 40,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route8_EventScript_Eli",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_EliIntro",
+          "text": "ELI: Twin power is fantastic.\nDid you know?"
+        },
+        {
+          "label": "Route8_Text_EliDefeat",
+          "text": "ELI: But…\nWe used our twin power…"
+        },
+        {
+          "label": "Route8_Text_EliNotEnoughMons",
+          "text": "ELI: We can't battle if you don't\nhave two POKéMON."
+        },
+        {
+          "label": "Route8_Text_EliRematchIntro",
+          "text": "ELI: Our twin power became even\nbetter!"
+        },
+        {
+          "label": "Route8_Text_EliPostBattle",
+          "text": "ELI: I caught my POKéMON with\nANNE!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TWINS_ELI_ANNE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 41,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route8_EventScript_Anne",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_AnneIntro",
+          "text": "ANNE: We'll shock you with our twin\npower!"
+        },
+        {
+          "label": "Route8_Text_AnneDefeat",
+          "text": "ANNE: Our twin power…"
+        },
+        {
+          "label": "Route8_Text_AnneNotEnoughMons",
+          "text": "ANNE: Hi, hi! Let's battle!\nBut bring two POKéMON."
+        },
+        {
+          "label": "Route8_Text_AnneRematchIntro",
+          "text": "ANNE: Our twin power powered up!"
+        },
+        {
+          "label": "Route8_Text_AnnePostBattle",
+          "text": "ANNE: I'm raising POKéMON with\nELI."
+        }
+      ],
+      "trainers": [
+        "TRAINER_TWINS_ELI_ANNE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 14,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP",
+      "movement_range_x": 5,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route8_EventScript_Ricardo",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_RicardoIntro",
+          "text": "My bike's acting up, man."
+        },
+        {
+          "label": "Route8_Text_RicardoDefeat",
+          "text": "Aww, man.\nI'm not into this."
+        },
+        {
+          "label": "Route8_Text_RicardoRematchIntro",
+          "text": "My bike's still acting up, man."
+        },
+        {
+          "label": "Route8_Text_RicardoPostBattle",
+          "text": "I got grass caught up in my\nspokes, man."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_RICARDO"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 24,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_DOWN_LEFT",
+      "movement_range_x": 5,
+      "movement_range_y": 5,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route8_EventScript_Jaren",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route8_Text_JarenIntro",
+          "text": "Clear the way, or I'll run you\ndown!"
+        },
+        {
+          "label": "Route8_Text_JarenDefeat",
+          "text": "You for real, kid?"
+        },
+        {
+          "label": "Route8_Text_JarenRematchIntro",
+          "text": "Okay, kid!\nDon't expect mercy this time!"
+        },
+        {
+          "label": "Route8_Text_JarenPostBattle",
+          "text": "Don't think you're all special and\nall just because of this."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_JAREN"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 13,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_UNDERGROUND_PATH_EAST_ENTRANCE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE8_WEST_ENTRANCE",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route8_EventScript_UndergroundPathSign",
+      "text": [
+        "UNDERGROUND PATH\nCELADON CITY - LAVENDER TOWN"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 42,
+      "y": 10,
+      "elevation": 3,
+      "item": "ITEM_RAWST_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE8_RAWST_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 38,
+      "y": 11,
+      "elevation": 3,
+      "item": "ITEM_LUM_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE8_LUM_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 42,
+      "y": 15,
+      "elevation": 3,
+      "item": "ITEM_LEPPA_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE8_LEPPA_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 72,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_LavenderTown"
+  },
+  "image": "assets/images/maps/Route8.png",
+  "texts": {
+    "Route8_Text_AidanIntro": "You look good at POKéMON, but how\nis your chemistry grade?",
+    "Route8_Text_AidanDefeat": "Ow!\nMeltdown!",
+    "Route8_Text_AidanPostBattle": "I am better at school than this!",
+    "Route8_Text_StanIntro": "All right!\nLet's play a game!",
+    "Route8_Text_StanDefeat": "Drat!\nCame up short!",
+    "Route8_Text_StanPostBattle": "Things didn't work today.",
+    "Route8_Text_GlennIntro": "You should be informed.\nYou need strategy to win at this!",
+    "Route8_Text_GlennDefeat": "It's not logical!",
+    "Route8_Text_GlennPostBattle": "Go with GRIMER first…and…\n…and…then…",
+    "Route8_Text_PaigeIntro": "I like NIDORAN, so I collect them!",
+    "Route8_Text_PaigeDefeat": "Why?\nWhy??",
+    "Route8_Text_PaigePostBattle": "When POKéMON grow up, they get\nugly! They shouldn't evolve.",
+    "Route8_Text_LeslieIntro": "School is fun, but so are POKéMON.",
+    "Route8_Text_LeslieDefeat": "You made it clear to me that\nI should stick with school.",
+    "Route8_Text_LesliePostBattle": "I was planning on getting some\nfresh air for a change, but…\n\nWe're stuck here because of the\ngates at SAFFRON.",
+    "Route8_Text_AndreaIntro": "MEOWTH is so cute, meow, meow,\nmeow!",
+    "Route8_Text_AndreaDefeat": "Meeeeyow!",
+    "Route8_Text_AndreaPostBattle": "I think PIDGEY and RATTATA are\ncute, too!",
+    "Route8_Text_MeganIntro": "We must look silly standing here\nlike this.",
+    "Route8_Text_MeganDefeat": "Look what you did to my poor, cute\nPOKéMON!",
+    "Route8_Text_MeganPostBattle": "SAFFRON's gatekeeper won't let us\ngo through.\n\nI know he's doing his job, but I\nthink he's mean.",
+    "Route8_Text_RichIntro": "I'm a rambling, gaming dude!",
+    "Route8_Text_RichDefeat": "Missed the big chance!",
+    "Route8_Text_RichPostBattle": "Playing games and POKéMON are like\neating peanuts! I just can't stop!",
+    "Route8_Text_JuliaIntro": "What's a cute, round, and fluffy\nPOKéMON?",
+    "Route8_Text_JuliaDefeat": "Stop!\n\nDon't be so mean to my CLEFAIRY!",
+    "Route8_Text_JuliaPostBattle": "I read that CLEFAIRY evolves when\nit's exposed to a MOON STONE.\n\nI read that in a POKéMON JOURNAL.\nI wonder if it's true?",
+    "Route8_Text_UndergroundPathSign": "UNDERGROUND PATH\nCELADON CITY - LAVENDER TOWN",
+    "Route8_Text_EliIntro": "ELI: Twin power is fantastic.\nDid you know?",
+    "Route8_Text_EliDefeat": "ELI: But…\nWe used our twin power…",
+    "Route8_Text_EliPostBattle": "ELI: I caught my POKéMON with\nANNE!",
+    "Route8_Text_EliNotEnoughMons": "ELI: We can't battle if you don't\nhave two POKéMON.",
+    "Route8_Text_AnneIntro": "ANNE: We'll shock you with our twin\npower!",
+    "Route8_Text_AnneDefeat": "ANNE: Our twin power…",
+    "Route8_Text_AnnePostBattle": "ANNE: I'm raising POKéMON with\nELI.",
+    "Route8_Text_AnneNotEnoughMons": "ANNE: Hi, hi! Let's battle!\nBut bring two POKéMON.",
+    "Route8_Text_RicardoIntro": "My bike's acting up, man.",
+    "Route8_Text_RicardoDefeat": "Aww, man.\nI'm not into this.",
+    "Route8_Text_RicardoPostBattle": "I got grass caught up in my\nspokes, man.",
+    "Route8_Text_JarenIntro": "Clear the way, or I'll run you\ndown!",
+    "Route8_Text_JarenDefeat": "You for real, kid?",
+    "Route8_Text_JarenPostBattle": "Don't think you're all special and\nall just because of this."
+  }
+}

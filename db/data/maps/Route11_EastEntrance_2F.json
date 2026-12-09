@@ -1,0 +1,156 @@
+{
+  "id": "MAP_ROUTE11_EAST_ENTRANCE_2F",
+  "name": "Route11_EastEntrance_2F",
+  "layout": "LAYOUT_ENTRANCE_2F",
+  "music": "MUS_VERMILLION",
+  "region_map_section": "MAPSEC_ROUTE_11",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 7,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route11_EastEntrance_2F_EventScript_Turner",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Trade_Text_IsntMyOldMonGreat",
+          "text": "Isn't my old {STR_VAR_2} great?"
+        },
+        {
+          "label": "Trade_Text_LookingForMonWannaTradeForMon",
+          "text": "I'm looking for the POKéMON\n{STR_VAR_1}!\n\nWanna trade one for my\n{STR_VAR_2}?"
+        },
+        {
+          "label": "Trade_Text_AwwOhWell",
+          "text": "Awww!\nOh, well…"
+        },
+        {
+          "label": "Trade_Text_WhatThatsNoMon",
+          "text": "What?\nThat's no {STR_VAR_1}!"
+        },
+        {
+          "label": "Trade_Text_HeyThanks",
+          "text": "Hey, thanks!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 2,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route11_EastEntrance_2F_EventScript_Aide",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route11_EastEntrance_2F_Text_ExplainItemfinder",
+          "text": "There are items on the ground that\nmay be hidden from view.\n\nUse the ITEMFINDER to detect any\nhidden items close to you.\n\nThe machine is a bit limited.\nIt can't pinpoint item locations.\n\nWhat it does is show the direction\nwhere the item is.\n\nUse it to get your bearings, then\nsearch the suspect area by hand."
+        },
+        {
+          "label": "Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30",
+          "text": "Hi! Remember me?\nI'm one of PROF. OAK's AIDES.\n\nIf your POKéDEX has complete data\non {STR_VAR_1} species, I'm supposed to\ngive you a reward.\n\nPROF. OAK entrusted me with the\n{STR_VAR_2} for you.\n\nSo, {PLAYER}, let me ask you.\n\nHave you gathered data on at least\n{STR_VAR_1} kinds of POKéMON?"
+        },
+        {
+          "label": "Aide_Text_GetEnoughMonsComeBackForItem",
+          "text": "…Oh. I see.\n\nWhen you get {STR_VAR_1} kinds of POKéMON,\ncome back for the {STR_VAR_2}."
+        },
+        {
+          "label": "Aide_Text_HaventCaughtEnoughMonsForItem",
+          "text": "Let's see…\nUh-oh! You have caught only\n{STR_VAR_3} kinds of POKéMON!\n\nYou need {STR_VAR_1} kinds\nif you want the {STR_VAR_2}."
+        },
+        {
+          "label": "Route11_EastEntrance_2F_Text_GreatHereYouGo",
+          "text": "Great! You have caught or owned\n{STR_VAR_3} kinds of POKéMON!\n\nCongratulations!\nHere you go!"
+        },
+        {
+          "label": "Aide_Text_DontHaveAnyRoomForItem",
+          "text": "Oh! I see you don't have any\nroom for the {STR_VAR_2}."
+        },
+        {
+          "label": "Route11_EastEntrance_2F_Text_ReceivedItemfinderFromAide",
+          "text": "{PLAYER} received the {STR_VAR_2}\nfrom the AIDE."
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_ITEMFINDER"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE11_EAST_ENTRANCE_1F",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route11_EastEntrance_2F_EventScript_LeftBinoculars",
+      "text": [
+        "Let's see what the binoculars have\nto show…\n\nWhat a breathtaking view!",
+        "Let's see what the binoculars have\nto show…\n\nA big POKéMON is asleep on a road!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route11_EastEntrance_2F_EventScript_RightBinoculars",
+      "text": [
+        "Let's see what the binoculars have\nto show…\n\nTo get to LAVENDER TOWN from\nCERULEAN CITY…\n\nROCK TUNNEL appears to be a good\nroute to take."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 13,
+    "height": 11,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding2"
+  },
+  "image": "assets/images/maps/Route11_EastEntrance_2F.png",
+  "texts": {
+    "Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30": "Hi! Remember me?\nI'm one of PROF. OAK's AIDES.\n\nIf your POKéDEX has complete data\non {STR_VAR_1} species, I'm supposed to\ngive you a reward.\n\nPROF. OAK entrusted me with the\n{STR_VAR_2} for you.\n\nSo, {PLAYER}, let me ask you.\n\nHave you gathered data on at least\n{STR_VAR_1} kinds of POKéMON?",
+    "Route11_EastEntrance_2F_Text_GreatHereYouGo": "Great! You have caught or owned\n{STR_VAR_3} kinds of POKéMON!\n\nCongratulations!\nHere you go!",
+    "Route11_EastEntrance_2F_Text_ReceivedItemfinderFromAide": "{PLAYER} received the {STR_VAR_2}\nfrom the AIDE.",
+    "Route11_EastEntrance_2F_Text_ExplainItemfinder": "There are items on the ground that\nmay be hidden from view.\n\nUse the ITEMFINDER to detect any\nhidden items close to you.\n\nThe machine is a bit limited.\nIt can't pinpoint item locations.\n\nWhat it does is show the direction\nwhere the item is.\n\nUse it to get your bearings, then\nsearch the suspect area by hand.",
+    "Route11_EastEntrance_2F_Text_BigMonAsleepOnRoad": "Let's see what the binoculars have\nto show…\n\nA big POKéMON is asleep on a road!",
+    "Route11_EastEntrance_2F_Text_WhatABreathtakingView": "Let's see what the binoculars have\nto show…\n\nWhat a breathtaking view!",
+    "Route11_EastEntrance_2F_Text_RockTunnelGoodRouteToLavender": "Let's see what the binoculars have\nto show…\n\nTo get to LAVENDER TOWN from\nCERULEAN CITY…\n\nROCK TUNNEL appears to be a good\nroute to take."
+  }
+}

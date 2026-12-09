@@ -1,0 +1,98 @@
+{
+  "id": "MAP_CERULEAN_CITY_HOUSE4",
+  "name": "CeruleanCity_House4",
+  "layout": "LAYOUT_HOUSE1",
+  "music": "MUS_FUCHSIA",
+  "region_map_section": "MAPSEC_CERULEAN_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_WONDER_NEWS_BERRY_MAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 5,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_House4_EventScript_WonderNewsBerryMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_House4_Text_NothingEntertaining",
+          "text": "Sigh…\nToo much time, too little to do…\n\nIs nothing entertaining happening\nanywhere?"
+        },
+        {
+          "label": "CeruleanCity_House4_Text_NewNewsInformativeHaveThis",
+          "text": "Ah!\nA new news report!\n\nHmm…\n\nI see!\nThat was quite informative!\n\nI applaud you for taking interest\nin the news at your young age.\n\nAs my thanks for sharing the news\nwith me, I want you to have this."
+        },
+        {
+          "label": "CeruleanCity_House4_Text_YourBerryPouchIsFull",
+          "text": "Hm? Your BERRY POUCH is full.\nMy gift remains ungiven, then."
+        },
+        {
+          "label": "CeruleanCity_House4_Text_IncredibleNewsHaveBerries",
+          "text": "Oh, oh!\nTh-this news report!\n\nHmm…\n\nAmazing!\nWhat an incredible piece of news!\n\nI haven't seen a news story this\nincredible in too long a time!\n\nThanks for sharing this fantastic\nnews. Have a bunch of BERRIES!"
+        },
+        {
+          "label": "CeruleanCity_House4_Text_WishCouldShareNewsWithOthers",
+          "text": "It seems such a shame to not share\nthis news with other folks…\n\nI wish I could tell someone…\nLet others know the news…"
+        },
+        {
+          "label": "CeruleanCity_House4_Text_ThanksForSpreadingNewsTakeThis",
+          "text": "Ah, you've spread the news for me?\n\nGood news becomes worthwhile when\nall sorts of people share it.\n\nAs my thanks for your spreading\nthe news, take this!"
+        },
+        {
+          "label": "CeruleanCity_House4_Text_MagnificentNewsSpreadHaveBerries",
+          "text": "You've spread the news some more?\nMagnificent!\n\nThat piece of news must be\ndelighted to be passed around so.\n\nYes, indeed!\n\nConsider this a show of\nappreciation from me and the news.\n\nI'll give you more BERRIES than\nI usually do."
+        },
+        {
+          "label": "CeruleanCity_House4_Text_EnjoyingMyselfWithAllSortsOfNews",
+          "text": "I'm quite enjoying myself with all\nsorts of news.\n\nYes, I am satisfied!\nI won't be bored for a while."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY",
+      "dest_warp_id": "12"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding1"
+  },
+  "image": "assets/images/maps/CeruleanCity_House4.png",
+  "texts": {
+    "CeruleanCity_House4_Text_NothingEntertaining": "Sigh…\nToo much time, too little to do…\n\nIs nothing entertaining happening\nanywhere?",
+    "CeruleanCity_House4_Text_NewNewsInformativeHaveThis": "Ah!\nA new news report!\n\nHmm…\n\nI see!\nThat was quite informative!\n\nI applaud you for taking interest\nin the news at your young age.\n\nAs my thanks for sharing the news\nwith me, I want you to have this.",
+    "CeruleanCity_House4_Text_IncredibleNewsHaveBerries": "Oh, oh!\nTh-this news report!\n\nHmm…\n\nAmazing!\nWhat an incredible piece of news!\n\nI haven't seen a news story this\nincredible in too long a time!\n\nThanks for sharing this fantastic\nnews. Have a bunch of BERRIES!",
+    "CeruleanCity_House4_Text_WishCouldShareNewsWithOthers": "It seems such a shame to not share\nthis news with other folks…\n\nI wish I could tell someone…\nLet others know the news…",
+    "CeruleanCity_House4_Text_ThanksForSpreadingNewsTakeThis": "Ah, you've spread the news for me?\n\nGood news becomes worthwhile when\nall sorts of people share it.\n\nAs my thanks for your spreading\nthe news, take this!",
+    "CeruleanCity_House4_Text_MagnificentNewsSpreadHaveBerries": "You've spread the news some more?\nMagnificent!\n\nThat piece of news must be\ndelighted to be passed around so.\n\nYes, indeed!\n\nConsider this a show of\nappreciation from me and the news.\n\nI'll give you more BERRIES than\nI usually do.",
+    "CeruleanCity_House4_Text_EnjoyingMyselfWithAllSortsOfNews": "I'm quite enjoying myself with all\nsorts of news.\n\nYes, I am satisfied!\nI won't be bored for a while.",
+    "CeruleanCity_House4_Text_YourBerryPouchIsFull": "Hm? Your BERRY POUCH is full.\nMy gift remains ungiven, then."
+  }
+}

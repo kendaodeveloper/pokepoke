@@ -1,0 +1,115 @@
+{
+  "id": "MAP_FUCHSIA_CITY_HOUSE2",
+  "name": "FuchsiaCity_House2",
+  "layout": "LAYOUT_FUCHSIA_CITY_HOUSE2",
+  "music": "MUS_FUCHSIA",
+  "region_map_section": "MAPSEC_FUCHSIA_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 6,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FuchsiaCity_House2_EventScript_FishingGurusBrother",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FuchsiaCity_House2_Text_HowAreTheFishBiting",
+          "text": "Hello there, {PLAYER}!\n\nHow are the fish biting?"
+        },
+        {
+          "label": "FuchsiaCity_House2_Text_DoYouLikeToFish",
+          "text": "I'm the FISHING GURU's older\nbrother.\n\nI simply looove fishing!\nI can't bear to go without.\n\nTell me, do you like to fish?"
+        },
+        {
+          "label": "FuchsiaCity_House2_Text_LikeYourStyleTakeThis",
+          "text": "Grand! I like your style.\nI think we can be friends.\n\nTake this and fish, young friend!"
+        },
+        {
+          "label": "FuchsiaCity_House2_Text_YouHaveNoRoomForGift",
+          "text": "Oh, no!\n\nI had a gift for you, but you have\nno room for it!"
+        },
+        {
+          "label": "FuchsiaCity_House2_Text_ReceivedGoodRod",
+          "text": "{PLAYER} received a GOOD ROD from\nthe FISHING GURU's brother."
+        },
+        {
+          "label": "FuchsiaCity_House2_Text_GoodRodCanCatchBetterMons",
+          "text": "Fishing is a way of life!\nIt is like the finest poetry.\n\nA crummy OLD ROD could only catch\nMAGIKARP, yes?\n\nBut with a GOOD ROD, you can\ncatch much better POKéMON."
+        },
+        {
+          "label": "FuchsiaCity_House2_Text_OhThatsDisappointing",
+          "text": "Oh…\nThat's so disappointing…"
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_GOOD_ROD"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 2,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_FUCHSIA_CITY",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_FUCHSIA_CITY",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 4,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_FUCHSIA_CITY",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "elevation": 3,
+      "dest_map": "MAP_FUCHSIA_CITY",
+      "dest_warp_id": "8"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 10,
+    "height": 10,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_Museum"
+  },
+  "image": "assets/images/maps/FuchsiaCity_House2.png",
+  "texts": {
+    "FuchsiaCity_House2_Text_DoYouLikeToFish": "I'm the FISHING GURU's older\nbrother.\n\nI simply looove fishing!\nI can't bear to go without.\n\nTell me, do you like to fish?",
+    "FuchsiaCity_House2_Text_LikeYourStyleTakeThis": "Grand! I like your style.\nI think we can be friends.\n\nTake this and fish, young friend!",
+    "FuchsiaCity_House2_Text_ReceivedGoodRod": "{PLAYER} received a GOOD ROD from\nthe FISHING GURU's brother.",
+    "FuchsiaCity_House2_Text_GoodRodCanCatchBetterMons": "Fishing is a way of life!\nIt is like the finest poetry.\n\nA crummy OLD ROD could only catch\nMAGIKARP, yes?\n\nBut with a GOOD ROD, you can\ncatch much better POKéMON.",
+    "FuchsiaCity_House2_Text_OhThatsDisappointing": "Oh…\nThat's so disappointing…",
+    "FuchsiaCity_House2_Text_HowAreTheFishBiting": "Hello there, {PLAYER}!\n\nHow are the fish biting?",
+    "FuchsiaCity_House2_Text_YouHaveNoRoomForGift": "Oh, no!\n\nI had a gift for you, but you have\nno room for it!"
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "id": "MAP_PEWTER_CITY_MUSEUM_2F",
+  "name": "PewterCity_Museum_2F",
+  "layout": "LAYOUT_PEWTER_CITY_MUSEUM_2F",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_PEWTER_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 10,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Museum_2F_EventScript_Scientist",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Museum_1F_Text_RunningSpaceExhibitThisMonth",
+          "text": "This month, we're running a space\nexhibit."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 4,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 3,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Museum_2F_EventScript_Man",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Museum_1F_Text_WhatsSpecialAboutMoonStone",
+          "text": "MOON STONE, huh?\n\nWhat's so special about it?\nLooks like an ordinary rock to me."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_2",
+      "x": 0,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 3,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Museum_2F_EventScript_OldMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Museum_1F_Text_BoughtColorTVForMoonLanding",
+          "text": "July 20, 1969!\n\nHumankind first set foot on the\nmoon that day.\n\nI bought a color TV just so I\ncould watch that news."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 15,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Museum_2F_EventScript_LittleGirl",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Museum_1F_Text_AskedDaddyToCatchPikachu",
+          "text": "I want a PIKACHU!\nIt's so cute!\n\nI asked my daddy to catch me one!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "x": 16,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Museum_2F_EventScript_BaldingMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Museum_1F_Text_PikachuSoonIPromise",
+          "text": "Yeah, a PIKACHU soon, I promise!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_PEWTER_CITY_MUSEUM_1F",
+      "dest_warp_id": "5"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_Museum_2F_EventScript_MoonStone",
+      "text": [
+        "A meteorite that fell on MT. MOON.\nIt is thought to be a MOON STONE."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_Museum_2F_EventScript_SpaceShuttle",
+      "text": [
+        "Space Shuttle"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_Museum_2F_EventScript_SpaceShuttle",
+      "text": [
+        "Space Shuttle"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_Museum_2F_EventScript_SpaceShuttle",
+      "text": [
+        "Space Shuttle"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_Museum_2F_EventScript_SpaceShuttle",
+      "text": [
+        "Space Shuttle"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_Museum_2F_EventScript_SpaceShuttle",
+      "text": [
+        "Space Shuttle"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_Museum_2F_EventScript_SpaceShuttle",
+      "text": [
+        "Space Shuttle"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_Museum_2F_EventScript_MoonStone",
+      "text": [
+        "A meteorite that fell on MT. MOON.\nIt is thought to be a MOON STONE."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 19,
+    "height": 10,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_Museum"
+  },
+  "image": "assets/images/maps/PewterCity_Museum_2F.png",
+  "texts": {
+    "Text_SeismicTossTeach": "The secrets of space…\nThe mysteries of earth…\n\nThere are so many things about\nwhich we know so little.\n\nBut that should spur us to study\nharder, not toss in the towel.\n\nThe only thing you should toss…\n\nWell, how about SEISMIC TOSS?\nShould I teach that to a POKéMON?",
+    "Text_SeismicTossDeclined": "Is that so?\nI'm sure you'll be back for it.",
+    "Text_SeismicTossWhichMon": "Which POKéMON wants to learn\nSEISMIC TOSS?",
+    "Text_SeismicTossTaught": "I hope you won't toss in the towel.\nKeep it up.",
+    "PewterCity_Museum_1F_Text_WhatsSpecialAboutMoonStone": "MOON STONE, huh?\n\nWhat's so special about it?\nLooks like an ordinary rock to me.",
+    "PewterCity_Museum_1F_Text_BoughtColorTVForMoonLanding": "July 20, 1969!\n\nHumankind first set foot on the\nmoon that day.\n\nI bought a color TV just so I\ncould watch that news.",
+    "PewterCity_Museum_1F_Text_RunningSpaceExhibitThisMonth": "This month, we're running a space\nexhibit.",
+    "PewterCity_Museum_1F_Text_AskedDaddyToCatchPikachu": "I want a PIKACHU!\nIt's so cute!\n\nI asked my daddy to catch me one!",
+    "PewterCity_Museum_1F_Text_PikachuSoonIPromise": "Yeah, a PIKACHU soon, I promise!",
+    "PewterCity_Museum_1F_Text_SpaceShuttle": "Space Shuttle",
+    "PewterCity_Museum_1F_Text_MeteoriteThatFellOnMtMoon": "A meteorite that fell on MT. MOON.\nIt is thought to be a MOON STONE."
+  }
+}

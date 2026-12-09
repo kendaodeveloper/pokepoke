@@ -1,0 +1,335 @@
+[
+  {
+    "location_area": {
+      "name": "celadon-city-prize-corner",
+      "url": "https://pokeapi.co/api/v2/location-area/1300/"
+    },
+    "version_details": [
+      {
+        "version": {
+          "name": "red",
+          "url": "https://pokeapi.co/api/v2/version/1/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 26,
+            "max_level": 26,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-9999",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/120/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "blue",
+          "url": "https://pokeapi.co/api/v2/version/2/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 18,
+            "max_level": 18,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-6500",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/125/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "yellow",
+          "url": "https://pokeapi.co/api/v2/version/3/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 26,
+            "max_level": 26,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-9999",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/120/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "gold",
+          "url": "https://pokeapi.co/api/v2/version/4/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 20,
+            "max_level": 20,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-9999",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/120/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "silver",
+          "url": "https://pokeapi.co/api/v2/version/5/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 20,
+            "max_level": 20,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-9999",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/120/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "crystal",
+          "url": "https://pokeapi.co/api/v2/version/6/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 15,
+            "max_level": 15,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-5555",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/138/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "firered",
+          "url": "https://pokeapi.co/api/v2/version/10/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 26,
+            "max_level": 26,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-9999",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/120/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "leafgreen",
+          "url": "https://pokeapi.co/api/v2/version/11/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 18,
+            "max_level": 18,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-6500",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/125/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "heartgold",
+          "url": "https://pokeapi.co/api/v2/version/15/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 15,
+            "max_level": 15,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-9999",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/120/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "soulsilver",
+          "url": "https://pokeapi.co/api/v2/version/16/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 15,
+            "max_level": 15,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-9999",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/120/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "red-japan",
+          "url": "https://pokeapi.co/api/v2/version/44/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 26,
+            "max_level": 26,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-9999",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/120/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "green-japan",
+          "url": "https://pokeapi.co/api/v2/version/45/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 18,
+            "max_level": 18,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-6500",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/125/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "blue-japan",
+          "url": "https://pokeapi.co/api/v2/version/46/"
+        },
+        "max_chance": 100,
+        "encounter_details": [
+          {
+            "min_level": 22,
+            "max_level": 22,
+            "chance": 100,
+            "method": {
+              "name": "gift",
+              "url": "https://pokeapi.co/api/v2/encounter-method/18/"
+            },
+            "condition_values": [
+              {
+                "name": "coins-8300",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/144/"
+              }
+            ],
+            "pokemon_details": null
+          }
+        ]
+      }
+    ]
+  }
+]

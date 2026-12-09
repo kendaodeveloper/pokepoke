@@ -1,0 +1,87 @@
+{
+  "id": "MAP_POKEMON_LEAGUE_LORELEIS_ROOM",
+  "name": "PokemonLeague_LoreleisRoom",
+  "layout": "LAYOUT_POKEMON_LEAGUE_LORELEIS_ROOM",
+  "music": "MUS_GYM",
+  "region_map_section": "MAPSEC_POKEMON_LEAGUE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_LORELEI",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LORELEI",
+      "x": 6,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PokemonLeague_LoreleisRoom_EventScript_Lorelei",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PokemonLeague_LoreleisRoom_Text_PostBattle",
+          "text": "You're better than I thought.\nGo on ahead.\n\nYou only got a taste of the\nPOKéMON LEAGUE's power."
+        },
+        {
+          "label": "PokemonLeague_LoreleisRoom_Text_Intro",
+          "text": "Welcome to the POKéMON LEAGUE.\n\nI am LORELEI of the ELITE FOUR.\n\nNo one can best me when it comes\nto icy POKéMON.\n\nFreezing moves are powerful.\n\nYour POKéMON will be at my mercy\nwhen they are frozen solid.\n\nHahaha!\nAre you ready?{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+        },
+        {
+          "label": "PokemonLeague_LoreleisRoom_Text_RematchIntro",
+          "text": "Welcome to the POKéMON LEAGUE.\n\nI, LORELEI of the ELITE FOUR,\nhave returned!\n\nYou know how it goes.\nNo one can best me when it comes\nto icy POKéMON.\n\nFreezing moves are powerful.\n\nYour POKéMON will be at my mercy\nwhen they are frozen solid.\n\nHahaha!\nAre you ready?{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+        },
+        {
+          "label": "PokemonLeague_LoreleisRoom_Text_Defeat",
+          "text": "…Things shouldn't be this way!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_ELITE_FOUR_LORELEI",
+        "TRAINER_ELITE_FOUR_LORELEI_2"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_POKEMON_LEAGUE_BRUNOS_ROOM",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 13,
+    "height": 13,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonLeague"
+  },
+  "image": "assets/images/maps/PokemonLeague_LoreleisRoom.png",
+  "texts": {
+    "PokemonLeague_LoreleisRoom_Text_Intro": "Welcome to the POKéMON LEAGUE.\n\nI am LORELEI of the ELITE FOUR.\n\nNo one can best me when it comes\nto icy POKéMON.\n\nFreezing moves are powerful.\n\nYour POKéMON will be at my mercy\nwhen they are frozen solid.\n\nHahaha!\nAre you ready?{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}",
+    "PokemonLeague_LoreleisRoom_Text_RematchIntro": "Welcome to the POKéMON LEAGUE.\n\nI, LORELEI of the ELITE FOUR,\nhave returned!\n\nYou know how it goes.\nNo one can best me when it comes\nto icy POKéMON.\n\nFreezing moves are powerful.\n\nYour POKéMON will be at my mercy\nwhen they are frozen solid.\n\nHahaha!\nAre you ready?{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}",
+    "PokemonLeague_LoreleisRoom_Text_Defeat": "…Things shouldn't be this way!",
+    "PokemonLeague_LoreleisRoom_Text_PostBattle": "You're better than I thought.\nGo on ahead.\n\nYou only got a taste of the\nPOKéMON LEAGUE's power."
+  }
+}

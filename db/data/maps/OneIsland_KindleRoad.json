@@ -1,0 +1,1048 @@
+{
+  "id": "MAP_ONE_ISLAND_KINDLE_ROAD",
+  "name": "OneIsland_KindleRoad",
+  "layout": "LAYOUT_ONE_ISLAND_KINDLE_ROAD",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_KINDLE_ROAD",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ONE_ISLAND",
+      "offset": 120,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 11,
+      "y": 32,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "OneIsland_KindleRoad_EventScript_Maria",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_MariaIntro",
+          "text": "The weather's gorgeous!\nPerfect for a battle!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_MariaDefeat",
+          "text": "Aiyeeeeh!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_MariaRematchIntro",
+          "text": "The weather's gorgeous!\nI'll try not to spoil it."
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_MariaPostBattle",
+          "text": "Please don't splash my face!\nYou'll ruin the makeup."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_FEMALE_MARIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_LAND",
+      "x": 17,
+      "y": 132,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "OneIsland_KindleRoad_EventScript_Abigail",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_AbigailIntro",
+          "text": "I'm beginning to get a sunburn…"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_AbigailDefeat",
+          "text": "Oh, you're so awful."
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_AbigailRematchIntro",
+          "text": "My sunburn is starting to hurt…"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_AbigailPostBattle",
+          "text": "I like that cap you have.\nMaybe I should wear one, too…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_FEMALE_ABIGAIL"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 7,
+      "y": 39,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP",
+      "movement_range_x": 6,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "OneIsland_KindleRoad_EventScript_Finn",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_FinnIntro",
+          "text": "Seen from here, MT. EMBER towers\ninto the sky."
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_FinnDefeat",
+          "text": "Well, aren't you tough?"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_FinnRematchIntro",
+          "text": "The fire bird's mountain casts\na huge shadow…"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_FinnPostBattle",
+          "text": "The sky is immense around these\nparts."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_FINN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_LAND",
+      "x": 19,
+      "y": 79,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "OneIsland_KindleRoad_EventScript_Garrett",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_GarrettIntro",
+          "text": "I took a break from swimming,\nonly to have you challenge me?"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_GarrettDefeat",
+          "text": "Hey, what the…\nYou're good, you!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_GarrettRematchIntro",
+          "text": "I have this strong feeling that\nI can win this time!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_GarrettPostBattle",
+          "text": "Instead of using SURF all the time,\nyou should swim some."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_GARRETT"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 15,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OneIsland_KindleRoad_EventScript_Tommy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_TommyIntro",
+          "text": "Wait! Wait a second!\nI think I've hooked a big one!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_TommyDefeat",
+          "text": "I've lost it all again…"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_TommyRematchIntro",
+          "text": "Wait! Wait a second!\nI'm sure I've hooked a big one!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_TommyPostBattle",
+          "text": "Not only did I lose, the big one\ngot away from me, too!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_FISHERMAN_TOMMY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CRUSH_GIRL",
+      "x": 9,
+      "y": 53,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_DOWN_AND_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 7,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "OneIsland_KindleRoad_EventScript_Sharon",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_SharonIntro",
+          "text": "Could you help me out with my\ntraining?"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_SharonDefeat",
+          "text": "You were a cut above me."
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_SharonRematchIntro",
+          "text": "You'll help me out with my\ntraining again?"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_SharonPostBattle",
+          "text": "It's clear that you're skilled.\nI like you!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CRUSH_GIRL_SHARON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CRUSH_GIRL",
+      "x": 18,
+      "y": 105,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_UP_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "OneIsland_KindleRoad_EventScript_Tanya",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_TanyaIntro",
+          "text": "There isn't a day in which we don't\ntrain!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_TanyaDefeat",
+          "text": "I'm such a fool!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_TanyaRematchIntro",
+          "text": "We haven't missed a single day of\ntraining yet!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_TanyaPostBattle",
+          "text": "I'll train even harder from now on!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CRUSH_GIRL_TANYA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 16,
+      "y": 64,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "OneIsland_KindleRoad_EventScript_Shea",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_SheaIntro",
+          "text": "Every morning, before breakfast,\nI swim around this island."
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_SheaDefeat",
+          "text": "Gasp…\nGasp…"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_SheaRematchIntro",
+          "text": "Every morning, before breakfast,\nI swim around this island…\nThree times!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_SheaPostBattle",
+          "text": "I lost because I'm pooped from all\nthe running I did…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BLACK_BELT_SHEA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 11,
+      "y": 64,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "OneIsland_KindleRoad_EventScript_Hugh",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_HughIntro",
+          "text": "Dress appropriately for battle!\nLose that frivolous outfit!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_HughDefeat",
+          "text": "Why me?!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_HughRematchIntro",
+          "text": "Dress appropriately for battle!\nLose that frivolous outfit, I said!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_HughPostBattle",
+          "text": "Even martial artists are becoming\nfashion conscious these days…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BLACK_BELT_HUGH"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 11,
+      "y": 89,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "OneIsland_KindleRoad_EventScript_Bryce",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_BryceIntro",
+          "text": "You know, everything tastes great\nwhen you're out in the wild."
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_BryceDefeat",
+          "text": "Awww, blown!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_BryceRematchIntro",
+          "text": "You know, everything tastes great\nwhen you're out in the wild."
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_BrycePostBattle",
+          "text": "The water in volcanic regions is\ndelicious."
+        }
+      ],
+      "trainers": [
+        "TRAINER_CAMPER_BRYCE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 9,
+      "y": 108,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "OneIsland_KindleRoad_EventScript_Claire",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_ClaireIntro",
+          "text": "My lunch filled us up, so will you\nbattle us for some exercise?"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_ClaireDefeat",
+          "text": "That made me all sweaty."
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_ClaireRematchIntro",
+          "text": "I ate too much again, so will you\nbattle us for some exercise?"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_ClairePostBattle",
+          "text": "What should I do?\nI feel famished again."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_CLAIRE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 8,
+      "y": 68,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "OneIsland_KindleRoad_EventScript_Mik",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_MikIntro",
+          "text": "MIK: Together with KIA, I'm afraid\nof nothing!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_MikDefeat",
+          "text": "MIK: Whoa!\nThat's too much!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_MikNotEnoughMons",
+          "text": "MIK: Hey, do you want to battle\nwith us two?\n\nBring two or more POKéMON with\nyou, then."
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_MikRematchIntro",
+          "text": "MIK: Together with KIA, we're\nafraid of nothing!\n\nWe'll prove it to you this time!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_MikPostBattle",
+          "text": "MIK: How could my combination\nwith KIA fail?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CRUSH_KIN_MIK_KIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CRUSH_GIRL",
+      "x": 9,
+      "y": 68,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "OneIsland_KindleRoad_EventScript_Kia",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "OneIsland_KindleRoad_Text_KiaIntro",
+          "text": "KIA: My big brother and I make\nan awesome combination!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_KiaDefeat",
+          "text": "KIA: Huh?!\nI can't believe it!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_KiaNotEnoughMons",
+          "text": "KIA: If you want to battle with\nus, you have to bring at least two\nPOKéMON with you."
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_KiaRematchIntro",
+          "text": "KIA: My big brother and I make\nan awesome combination!\n\nWe won't lose this time!"
+        },
+        {
+          "label": "OneIsland_KindleRoad_Text_KiaPostBattle",
+          "text": "KIA: How could there be anyone\nbetter than my big brother?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CRUSH_KIN_MIK_KIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 8,
+      "y": 104,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_13",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 11,
+      "y": 95,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_15",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 12,
+      "y": 96,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_16",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 10,
+      "y": 95,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_17",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 9,
+      "y": 105,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_18",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 15,
+      "y": 75,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_19",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 9,
+      "y": 84,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_1A",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 15,
+      "y": 74,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_1B",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 15,
+      "y": 73,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_1C",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 18,
+      "y": 111,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_1D",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 10,
+      "y": 86,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_1E",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 9,
+      "y": 110,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_1F",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH_ROCK",
+      "x": 18,
+      "y": 112,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_RockSmash",
+      "flag": "FLAG_TEMP_11",
+      "dialog": [
+        {
+          "label": "Text_MonMaySmashRock",
+          "text": "It's a rugged rock, but a POKéMON\nmay be able to smash it."
+        },
+        {
+          "label": "Text_UseRockSmash",
+          "text": "This rock appears to be breakable.\nWould you like to use ROCK SMASH?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 15,
+      "y": 70,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OneIsland_KindleRoad_EventScript_ItemEther",
+      "flag": "FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_ETHER",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_ETHER"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 17,
+      "y": 103,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OneIsland_KindleRoad_EventScript_ItemMaxRepel",
+      "flag": "FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_MAX_REPEL",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_MAX_REPEL"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 18,
+      "y": 114,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OneIsland_KindleRoad_EventScript_ItemCarbos",
+      "flag": "FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_CARBOS",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_CARBOS"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_MT_EMBER_EXTERIOR",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_MT_EMBER_EXTERIOR",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 15,
+      "y": 58,
+      "elevation": 3,
+      "dest_map": "MAP_ONE_ISLAND_KINDLE_ROAD_EMBER_SPA",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 59,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OneIsland_KindleRoad_EventScript_EmberSpaSign",
+      "text": [
+        "Light the Fire in Your Heart!\nEMBER SPA"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 115,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OneIsland_KindleRoad_EventScript_RouteSign",
+      "text": [
+        "This is KINDLE ROAD.\n\nGo straight for MT. EMBER."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 140,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SeviiIslands123"
+  },
+  "image": "assets/images/maps/OneIsland_KindleRoad.png",
+  "texts": {
+    "OneIsland_KindleRoad_Text_MariaIntro": "The weather's gorgeous!\nPerfect for a battle!",
+    "OneIsland_KindleRoad_Text_MariaDefeat": "Aiyeeeeh!",
+    "OneIsland_KindleRoad_Text_MariaPostBattle": "Please don't splash my face!\nYou'll ruin the makeup.",
+    "OneIsland_KindleRoad_Text_AbigailIntro": "I'm beginning to get a sunburn…",
+    "OneIsland_KindleRoad_Text_AbigailDefeat": "Oh, you're so awful.",
+    "OneIsland_KindleRoad_Text_AbigailPostBattle": "I like that cap you have.\nMaybe I should wear one, too…",
+    "OneIsland_KindleRoad_Text_FinnIntro": "Seen from here, MT. EMBER towers\ninto the sky.",
+    "OneIsland_KindleRoad_Text_FinnDefeat": "Well, aren't you tough?",
+    "OneIsland_KindleRoad_Text_FinnPostBattle": "The sky is immense around these\nparts.",
+    "OneIsland_KindleRoad_Text_GarrettIntro": "I took a break from swimming,\nonly to have you challenge me?",
+    "OneIsland_KindleRoad_Text_GarrettDefeat": "Hey, what the…\nYou're good, you!",
+    "OneIsland_KindleRoad_Text_GarrettPostBattle": "Instead of using SURF all the time,\nyou should swim some.",
+    "OneIsland_KindleRoad_Text_TommyIntro": "Wait! Wait a second!\nI think I've hooked a big one!",
+    "OneIsland_KindleRoad_Text_TommyDefeat": "I've lost it all again…",
+    "OneIsland_KindleRoad_Text_TommyPostBattle": "Not only did I lose, the big one\ngot away from me, too!",
+    "OneIsland_KindleRoad_Text_SharonIntro": "Could you help me out with my\ntraining?",
+    "OneIsland_KindleRoad_Text_SharonDefeat": "You were a cut above me.",
+    "OneIsland_KindleRoad_Text_SharonPostBattle": "It's clear that you're skilled.\nI like you!",
+    "OneIsland_KindleRoad_Text_TanyaIntro": "There isn't a day in which we don't\ntrain!",
+    "OneIsland_KindleRoad_Text_TanyaDefeat": "I'm such a fool!",
+    "OneIsland_KindleRoad_Text_TanyaPostBattle": "I'll train even harder from now on!",
+    "OneIsland_KindleRoad_Text_SheaIntro": "Every morning, before breakfast,\nI swim around this island.",
+    "OneIsland_KindleRoad_Text_SheaDefeat": "Gasp…\nGasp…",
+    "OneIsland_KindleRoad_Text_SheaPostBattle": "I lost because I'm pooped from all\nthe running I did…",
+    "OneIsland_KindleRoad_Text_HughIntro": "Dress appropriately for battle!\nLose that frivolous outfit!",
+    "OneIsland_KindleRoad_Text_HughDefeat": "Why me?!",
+    "OneIsland_KindleRoad_Text_HughPostBattle": "Even martial artists are becoming\nfashion conscious these days…",
+    "OneIsland_KindleRoad_Text_BryceIntro": "You know, everything tastes great\nwhen you're out in the wild.",
+    "OneIsland_KindleRoad_Text_BryceDefeat": "Awww, blown!",
+    "OneIsland_KindleRoad_Text_BrycePostBattle": "The water in volcanic regions is\ndelicious.",
+    "OneIsland_KindleRoad_Text_ClaireIntro": "My lunch filled us up, so will you\nbattle us for some exercise?",
+    "OneIsland_KindleRoad_Text_ClaireDefeat": "That made me all sweaty.",
+    "OneIsland_KindleRoad_Text_ClairePostBattle": "What should I do?\nI feel famished again.",
+    "OneIsland_KindleRoad_Text_KiaIntro": "KIA: My big brother and I make\nan awesome combination!",
+    "OneIsland_KindleRoad_Text_KiaDefeat": "KIA: Huh?!\nI can't believe it!",
+    "OneIsland_KindleRoad_Text_KiaPostBattle": "KIA: How could there be anyone\nbetter than my big brother?",
+    "OneIsland_KindleRoad_Text_KiaNotEnoughMons": "KIA: If you want to battle with\nus, you have to bring at least two\nPOKéMON with you.",
+    "OneIsland_KindleRoad_Text_MikIntro": "MIK: Together with KIA, I'm afraid\nof nothing!",
+    "OneIsland_KindleRoad_Text_MikDefeat": "MIK: Whoa!\nThat's too much!",
+    "OneIsland_KindleRoad_Text_MikPostBattle": "MIK: How could my combination\nwith KIA fail?",
+    "OneIsland_KindleRoad_Text_MikNotEnoughMons": "MIK: Hey, do you want to battle\nwith us two?\n\nBring two or more POKéMON with\nyou, then.",
+    "OneIsland_KindleRoad_Text_RouteSign": "This is KINDLE ROAD.\n\nGo straight for MT. EMBER.",
+    "OneIsland_KindleRoad_Text_EmberSpaSign": "Light the Fire in Your Heart!\nEMBER SPA"
+  }
+}

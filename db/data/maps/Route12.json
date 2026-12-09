@@ -1,0 +1,633 @@
+{
+  "id": "MAP_ROUTE12",
+  "name": "Route12",
+  "layout": "LAYOUT_ROUTE12",
+  "music": "MUS_ROUTE11",
+  "region_map_section": "MAPSEC_ROUTE_12",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_LAVENDER_TOWN",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE13",
+      "offset": -48,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE11",
+      "offset": 60,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 17,
+      "y": 32,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route12_EventScript_Ned",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route12_Text_NedIntro",
+          "text": "Yeah!\nI got a bite here!"
+        },
+        {
+          "label": "Route12_Text_NedDefeat",
+          "text": "Tch!\nJust a small fry…"
+        },
+        {
+          "label": "Route12_Text_NedRematchIntro",
+          "text": "Yeah!\nI got a bite, here!\nTh-this might be the real thing!"
+        },
+        {
+          "label": "Route12_Text_NedPostBattle",
+          "text": "Hang on!\nMy line's snagged!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_FISHERMAN_NED"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 9,
+      "y": 40,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route12_EventScript_Chip",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route12_Text_ChipIntro",
+          "text": "Be patient.\nFishing is a waiting game."
+        },
+        {
+          "label": "Route12_Text_ChipDefeat",
+          "text": "That one got away!"
+        },
+        {
+          "label": "Route12_Text_ChipRematchIntro",
+          "text": "You're finally here.\nFishing is a waiting game."
+        },
+        {
+          "label": "Route12_Text_ChipPostBattle",
+          "text": "With a better ROD, I could catch\nbetter POKéMON…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_FISHERMAN_CHIP"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 16,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route12_EventScript_Hank",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route12_Text_HankIntro",
+          "text": "The FISHING FOOL versus POKéMON\nKID!"
+        },
+        {
+          "label": "Route12_Text_HankDefeat",
+          "text": "Touch too much!"
+        },
+        {
+          "label": "Route12_Text_HankRematchIntro",
+          "text": "The FISHING FOOL vs. POKéMON KID!\nAnother round, fight!"
+        },
+        {
+          "label": "Route12_Text_HankPostBattle",
+          "text": "I guess you get to be good at\nwhat you like.\n\nWell, you beat me at POKéMON,\nbut you can't top me at fishing."
+        }
+      ],
+      "trainers": [
+        "TRAINER_FISHERMAN_HANK"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 13,
+      "y": 59,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route12_EventScript_Elliot",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route12_Text_ElliotIntro",
+          "text": "I love fishing, don't get me wrong.\n\nBut it'd be best if I also had more\nwork."
+        },
+        {
+          "label": "Route12_Text_ElliotDefeat",
+          "text": "It's not easy…"
+        },
+        {
+          "label": "Route12_Text_ElliotRematchIntro",
+          "text": "I love fishing, don't get me wrong.\nBut, I wish I had more work…\n…It's hard to give up fishing!"
+        },
+        {
+          "label": "Route12_Text_ElliotPostBattle",
+          "text": "It's all right.\nLosing doesn't bug me anymore."
+        }
+      ],
+      "trainers": [
+        "TRAINER_FISHERMAN_ELLIOT"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SNORLAX",
+      "x": 14,
+      "y": 70,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route12_EventScript_Snorlax",
+      "flag": "FLAG_HIDE_ROUTE_12_SNORLAX",
+      "dialog": [
+        {
+          "label": "Route12_Text_MonSprawledOutInSlumber",
+          "text": "A POKéMON is sprawled out in\na deep and comfortable slumber."
+        },
+        {
+          "label": "Text_WantToUsePokeFlute",
+          "text": "Want to use the POKé FLUTE?"
+        },
+        {
+          "label": "Text_PlayedPokeFlute",
+          "text": "{PLAYER} played the POKé FLUTE."
+        },
+        {
+          "label": "Text_SnorlaxWokeUp",
+          "text": "SNORLAX woke up!\n\nIt attacked in a grumpy rage!"
+        },
+        {
+          "label": "Text_SnorlaxReturnedToMountains",
+          "text": "SNORLAX calmed down.\nIt gave a huge yawn…\nAnd returned to the mountains."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 13,
+      "y": 92,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_DOWN_RIGHT",
+      "movement_range_x": 4,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route12_EventScript_Luca",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route12_Text_LucaIntro",
+          "text": "Electricity is my specialty.\n\nI don't know a thing about POKéMON\nof the sea, though."
+        },
+        {
+          "label": "Route12_Text_LucaDefeat",
+          "text": "Unplugged!"
+        },
+        {
+          "label": "Route12_Text_LucaRematchIntro",
+          "text": "Electricity has always been my\nspecialty.\n\nI don't know a thing about POKéMON\nof the sea, though."
+        },
+        {
+          "label": "Route12_Text_LucaPostBattle",
+          "text": "Water conducts electricity, so you\nshould zap sea POKéMON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_ROCKER_LUCA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 10,
+      "y": 99,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route12_EventScript_Justin",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route12_Text_JustinIntro",
+          "text": "I'm searching for a MOON STONE.\nHave you found one?"
+        },
+        {
+          "label": "Route12_Text_JustinDefeat",
+          "text": "Oww!"
+        },
+        {
+          "label": "Route12_Text_JustinRematchIntro",
+          "text": "Still can't find a MOON STONE…\nHave you found one?"
+        },
+        {
+          "label": "Route12_Text_JustinPostBattle",
+          "text": "I could have made my POKéMON\nevolve with a MOON STONE.\n\nI would have won then, I bet."
+        }
+      ],
+      "trainers": [
+        "TRAINER_CAMPER_JUSTIN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 18,
+      "y": 108,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route12_EventScript_Andrew",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route12_Text_AndrewIntro",
+          "text": "What's catching?\n\nYou never know what you could\ncatch!"
+        },
+        {
+          "label": "Route12_Text_AndrewDefeat",
+          "text": "Lost it!"
+        },
+        {
+          "label": "Route12_Text_AndrewRematchIntro",
+          "text": "What's catching?\n\nYou'll never know unless you beat\nme!"
+        },
+        {
+          "label": "Route12_Text_AndrewPostBattle",
+          "text": "What, MAGIKARP?\n\nI catch them all the time, sure.\nBut, boy are they wimpy."
+        }
+      ],
+      "trainers": [
+        "TRAINER_FISHERMAN_ANDREW"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 11,
+      "y": 100,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 18,
+      "y": 36,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route12_EventScript_ItemTM48",
+      "flag": "FLAG_HIDE_ROUTE12_TM48",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TM48"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 9,
+      "y": 101,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route12_EventScript_ItemIron",
+      "flag": "FLAG_HIDE_ROUTE12_IRON",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_IRON"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 19,
+      "y": 64,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route12_EventScript_Gia",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route12_Text_GiaIntro",
+          "text": "GIA: Hey, JES…\n\nIf we win, I'll marry you!"
+        },
+        {
+          "label": "Route12_Text_GiaDefeat",
+          "text": "GIA: Oh, but why?"
+        },
+        {
+          "label": "Route12_Text_GiaNotEnoughMons",
+          "text": "GIA: I can't bear to battle\nwithout my JES!\n\nDon't you have one more POKéMON?"
+        },
+        {
+          "label": "Route12_Text_GiaRematchIntro",
+          "text": "GIA: Hey, JES…\nI've been waiting a long time now.\n\nIf we win today, I'll marry you!"
+        },
+        {
+          "label": "Route12_Text_GiaPostBattle",
+          "text": "GIA: JES, you silly!\nYou ruined this!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNG_COUPLE_GIA_JES"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 19,
+      "y": 63,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route12_EventScript_Jes",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route12_Text_JesIntro",
+          "text": "JES: If I win, I'm going to\npropose to GIA."
+        },
+        {
+          "label": "Route12_Text_JesDefeat",
+          "text": "JES: Oh, please, why couldn't you\nlet us win?"
+        },
+        {
+          "label": "Route12_Text_JesNotEnoughMons",
+          "text": "JES: GIA and I, we'll be\ntogether forever.\n\nWe won't battle unless you have\ntwo POKéMON of your own."
+        },
+        {
+          "label": "Route12_Text_JesRematchIntro",
+          "text": "JES: I'll win here today and\npropose to my GIA."
+        },
+        {
+          "label": "Route12_Text_JesPostBattle",
+          "text": "JES: Oh, GIA, forgive me,\nmy love!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNG_COUPLE_GIA_JES"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 12,
+      "y": 111,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_13",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 12,
+      "y": 86,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE12_FISHING_HOUSE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 14,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE12_NORTH_ENTRANCE_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE12_NORTH_ENTRANCE_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 14,
+      "y": 21,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE12_NORTH_ENTRANCE_1F",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route12_EventScript_RouteSign",
+      "text": [
+        "ROUTE 12 \nNorth to LAVENDER"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 69,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route12_EventScript_FishingSign",
+      "text": [
+        "SPORTFISHING AREA"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 18,
+      "y": 57,
+      "elevation": 3,
+      "item": "ITEM_HYPER_POTION",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE12_HYPER_POTION",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 14,
+      "y": 70,
+      "elevation": 3,
+      "item": "ITEM_LEFTOVERS",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE12_LEFTOVERS",
+      "quantity": 1,
+      "underfoot": true
+    },
+    {
+      "type": "hidden_item",
+      "x": 9,
+      "y": 116,
+      "elevation": 3,
+      "item": "ITEM_RARE_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE12_RARE_CANDY",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 120,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_LavenderTown"
+  },
+  "image": "assets/images/maps/Route12.png",
+  "texts": {
+    "Route12_Text_MonSprawledOutInSlumber": "A POKéMON is sprawled out in\na deep and comfortable slumber.",
+    "Text_SnorlaxWokeUp": "SNORLAX woke up!\n\nIt attacked in a grumpy rage!",
+    "Text_SnorlaxReturnedToMountains": "SNORLAX calmed down.\nIt gave a huge yawn…\nAnd returned to the mountains.",
+    "Text_WantToUsePokeFlute": "Want to use the POKé FLUTE?",
+    "Text_PlayedPokeFlute": "{PLAYER} played the POKé FLUTE.",
+    "Route12_Text_NedIntro": "Yeah!\nI got a bite here!",
+    "Route12_Text_NedDefeat": "Tch!\nJust a small fry…",
+    "Route12_Text_NedPostBattle": "Hang on!\nMy line's snagged!",
+    "Route12_Text_ChipIntro": "Be patient.\nFishing is a waiting game.",
+    "Route12_Text_ChipDefeat": "That one got away!",
+    "Route12_Text_ChipPostBattle": "With a better ROD, I could catch\nbetter POKéMON…",
+    "Route12_Text_JustinIntro": "I'm searching for a MOON STONE.\nHave you found one?",
+    "Route12_Text_JustinDefeat": "Oww!",
+    "Route12_Text_JustinPostBattle": "I could have made my POKéMON\nevolve with a MOON STONE.\n\nI would have won then, I bet.",
+    "Route12_Text_LucaIntro": "Electricity is my specialty.\n\nI don't know a thing about POKéMON\nof the sea, though.",
+    "Route12_Text_LucaDefeat": "Unplugged!",
+    "Route12_Text_LucaPostBattle": "Water conducts electricity, so you\nshould zap sea POKéMON.",
+    "Route12_Text_HankIntro": "The FISHING FOOL versus POKéMON\nKID!",
+    "Route12_Text_HankDefeat": "Touch too much!",
+    "Route12_Text_HankPostBattle": "I guess you get to be good at\nwhat you like.\n\nWell, you beat me at POKéMON,\nbut you can't top me at fishing.",
+    "Route12_Text_ElliotIntro": "I love fishing, don't get me wrong.\n\nBut it'd be best if I also had more\nwork.",
+    "Route12_Text_ElliotDefeat": "It's not easy…",
+    "Route12_Text_ElliotPostBattle": "It's all right.\nLosing doesn't bug me anymore.",
+    "Route12_Text_AndrewIntro": "What's catching?\n\nYou never know what you could\ncatch!",
+    "Route12_Text_AndrewDefeat": "Lost it!",
+    "Route12_Text_AndrewPostBattle": "What, MAGIKARP?\n\nI catch them all the time, sure.\nBut, boy are they wimpy.",
+    "Route12_Text_RouteSign": "ROUTE 12 \nNorth to LAVENDER",
+    "Route12_Text_SportfishingArea": "SPORTFISHING AREA",
+    "Route12_Text_JesIntro": "JES: If I win, I'm going to\npropose to GIA.",
+    "Route12_Text_JesDefeat": "JES: Oh, please, why couldn't you\nlet us win?",
+    "Route12_Text_JesPostBattle": "JES: Oh, GIA, forgive me,\nmy love!",
+    "Route12_Text_JesNotEnoughMons": "JES: GIA and I, we'll be\ntogether forever.\n\nWe won't battle unless you have\ntwo POKéMON of your own.",
+    "Route12_Text_GiaIntro": "GIA: Hey, JES…\n\nIf we win, I'll marry you!",
+    "Route12_Text_GiaDefeat": "GIA: Oh, but why?",
+    "Route12_Text_GiaPostBattle": "GIA: JES, you silly!\nYou ruined this!",
+    "Route12_Text_GiaNotEnoughMons": "GIA: I can't bear to battle\nwithout my JES!\n\nDon't you have one more POKéMON?"
+  }
+}

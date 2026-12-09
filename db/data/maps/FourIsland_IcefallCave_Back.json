@@ -1,0 +1,154 @@
+{
+  "id": "MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK",
+  "name": "FourIsland_IcefallCave_Back",
+  "layout": "LAYOUT_FOUR_ISLAND_ICEFALL_CAVE_BACK",
+  "music": "MUS_SEVII_CAVE",
+  "region_map_section": "MAPSEC_ICEFALL_CAVE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_ICEFALL_ROCKET1",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 11,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_ICEFALL_CAVE_ROCKETS",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_ICEFALL_ROCKET2",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 13,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_ICEFALL_CAVE_ROCKETS",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_ICEFALL_LORELEI",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LORELEI",
+      "x": 12,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FourIsland_IcefallCave_Back_EventScript_Lorelei",
+      "flag": "FLAG_HIDE_ICEFALL_CAVE_LORELEI",
+      "dialog": [
+        {
+          "label": "FourIsland_IcefallCave_Back_Text_ThankYouThisIsAwful",
+          "text": "{PLAYER}, thank you.\nBut this is awful…\n\nI was born and raised here on\nthese islands.\n\nI had no idea that those horrible\ncriminals were loose here…"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_ICEFALL_ROCKET3",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 10,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_ICEFALL_CAVE_ROCKETS",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 12,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_1F",
+      "dest_warp_id": "5"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_ICEFALL_CAVE_BACK",
+      "var_value": "0",
+      "script": "FourIsland_IcefallCave_Back_EventScript_LoreleiRocketsScene"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_ICEFALL_CAVE_BACK",
+      "var_value": "0",
+      "script": "FourIsland_IcefallCave_Back_EventScript_LoreleiRocketsScene"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_ICEFALL_CAVE_BACK",
+      "var_value": "0",
+      "script": "FourIsland_IcefallCave_Back_EventScript_LoreleiRocketsScene"
+    }
+  ],
+  "bg_events": [],
+  "layout_info": {
+    "width": 25,
+    "height": 26,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SeafoamIslands"
+  },
+  "image": "assets/images/maps/FourIsland_IcefallCave_Back.png",
+  "texts": {
+    "FourIsland_IcefallCave_Back_Text_LoreleiKeepHandsOffMons": "LORELEI: Keep your filthy hands\noff the POKéMON in the cave!\n\nDo as I say, or you'll have me to\nanswer to!",
+    "FourIsland_IcefallCave_Back_Text_ShutItLadyLeaveUsBe": "Aww, shut it, lady, and leave\nus be.\n\nDon't let your glasses get all\nsteamed up!",
+    "FourIsland_IcefallCave_Back_Text_LoreleiPlayerHelpMeKickPoachersOut": "LORELEI: {PLAYER}?!\nWhat are you doing here?\n\nNo, we can catch up later.\nRight now, I need your help.\n\nHelp me kick these poachers out\nbefore they do anything else.\n\nThey've been catching POKéMON\nhere, then selling them off!\n\nAre you ready?\nYou take that one, please!",
+    "FourIsland_IcefallCave_Back_Text_GruntIntro": "W-what?!\n\nWho says we can't do what we want\nwith the POKéMON we catch?",
+    "FourIsland_IcefallCave_Back_Text_GruntDefeat": "We didn't plan on this!",
+    "FourIsland_IcefallCave_Back_Text_LoreleiWhereHaveYouTakenMons": "LORELEI: Humph.\nSo despicably weak.\n\nYou!\nTell me!\n\nWhere have you taken the captured\nPOKéMON?\n\nI'm smashing your ring once and\nfor all!",
+    "FourIsland_IcefallCave_Back_Text_NotTellingYouThat": "N-no way!\nI'm not telling you that!",
+    "FourIsland_IcefallCave_Back_Text_LoreleiWellDeepFreezeYou": "LORELEI: If you won't confess,\nwe'll deep-freeze you.\n\nMy LAPRAS is furious for what\nyou've done to its friends.\n\nGo, LAPRAS!\nICE BEAM…",
+    "FourIsland_IcefallCave_Back_Text_OkayRocketWareHouseFiveIsland": "Wawaah! Okay!\nI'll talk!\n\nThe POKéMON are in the ROCKET\nWAREHOUSE on FIVE ISLAND.\n\nThere! I said it!\nWe'll be going now!\n\n…But I doubt you'll ever make it\ninto the ROCKET WAREHOUSE!\n\nHeheheheh!",
+    "FourIsland_IcefallCave_Back_Text_ThankYouThisIsAwful": "{PLAYER}, thank you.\nBut this is awful…\n\nI was born and raised here on\nthese islands.\n\nI had no idea that those horrible\ncriminals were loose here…"
+  }
+}

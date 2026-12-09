@@ -1,0 +1,472 @@
+{
+  "id": "MAP_CELADON_CITY_GYM",
+  "name": "CeladonCity_Gym",
+  "layout": "LAYOUT_CELADON_CITY_GYM",
+  "music": "MUS_GYM",
+  "region_map_section": "MAPSEC_CELADON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_GYM",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 3,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "CeladonCity_Gym_EventScript_Kay",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Gym_Text_KayIntro",
+          "text": "I should tell you about this GYM.\n\nOnly real ladies are allowed in\nhere!"
+        },
+        {
+          "label": "CeladonCity_Gym_Text_KayDefeat",
+          "text": "You're too rough!"
+        },
+        {
+          "label": "CeladonCity_Gym_Text_KayPostBattle",
+          "text": "Bleaah!\nI hope ERIKA wipes you out!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_KAY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 9,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "CeladonCity_Gym_EventScript_Bridget",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Gym_Text_BridgetIntro",
+          "text": "Oh, welcome.\nI was getting bored."
+        },
+        {
+          "label": "CeladonCity_Gym_Text_BridgetDefeat",
+          "text": "My makeup!"
+        },
+        {
+          "label": "CeladonCity_Gym_Text_BridgetPostBattle",
+          "text": "GRASS-type POKéMON are tough\nagainst the WATER type.\n\nThey also have an edge on ROCK-\nand GROUND-type POKéMON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BEAUTY_BRIDGET"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 10,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "CeladonCity_Gym_EventScript_Tina",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Gym_Text_TinaIntro",
+          "text": "…Weren't you peeking in here\nearlier?"
+        },
+        {
+          "label": "CeladonCity_Gym_Text_TinaDefeat",
+          "text": "You're an eye-opener!"
+        },
+        {
+          "label": "CeladonCity_Gym_Text_TinaPostBattle",
+          "text": "Oh, you were looking at ERIKA…\nYou weren't looking at me…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_TINA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 2,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "CeladonCity_Gym_EventScript_Tamia",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Gym_Text_TamiaIntro",
+          "text": "Look, look!\nSee my POKéMON!\n\nI like the GRASS type.\nI like how they're easy to raise."
+        },
+        {
+          "label": "CeladonCity_Gym_Text_TamiaDefeat",
+          "text": "No!"
+        },
+        {
+          "label": "CeladonCity_Gym_Text_TamiaPostBattle",
+          "text": "We only use GRASS-type POKéMON at\nour GYM.\n\nWhy? We also use them for making\nflower arrangements!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BEAUTY_TAMIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "CeladonCity_Gym_EventScript_Lori",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Gym_Text_LoriIntro",
+          "text": "Pleased to meet you.\nMy hobby is POKéMON training."
+        },
+        {
+          "label": "CeladonCity_Gym_Text_LoriDefeat",
+          "text": "Oh!\nSplendid!"
+        },
+        {
+          "label": "CeladonCity_Gym_Text_LoriPostBattle",
+          "text": "I have a blind date coming up.\nI have to learn to be polite,\nespecially if I have to battle."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BEAUTY_LORI"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 7,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "CeladonCity_Gym_EventScript_Lisa",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Gym_Text_LisaIntro",
+          "text": "Oh, hey!\n\nWe don't like BUG- or FIRE-type\nPOKéMON in here!"
+        },
+        {
+          "label": "CeladonCity_Gym_Text_LisaDefeat",
+          "text": "Oh!\nYou!"
+        },
+        {
+          "label": "CeladonCity_Gym_Text_LisaPostBattle",
+          "text": "Our LEADER ERIKA might be quiet,\nbut she's famous around here."
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_LISA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ERIKA",
+      "x": 6,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_Gym_EventScript_Erika",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Gym_Text_ErikaIntro",
+          "text": "Hello…\nLovely weather, isn't it?\nIt's so pleasant…\n\n…Oh, dear…\nI must have dozed off. Welcome.\n\nMy name is ERIKA.\nI am the LEADER of CELADON GYM.\n\nI am a student of the art of\nflower arranging.\n\nMy POKéMON are solely of the\nGRASS type.\n\n…Oh, I'm sorry, I had no idea that\nyou wished to challenge me.\n\nVery well, but I shall not lose.{PLAY_BGM MUS_ENCOUNTER_GYM_LEADER}"
+        },
+        {
+          "label": "CeladonCity_Gym_Text_ErikaDefeat",
+          "text": "Oh!\nI concede defeat.\nYou are remarkably strong.\n\nI must confer on you the\nRAINBOWBADGE."
+        },
+        {
+          "label": "CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis",
+          "text": "The RAINBOWBADGE will make\nPOKéMON up to Lv. 50 obey.\n\nIt also allows POKéMON to use\nSTRENGTH in and out of battle.\n\nPlease also take this with you."
+        },
+        {
+          "label": "CeladonCity_Gym_Text_ShouldMakeRoomForThis",
+          "text": "You should make room for this."
+        },
+        {
+          "label": "CeladonCity_Gym_Text_ReceivedTM19FromErika",
+          "text": "{PLAYER} received TM19\nfrom ERIKA."
+        },
+        {
+          "label": "CeladonCity_Gym_Text_ExplainTM19",
+          "text": "TM19 contains GIGA DRAIN.\n\nHalf the damage it inflicts is\ndrained to heal your POKéMON.\n\nWouldn't you agree that it's a\nwonderful move?"
+        },
+        {
+          "label": "CeladonCity_Gym_Text_ErikaPostBattle",
+          "text": "You are cataloging POKéMON?\nI must say I'm impressed.\n\nI would never collect POKéMON if\nthey were unattractive."
+        }
+      ],
+      "trainers": [
+        "TRAINER_LEADER_ERIKA"
+      ],
+      "items_given": [
+        "ITEM_TM19"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 8,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "CeladonCity_Gym_EventScript_Mary",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeladonCity_Gym_Text_MaryIntro",
+          "text": "Welcome to CELADON GYM!\n\nYou'd better not underestimate\nthe nice ladies here."
+        },
+        {
+          "label": "CeladonCity_Gym_Text_MaryDefeat",
+          "text": "Oh!\nBeaten!"
+        },
+        {
+          "label": "CeladonCity_Gym_Text_MaryPostBattle",
+          "text": "I didn't bring my best POKéMON.\nWait until next time!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_COOLTRAINER_MARY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 3,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_13",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 9,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_14",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_CELADON_CITY",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 6,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_CELADON_CITY",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 7,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_CELADON_CITY",
+      "dest_warp_id": "6"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_Gym_EventScript_GymStatue",
+      "text": [
+        "CELADON POKéMON GYM\nLEADER: ERIKA\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "CELADON POKéMON GYM\nLEADER: ERIKA\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonCity_Gym_EventScript_GymStatue",
+      "text": [
+        "CELADON POKéMON GYM\nLEADER: ERIKA\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "CELADON POKéMON GYM\nLEADER: ERIKA\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 13,
+    "height": 20,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_CeladonGym"
+  },
+  "image": "assets/images/maps/CeladonCity_Gym.png",
+  "texts": {
+    "CeladonCity_Gym_Text_ErikaIntro": "Hello…\nLovely weather, isn't it?\nIt's so pleasant…\n\n…Oh, dear…\nI must have dozed off. Welcome.\n\nMy name is ERIKA.\nI am the LEADER of CELADON GYM.\n\nI am a student of the art of\nflower arranging.\n\nMy POKéMON are solely of the\nGRASS type.\n\n…Oh, I'm sorry, I had no idea that\nyou wished to challenge me.\n\nVery well, but I shall not lose.{PLAY_BGM MUS_ENCOUNTER_GYM_LEADER}",
+    "CeladonCity_Gym_Text_ErikaDefeat": "Oh!\nI concede defeat.\nYou are remarkably strong.\n\nI must confer on you the\nRAINBOWBADGE.",
+    "CeladonCity_Gym_Text_ErikaPostBattle": "You are cataloging POKéMON?\nI must say I'm impressed.\n\nI would never collect POKéMON if\nthey were unattractive.",
+    "CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis": "The RAINBOWBADGE will make\nPOKéMON up to Lv. 50 obey.\n\nIt also allows POKéMON to use\nSTRENGTH in and out of battle.\n\nPlease also take this with you.",
+    "CeladonCity_Gym_Text_ReceivedTM19FromErika": "{PLAYER} received TM19\nfrom ERIKA.",
+    "CeladonCity_Gym_Text_ExplainTM19": "TM19 contains GIGA DRAIN.\n\nHalf the damage it inflicts is\ndrained to heal your POKéMON.\n\nWouldn't you agree that it's a\nwonderful move?",
+    "CeladonCity_Gym_Text_ShouldMakeRoomForThis": "You should make room for this.",
+    "CeladonCity_Gym_Text_KayIntro": "I should tell you about this GYM.\n\nOnly real ladies are allowed in\nhere!",
+    "CeladonCity_Gym_Text_KayDefeat": "You're too rough!",
+    "CeladonCity_Gym_Text_KayPostBattle": "Bleaah!\nI hope ERIKA wipes you out!",
+    "CeladonCity_Gym_Text_BridgetIntro": "Oh, welcome.\nI was getting bored.",
+    "CeladonCity_Gym_Text_BridgetDefeat": "My makeup!",
+    "CeladonCity_Gym_Text_BridgetPostBattle": "GRASS-type POKéMON are tough\nagainst the WATER type.\n\nThey also have an edge on ROCK-\nand GROUND-type POKéMON.",
+    "CeladonCity_Gym_Text_TinaIntro": "…Weren't you peeking in here\nearlier?",
+    "CeladonCity_Gym_Text_TinaDefeat": "You're an eye-opener!",
+    "CeladonCity_Gym_Text_TinaPostBattle": "Oh, you were looking at ERIKA…\nYou weren't looking at me…",
+    "CeladonCity_Gym_Text_TamiaIntro": "Look, look!\nSee my POKéMON!\n\nI like the GRASS type.\nI like how they're easy to raise.",
+    "CeladonCity_Gym_Text_TamiaDefeat": "No!",
+    "CeladonCity_Gym_Text_TamiaPostBattle": "We only use GRASS-type POKéMON at\nour GYM.\n\nWhy? We also use them for making\nflower arrangements!",
+    "CeladonCity_Gym_Text_LisaIntro": "Oh, hey!\n\nWe don't like BUG- or FIRE-type\nPOKéMON in here!",
+    "CeladonCity_Gym_Text_LisaDefeat": "Oh!\nYou!",
+    "CeladonCity_Gym_Text_LisaPostBattle": "Our LEADER ERIKA might be quiet,\nbut she's famous around here.",
+    "CeladonCity_Gym_Text_LoriIntro": "Pleased to meet you.\nMy hobby is POKéMON training.",
+    "CeladonCity_Gym_Text_LoriDefeat": "Oh!\nSplendid!",
+    "CeladonCity_Gym_Text_LoriPostBattle": "I have a blind date coming up.\nI have to learn to be polite,\nespecially if I have to battle.",
+    "CeladonCity_Gym_Text_MaryIntro": "Welcome to CELADON GYM!\n\nYou'd better not underestimate\nthe nice ladies here.",
+    "CeladonCity_Gym_Text_MaryDefeat": "Oh!\nBeaten!",
+    "CeladonCity_Gym_Text_MaryPostBattle": "I didn't bring my best POKéMON.\nWait until next time!",
+    "CeladonCity_Gym_Text_GymStatue": "CELADON POKéMON GYM\nLEADER: ERIKA\n\nWINNING TRAINERS:\n{RIVAL}",
+    "CeladonCity_Gym_Text_GymStatuePlayerWon": "CELADON POKéMON GYM\nLEADER: ERIKA\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}"
+  }
+}

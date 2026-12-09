@@ -1,0 +1,450 @@
+{
+  "id": "MAP_THREE_ISLAND_BOND_BRIDGE",
+  "name": "ThreeIsland_BondBridge",
+  "layout": "LAYOUT_THREE_ISLAND_BOND_BRIDGE",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_BOND_BRIDGE",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_THREE_ISLAND",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 27,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "ThreeIsland_BondBridge_EventScript_Nikki",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_BondBridge_Text_NikkiIntro",
+          "text": "The salty tang of the sea…\nIt tickles my heart."
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_NikkiDefeat",
+          "text": "…Sniff, sniff…\nSomething smells unpleasant…"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_NikkiRematchIntro",
+          "text": "Are we to battle again?"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_NikkiPostBattle",
+          "text": "Perhaps that reek is your sweaty\nPOKéMON's body odor…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_AROMA_LADY_NIKKI"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 68,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "ThreeIsland_BondBridge_EventScript_Violet",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_BondBridge_Text_VioletIntro",
+          "text": "Where are you off to in such\na hurry?"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_VioletDefeat",
+          "text": "You're raising some wonderful\nPOKéMON."
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_VioletRematchIntro",
+          "text": "From where have you come, and\nwhere are you bound?"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_VioletPostBattle",
+          "text": "If you keep going this way, you'll\neventually reach BERRY FOREST."
+        }
+      ],
+      "trainers": [
+        "TRAINER_AROMA_LADY_VIOLET"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_TUBER_F",
+      "x": 33,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "ThreeIsland_BondBridge_EventScript_Amira",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_BondBridge_Text_AmiraIntro",
+          "text": "My mommy said that I can't swim\nwithout my float ring."
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_AmiraDefeat",
+          "text": "Waaah!\nWaaah!"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_AmiraRematchIntro",
+          "text": "I want to swim without my float\nring soon."
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_AmiraPostBattle",
+          "text": "This year, I'm going to finally\nlearn how to swim!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TUBER_AMIRA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_TUBER_F",
+      "x": 50,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "ThreeIsland_BondBridge_EventScript_Alexis",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_BondBridge_Text_AlexisIntro",
+          "text": "Yay, yay!\nPOKéMON!"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_AlexisDefeat",
+          "text": "What happens now?"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_AlexisRematchIntro",
+          "text": "Yay, yay!\nPOKéMON!"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_AlexisPostBattle",
+          "text": "Did I just win?\nOr did I lose?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TUBER_ALEXIS"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 36,
+      "y": 4,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "ThreeIsland_BondBridge_EventScript_Tisha",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_BondBridge_Text_TishaIntro",
+          "text": "Oh, no, don't come here!\nPlease, stay away from me!"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_TishaDefeat",
+          "text": "Okay, you've won!\nNow will you please go away?"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_TishaRematchIntro",
+          "text": "Oh, no, didn't I tell you already?\nPlease, stay away from me!"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_TishaPostBattle",
+          "text": "A POKéMON bit through my \nswimsuit.\n\nI can't get out of the water!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_FEMALE_TISHA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 77,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "ThreeIsland_BondBridge_EventScript_Joy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_BondBridge_Text_JoyIntro",
+          "text": "JOY: We'll teach you what our\nfavorite POKéMON is!"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_JoyDefeat",
+          "text": "JOY: Ohh…\nMEG!"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_JoyNotEnoughMons",
+          "text": "JOY: I really want to battle with\nMEG.\n\nOne POKéMON isn't enough."
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_JoyRematchIntro",
+          "text": "JOY: We've gotten stronger!\nLots and lots!"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_JoyPostBattle",
+          "text": "JOY: Wasn't that fun?\nI hope we can battle again!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TWINS_JOY_MEG"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 78,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "ThreeIsland_BondBridge_EventScript_Meg",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "ThreeIsland_BondBridge_Text_MegIntro",
+          "text": "MEG: We'll show you our favorite\nPOKéMON."
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_MegDefeat",
+          "text": "MEG: Ohh…\nJOY!"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_MegNotEnoughMons",
+          "text": "MEG: I want to battle together\nwith JOY.\n\nOne POKéMON isn't enough."
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_MegRematchIntro",
+          "text": "MEG: You can't beat us today!"
+        },
+        {
+          "label": "ThreeIsland_BondBridge_Text_MegPostBattle",
+          "text": "MEG: JOY, wasn't that fun?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TWINS_JOY_MEG"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 72,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 86,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_13",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 12,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_THREE_ISLAND_BERRY_FOREST",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_THREE_ISLAND_BERRY_FOREST",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ThreeIsland_BondBridge_EventScript_BerryForestSign",
+      "text": [
+        "BERRY FOREST AHEAD"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 61,
+      "y": 5,
+      "elevation": 0,
+      "item": "ITEM_MAX_REPEL",
+      "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BOND_BRIDGE_MAX_REPEL",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 44,
+      "y": 12,
+      "elevation": 3,
+      "item": "ITEM_PEARL",
+      "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BOND_BRIDGE_PEARL",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 33,
+      "y": 7,
+      "elevation": 3,
+      "item": "ITEM_STARDUST",
+      "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BOND_BRIDGE_STARDUST",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "sign",
+      "x": 91,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ThreeIsland_BondBridge_EventScript_BondBridgeSign",
+      "text": [
+        "BOND BRIDGE\nPlease be quiet when crossing.\n\nBERRY FOREST AHEAD"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 96,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SeviiIslands123"
+  },
+  "image": "assets/images/maps/ThreeIsland_BondBridge.png",
+  "texts": {
+    "ThreeIsland_BondBridge_Text_NikkiIntro": "The salty tang of the sea…\nIt tickles my heart.",
+    "ThreeIsland_BondBridge_Text_NikkiDefeat": "…Sniff, sniff…\nSomething smells unpleasant…",
+    "ThreeIsland_BondBridge_Text_NikkiPostBattle": "Perhaps that reek is your sweaty\nPOKéMON's body odor…",
+    "ThreeIsland_BondBridge_Text_VioletIntro": "Where are you off to in such\na hurry?",
+    "ThreeIsland_BondBridge_Text_VioletDefeat": "You're raising some wonderful\nPOKéMON.",
+    "ThreeIsland_BondBridge_Text_VioletPostBattle": "If you keep going this way, you'll\neventually reach BERRY FOREST.",
+    "ThreeIsland_BondBridge_Text_AmiraIntro": "My mommy said that I can't swim\nwithout my float ring.",
+    "ThreeIsland_BondBridge_Text_AmiraDefeat": "Waaah!\nWaaah!",
+    "ThreeIsland_BondBridge_Text_AmiraPostBattle": "This year, I'm going to finally\nlearn how to swim!",
+    "ThreeIsland_BondBridge_Text_AlexisIntro": "Yay, yay!\nPOKéMON!",
+    "ThreeIsland_BondBridge_Text_AlexisDefeat": "What happens now?",
+    "ThreeIsland_BondBridge_Text_AlexisPostBattle": "Did I just win?\nOr did I lose?",
+    "ThreeIsland_BondBridge_Text_TishaIntro": "Oh, no, don't come here!\nPlease, stay away from me!",
+    "ThreeIsland_BondBridge_Text_TishaDefeat": "Okay, you've won!\nNow will you please go away?",
+    "ThreeIsland_BondBridge_Text_TishaPostBattle": "A POKéMON bit through my \nswimsuit.\n\nI can't get out of the water!",
+    "ThreeIsland_BondBridge_Text_JoyIntro": "JOY: We'll teach you what our\nfavorite POKéMON is!",
+    "ThreeIsland_BondBridge_Text_JoyDefeat": "JOY: Ohh…\nMEG!",
+    "ThreeIsland_BondBridge_Text_JoyPostBattle": "JOY: Wasn't that fun?\nI hope we can battle again!",
+    "ThreeIsland_BondBridge_Text_JoyNotEnoughMons": "JOY: I really want to battle with\nMEG.\n\nOne POKéMON isn't enough.",
+    "ThreeIsland_BondBridge_Text_MegIntro": "MEG: We'll show you our favorite\nPOKéMON.",
+    "ThreeIsland_BondBridge_Text_MegDefeat": "MEG: Ohh…\nJOY!",
+    "ThreeIsland_BondBridge_Text_MegPostBattle": "MEG: JOY, wasn't that fun?",
+    "ThreeIsland_BondBridge_Text_MegNotEnoughMons": "MEG: I want to battle together\nwith JOY.\n\nOne POKéMON isn't enough.",
+    "ThreeIsland_BondBridge_Text_BerryForestAhead": "BERRY FOREST AHEAD",
+    "ThreeIsland_BondBridge_Text_BondBridgeSign": "BOND BRIDGE\nPlease be quiet when crossing.\n\nBERRY FOREST AHEAD"
+  }
+}

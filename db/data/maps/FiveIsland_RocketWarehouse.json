@@ -1,0 +1,663 @@
+{
+  "id": "MAP_FIVE_ISLAND_ROCKET_WAREHOUSE",
+  "name": "FiveIsland_RocketWarehouse",
+  "layout": "LAYOUT_FIVE_ISLAND_ROCKET_WAREHOUSE",
+  "music": "MUS_ROCKET_HIDEOUT",
+  "region_map_section": "MAPSEC_ROCKET_WAREHOUSE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": false,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_INDOOR_2",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_WAREHOUSE_GRUNT2",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 15,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Grunt2",
+      "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKETS",
+      "dialog": [
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Grunt2Intro",
+          "text": "Did you come here knowing it's\nTEAM ROCKET's WAREHOUSE?"
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Grunt2Defeat",
+          "text": "What do you think you're doing?!"
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Grunt2PostBattle",
+          "text": "TEAM ROCKET broke up?\nWhat planet are you from?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_47"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_WAREHOUSE_GRUNT3",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 17,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Grunt3",
+      "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKETS",
+      "dialog": [
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Grunt3Intro",
+          "text": "I got word about you from the\nothers.\n\nBut there's no way a kid like you'd\nknow our BOSS GIOVANNI!"
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Grunt3Defeat",
+          "text": "Don't…you…dare…laugh…"
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Grunt3PostBattle",
+          "text": "Don't mess in the doings of adults,\nyou jumped-up pip-squeak!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_48"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_WAREHOUSE_ADMIN1",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "x": 27,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Admin1",
+      "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKETS",
+      "dialog": [
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Admin1Intro",
+          "text": "I don't know or care if what I'm\ndoing is right or wrong…\n\nI just put my faith in GIOVANNI\nand do as I am told."
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Admin1Defeat",
+          "text": "I…\nI'm shattered…"
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_MadeItSoYouCanComeBackThrough",
+          "text": "I've made it so you can come back\nin through there.\n\nWhy don't you go get rested and\nrefreshed for what lies ahead?\n\nThe ADMIN after me outranks me\nthoroughly as a TRAINER.\n\nYou'd better steel yourself for one\nharsh challenge."
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_ADMIN"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_WAREHOUSE_ADMIN2",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 25,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Admin2",
+      "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKETS",
+      "dialog": [
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Admin2Intro",
+          "text": "That's quite enough of you \nplaying the hero, kid.\n\nSpreading lies about how TEAM\nROCKET has disbanded…\n\nIt's such an obvious attempt to\ncause confusion in our ranks.\n\nFortunately, we're not so ignorant\nto fall for the lies of a child!\n\nAnd now, I'll show you how scary\nan angry adult can be!"
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Admin2Defeat",
+          "text": "Urgh…\nYou were too strong…\n\n…\nTh-that's GIOVANNI's BADGE!\n\nSo it's true?\nTEAM ROCKET really has disbanded?"
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Admin2PostBattle",
+          "text": "We will abandon this WAREHOUSE…\n\nBut don't think this is over.\nI won't let this be the end.\n\nI will find GIOVANNI.\nAnd I will resurrect TEAM ROCKET!\nI will…\n\nUntil then, farewell!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_ADMIN_2"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "x": 6,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Grunt1",
+      "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKETS",
+      "dialog": [
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Grunt1Intro",
+          "text": "Oh, now your POKéMON look strong.\nYou're willing to sell them?\n\nOh?\nYou wanted to battle?"
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Grunt1Defeat",
+          "text": "Oh, but…\nToo much!"
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_Grunt1PostBattle",
+          "text": "We can give you a great price.\nSell us your POKéMON!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_42"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 27,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Gideon",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_GideonIntro",
+          "text": "I almost managed to sell the\nSAPPHIRE for huge money…\n\nThen, you just had to come along\nand blow the whole deal apart!\n\nFufu… Fufufufu…\nThere's no forgiveness for you!"
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_GideonDefeat",
+          "text": "Gah! Darn!\nDarn! Darn!"
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_GiovannisKidHasRedHair",
+          "text": "What, you again?\n\nYou… You're not GIOVANNI's kid,\nare you?\n\nNo, that can't be right!\nGIOVANNI's kid has red hair.\n\nYou don't have any reasons for\nbugging me. Leave me alone!"
+        },
+        {
+          "label": "FiveIsland_RocketWarehouse_Text_GetLostLeaveMeBe",
+          "text": "What do you want now?\nGo on, get lost, leave me be."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SCIENTIST_GIDEON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 8,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_RocketWarehouse_EventScript_ItemBigPearl",
+      "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_BIG_PEARL",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_BIG_PEARL"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 17,
+      "y": 3,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_RocketWarehouse_EventScript_ItemTM36",
+      "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_TM36",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TM36"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 1,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_RocketWarehouse_EventScript_ItemPearl",
+      "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_PEARL",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_PEARL"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 4,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_RocketWarehouse_EventScript_ItemUpGrade",
+      "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_UP_GRADE",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_UP_GRADE"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 24,
+      "y": 25,
+      "elevation": 3,
+      "dest_map": "MAP_FIVE_ISLAND_MEADOW",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_ROCKET_WAREHOUSE",
+      "var_value": "0",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Admin2Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_ROCKET_WAREHOUSE",
+      "var_value": "0",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Admin2Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_ROCKET_WAREHOUSE",
+      "var_value": "0",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Admin2Trigger"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Computer",
+      "text": [
+        "A report with graphs and text is on\nthe PC monitor.\n\n“The Influence of Magnetic Waves\non POKéMON Evolution”…\n\n… … … … … …\n\nIt's too difficult to understand…"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 27,
+      "y": 2,
+      "elevation": 0,
+      "item": "ITEM_NEST_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_ROCKET_WAREHOUSE_NEST_BALL",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 7,
+      "y": 16,
+      "elevation": 0,
+      "item": "ITEM_NET_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_ROCKET_WAREHOUSE_NET_BALL",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Cage",
+      "text": [
+        "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+        "There are many POKéMON locked\naway in the pen…"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 29,
+    "height": 27,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_SilphCo"
+  },
+  "image": "assets/images/maps/FiveIsland_RocketWarehouse.png",
+  "texts": {
+    "FiveIsland_RocketWarehouse_Text_ManyMonsLockedInPen": "There are many POKéMON locked\naway in the pen…",
+    "FiveIsland_RocketWarehouse_Text_PenUnlockedMonsFled": "The pen door is unlocked.\nThe POKéMON appear to have fled.",
+    "FiveIsland_RocketWarehouse_Text_Grunt2Intro": "Did you come here knowing it's\nTEAM ROCKET's WAREHOUSE?",
+    "FiveIsland_RocketWarehouse_Text_Grunt2Defeat": "What do you think you're doing?!",
+    "FiveIsland_RocketWarehouse_Text_Grunt2PostBattle": "TEAM ROCKET broke up?\nWhat planet are you from?",
+    "FiveIsland_RocketWarehouse_Text_Grunt1Intro": "Oh, now your POKéMON look strong.\nYou're willing to sell them?\n\nOh?\nYou wanted to battle?",
+    "FiveIsland_RocketWarehouse_Text_Grunt1Defeat": "Oh, but…\nToo much!",
+    "FiveIsland_RocketWarehouse_Text_Grunt1PostBattle": "We can give you a great price.\nSell us your POKéMON!",
+    "FiveIsland_RocketWarehouse_Text_Grunt3Intro": "I got word about you from the\nothers.\n\nBut there's no way a kid like you'd\nknow our BOSS GIOVANNI!",
+    "FiveIsland_RocketWarehouse_Text_Grunt3Defeat": "Don't…you…dare…laugh…",
+    "FiveIsland_RocketWarehouse_Text_Grunt3PostBattle": "Don't mess in the doings of adults,\nyou jumped-up pip-squeak!",
+    "FiveIsland_RocketWarehouse_Text_Admin1Intro": "I don't know or care if what I'm\ndoing is right or wrong…\n\nI just put my faith in GIOVANNI\nand do as I am told.",
+    "FiveIsland_RocketWarehouse_Text_Admin1Defeat": "I…\nI'm shattered…",
+    "FiveIsland_RocketWarehouse_Text_Admin1PostBattle": "You're doing things according to\nyour beliefs and morals.\n\nI understand now…",
+    "FiveIsland_RocketWarehouse_Text_MadeItSoYouCanComeBackThrough": "I've made it so you can come back\nin through there.\n\nWhy don't you go get rested and\nrefreshed for what lies ahead?\n\nThe ADMIN after me outranks me\nthoroughly as a TRAINER.\n\nYou'd better steel yourself for one\nharsh challenge.",
+    "FiveIsland_RocketWarehouse_Text_Admin2Intro": "That's quite enough of you \nplaying the hero, kid.\n\nSpreading lies about how TEAM\nROCKET has disbanded…\n\nIt's such an obvious attempt to\ncause confusion in our ranks.\n\nFortunately, we're not so ignorant\nto fall for the lies of a child!\n\nAnd now, I'll show you how scary\nan angry adult can be!",
+    "FiveIsland_RocketWarehouse_Text_Admin2Defeat": "Urgh…\nYou were too strong…\n\n…\nTh-that's GIOVANNI's BADGE!\n\nSo it's true?\nTEAM ROCKET really has disbanded?",
+    "FiveIsland_RocketWarehouse_Text_Admin2PostBattle": "We will abandon this WAREHOUSE…\n\nBut don't think this is over.\nI won't let this be the end.\n\nI will find GIOVANNI.\nAnd I will resurrect TEAM ROCKET!\nI will…\n\nUntil then, farewell!",
+    "FiveIsland_RocketWarehouse_Text_ReportWithGraphsAndText": "A report with graphs and text is on\nthe PC monitor.\n\n“The Influence of Magnetic Waves\non POKéMON Evolution”…\n\n… … … … … …\n\nIt's too difficult to understand…",
+    "FiveIsland_RocketWarehouse_Text_GideonIntro": "I almost managed to sell the\nSAPPHIRE for huge money…\n\nThen, you just had to come along\nand blow the whole deal apart!\n\nFufu… Fufufufu…\nThere's no forgiveness for you!",
+    "FiveIsland_RocketWarehouse_Text_GideonDefeat": "Gah! Darn!\nDarn! Darn!",
+    "FiveIsland_RocketWarehouse_Text_GideonPostBattle": "If I can't sell it, it's worthless!\nGo ahead, take it!",
+    "FiveIsland_RocketWarehouse_Text_GetLostLeaveMeBe": "What do you want now?\nGo on, get lost, leave me be.",
+    "FiveIsland_RocketWarehouse_Text_GiovannisKidHasRedHair": "What, you again?\n\nYou… You're not GIOVANNI's kid,\nare you?\n\nNo, that can't be right!\nGIOVANNI's kid has red hair.\n\nYou don't have any reasons for\nbugging me. Leave me alone!"
+  }
+}

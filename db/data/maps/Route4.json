@@ -1,0 +1,310 @@
+{
+  "id": "MAP_ROUTE4",
+  "name": "Route4",
+  "layout": "LAYOUT_ROUTE4",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_ROUTE_4",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE3",
+      "offset": -60,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_CERULEAN_CITY",
+      "offset": -10,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 9,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route4_EventScript_Woman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route4_Text_TrippedOverGeodude",
+          "text": "Ouch! I tripped over a rocky\nPOKéMON, GEODUDE!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 75,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route4_EventScript_Crissy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route4_Text_CrissyIntro",
+          "text": "I came to MT. MOON in search of\nmushroom POKéMON."
+        },
+        {
+          "label": "Route4_Text_CrissyDefeat",
+          "text": "After all I did to catch them!"
+        },
+        {
+          "label": "Route4_Text_CrissyRematchIntro",
+          "text": "I always catch mushroom POKéMON\non MT. MOON."
+        },
+        {
+          "label": "Route4_Text_CrissyPostBattle",
+          "text": "There might not be any more\nmushrooms here.\n\nI think I got them all."
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_CRISSY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 67,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route4_EventScript_ItemTM05",
+      "flag": "FLAG_HIDE_ROUTE4_TM05",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TM05"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 15,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route4_EventScript_Boy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route4_Text_PeopleLikeAndRespectBrock",
+          "text": "Oh, wow, that's the BOULDERBADGE!\nYou got it from BROCK, didn't you?\n\nBROCK is cool. He's not just tough.\nPeople like and respect him.\n\nI want to become a GYM LEADER\nlike him."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 47,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route4_EventScript_MegaPunchTutor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MegaPunchTaught",
+          "text": "Now, we are comrades in the way of\npunching!\n\nYou should go before you're seen\nby the misguided fool who trains\nonly his silly kicking over there."
+        },
+        {
+          "label": "Text_MegaPunchTeach",
+          "text": "A punch of roaring ferocity!\n\nPacked with destructive power!\n\nWhen the chips are down,\nMEGA PUNCH is the ultimate attack!\nYou agree, yes?\n\nNow!\nLet me teach it to your POKéMON!"
+        },
+        {
+          "label": "Text_MegaPunchDeclined",
+          "text": "You'll be back when you understand\nthe worth of MEGA PUNCH."
+        },
+        {
+          "label": "Text_MegaPunchWhichMon",
+          "text": "Fine!\nWhich POKéMON will learn it?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 50,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route4_EventScript_MegaKickTutor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MegaKickTaught",
+          "text": "Now, we are soul mates in the way\nof kicking!\n\nYou should run before you're seen\nby the deluded nitwit who trains\nonly simple punching over there."
+        },
+        {
+          "label": "Text_MegaKickTeach",
+          "text": "A kick of brutal ferocity!\n\nPacked with destructive power!\n\nWhen you get right down to it,\nMEGA KICK is the ultimate attack!\nDon't you agree?\n\nOkay!\nI'll teach it to your POKéMON!"
+        },
+        {
+          "label": "Text_MegaKickDeclined",
+          "text": "You'll come crawling back when you\nrealize the value of MEGA KICK."
+        },
+        {
+          "label": "Text_MegaKickWhichMon",
+          "text": "All right!\nWhich POKéMON wants to learn it?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "clone",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 109,
+      "y": 3,
+      "target_local_id": "LOCALID_CERULEAN_CAVE_GUARD",
+      "target_map": "MAP_CERULEAN_CITY",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 19,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_MT_MOON_1F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 32,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_MT_MOON_B1F",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE4_POKEMON_CENTER_1F",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route4_EventScript_MtMoonSign",
+      "text": [
+        "MT. MOON\nTunnel Entrance"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 34,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route4_EventScript_RouteSign",
+      "text": [
+        "ROUTE 4\nMT. MOON - CERULEAN CITY"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 43,
+      "y": 2,
+      "elevation": 3,
+      "item": "ITEM_GREAT_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE4_GREAT_BALL",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "item": "ITEM_PERSIM_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE4_PERSIM_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 67,
+      "y": 17,
+      "elevation": 3,
+      "item": "ITEM_RAZZ_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE4_RAZZ_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 108,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_CeruleanCity"
+  },
+  "image": "assets/images/maps/Route4.png",
+  "texts": {
+    "Route4_Text_TrippedOverGeodude": "Ouch! I tripped over a rocky\nPOKéMON, GEODUDE!",
+    "Route4_Text_CrissyIntro": "I came to MT. MOON in search of\nmushroom POKéMON.",
+    "Route4_Text_CrissyDefeat": "After all I did to catch them!",
+    "Route4_Text_CrissyPostBattle": "There might not be any more\nmushrooms here.\n\nI think I got them all.",
+    "Route4_Text_MtMoonEntrance": "MT. MOON\nTunnel Entrance",
+    "Route4_Text_RouteSign": "ROUTE 4\nMT. MOON - CERULEAN CITY",
+    "Text_MegaPunchTeach": "A punch of roaring ferocity!\n\nPacked with destructive power!\n\nWhen the chips are down,\nMEGA PUNCH is the ultimate attack!\nYou agree, yes?\n\nNow!\nLet me teach it to your POKéMON!",
+    "Text_MegaPunchDeclined": "You'll be back when you understand\nthe worth of MEGA PUNCH.",
+    "Text_MegaPunchWhichMon": "Fine!\nWhich POKéMON will learn it?",
+    "Text_MegaPunchTaught": "Now, we are comrades in the way of\npunching!\n\nYou should go before you're seen\nby the misguided fool who trains\nonly his silly kicking over there.",
+    "Text_MegaKickTeach": "A kick of brutal ferocity!\n\nPacked with destructive power!\n\nWhen you get right down to it,\nMEGA KICK is the ultimate attack!\nDon't you agree?\n\nOkay!\nI'll teach it to your POKéMON!",
+    "Text_MegaKickDeclined": "You'll come crawling back when you\nrealize the value of MEGA KICK.",
+    "Text_MegaKickWhichMon": "All right!\nWhich POKéMON wants to learn it?",
+    "Text_MegaKickTaught": "Now, we are soul mates in the way\nof kicking!\n\nYou should run before you're seen\nby the deluded nitwit who trains\nonly simple punching over there.",
+    "Route4_Text_PeopleLikeAndRespectBrock": "Oh, wow, that's the BOULDERBADGE!\nYou got it from BROCK, didn't you?\n\nBROCK is cool. He's not just tough.\nPeople like and respect him.\n\nI want to become a GYM LEADER\nlike him."
+  }
+}

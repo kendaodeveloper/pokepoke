@@ -1,0 +1,78 @@
+{
+  "id": 27,
+  "name": "healing",
+  "items": [
+    {
+      "name": "potion",
+      "url": "https://pokeapi.co/api/v2/item/17/"
+    },
+    {
+      "name": "full-restore",
+      "url": "https://pokeapi.co/api/v2/item/23/"
+    },
+    {
+      "name": "max-potion",
+      "url": "https://pokeapi.co/api/v2/item/24/"
+    },
+    {
+      "name": "hyper-potion",
+      "url": "https://pokeapi.co/api/v2/item/25/"
+    },
+    {
+      "name": "super-potion",
+      "url": "https://pokeapi.co/api/v2/item/26/"
+    },
+    {
+      "name": "fresh-water",
+      "url": "https://pokeapi.co/api/v2/item/30/"
+    },
+    {
+      "name": "soda-pop",
+      "url": "https://pokeapi.co/api/v2/item/31/"
+    },
+    {
+      "name": "lemonade",
+      "url": "https://pokeapi.co/api/v2/item/32/"
+    },
+    {
+      "name": "moomoo-milk",
+      "url": "https://pokeapi.co/api/v2/item/33/"
+    },
+    {
+      "name": "energy-powder",
+      "url": "https://pokeapi.co/api/v2/item/34/"
+    },
+    {
+      "name": "energy-root",
+      "url": "https://pokeapi.co/api/v2/item/35/"
+    },
+    {
+      "name": "berry-juice",
+      "url": "https://pokeapi.co/api/v2/item/43/"
+    },
+    {
+      "name": "sweet-heart",
+      "url": "https://pokeapi.co/api/v2/item/567/"
+    }
+  ],
+  "names": [
+    {
+      "name": "Soin",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "Healing",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "pocket": {
+    "name": "medicine",
+    "url": "https://pokeapi.co/api/v2/item-pocket/2/"
+  }
+}

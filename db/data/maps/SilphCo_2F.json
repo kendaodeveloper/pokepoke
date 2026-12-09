@@ -1,0 +1,354 @@
+{
+  "id": "MAP_SILPH_CO_2F",
+  "name": "SilphCo_2F",
+  "layout": "LAYOUT_SILPH_CO_2F",
+  "music": "MUS_SILPH",
+  "region_map_section": "MAPSEC_SILPH_CO",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 2,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 29,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "SilphCo_2F_EventScript_Grunt2",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_2F_Text_Grunt2Intro",
+          "text": "Hey, kid!\nWhat are you wandering here for?"
+        },
+        {
+          "label": "SilphCo_2F_Text_Grunt2Defeat",
+          "text": "I goofed!"
+        },
+        {
+          "label": "SilphCo_2F_Text_Grunt2PostBattle",
+          "text": "SILPH CO. will be associated with\nTEAM ROCKET!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_24"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 28,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "SilphCo_2F_EventScript_Jerry",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_2F_Text_JerryIntro",
+          "text": "It's off-limits here!\nGo home!"
+        },
+        {
+          "label": "SilphCo_2F_Text_JerryDefeat",
+          "text": "You're good."
+        },
+        {
+          "label": "SilphCo_2F_Text_JerryPostBattle",
+          "text": "Can you solve the maze in here?\nIt's not easy, I tell you!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SCIENTIST_JERRY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 20,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SilphCo_2F_EventScript_Grunt1",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_2F_Text_Grunt1Intro",
+          "text": "No kids are allowed in here!"
+        },
+        {
+          "label": "SilphCo_2F_Text_Grunt1Defeat",
+          "text": "Tough!"
+        },
+        {
+          "label": "SilphCo_2F_Text_Grunt1PostBattle",
+          "text": "Diamond-shaped tiles are teleport\nblocks.\n\nThey're transporters for this\nhigh-tech building."
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_23"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 5,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SilphCo_2F_EventScript_Connor",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_2F_Text_ConnorIntro",
+          "text": "Help!\nI'm a SILPH employee."
+        },
+        {
+          "label": "SilphCo_2F_Text_ConnorDefeat",
+          "text": "How did you know\nI was a ROCKET?"
+        },
+        {
+          "label": "SilphCo_2F_Text_ConnorPostBattle",
+          "text": "I work for both SILPH and TEAM\nROCKET."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SCIENTIST_CONNOR"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 10,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SilphCo_2F_EventScript_ThunderWaveTutor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_ThunderWaveTaught",
+          "text": "THUNDER WAVE causes paralysis in\nthe target POKéMON.\n\nA paralyzed POKéMON may be unable\nto move in battle.\n\nIt's an ELECTRIC-type move, so it\nwon't work on some POKéMON."
+        },
+        {
+          "label": "Text_ThunderWaveTeach",
+          "text": "Eeek!\nNo! Stop! Help!\n\nOh, you're not with TEAM ROCKET.\nI'm sorry, I thought…\n\nWill you forgive me if I teach\nyou the THUNDER WAVE technique?"
+        },
+        {
+          "label": "Text_ThunderWaveDeclined",
+          "text": "Oh…\nBut THUNDER WAVE is convenient…"
+        },
+        {
+          "label": "Text_ThunderWaveWhichMon",
+          "text": "Which POKéMON should I teach\nTHUNDER WAVE?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 28,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_3F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_3F",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 15,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_8F",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 30,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_1F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 7,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_6F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 33,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_8F",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 22,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_SILPH_CO_ELEVATOR",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_2F_EventScript_Door1",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_2F_EventScript_Door1",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_2F_EventScript_Door1",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_2F_EventScript_Door1",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_2F_EventScript_Door2",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_2F_EventScript_Door2",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_2F_EventScript_Door2",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_2F_EventScript_Door2",
+      "text": []
+    },
+    {
+      "type": "hidden_item",
+      "x": 11,
+      "y": 21,
+      "elevation": 0,
+      "item": "ITEM_ULTRA_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_2F_ULTRA_BALL",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_2F_EventScript_FloorSign",
+      "text": [
+        "SILPH CO. HEAD OFFICE\n2F"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 36,
+    "height": 22,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_SilphCo"
+  },
+  "image": "assets/images/maps/SilphCo_2F.png",
+  "texts": {
+    "SilphCo_2F_Text_ConnorIntro": "Help!\nI'm a SILPH employee.",
+    "SilphCo_2F_Text_ConnorDefeat": "How did you know\nI was a ROCKET?",
+    "SilphCo_2F_Text_ConnorPostBattle": "I work for both SILPH and TEAM\nROCKET.",
+    "SilphCo_2F_Text_JerryIntro": "It's off-limits here!\nGo home!",
+    "SilphCo_2F_Text_JerryDefeat": "You're good.",
+    "SilphCo_2F_Text_JerryPostBattle": "Can you solve the maze in here?\nIt's not easy, I tell you!",
+    "SilphCo_2F_Text_Grunt1Intro": "No kids are allowed in here!",
+    "SilphCo_2F_Text_Grunt1Defeat": "Tough!",
+    "SilphCo_2F_Text_Grunt1PostBattle": "Diamond-shaped tiles are teleport\nblocks.\n\nThey're transporters for this\nhigh-tech building.",
+    "SilphCo_2F_Text_Grunt2Intro": "Hey, kid!\nWhat are you wandering here for?",
+    "SilphCo_2F_Text_Grunt2Defeat": "I goofed!",
+    "SilphCo_2F_Text_Grunt2PostBattle": "SILPH CO. will be associated with\nTEAM ROCKET!",
+    "Text_ThunderWaveTeach": "Eeek!\nNo! Stop! Help!\n\nOh, you're not with TEAM ROCKET.\nI'm sorry, I thought…\n\nWill you forgive me if I teach\nyou the THUNDER WAVE technique?",
+    "Text_ThunderWaveDeclined": "Oh…\nBut THUNDER WAVE is convenient…",
+    "Text_ThunderWaveWhichMon": "Which POKéMON should I teach\nTHUNDER WAVE?",
+    "Text_ThunderWaveTaught": "THUNDER WAVE causes paralysis in\nthe target POKéMON.\n\nA paralyzed POKéMON may be unable\nto move in battle.\n\nIt's an ELECTRIC-type move, so it\nwon't work on some POKéMON.",
+    "SilphCo_2F_Text_FloorSign": "SILPH CO. HEAD OFFICE\n2F"
+  }
+}

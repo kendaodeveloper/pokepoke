@@ -1,0 +1,558 @@
+{
+  "id": "MAP_SILPH_CO_7F",
+  "name": "SilphCo_7F",
+  "layout": "LAYOUT_SILPH_CO_7F",
+  "music": "MUS_SILPH",
+  "region_map_section": "MAPSEC_SILPH_CO",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 7,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_SILPH_CO_RIVAL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "x": 2,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_SILPH_RIVAL",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
+      "x": 0,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SilphCo_7F_EventScript_LaprasGuy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SilphCo_7F_Text_RocketBossWentToBoardroom",
+          "text": "TEAM ROCKET's BOSS went to the\nboardroom!\n\nIs our PRESIDENT okay?\nI'm worried."
+        },
+        {
+          "label": "SilphCo_7F_Text_HaveMonForSavingUs",
+          "text": "Oh! Hi! You're not a ROCKET!\nYou came to save us?\nWhy, thank you!\n\nI want you to have this POKéMON\nfor saving us."
+        },
+        {
+          "label": "SilphCo_7F_Text_ObtainedLaprasFromEmployee",
+          "text": "{PLAYER} obtained a LAPRAS from\nthe SILPH employee!"
+        },
+        {
+          "label": "SilphCo_7F_Text_ExplainLapras",
+          "text": "It's a LAPRAS.\nIt's a very intelligent POKéMON.\n\nWe kept it in our lab, but it will\nbe much better off with you.\n\nI think you will be a good TRAINER\nfor LAPRAS!\n\nIt's a good swimmer.\nIt'll give you a lift across water!"
+        },
+        {
+          "label": "Text_MonSentToBoxInSomeonesPC",
+          "text": "{STR_VAR_2} was transferred to\nSomeone's PC.\n\nIt was placed in \nBOX “{STR_VAR_1}.”"
+        },
+        {
+          "label": "Text_MonSentToBoxInBillsPC",
+          "text": "{STR_VAR_2} was transferred to\nBILL'S PC.\n\nIt was placed in \nBOX “{STR_VAR_1}.”"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 24,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "SilphCo_7F_EventScript_Grunt1",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_7F_Text_Grunt1Intro",
+          "text": "I am one of the four ROCKET\nBROTHERS!"
+        },
+        {
+          "label": "SilphCo_7F_Text_Grunt1Defeat",
+          "text": "Aack!\nBrothers, I lost!"
+        },
+        {
+          "label": "SilphCo_7F_Text_Grunt1PostBattle",
+          "text": "Doesn't matter.\nMy brothers will repay the favor!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_33"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 24,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SilphCo_7F_EventScript_Grunt2",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_7F_Text_Grunt2Intro",
+          "text": "A child intruder?\nThat must be you!"
+        },
+        {
+          "label": "SilphCo_7F_Text_Grunt2Defeat",
+          "text": "Fine!\nI lost!"
+        },
+        {
+          "label": "SilphCo_7F_Text_Grunt2PostBattle",
+          "text": "Go on home before my BOSS gets\nticked off!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_34"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 13,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SilphCo_7F_EventScript_Grunt3",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_7F_Text_Grunt3Intro",
+          "text": "Uh-oh!\nI smell a little mouse!"
+        },
+        {
+          "label": "SilphCo_7F_Text_Grunt3Defeat",
+          "text": "Lights out!"
+        },
+        {
+          "label": "SilphCo_7F_Text_Grunt3PostBattle",
+          "text": "You won't find my BOSS by just\nscurrying around!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_35"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_F",
+      "x": 10,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SilphCo_7F_EventScript_WorkerF",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SilphCo_7F_Text_ThankYouSoMuch",
+          "text": "Thank you so much!"
+        },
+        {
+          "label": "SilphCo_7F_Text_ReallyDangerousHere",
+          "text": "You!\nIt's really dangerous here!\n\nYou came to save me?\nYou can't!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
+      "x": 13,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SilphCo_7F_EventScript_WorkerM1",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SilphCo_7F_Text_CanceledMasterBallProject",
+          "text": "We canceled the MASTER BALL\nproject because of TEAM ROCKET."
+        },
+        {
+          "label": "SilphCo_7F_Text_RocketsAfterMasterBall",
+          "text": "TEAM ROCKET was after the MASTER\nBALL, which catches any POKéMON."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_SILPH_CO_7F_WORKER_M2",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
+      "x": 9,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SilphCo_7F_EventScript_WorkerM2",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SilphCo_7F_Text_WowYouChasedOffTeamRocket",
+          "text": "Wow!\n\nYou chased off TEAM ROCKET all by\nyourself?"
+        },
+        {
+          "label": "SilphCo_7F_Text_BadIfTeamRocketTookOver",
+          "text": "It would be bad if TEAM ROCKET\ntook over SILPH or our POKéMON."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 3,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SilphCo_7F_EventScript_Joshua",
+      "flag": "FLAG_HIDE_SILPH_ROCKETS",
+      "dialog": [
+        {
+          "label": "SilphCo_7F_Text_JoshuaIntro",
+          "text": "Heheh!\n\nYou mistook me for a SILPH worker?"
+        },
+        {
+          "label": "SilphCo_7F_Text_JoshuaDefeat",
+          "text": "I'm done!"
+        },
+        {
+          "label": "SilphCo_7F_Text_JoshuaPostBattle",
+          "text": "Despite your age, you are a\nskilled TRAINER!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SCIENTIST_JOSHUA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 0,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SilphCo_7F_EventScript_ItemCalcium",
+      "flag": "FLAG_HIDE_SILPH_CO_7F_CALCIUM",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_CALCIUM"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 30,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SilphCo_7F_EventScript_ItemTM08",
+      "flag": "FLAG_HIDE_SILPH_CO_7F_TM08",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_TM08"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 19,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_6F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_11F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 25,
+      "y": 17,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_5F",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 27,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_8F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_SILPH_CO_3F",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 23,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_SILPH_CO_ELEVATOR",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 4,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_SILPH_CO_7F",
+      "var_value": "0",
+      "script": "SilphCo_7F_EventScript_RivalTriggerTop"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_SILPH_CO_7F",
+      "var_value": "0",
+      "script": "SilphCo_7F_EventScript_RivalTriggerBottom"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_Door1",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_Door1",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_Door1",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_Door1",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_Door2",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_Door2",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_Door2",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_Door2",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_Door3",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_Door3",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_Door3",
+      "text": []
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_Door3",
+      "text": []
+    },
+    {
+      "type": "hidden_item",
+      "x": 22,
+      "y": 11,
+      "elevation": 0,
+      "item": "ITEM_ZINC",
+      "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_7F_ZINC",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SilphCo_7F_EventScript_FloorSign",
+      "text": [
+        "SILPH CO. HEAD OFFICE\n7F"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 31,
+    "height": 19,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_SilphCo"
+  },
+  "image": "assets/images/maps/SilphCo_7F.png",
+  "texts": {
+    "SilphCo_7F_Text_HaveMonForSavingUs": "Oh! Hi! You're not a ROCKET!\nYou came to save us?\nWhy, thank you!\n\nI want you to have this POKéMON\nfor saving us.",
+    "SilphCo_7F_Text_ObtainedLaprasFromEmployee": "{PLAYER} obtained a LAPRAS from\nthe SILPH employee!",
+    "SilphCo_7F_Text_ExplainLapras": "It's a LAPRAS.\nIt's a very intelligent POKéMON.\n\nWe kept it in our lab, but it will\nbe much better off with you.\n\nI think you will be a good TRAINER\nfor LAPRAS!\n\nIt's a good swimmer.\nIt'll give you a lift across water!",
+    "SilphCo_7F_Text_RocketBossWentToBoardroom": "TEAM ROCKET's BOSS went to the\nboardroom!\n\nIs our PRESIDENT okay?\nI'm worried.",
+    "SilphCo_7F_Text_OhNo": "あ‥　もう　もてないぞ",
+    "SilphCo_7F_Text_SavedAtLast": "たすかったよ　ありがと！",
+    "SilphCo_7F_Text_RocketsAfterMasterBall": "TEAM ROCKET was after the MASTER\nBALL, which catches any POKéMON.",
+    "SilphCo_7F_Text_CanceledMasterBallProject": "We canceled the MASTER BALL\nproject because of TEAM ROCKET.",
+    "SilphCo_7F_Text_BadIfTeamRocketTookOver": "It would be bad if TEAM ROCKET\ntook over SILPH or our POKéMON.",
+    "SilphCo_7F_Text_WowYouChasedOffTeamRocket": "Wow!\n\nYou chased off TEAM ROCKET all by\nyourself?",
+    "SilphCo_7F_Text_ReallyDangerousHere": "You!\nIt's really dangerous here!\n\nYou came to save me?\nYou can't!",
+    "SilphCo_7F_Text_ThankYouSoMuch": "Thank you so much!",
+    "SilphCo_7F_Text_Grunt3Intro": "Uh-oh!\nI smell a little mouse!",
+    "SilphCo_7F_Text_Grunt3Defeat": "Lights out!",
+    "SilphCo_7F_Text_Grunt3PostBattle": "You won't find my BOSS by just\nscurrying around!",
+    "SilphCo_7F_Text_JoshuaIntro": "Heheh!\n\nYou mistook me for a SILPH worker?",
+    "SilphCo_7F_Text_JoshuaDefeat": "I'm done!",
+    "SilphCo_7F_Text_JoshuaPostBattle": "Despite your age, you are a\nskilled TRAINER!",
+    "SilphCo_7F_Text_Grunt1Intro": "I am one of the four ROCKET\nBROTHERS!",
+    "SilphCo_7F_Text_Grunt1Defeat": "Aack!\nBrothers, I lost!",
+    "SilphCo_7F_Text_Grunt1PostBattle": "Doesn't matter.\nMy brothers will repay the favor!",
+    "SilphCo_7F_Text_Grunt2Intro": "A child intruder?\nThat must be you!",
+    "SilphCo_7F_Text_Grunt2Defeat": "Fine!\nI lost!",
+    "SilphCo_7F_Text_Grunt2PostBattle": "Go on home before my BOSS gets\nticked off!",
+    "SilphCo_7F_Text_RivalWhatKeptYou": "{RIVAL}: What kept you, {PLAYER}?",
+    "SilphCo_7F_Text_RivalIntro": "{RIVAL}: Hahaha! I thought you'd\nturn up if I waited here!\n\nI guess TEAM ROCKET slowed you\ndown! Not that I care!\n\nI saw you in SAFFRON, so I decided\nto see if you got better!",
+    "SilphCo_7F_Text_RivalDefeat": "Oh, man!\nSo, you are ready for BOSS\nROCKET!",
+    "SilphCo_7F_Text_RivalVictory": "{RIVAL}“おまえなあ‥\n\nこんな　うでまえじゃ\nまだまだ‥\nいちにんまえ　とは　いえないぜ",
+    "SilphCo_7F_Text_RivalPostBattle": "Well, {PLAYER}!\nI'm moving on up and ahead!\n\nBy checking my POKéDEX, I'm\nstarting to see what's strong and\nhow they evolve!\n\nAm I a genius or what?\n\nI'm going to the POKéMON LEAGUE to\nboot out the ELITE FOUR.\n\nI'll become the world's most\npowerful TRAINER!\n\n{PLAYER}, well, good luck to you!\nDon't sweat it!\nSmell ya!",
+    "SilphCo_7F_Text_FloorSign": "SILPH CO. HEAD OFFICE\n7F"
+  }
+}

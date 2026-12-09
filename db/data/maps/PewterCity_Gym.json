@@ -1,0 +1,215 @@
+{
+  "id": "MAP_PEWTER_CITY_GYM",
+  "name": "PewterCity_Gym",
+  "layout": "LAYOUT_PEWTER_CITY_GYM",
+  "music": "MUS_GYM",
+  "region_map_section": "MAPSEC_PEWTER_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_GYM",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BROCK",
+      "x": 6,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Gym_EventScript_Brock",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Gym_Text_BrockIntro",
+          "text": "So, you're here. I'm BROCK.\nI'm PEWTER's GYM LEADER.\n\nMy rock-hard willpower is evident\neven in my POKéMON.\n\nMy POKéMON are all rock hard, and\nhave true-grit determination.\n\nThat's right - my POKéMON are all\nthe ROCK type!\n\nFuhaha! You're going to challenge\nme knowing that you'll lose?\n\nThat's the TRAINER's honor that\ncompels you to challenge me.\n\nFine, then!\nShow me your best!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}"
+        },
+        {
+          "label": "PewterCity_Gym_Text_BrockDefeat",
+          "text": "I took you for granted, and so\nI lost.\n\nAs proof of your victory, I confer\non you this…the official POKéMON\nLEAGUE BOULDERBADGE.\n\n{FONT_NORMAL}{PLAYER} received the BOULDERBADGE\nfrom BROCK!{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}\n\n{FONT_MALE}Just having the BOULDERBADGE makes\nyour POKéMON more powerful.\n\nIt also enables the use of the\nmove FLASH outside of battle.\n\nOf course, a POKéMON must know the\nmove FLASH to use it."
+        },
+        {
+          "label": "PewterCity_Gym_Text_TakeThisWithYou",
+          "text": "Wait!\nTake this with you."
+        },
+        {
+          "label": "PewterCity_Gym_Text_DontHaveRoomForThis",
+          "text": "You don't have room for this."
+        },
+        {
+          "label": "PewterCity_Gym_Text_ReceivedTM39FromBrock",
+          "text": "{PLAYER} received TM39\nfrom BROCK."
+        },
+        {
+          "label": "PewterCity_Gym_Text_ExplainTM39",
+          "text": "A TM, Technical Machine, contains a\ntechnique for POKéMON.\n\nUsing a TM teaches the move it\ncontains to a POKéMON.\n\nA TM is good for only one use.\n\nSo, when you use one, pick the\nPOKéMON carefully.\n\nAnyways…\nTM39 contains ROCK TOMB.\n\nIt hurls boulders at the foe and\nlowers its SPEED."
+        },
+        {
+          "label": "PewterCity_Gym_Text_BrockPostBattle",
+          "text": "There are all kinds of TRAINERS in\nthis huge world of ours.\n\nYou appear to be very gifted as a\nPOKéMON TRAINER.\n\nSo let me make a suggestion.\n\nGo to the GYM in CERULEAN and test\nyour abilities."
+        }
+      ],
+      "trainers": [
+        "TRAINER_LEADER_BROCK"
+      ],
+      "items_given": [
+        "ITEM_TM39"
+      ]
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 3,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "PewterCity_Gym_EventScript_Liam",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Gym_Text_LiamIntro",
+          "text": "Stop right there, kid!\n\nYou're ten thousand light-years \nfrom facing BROCK!"
+        },
+        {
+          "label": "PewterCity_Gym_Text_LiamDefeat",
+          "text": "Darn!\n\nLight-years isn't time…\nIt measures distance!"
+        },
+        {
+          "label": "PewterCity_Gym_Text_LiamPostBattle",
+          "text": "You're pretty hot.\n…But not as hot as BROCK!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_CAMPER_LIAM"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "x": 7,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Gym_EventScript_GymGuy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Gym_Text_YoureChampMaterial",
+          "text": "Just as I thought!\nYou're POKéMON champ material!"
+        },
+        {
+          "label": "PewterCity_Gym_Text_LetMeTakeYouToTheTop",
+          "text": "Hiya!\nDo you want to dream big?\n\nDo you dare to dream of becoming\nthe POKéMON champ?\n\nI'm no TRAINER, but I can advise\nyou on how to win.\n\nLet me take you to the top!"
+        },
+        {
+          "label": "PewterCity_Gym_Text_LetsGetHappening",
+          "text": "All right!\nLet's get happening!"
+        },
+        {
+          "label": "PewterCity_Gym_Text_TryDifferentPartyOrders",
+          "text": "The first POKéMON out in a match is\nat the left of the POKéMON LIST.\n\nBy changing the order of POKéMON,\nyou may gain an advantage.\n\nTry different orders to suit your\nopponent's party."
+        },
+        {
+          "label": "PewterCity_Gym_Text_ItsFreeLetsGetHappening",
+          "text": "It's a free service!\nLet's get happening!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 14,
+      "elevation": 3,
+      "dest_map": "MAP_PEWTER_CITY",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 6,
+      "y": 14,
+      "elevation": 3,
+      "dest_map": "MAP_PEWTER_CITY",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 7,
+      "y": 14,
+      "elevation": 3,
+      "dest_map": "MAP_PEWTER_CITY",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_Gym_EventScript_GymStatue",
+      "text": [
+        "PEWTER POKéMON GYM\nLEADER: BROCK\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "PEWTER POKéMON GYM\nLEADER: BROCK\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_Gym_EventScript_GymStatue",
+      "text": [
+        "PEWTER POKéMON GYM\nLEADER: BROCK\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}",
+        "PEWTER POKéMON GYM\nLEADER: BROCK\n\nWINNING TRAINERS:\n{RIVAL}"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 13,
+    "height": 16,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PewterGym"
+  },
+  "image": "assets/images/maps/PewterCity_Gym.png",
+  "texts": {
+    "PewterCity_Gym_Text_BrockIntro": "So, you're here. I'm BROCK.\nI'm PEWTER's GYM LEADER.\n\nMy rock-hard willpower is evident\neven in my POKéMON.\n\nMy POKéMON are all rock hard, and\nhave true-grit determination.\n\nThat's right - my POKéMON are all\nthe ROCK type!\n\nFuhaha! You're going to challenge\nme knowing that you'll lose?\n\nThat's the TRAINER's honor that\ncompels you to challenge me.\n\nFine, then!\nShow me your best!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}",
+    "PewterCity_Gym_Text_BrockDefeat": "I took you for granted, and so\nI lost.\n\nAs proof of your victory, I confer\non you this…the official POKéMON\nLEAGUE BOULDERBADGE.\n\n{FONT_NORMAL}{PLAYER} received the BOULDERBADGE\nfrom BROCK!{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}\n\n{FONT_MALE}Just having the BOULDERBADGE makes\nyour POKéMON more powerful.\n\nIt also enables the use of the\nmove FLASH outside of battle.\n\nOf course, a POKéMON must know the\nmove FLASH to use it.",
+    "PewterCity_Gym_Text_TakeThisWithYou": "Wait!\nTake this with you.",
+    "PewterCity_Gym_Text_ReceivedTM39FromBrock": "{PLAYER} received TM39\nfrom BROCK.",
+    "PewterCity_Gym_Text_ExplainTM39": "A TM, Technical Machine, contains a\ntechnique for POKéMON.\n\nUsing a TM teaches the move it\ncontains to a POKéMON.\n\nA TM is good for only one use.\n\nSo, when you use one, pick the\nPOKéMON carefully.\n\nAnyways…\nTM39 contains ROCK TOMB.\n\nIt hurls boulders at the foe and\nlowers its SPEED.",
+    "PewterCity_Gym_Text_BrockPostBattle": "There are all kinds of TRAINERS in\nthis huge world of ours.\n\nYou appear to be very gifted as a\nPOKéMON TRAINER.\n\nSo let me make a suggestion.\n\nGo to the GYM in CERULEAN and test\nyour abilities.",
+    "PewterCity_Gym_Text_DontHaveRoomForThis": "You don't have room for this.",
+    "PewterCity_Gym_Text_LiamIntro": "Stop right there, kid!\n\nYou're ten thousand light-years \nfrom facing BROCK!",
+    "PewterCity_Gym_Text_LiamDefeat": "Darn!\n\nLight-years isn't time…\nIt measures distance!",
+    "PewterCity_Gym_Text_LiamPostBattle": "You're pretty hot.\n…But not as hot as BROCK!",
+    "PewterCity_Gym_Text_LetMeTakeYouToTheTop": "Hiya!\nDo you want to dream big?\n\nDo you dare to dream of becoming\nthe POKéMON champ?\n\nI'm no TRAINER, but I can advise\nyou on how to win.\n\nLet me take you to the top!",
+    "PewterCity_Gym_Text_LetsGetHappening": "All right!\nLet's get happening!",
+    "PewterCity_Gym_Text_TryDifferentPartyOrders": "The first POKéMON out in a match is\nat the left of the POKéMON LIST.\n\nBy changing the order of POKéMON,\nyou may gain an advantage.\n\nTry different orders to suit your\nopponent's party.",
+    "PewterCity_Gym_Text_ItsFreeLetsGetHappening": "It's a free service!\nLet's get happening!",
+    "PewterCity_Gym_Text_YoureChampMaterial": "Just as I thought!\nYou're POKéMON champ material!",
+    "PewterCity_Gym_Text_GymStatue": "PEWTER POKéMON GYM\nLEADER: BROCK\n\nWINNING TRAINERS:\n{RIVAL}",
+    "PewterCity_Gym_Text_GymStatuePlayerWon": "PEWTER POKéMON GYM\nLEADER: BROCK\n\nWINNING TRAINERS:\n{RIVAL}, {PLAYER}"
+  }
+}

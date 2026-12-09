@@ -1,0 +1,337 @@
+{
+  "id": "MAP_PEWTER_CITY_MUSEUM_1F",
+  "name": "PewterCity_Museum_1F",
+  "layout": "LAYOUT_PEWTER_CITY_MUSEUM_1F",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_PEWTER_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_MUSEUM_SCIENTIST1",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
+      "x": 16,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Museum_1F_EventScript_Scientist1",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Museum_1F_Text_DoYouKnowWhatAmberIs",
+          "text": "You can't sneak in the back way!\nNice try, kid, but no.\n\nOh, whatever!\nDo you know what AMBER is?"
+        },
+        {
+          "label": "PewterCity_Museum_1F_Text_AmberContainsGeneticMatter",
+          "text": "AMBER contains the genetic matter\nof ancient POKéMON.\n\nThere's a LAB somewhere trying to\nresurrect POKéMON from AMBER."
+        },
+        {
+          "label": "PewterCity_Museum_1F_Text_AmberIsFossilizedSap",
+          "text": "AMBER is actually sap, that gooey\nstuff that oozes from trees.\n\nThe ancient sap fossilized over\ntime to become rock-hard AMBER."
+        },
+        {
+          "label": "PewterCity_Museum_1F_Text_PleaseEnjoyYourself",
+          "text": "Please enjoy yourself."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 2,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Museum_1F_EventScript_OldMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Museum_1F_Text_ShouldBeGratefulForLongLife",
+          "text": "I should be grateful for my long\nlife.\n\nNever did I think I would get to\nsee the bones of a dragon!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 21,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Museum_1F_EventScript_OldAmberScientist",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Museum_1F_Text_GetOldAmberChecked",
+          "text": "Ssh!\nGet the OLD AMBER checked!"
+        },
+        {
+          "label": "PewterCity_Museum_1F_Text_WantYouToGetAmberExamined",
+          "text": "Ssh! Listen, I need to share a\nsecret with someone.\n\nI think that this chunk of AMBER\ncontains POKéMON DNA!\n\nIt would be a shattering scientific\nbreakthrough if POKéMON could be\nresurrected from it.\n\nBut, my colleagues just ignore\nwhat I have to say.\n\nSo, I have a favor to ask!\n\nI want you to get this examined at\na POKéMON LAB somewhere."
+        },
+        {
+          "label": "PewterCity_Museum_1F_Text_DontHaveSpaceForThis",
+          "text": "You don't have space for this."
+        },
+        {
+          "label": "PewterCity_Museum_1F_Text_ReceivedOldAmberFromMan",
+          "text": "{PLAYER} received the OLD AMBER\nfrom the man."
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_OLD_AMBER"
+      ]
+    },
+    {
+      "local_id": "LOCALID_OLD_AMBER",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_AMBER",
+      "x": 22,
+      "y": 3,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Museum_1F_EventScript_OldAmber",
+      "flag": "FLAG_HIDE_OLD_AMBER",
+      "dialog": [
+        {
+          "label": "PewterCity_Museum_1F_Text_BeautifulPieceOfAmber",
+          "text": "There is a beautiful piece of\nAMBER in a clear gold color."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 26,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Museum_1F_EventScript_Scientist2",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PewterCity_Museum_1F_Text_WeHaveTwoFossilsOnExhibit",
+          "text": "We have two fossils of rare,\nprehistoric POKéMON on exhibit."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 26,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PewterCity_Museum_1F_EventScript_SeismicTossTutor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_SeismicTossTaught",
+          "text": "I hope you won't toss in the towel.\nKeep it up."
+        },
+        {
+          "label": "Text_SeismicTossTeach",
+          "text": "The secrets of space…\nThe mysteries of earth…\n\nThere are so many things about\nwhich we know so little.\n\nBut that should spur us to study\nharder, not toss in the towel.\n\nThe only thing you should toss…\n\nWell, how about SEISMIC TOSS?\nShould I teach that to a POKéMON?"
+        },
+        {
+          "label": "Text_SeismicTossDeclined",
+          "text": "Is that so?\nI'm sure you'll be back for it."
+        },
+        {
+          "label": "Text_SeismicTossWhichMon",
+          "text": "Which POKéMON wants to learn\nSEISMIC TOSS?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 13,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_PEWTER_CITY",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_PEWTER_CITY",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_PEWTER_CITY",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_PEWTER_CITY",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 22,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_PEWTER_CITY",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_PEWTER_CITY_MUSEUM_2F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PEWTER_CITY_MUSEUM_1F",
+      "var_value": "0",
+      "script": "PewterCity_Museum_1F_EventScript_EntranceTriggerLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PEWTER_CITY_MUSEUM_1F",
+      "var_value": "0",
+      "script": "PewterCity_Museum_1F_EventScript_EntranceTriggerMid"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PEWTER_CITY_MUSEUM_1F",
+      "var_value": "0",
+      "script": "PewterCity_Museum_1F_EventScript_EntranceTriggerRight"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_Museum_1F_EventScript_AerodactylFossil",
+      "text": [
+        "AERODACTYL Fossil\nA primitive and rare POKéMON."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PewterCity_Museum_1F_EventScript_KabutopsFossil",
+      "text": [
+        "KABUTOPS Fossil\nA primitive and rare POKéMON."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "PewterCity_Museum_1F_EventScript_PokemonJournalBrock",
+      "text": [
+        "POKéMON JOURNAL\n\nSpecial Feature: PEWTER GYM\nLEADER BROCK!\n\nBROCK rarely laughs, but is said to\nbe unable to stop if he starts."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "PewterCity_Museum_1F_EventScript_PokemonJournalBrock",
+      "text": [
+        "POKéMON JOURNAL\n\nSpecial Feature: PEWTER GYM\nLEADER BROCK!\n\nBROCK rarely laughs, but is said to\nbe unable to stop if he starts."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 28,
+    "height": 11,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_Museum"
+  },
+  "image": "assets/images/maps/PewterCity_Museum_1F.png",
+  "texts": {
+    "PewterCity_Museum_1F_Text_Its50YForChildsTicket": "Yes, yes.\nIt's ¥50 for a child's ticket.\n\nWould you like to come in?",
+    "PewterCity_Museum_1F_Text_ComeAgain": "Come again!",
+    "PewterCity_Museum_1F_Text_Right50YThankYou": "Right, ¥50!\nThank you!",
+    "PewterCity_Museum_1F_Text_DontHaveEnoughMoney": "You don't have enough money.",
+    "PewterCity_Museum_1F_Text_PleaseEnjoyYourself": "Please enjoy yourself.",
+    "PewterCity_Museum_1F_Text_DoYouKnowWhatAmberIs": "You can't sneak in the back way!\nNice try, kid, but no.\n\nOh, whatever!\nDo you know what AMBER is?",
+    "PewterCity_Museum_1F_Text_AmberContainsGeneticMatter": "AMBER contains the genetic matter\nof ancient POKéMON.\n\nThere's a LAB somewhere trying to\nresurrect POKéMON from AMBER.",
+    "PewterCity_Museum_1F_Text_AmberIsFossilizedSap": "AMBER is actually sap, that gooey\nstuff that oozes from trees.\n\nThe ancient sap fossilized over\ntime to become rock-hard AMBER.",
+    "PewterCity_Museum_1F_Text_PleaseGoAround": "あちらへ　おまわりください",
+    "PewterCity_Museum_1F_Text_ShouldBeGratefulForLongLife": "I should be grateful for my long\nlife.\n\nNever did I think I would get to\nsee the bones of a dragon!",
+    "PewterCity_Museum_1F_Text_WantYouToGetAmberExamined": "Ssh! Listen, I need to share a\nsecret with someone.\n\nI think that this chunk of AMBER\ncontains POKéMON DNA!\n\nIt would be a shattering scientific\nbreakthrough if POKéMON could be\nresurrected from it.\n\nBut, my colleagues just ignore\nwhat I have to say.\n\nSo, I have a favor to ask!\n\nI want you to get this examined at\na POKéMON LAB somewhere.",
+    "PewterCity_Museum_1F_Text_ReceivedOldAmberFromMan": "{PLAYER} received the OLD AMBER\nfrom the man.",
+    "PewterCity_Museum_1F_Text_GetOldAmberChecked": "Ssh!\nGet the OLD AMBER checked!",
+    "PewterCity_Museum_1F_Text_DontHaveSpaceForThis": "You don't have space for this.",
+    "PewterCity_Museum_1F_Text_WeHaveTwoFossilsOnExhibit": "We have two fossils of rare,\nprehistoric POKéMON on exhibit.",
+    "PewterCity_Museum_1F_Text_BeautifulPieceOfAmber": "There is a beautiful piece of\nAMBER in a clear gold color.",
+    "PewterCity_Museum_1F_Text_AerodactylFossil": "AERODACTYL Fossil\nA primitive and rare POKéMON.",
+    "PewterCity_Museum_1F_Text_KabutopsFossil": "KABUTOPS Fossil\nA primitive and rare POKéMON."
+  }
+}

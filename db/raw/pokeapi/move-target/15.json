@@ -1,0 +1,50 @@
+{
+  "id": 15,
+  "name": "all-allies",
+  "descriptions": [
+    {
+      "description": "Tous les alliés du lanceur.",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "description": "All of the user’s allies.",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "moves": [
+    {
+      "name": "lunar-blessing",
+      "url": "https://pokeapi.co/api/v2/move/849/"
+    },
+    {
+      "name": "take-heart",
+      "url": "https://pokeapi.co/api/v2/move/850/"
+    },
+    {
+      "name": "dragon-cheer",
+      "url": "https://pokeapi.co/api/v2/move/913/"
+    }
+  ],
+  "names": [
+    {
+      "name": "Tous les alliés",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "All allies",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ]
+}

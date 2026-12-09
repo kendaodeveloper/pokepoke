@@ -1,0 +1,533 @@
+{
+  "id": "MAP_ROUTE19",
+  "name": "Route19",
+  "layout": "LAYOUT_ROUTE19",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_ROUTE_19",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_FUCHSIA_CITY",
+      "offset": -12,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE20",
+      "offset": 40,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_LAND",
+      "x": 15,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 6,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route19_EventScript_Reece",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route19_Text_ReeceIntro",
+          "text": "Wait! Slow down!\nYou'll have a heart attack!"
+        },
+        {
+          "label": "Route19_Text_ReeceDefeat",
+          "text": "Ooh!\nThat's chilly!"
+        },
+        {
+          "label": "Route19_Text_ReeceRematchIntro",
+          "text": "Wait! Slow down!\nWhat if you have a heart attack?"
+        },
+        {
+          "label": "Route19_Text_ReecePostBattle",
+          "text": "Watch out for TENTACOOL.\nThey sting so painfully."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_REECE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_LAND",
+      "x": 10,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route19_EventScript_Richard",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route19_Text_RichardIntro",
+          "text": "I have to exercise and warm up\nbefore going out for a swim."
+        },
+        {
+          "label": "Route19_Text_RichardDefeat",
+          "text": "All warmed up!"
+        },
+        {
+          "label": "Route19_Text_RichardRematchIntro",
+          "text": "I'm almost warmed up to go\nout for a swim."
+        },
+        {
+          "label": "Route19_Text_RichardPostBattle",
+          "text": "Thanks, kid!\nI'm ready for a swim."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_RICHARD"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 12,
+      "y": 17,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route19_EventScript_Tony",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route19_Text_TonyIntro",
+          "text": "I look at the sea to forget all\nthe bad things that happened."
+        },
+        {
+          "label": "Route19_Text_TonyDefeat",
+          "text": "Ooh!\nTraumatic!"
+        },
+        {
+          "label": "Route19_Text_TonyRematchIntro",
+          "text": "I look at the sea to forget all\nthe bad things that happened.\n\n…Like losing to you the last time!"
+        },
+        {
+          "label": "Route19_Text_TonyPostBattle",
+          "text": "I'm looking at the sea to forget\nthe bad thing that happened!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_TONY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 18,
+      "y": 33,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_RIGHT_DOWN",
+      "movement_range_x": 5,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route19_EventScript_Matthew",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route19_Text_MatthewIntro",
+          "text": "I love swimming!\nWhat about you?"
+        },
+        {
+          "label": "Route19_Text_MatthewDefeat",
+          "text": "Belly flop!"
+        },
+        {
+          "label": "Route19_Text_MatthewRematchIntro",
+          "text": "I love swimming!\nI guess you're the surfing type."
+        },
+        {
+          "label": "Route19_Text_MatthewPostBattle",
+          "text": "I can beat even marine POKéMON\nat swimming."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_MATTHEW"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 8,
+      "y": 27,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route19_EventScript_Douglas",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route19_Text_DouglasIntro",
+          "text": "What's beyond the horizon?"
+        },
+        {
+          "label": "Route19_Text_DouglasDefeat",
+          "text": "Glub!"
+        },
+        {
+          "label": "Route19_Text_DouglasRematchIntro",
+          "text": "What's beyond the horizon?\nHave you seen?"
+        },
+        {
+          "label": "Route19_Text_DouglasPostBattle",
+          "text": "I see a couple of islands over\nyonder!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_DOUGLAS"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 16,
+      "y": 22,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "6",
+      "script": "Route19_EventScript_David",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route19_Text_DavidIntro",
+          "text": "I tried diving for POKéMON, but it\nwas a no-go."
+        },
+        {
+          "label": "Route19_Text_DavidDefeat",
+          "text": "Help!"
+        },
+        {
+          "label": "Route19_Text_DavidRematchIntro",
+          "text": "I tried diving for POKéMON again,\nbut it was a no-go like before."
+        },
+        {
+          "label": "Route19_Text_DavidPostBattle",
+          "text": "I guess you have to fish for sea\nPOKéMON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_DAVID"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 11,
+      "y": 47,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route19_EventScript_Axle",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route19_Text_AxleIntro",
+          "text": "Ahoy, there!\nThese waters are treacherous!"
+        },
+        {
+          "label": "Route19_Text_AxleDefeat",
+          "text": "Ooh!\nDangerous!"
+        },
+        {
+          "label": "Route19_Text_AxleRematchIntro",
+          "text": "These waters are treacherous!\nYou shouldn't come back here!"
+        },
+        {
+          "label": "Route19_Text_AxlePostBattle",
+          "text": "M-my legs! They cramped up!\nGlub, glub…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_AXLE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 14,
+      "y": 48,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route19_EventScript_Alice",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route19_Text_AliceIntro",
+          "text": "Swimming's great!\nSunburns aren't!"
+        },
+        {
+          "label": "Route19_Text_AliceDefeat",
+          "text": "Shocker!"
+        },
+        {
+          "label": "Route19_Text_AliceRematchIntro",
+          "text": "Swimming's great!\nSunburns aren't!"
+        },
+        {
+          "label": "Route19_Text_AlicePostBattle",
+          "text": "My boyfriend wanted to swim to\nSEAFOAM ISLANDS."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_FEMALE_ALICE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 12,
+      "y": 49,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route19_EventScript_Connie",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route19_Text_ConnieIntro",
+          "text": "I swam here with my friends…\nI'm tired…"
+        },
+        {
+          "label": "Route19_Text_ConnieDefeat",
+          "text": "I'm exhausted…"
+        },
+        {
+          "label": "Route19_Text_ConnieRematchIntro",
+          "text": "I swam here with my friends…\nI'm tired…\nMust we really battle again?"
+        },
+        {
+          "label": "Route19_Text_ConniePostBattle",
+          "text": "If I were to ride a POKéMON on\nthe sea, I'd like a LAPRAS.\n\nLAPRAS is so big, I bet it\nwould keep me dry on water."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_FEMALE_CONNIE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 9,
+      "y": 48,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route19_EventScript_Anya",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route19_Text_AnyaIntro",
+          "text": "Oh, I just love your ride!\nCan I have it if I win?"
+        },
+        {
+          "label": "Route19_Text_AnyaDefeat",
+          "text": "Oh! I lost!"
+        },
+        {
+          "label": "Route19_Text_AnyaRematchIntro",
+          "text": "You always get to ride your\nPOKéMON…\n\nIt looks so relaxing.\nCan I have it if I win?"
+        },
+        {
+          "label": "Route19_Text_AnyaPostBattle",
+          "text": "It's still a long way to go to\nSEAFOAM ISLANDS…\n\nI want to go back to FUCHSIA…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_FEMALE_ANYA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 8,
+      "y": 41,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route19_EventScript_Lia",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route19_Text_LiaIntro",
+          "text": "LIA: I'm looking after my brother.\nHe just became a TRAINER."
+        },
+        {
+          "label": "Route19_Text_LiaDefeat",
+          "text": "LIA: That's no way to treat my\nlittle brother!"
+        },
+        {
+          "label": "Route19_Text_LiaNotEnoughMons",
+          "text": "LIA: I want to battle together\nwith my little brother.\n\nDon't you have two POKéMON?"
+        },
+        {
+          "label": "Route19_Text_LiaRematchIntro",
+          "text": "LIA: You know my brother just\nbecame a TRAINER, right?\n\nI want to make him better, so I\nneed your help again."
+        },
+        {
+          "label": "Route19_Text_LiaPostBattle",
+          "text": "LIA: Do you have a younger\nbrother?\n\nI hope you're teaching him all\nsorts of things."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SIS_AND_BRO_LIA_LUC"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_TUBER_M_WATER",
+      "x": 9,
+      "y": 41,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route19_EventScript_Luc",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route19_Text_LucIntro",
+          "text": "LUC: My big sis taught me how\nto swim and train POKéMON."
+        },
+        {
+          "label": "Route19_Text_LucDefeat",
+          "text": "LUC: Oh, wow!\nSomeone tougher than my big sis!"
+        },
+        {
+          "label": "Route19_Text_LucNotEnoughMons",
+          "text": "LUC: I don't want to if I can't\nbattle you with my big sis.\n\nDon't you have two POKéMON?"
+        },
+        {
+          "label": "Route19_Text_LucRematchIntro",
+          "text": "LUC: My big sis taught me all\nabout POKéMON.\n\nI wonder if I'm better?"
+        },
+        {
+          "label": "Route19_Text_LucPostBattle",
+          "text": "LUC: My big sis is strong and nice.\nI think she's awesome!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SIS_AND_BRO_LIA_LUC"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route19_EventScript_RouteSign",
+      "text": [
+        "SEA ROUTE 19\nFUCHSIA CITY - SEAFOAM ISLANDS"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 60,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_FuchsiaCity"
+  },
+  "image": "assets/images/maps/Route19.png",
+  "texts": {
+    "Route19_Text_RichardIntro": "I have to exercise and warm up\nbefore going out for a swim.",
+    "Route19_Text_RichardDefeat": "All warmed up!",
+    "Route19_Text_RichardPostBattle": "Thanks, kid!\nI'm ready for a swim.",
+    "Route19_Text_ReeceIntro": "Wait! Slow down!\nYou'll have a heart attack!",
+    "Route19_Text_ReeceDefeat": "Ooh!\nThat's chilly!",
+    "Route19_Text_ReecePostBattle": "Watch out for TENTACOOL.\nThey sting so painfully.",
+    "Route19_Text_MatthewIntro": "I love swimming!\nWhat about you?",
+    "Route19_Text_MatthewDefeat": "Belly flop!",
+    "Route19_Text_MatthewPostBattle": "I can beat even marine POKéMON\nat swimming.",
+    "Route19_Text_DouglasIntro": "What's beyond the horizon?",
+    "Route19_Text_DouglasDefeat": "Glub!",
+    "Route19_Text_DouglasPostBattle": "I see a couple of islands over\nyonder!",
+    "Route19_Text_DavidIntro": "I tried diving for POKéMON, but it\nwas a no-go.",
+    "Route19_Text_DavidDefeat": "Help!",
+    "Route19_Text_DavidPostBattle": "I guess you have to fish for sea\nPOKéMON.",
+    "Route19_Text_TonyIntro": "I look at the sea to forget all\nthe bad things that happened.",
+    "Route19_Text_TonyDefeat": "Ooh!\nTraumatic!",
+    "Route19_Text_TonyPostBattle": "I'm looking at the sea to forget\nthe bad thing that happened!",
+    "Route19_Text_AnyaIntro": "Oh, I just love your ride!\nCan I have it if I win?",
+    "Route19_Text_AnyaDefeat": "Oh! I lost!",
+    "Route19_Text_AnyaPostBattle": "It's still a long way to go to\nSEAFOAM ISLANDS…\n\nI want to go back to FUCHSIA…",
+    "Route19_Text_AliceIntro": "Swimming's great!\nSunburns aren't!",
+    "Route19_Text_AliceDefeat": "Shocker!",
+    "Route19_Text_AlicePostBattle": "My boyfriend wanted to swim to\nSEAFOAM ISLANDS.",
+    "Route19_Text_AxleIntro": "Ahoy, there!\nThese waters are treacherous!",
+    "Route19_Text_AxleDefeat": "Ooh!\nDangerous!",
+    "Route19_Text_AxlePostBattle": "M-my legs! They cramped up!\nGlub, glub…",
+    "Route19_Text_ConnieIntro": "I swam here with my friends…\nI'm tired…",
+    "Route19_Text_ConnieDefeat": "I'm exhausted…",
+    "Route19_Text_ConniePostBattle": "If I were to ride a POKéMON on\nthe sea, I'd like a LAPRAS.\n\nLAPRAS is so big, I bet it\nwould keep me dry on water.",
+    "Route19_Text_RouteSign": "SEA ROUTE 19\nFUCHSIA CITY - SEAFOAM ISLANDS",
+    "Route19_Text_LiaIntro": "LIA: I'm looking after my brother.\nHe just became a TRAINER.",
+    "Route19_Text_LiaDefeat": "LIA: That's no way to treat my\nlittle brother!",
+    "Route19_Text_LiaPostBattle": "LIA: Do you have a younger\nbrother?\n\nI hope you're teaching him all\nsorts of things.",
+    "Route19_Text_LiaNotEnoughMons": "LIA: I want to battle together\nwith my little brother.\n\nDon't you have two POKéMON?",
+    "Route19_Text_LucIntro": "LUC: My big sis taught me how\nto swim and train POKéMON.",
+    "Route19_Text_LucDefeat": "LUC: Oh, wow!\nSomeone tougher than my big sis!",
+    "Route19_Text_LucPostBattle": "LUC: My big sis is strong and nice.\nI think she's awesome!",
+    "Route19_Text_LucNotEnoughMons": "LUC: I don't want to if I can't\nbattle you with my big sis.\n\nDon't you have two POKéMON?"
+  }
+}

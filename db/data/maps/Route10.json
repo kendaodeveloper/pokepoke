@@ -1,0 +1,519 @@
+{
+  "id": "MAP_ROUTE10",
+  "name": "Route10",
+  "layout": "LAYOUT_ROUTE10",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_ROUTE_10",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_LAVENDER_TOWN",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE9",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 7,
+      "y": 60,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route10_EventScript_Carol",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route10_Text_CarolIntro",
+          "text": "I'm feeling a bit faint.\nI haven't hiked in some time."
+        },
+        {
+          "label": "Route10_Text_CarolDefeat",
+          "text": "I'm too tired.\nI wasn't up for it."
+        },
+        {
+          "label": "Route10_Text_CarolRematchIntro",
+          "text": "My head is starting to spin.\nI've been hiking for too long…"
+        },
+        {
+          "label": "Route10_Text_CarolPostBattle",
+          "text": "The POKéMON here in the mountains\nare so chunky…\n\nI wish there were pink POKéMON\nwith a floral pattern!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_CAROL"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 4,
+      "y": 62,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route10_EventScript_Clark",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route10_Text_ClarkIntro",
+          "text": "Ha-hahah-ah-ha!"
+        },
+        {
+          "label": "Route10_Text_ClarkDefeat",
+          "text": "Ha-haha!\nNot laughing!\nHa-hay fever! Haha-ha-choo!"
+        },
+        {
+          "label": "Route10_Text_ClarkRematchIntro",
+          "text": "Ha-hahah-ah-ha!\nI can't stop sneezing!"
+        },
+        {
+          "label": "Route10_Text_ClarkPostBattle",
+          "text": "Haha-ha-choo!\nHa-choo!\nSnort! Snivel!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_HIKER_CLARK"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 15,
+      "y": 70,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route10_EventScript_Herman",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route10_Text_HermanIntro",
+          "text": "Hi, kid!\nWant to see my POKéMON?"
+        },
+        {
+          "label": "Route10_Text_HermanDefeat",
+          "text": "Oh, no!\nMy POKéMON!"
+        },
+        {
+          "label": "Route10_Text_HermanRematchIntro",
+          "text": "Hi, kid!\nDid I show you my POKéMON?"
+        },
+        {
+          "label": "Route10_Text_HermanPostBattle",
+          "text": "I don't like you.\nI don't like anyone better than me!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_POKEMANIAC_HERMAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 4,
+      "y": 68,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route10_EventScript_Trent",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route10_Text_TrentIntro",
+          "text": "Ah!\nThis mountain air is delicious!"
+        },
+        {
+          "label": "Route10_Text_TrentDefeat",
+          "text": "That cleared my head!"
+        },
+        {
+          "label": "Route10_Text_TrentRematchIntro",
+          "text": "Ah!\nThis mountain air is delicious!\nIt's so good, I can't leave!"
+        },
+        {
+          "label": "Route10_Text_TrentPostBattle",
+          "text": "I feel bloated on mountain air!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_HIKER_TRENT"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC",
+      "x": 13,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "Route10_EventScript_Mark",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route10_Text_MarkIntro",
+          "text": "Wow, you came all the way here?\nMaybe you're a POKéMANIAC, too?\nWant to see my collection?"
+        },
+        {
+          "label": "Route10_Text_MarkDefeat",
+          "text": "Humph.\nI'm not angry!"
+        },
+        {
+          "label": "Route10_Text_MarkRematchIntro",
+          "text": "Wow, you came here again?\nMaybe you're a POKéMANIAC, too?\nWant to see my collection?"
+        },
+        {
+          "label": "Route10_Text_MarkPostBattle",
+          "text": "I have more rare POKéMON at home!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_POKEMANIAC_MARK"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 9,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route10_EventScript_Heidi",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route10_Text_HeidiIntro",
+          "text": "I've been out at a POKéMON GYM\na few times.\n\n…But I always lose."
+        },
+        {
+          "label": "Route10_Text_HeidiDefeat",
+          "text": "Ohh!\nAfter all my training!"
+        },
+        {
+          "label": "Route10_Text_HeidiRematchIntro",
+          "text": "I went out to a POKéMON GYM again.\n\n…But I lost as usual."
+        },
+        {
+          "label": "Route10_Text_HeidiPostBattle",
+          "text": "I noticed some POKéMANIACS\nprowling around.\n\nCan you imagine? Them?\nUp here in the mountains?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_HEIDI"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 10,
+      "y": 20,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 10,
+      "y": 22,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_13",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 10,
+      "y": 24,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_14",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 10,
+      "y": 26,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_15",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 8,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_ROCK_TUNNEL_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 57,
+      "elevation": 3,
+      "dest_map": "MAP_ROCK_TUNNEL_1F",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 7,
+      "y": 40,
+      "elevation": 3,
+      "dest_map": "MAP_POWER_PLANT",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 13,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE10_POKEMON_CENTER_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 2,
+      "y": 37,
+      "elevation": 3,
+      "dest_map": "MAP_POWER_PLANT",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 59,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route10_EventScript_SouthRockTunnelSign",
+      "text": [
+        "ROCK TUNNEL"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 42,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route10_EventScript_PowerPlantSign",
+      "text": [
+        "POWER PLANT"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 21,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route10_EventScript_NorthRockTunnelSign",
+      "text": [
+        "ROCK TUNNEL\nDetour to LAVENDER TOWN"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 10,
+      "y": 19,
+      "elevation": 0,
+      "item": "ITEM_SUPER_POTION",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE10_SUPER_POTION",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 12,
+      "y": 40,
+      "elevation": 3,
+      "item": "ITEM_MAX_ETHER",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE10_MAX_ETHER",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 6,
+      "y": 26,
+      "elevation": 3,
+      "item": "ITEM_CHERI_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE10_CHERI_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 17,
+      "y": 29,
+      "elevation": 3,
+      "item": "ITEM_PERSIM_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE10_PERSIM_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 20,
+      "y": 57,
+      "elevation": 3,
+      "item": "ITEM_NANAB_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE10_NANAB_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 80,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_LavenderTown"
+  },
+  "image": "assets/images/maps/Route10.png",
+  "texts": {
+    "Route10_Text_MarkIntro": "Wow, you came all the way here?\nMaybe you're a POKéMANIAC, too?\nWant to see my collection?",
+    "Route10_Text_MarkDefeat": "Humph.\nI'm not angry!",
+    "Route10_Text_MarkPostBattle": "I have more rare POKéMON at home!",
+    "Route10_Text_ClarkIntro": "Ha-hahah-ah-ha!",
+    "Route10_Text_ClarkDefeat": "Ha-haha!\nNot laughing!\nHa-hay fever! Haha-ha-choo!",
+    "Route10_Text_ClarkPostBattle": "Haha-ha-choo!\nHa-choo!\nSnort! Snivel!",
+    "Route10_Text_HermanIntro": "Hi, kid!\nWant to see my POKéMON?",
+    "Route10_Text_HermanDefeat": "Oh, no!\nMy POKéMON!",
+    "Route10_Text_HermanPostBattle": "I don't like you.\nI don't like anyone better than me!",
+    "Route10_Text_HeidiIntro": "I've been out at a POKéMON GYM\na few times.\n\n…But I always lose.",
+    "Route10_Text_HeidiDefeat": "Ohh!\nAfter all my training!",
+    "Route10_Text_HeidiPostBattle": "I noticed some POKéMANIACS\nprowling around.\n\nCan you imagine? Them?\nUp here in the mountains?",
+    "Route10_Text_TrentIntro": "Ah!\nThis mountain air is delicious!",
+    "Route10_Text_TrentDefeat": "That cleared my head!",
+    "Route10_Text_TrentPostBattle": "I feel bloated on mountain air!",
+    "Route10_Text_CarolIntro": "I'm feeling a bit faint.\nI haven't hiked in some time.",
+    "Route10_Text_CarolDefeat": "I'm too tired.\nI wasn't up for it.",
+    "Route10_Text_CarolPostBattle": "The POKéMON here in the mountains\nare so chunky…\n\nI wish there were pink POKéMON\nwith a floral pattern!",
+    "Route10_Text_RockTunnelDetourToLavender": "ROCK TUNNEL\nDetour to LAVENDER TOWN",
+    "Route10_Text_RockTunnel": "ROCK TUNNEL",
+    "Route10_Text_PowerPlant": "POWER PLANT"
+  }
+}

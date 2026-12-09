@@ -1,0 +1,325 @@
+{
+  "id": "MAP_SIX_ISLAND_OUTCAST_ISLAND",
+  "name": "SixIsland_OutcastIsland",
+  "layout": "LAYOUT_SIX_ISLAND_OUTCAST_ISLAND",
+  "music": "MUS_SEVII_ROUTE",
+  "region_map_section": "MAPSEC_OUTCAST_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_SIX_ISLAND_GREEN_PATH",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 9,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_OutcastIsland_EventScript_Rocket",
+      "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKETS",
+      "dialog": [
+        {
+          "label": "SixIsland_OutcastIsland_Text_RocketIntro",
+          "text": "There're no rare POKéMON around\nthese parts! Not a one!\n\nThat burns me up, man.\nI'll take it out on you!"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_RocketDefeat",
+          "text": "…Huh?"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_RocketPostBattle",
+          "text": "So listen, you haven't seen any\nrare POKéMON, have you?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_46"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 12,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_OutcastIsland_EventScript_Tylor",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_OutcastIsland_Text_TylorIntro",
+          "text": "I'm having no luck at all.\nA battle'd be a change of pace!"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_TylorDefeat",
+          "text": "Nope, no luck at all…"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_TylorRematchIntro",
+          "text": "I'm still having no luck at all.\nA battle'd be a change of pace!"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_TylorPostBattle",
+          "text": "I can't very well go home without\ncatching something, though."
+        }
+      ],
+      "trainers": [
+        "TRAINER_FISHERMAN_TYLOR"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 13,
+      "y": 34,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_OutcastIsland_EventScript_Mymo",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_OutcastIsland_Text_MymoIntro",
+          "text": "Gasp… Gasp…\n\nI swam here from SIX ISLE PORT\nin one go."
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_MymoDefeat",
+          "text": "Gasp…\nGasp…"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_MymoRematchIntro",
+          "text": "Gasp… Gasp…\n\nI swam here from SIX ISLAND's port\nin one go again."
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_MymoPostBattle",
+          "text": "I'm only at the halfway point…\nI'm beat…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_MYMO"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 14,
+      "y": 61,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_UP_RIGHT",
+      "movement_range_x": 2,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_OutcastIsland_EventScript_Nicole",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_OutcastIsland_Text_NicoleIntro",
+          "text": "It's not so easy sending POKéMON\nout while swimming, you know?"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_NicoleDefeat",
+          "text": "I didn't lose to you at swimming.\nThis doesn't bother me."
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_NicoleRematchIntro",
+          "text": "You always come along while I'm\nswimming."
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_NicolePostBattle",
+          "text": "Are you headed for the island up\npast here?\n\nI didn't see anything interesting\nthere."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_FEMALE_NICOLE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+      "x": 10,
+      "y": 44,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_OutcastIsland_EventScript_Ava",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_OutcastIsland_Text_AvaIntro",
+          "text": "AVA: Let's have a two-on-two\nmarine battle!"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_AvaDefeat",
+          "text": "AVA: Oh, you're amazing!\nEven better, you're on your own!"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_AvaNotEnoughMons",
+          "text": "AVA: You're challenging us to\na battle?\n\nYou'll need at least two POKéMON\nif you want to do that."
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_AvaRematchIntro",
+          "text": "AVA: Let's have another\ntwo-on-two marine battle today!"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_AvaPostBattle",
+          "text": "AVA: You know, I do prefer the\nsea over any pool."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SIS_AND_BRO_AVA_GEB"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_TUBER_M_WATER",
+      "x": 11,
+      "y": 44,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_OutcastIsland_EventScript_Geb",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_OutcastIsland_Text_GebIntro",
+          "text": "GEB: Big Sister, help!\nPlease battle with me!"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_GebDefeat",
+          "text": "GEB: Wow, Big Sister, this person's\nreally good!"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_GebNotEnoughMons",
+          "text": "GEB: Please battle against me and\nmy sister!\n\n…Oh, you don't have two POKéMON?"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_GebRematchIntro",
+          "text": "GEB: My big sister and I are way\ntougher than before!"
+        },
+        {
+          "label": "SixIsland_OutcastIsland_Text_GebPostBattle",
+          "text": "GEB: I'm hanging onto my sister\nbecause I can't touch the bottom."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SIS_AND_BRO_AVA_GEB"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 11,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_OutcastIsland_EventScript_ItemPPUp",
+      "flag": "FLAG_HIDE_SIX_ISLAND_OUTCAST_ISLAND_PP_UP",
+      "dialog": [],
+      "trainers": [],
+      "items_given": [
+        "ITEM_PP_UP"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 21,
+      "elevation": 3,
+      "dest_map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 16,
+      "y": 23,
+      "elevation": 3,
+      "item": "ITEM_STAR_PIECE",
+      "flag": "FLAG_HIDDEN_ITEM_SIX_ISLAND_OUTCAST_ISLAND_STAR_PIECE",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 6,
+      "y": 24,
+      "elevation": 3,
+      "item": "ITEM_NET_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_SIX_ISLAND_OUTCAST_ISLAND_NET_BALL",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 80,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SeviiIslands67"
+  },
+  "image": "assets/images/maps/SixIsland_OutcastIsland.png",
+  "texts": {
+    "SixIsland_OutcastIsland_Text_RocketIntro": "There're no rare POKéMON around\nthese parts! Not a one!\n\nThat burns me up, man.\nI'll take it out on you!",
+    "SixIsland_OutcastIsland_Text_RocketDefeat": "…Huh?",
+    "SixIsland_OutcastIsland_Text_RocketPostBattle": "So listen, you haven't seen any\nrare POKéMON, have you?",
+    "SixIsland_OutcastIsland_Text_TylorIntro": "I'm having no luck at all.\nA battle'd be a change of pace!",
+    "SixIsland_OutcastIsland_Text_TylorDefeat": "Nope, no luck at all…",
+    "SixIsland_OutcastIsland_Text_TylorPostBattle": "I can't very well go home without\ncatching something, though.",
+    "SixIsland_OutcastIsland_Text_MymoIntro": "Gasp… Gasp…\n\nI swam here from SIX ISLE PORT\nin one go.",
+    "SixIsland_OutcastIsland_Text_MymoDefeat": "Gasp…\nGasp…",
+    "SixIsland_OutcastIsland_Text_MymoPostBattle": "I'm only at the halfway point…\nI'm beat…",
+    "SixIsland_OutcastIsland_Text_NicoleIntro": "It's not so easy sending POKéMON\nout while swimming, you know?",
+    "SixIsland_OutcastIsland_Text_NicoleDefeat": "I didn't lose to you at swimming.\nThis doesn't bother me.",
+    "SixIsland_OutcastIsland_Text_NicolePostBattle": "Are you headed for the island up\npast here?\n\nI didn't see anything interesting\nthere.",
+    "SixIsland_OutcastIsland_Text_AvaIntro": "AVA: Let's have a two-on-two\nmarine battle!",
+    "SixIsland_OutcastIsland_Text_AvaDefeat": "AVA: Oh, you're amazing!\nEven better, you're on your own!",
+    "SixIsland_OutcastIsland_Text_AvaPostBattle": "AVA: You know, I do prefer the\nsea over any pool.",
+    "SixIsland_OutcastIsland_Text_AvaNotEnoughMons": "AVA: You're challenging us to\na battle?\n\nYou'll need at least two POKéMON\nif you want to do that.",
+    "SixIsland_OutcastIsland_Text_GebIntro": "GEB: Big Sister, help!\nPlease battle with me!",
+    "SixIsland_OutcastIsland_Text_GebDefeat": "GEB: Wow, Big Sister, this person's\nreally good!",
+    "SixIsland_OutcastIsland_Text_GebPostBattle": "GEB: I'm hanging onto my sister\nbecause I can't touch the bottom.",
+    "SixIsland_OutcastIsland_Text_GebNotEnoughMons": "GEB: Please battle against me and\nmy sister!\n\n…Oh, you don't have two POKéMON?"
+  }
+}

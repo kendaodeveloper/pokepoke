@@ -1,0 +1,494 @@
+{
+  "id": "MAP_SIX_ISLAND_PATTERN_BUSH",
+  "name": "SixIsland_PatternBush",
+  "layout": "LAYOUT_SIX_ISLAND_PATTERN_BUSH",
+  "music": "MUS_VIRIDIAN_FOREST",
+  "region_map_section": "MAPSEC_PATTERN_BUSH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 48,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_UP_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SixIsland_PatternBush_EventScript_Bethany",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_PatternBush_Text_BethanyIntro",
+          "text": "I'm curious, how do you raise your\nPOKéMON?"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_BethanyDefeat",
+          "text": "You raise your POKéMON with a\nwhole lot of love!"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_BethanyPostBattle",
+          "text": "In the same way your mother raised\nyou full of love, you should raise\nyour POKéMON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PKMN_BREEDER_BETHANY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 10,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SixIsland_PatternBush_EventScript_Allison",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_PatternBush_Text_AllisonIntro",
+          "text": "I'm working to preserve the natural\necology of POKéMON here."
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_AllisonDefeat",
+          "text": "Oh, for someone so young, you are\ntremendous!"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_AllisonPostBattle",
+          "text": "I'm not saying that you shouldn't\ncatch POKéMON.\n\nI just want people to raise their\nPOKéMON responsibly."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PKMN_BREEDER_ALLISON"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 51,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SixIsland_PatternBush_EventScript_Garret",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_PatternBush_Text_GarretIntro",
+          "text": "I caught a BUG POKéMON that lives\nonly around here!"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_GarretDefeat",
+          "text": "Heheh…\nIsn't my POKéMON awesome?"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_GarretPostBattle",
+          "text": "There's a girl near the BUSH who\nmeasures HERACROSS for TRAINERS."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_GARRET"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 12,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SixIsland_PatternBush_EventScript_Jonah",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_PatternBush_Text_JonahIntro",
+          "text": "You know, it just doesn't feel right\nif I don't use BUG POKéMON."
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_JonahDefeat",
+          "text": "It's okay, losing is a fun part of\nPOKéMON's appeal, too."
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_JonahPostBattle",
+          "text": "By the way, “appeal” is a weird\nword, if you think about it.\n\nLike, is it like an orange peel?\nOr like a ringing bell?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_JONAH"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 37,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_RIGHT_DOWN",
+      "movement_range_x": 2,
+      "movement_range_y": 5,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_PatternBush_EventScript_Vance",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_PatternBush_Text_VanceIntro",
+          "text": "Yeah, yeah, yeah!\nLook at all the BUG POKéMON!"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_VanceDefeat",
+          "text": "I got beat while I was still busy\ncelebrating!"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_VancePostBattle",
+          "text": "I'm going to bring my little brother\nhere next time."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BUG_CATCHER_VANCE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 32,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SixIsland_PatternBush_EventScript_Nash",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_PatternBush_Text_NashIntro",
+          "text": "Look, look! There are funny\npatterns on the ground."
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_NashDefeat",
+          "text": "Super awesome!"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_NashPostBattle",
+          "text": "The funny patterns on the ground…\n\nThey look like the patterns on my\ngrandpa's clothes."
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNGSTER_NASH"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 52,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "SixIsland_PatternBush_EventScript_Cordell",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_PatternBush_Text_CordellIntro",
+          "text": "I bet you think I'm just some guy,\ndon't you, eh?"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_CordellDefeat",
+          "text": "I bet you think I'm weak,\ndon't you, eh?"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_CordellPostBattle",
+          "text": "Ayup, you townies come around all\nso dandy with a hat that flashy…\n\nHow about giving me that?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNGSTER_CORDELL"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 8,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "SixIsland_PatternBush_EventScript_Dalia",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_PatternBush_Text_DaliaIntro",
+          "text": "Take a deep breath.\nIsn't the air delicious?"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_DaliaDefeat",
+          "text": "If you'd like, I can teach you how\nto breathe properly."
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_DaliaPostBattle",
+          "text": "First, exhale.\nBlow everything out.\n\nWhen you can't exhale anymore,\ninhale the clean air!\n\nIsn't it refreshing?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_DALIA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 39,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SixIsland_PatternBush_EventScript_Joana",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_PatternBush_Text_JoanaIntro",
+          "text": "I love BUG POKéMON.\nThat's why I'm here all the time.\n\nAm I the only girl like that?"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_JoanaDefeat",
+          "text": "I lost, but I'm still laughing.\nAm I the only girl like that?"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_JoanaPostBattle",
+          "text": "I'm going to keep on collecting\nBUG POKéMON.\n\nAm I the only girl like that?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_LASS_JOANA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 3,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SixIsland_PatternBush_EventScript_Riley",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_PatternBush_Text_RileyIntro",
+          "text": "This is a good spot.\nI'll pitch my tent here."
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_RileyDefeat",
+          "text": "Wimped out…"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_RileyPostBattle",
+          "text": "I'm going to observe the night sky\nhere."
+        }
+      ],
+      "trainers": [
+        "TRAINER_CAMPER_RILEY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 19,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT",
+      "movement_range_x": 5,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "SixIsland_PatternBush_EventScript_Marcy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_PatternBush_Text_MarcyIntro",
+          "text": "Oh, yuck!\nI think a bug stung me!"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_MarcyDefeat",
+          "text": "It wasn't a bug.\nI cut my shin on some grass."
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_MarcyPostBattle",
+          "text": "A little cut like that…\nA little spit's enough to cure it!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_MARCY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 30,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SixIsland_PatternBush_EventScript_Layton",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SixIsland_PatternBush_Text_LaytonIntro",
+          "text": "Have you noticed something odd\nabout these parts?"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_LaytonDefeat",
+          "text": "Have you taken a good look around\nyour feet?"
+        },
+        {
+          "label": "SixIsland_PatternBush_Text_LaytonPostBattle",
+          "text": "There are places here in PATTERN\nBUSH where grass won't grow.\n\nWhat could be the cause of such\na phenomenon?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_RUIN_MANIAC_LAYTON"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 54,
+      "y": 26,
+      "elevation": 3,
+      "dest_map": "MAP_SIX_ISLAND_GREEN_PATH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 55,
+      "y": 26,
+      "elevation": 3,
+      "dest_map": "MAP_SIX_ISLAND_GREEN_PATH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 56,
+      "y": 26,
+      "elevation": 3,
+      "dest_map": "MAP_SIX_ISLAND_GREEN_PATH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 3,
+      "y": 26,
+      "elevation": 3,
+      "dest_map": "MAP_SIX_ISLAND_GREEN_PATH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 4,
+      "y": 26,
+      "elevation": 3,
+      "dest_map": "MAP_SIX_ISLAND_GREEN_PATH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 5,
+      "y": 26,
+      "elevation": 3,
+      "dest_map": "MAP_SIX_ISLAND_GREEN_PATH",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 60,
+    "height": 32,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_ViridianForest"
+  },
+  "image": "assets/images/maps/SixIsland_PatternBush.png",
+  "texts": {
+    "SixIsland_PatternBush_Text_BethanyIntro": "I'm curious, how do you raise your\nPOKéMON?",
+    "SixIsland_PatternBush_Text_BethanyDefeat": "You raise your POKéMON with a\nwhole lot of love!",
+    "SixIsland_PatternBush_Text_BethanyPostBattle": "In the same way your mother raised\nyou full of love, you should raise\nyour POKéMON.",
+    "SixIsland_PatternBush_Text_AllisonIntro": "I'm working to preserve the natural\necology of POKéMON here.",
+    "SixIsland_PatternBush_Text_AllisonDefeat": "Oh, for someone so young, you are\ntremendous!",
+    "SixIsland_PatternBush_Text_AllisonPostBattle": "I'm not saying that you shouldn't\ncatch POKéMON.\n\nI just want people to raise their\nPOKéMON responsibly.",
+    "SixIsland_PatternBush_Text_GarretIntro": "I caught a BUG POKéMON that lives\nonly around here!",
+    "SixIsland_PatternBush_Text_GarretDefeat": "Heheh…\nIsn't my POKéMON awesome?",
+    "SixIsland_PatternBush_Text_GarretPostBattle": "There's a girl near the BUSH who\nmeasures HERACROSS for TRAINERS.",
+    "SixIsland_PatternBush_Text_JonahIntro": "You know, it just doesn't feel right\nif I don't use BUG POKéMON.",
+    "SixIsland_PatternBush_Text_JonahDefeat": "It's okay, losing is a fun part of\nPOKéMON's appeal, too.",
+    "SixIsland_PatternBush_Text_JonahPostBattle": "By the way, “appeal” is a weird\nword, if you think about it.\n\nLike, is it like an orange peel?\nOr like a ringing bell?",
+    "SixIsland_PatternBush_Text_VanceIntro": "Yeah, yeah, yeah!\nLook at all the BUG POKéMON!",
+    "SixIsland_PatternBush_Text_VanceDefeat": "I got beat while I was still busy\ncelebrating!",
+    "SixIsland_PatternBush_Text_VancePostBattle": "I'm going to bring my little brother\nhere next time.",
+    "SixIsland_PatternBush_Text_NashIntro": "Look, look! There are funny\npatterns on the ground.",
+    "SixIsland_PatternBush_Text_NashDefeat": "Super awesome!",
+    "SixIsland_PatternBush_Text_NashPostBattle": "The funny patterns on the ground…\n\nThey look like the patterns on my\ngrandpa's clothes.",
+    "SixIsland_PatternBush_Text_CordellIntro": "I bet you think I'm just some guy,\ndon't you, eh?",
+    "SixIsland_PatternBush_Text_CordellDefeat": "I bet you think I'm weak,\ndon't you, eh?",
+    "SixIsland_PatternBush_Text_CordellPostBattle": "Ayup, you townies come around all\nso dandy with a hat that flashy…\n\nHow about giving me that?",
+    "SixIsland_PatternBush_Text_DaliaIntro": "Take a deep breath.\nIsn't the air delicious?",
+    "SixIsland_PatternBush_Text_DaliaDefeat": "If you'd like, I can teach you how\nto breathe properly.",
+    "SixIsland_PatternBush_Text_DaliaPostBattle": "First, exhale.\nBlow everything out.\n\nWhen you can't exhale anymore,\ninhale the clean air!\n\nIsn't it refreshing?",
+    "SixIsland_PatternBush_Text_JoanaIntro": "I love BUG POKéMON.\nThat's why I'm here all the time.\n\nAm I the only girl like that?",
+    "SixIsland_PatternBush_Text_JoanaDefeat": "I lost, but I'm still laughing.\nAm I the only girl like that?",
+    "SixIsland_PatternBush_Text_JoanaPostBattle": "I'm going to keep on collecting\nBUG POKéMON.\n\nAm I the only girl like that?",
+    "SixIsland_PatternBush_Text_RileyIntro": "This is a good spot.\nI'll pitch my tent here.",
+    "SixIsland_PatternBush_Text_RileyDefeat": "Wimped out…",
+    "SixIsland_PatternBush_Text_RileyPostBattle": "I'm going to observe the night sky\nhere.",
+    "SixIsland_PatternBush_Text_MarcyIntro": "Oh, yuck!\nI think a bug stung me!",
+    "SixIsland_PatternBush_Text_MarcyDefeat": "It wasn't a bug.\nI cut my shin on some grass.",
+    "SixIsland_PatternBush_Text_MarcyPostBattle": "A little cut like that…\nA little spit's enough to cure it!",
+    "SixIsland_PatternBush_Text_LaytonIntro": "Have you noticed something odd\nabout these parts?",
+    "SixIsland_PatternBush_Text_LaytonDefeat": "Have you taken a good look around\nyour feet?",
+    "SixIsland_PatternBush_Text_LaytonPostBattle": "There are places here in PATTERN\nBUSH where grass won't grow.\n\nWhat could be the cause of such\na phenomenon?"
+  }
+}

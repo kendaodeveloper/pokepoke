@@ -1,0 +1,509 @@
+{
+  "id": "MAP_ROUTE13",
+  "name": "Route13",
+  "layout": "LAYOUT_ROUTE13",
+  "music": "MUS_ROUTE11",
+  "region_map_section": "MAPSEC_ROUTE_13",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE12",
+      "offset": 48,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE14",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 62,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route13_EventScript_Alma",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route13_Text_AlmaIntro",
+          "text": "I found CARBOS in a cave once\nwhile I was spelunking."
+        },
+        {
+          "label": "Route13_Text_AlmaDefeat",
+          "text": "Oh, too bad!\nI just messed up!"
+        },
+        {
+          "label": "Route13_Text_AlmaRematchIntro",
+          "text": "I cleaned out my savings and\nbought more CARBOS."
+        },
+        {
+          "label": "Route13_Text_AlmaPostBattle",
+          "text": "CARBOS boosted the SPEED of my\nPOKéMON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_ALMA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 63,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route13_EventScript_Sebastian",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route13_Text_SebastianIntro",
+          "text": "My bird POKéMON want to battle\nwith you!"
+        },
+        {
+          "label": "Route13_Text_SebastianDefeat",
+          "text": "My PIDGEY and PIDGEOTTO combo\nlost?"
+        },
+        {
+          "label": "Route13_Text_SebastianRematchIntro",
+          "text": "My bird POKéMON remember you!"
+        },
+        {
+          "label": "Route13_Text_SebastianPostBattle",
+          "text": "My POKéMON look happy even though\nthey lost."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_SEBASTIAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 54,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route13_EventScript_Susie",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route13_Text_SusieIntro",
+          "text": "I'm told I'm good for a kid."
+        },
+        {
+          "label": "Route13_Text_SusieDefeat",
+          "text": "Ohh!\nI lost!"
+        },
+        {
+          "label": "Route13_Text_SusieRematchIntro",
+          "text": "I want to be the best TRAINER \nwhile I'm a kid!"
+        },
+        {
+          "label": "Route13_Text_SusiePostBattle",
+          "text": "I want to become a good TRAINER.\nI'll train hard, just watch."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_SUSIE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 42,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route13_EventScript_Sheila",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route13_Text_SheilaIntro",
+          "text": "Do you want to battle some\nPOKéMON with me?"
+        },
+        {
+          "label": "Route13_Text_SheilaDefeat",
+          "text": "It's over already?"
+        },
+        {
+          "label": "Route13_Text_SheilaRematchIntro",
+          "text": "Can't you forget that you battled\nwith me?"
+        },
+        {
+          "label": "Route13_Text_SheilaPostBattle",
+          "text": "I don't know anything about\nPOKéMON actually.\n\nThe ones I use… I picked them\nfor their looks!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BEAUTY_SHEILA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 43,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route13_EventScript_Lola",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route13_Text_LolaIntro",
+          "text": "Sure, I'll play with you, sweetie."
+        },
+        {
+          "label": "Route13_Text_LolaDefeat",
+          "text": "Oh!\nYou little beast!"
+        },
+        {
+          "label": "Route13_Text_LolaRematchIntro",
+          "text": "Oh, you're back?\n\nSure, I'll play again with you,\nsweetie."
+        },
+        {
+          "label": "Route13_Text_LolaPostBattle",
+          "text": "I wonder which is stronger, male or\nfemale POKéMON?"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BEAUTY_LOLA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 35,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route13_EventScript_Valerie",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route13_Text_ValerieIntro",
+          "text": "Wow!\nYour BADGES are too cool!"
+        },
+        {
+          "label": "Route13_Text_ValerieDefeat",
+          "text": "Not enough!"
+        },
+        {
+          "label": "Route13_Text_ValerieRematchIntro",
+          "text": "Wow!\nYou got more cool BADGES!"
+        },
+        {
+          "label": "Route13_Text_ValeriePostBattle",
+          "text": "You got those BADGES from GYM\nLEADERS. I know!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_VALERIE"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 29,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route13_EventScript_Gwen",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route13_Text_GwenIntro",
+          "text": "My cute POKéMON wish to make your\nacquaintance."
+        },
+        {
+          "label": "Route13_Text_GwenDefeat",
+          "text": "Good going!\nYou totally won!"
+        },
+        {
+          "label": "Route13_Text_GwenRematchIntro",
+          "text": "My cutely grown POKéMON wish to\nbecome reacquainted with you."
+        },
+        {
+          "label": "Route13_Text_GwenPostBattle",
+          "text": "You have to make POKéMON battle\nto toughen them up."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PICNICKER_GWEN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 9,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route13_EventScript_Robert",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route13_Text_RobertIntro",
+          "text": "I always go with bird POKéMON.\nI've dedicated myself to them."
+        },
+        {
+          "label": "Route13_Text_RobertDefeat",
+          "text": "Out of power!"
+        },
+        {
+          "label": "Route13_Text_RobertRematchIntro",
+          "text": "I always go with bird POKéMON.\nI've dedicated myself to them."
+        },
+        {
+          "label": "Route13_Text_RobertPostBattle",
+          "text": "I wish I could fly like PIDGEY and\nPIDGEOTTO…"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_ROBERT"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 16,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route13_EventScript_Perry",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route13_Text_PerryIntro",
+          "text": "I'm not going to lose.\nNot when the wind's blowing my way!"
+        },
+        {
+          "label": "Route13_Text_PerryDefeat",
+          "text": "The wind turned!"
+        },
+        {
+          "label": "Route13_Text_PerryRematchIntro",
+          "text": "I'm not going to lose this time.\nThe wind's blowing my way!"
+        },
+        {
+          "label": "Route13_Text_PerryPostBattle",
+          "text": "I'm beat.\nI guess I'll FLY home."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_PERRY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "x": 14,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route13_EventScript_Jared",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route13_Text_JaredIntro",
+          "text": "What're you lookin' at?"
+        },
+        {
+          "label": "Route13_Text_JaredDefeat",
+          "text": "Dang!\nStripped gears!"
+        },
+        {
+          "label": "Route13_Text_JaredRematchIntro",
+          "text": "What're you starin' at?"
+        },
+        {
+          "label": "Route13_Text_JaredPostBattle",
+          "text": "Get lost!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIKER_JARED"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUT_TREE",
+      "x": 44,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_12",
+      "dialog": [
+        {
+          "label": "Text_TreeCanBeCutDown",
+          "text": "This tree looks like it can be CUT\ndown!"
+        },
+        {
+          "label": "Text_CutTreeDown",
+          "text": "This tree looks like it can be CUT\ndown!\n\nWould you like to CUT it?"
+        },
+        {
+          "label": "Text_MonUsedMove",
+          "text": "{STR_VAR_1} used {STR_VAR_2}!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 41,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route13_EventScript_RouteSign",
+      "text": [
+        "ROUTE 13\nNorth to SILENCE BRIDGE"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 37,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route13_EventScript_TrainerTips2",
+      "text": [
+        "TRAINER TIPS\n\nUse SELECT to switch items in the\nITEMS window."
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route13_EventScript_TrainerTips1",
+      "text": [
+        "TRAINER TIPS\n\nLook, look!\nLook to the left of that post!"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 23,
+      "y": 14,
+      "elevation": 3,
+      "item": "ITEM_PP_UP",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE13_PP_UP",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 72,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_LavenderTown"
+  },
+  "image": "assets/images/maps/Route13.png",
+  "texts": {
+    "Route13_Text_SebastianIntro": "My bird POKéMON want to battle\nwith you!",
+    "Route13_Text_SebastianDefeat": "My PIDGEY and PIDGEOTTO combo\nlost?",
+    "Route13_Text_SebastianPostBattle": "My POKéMON look happy even though\nthey lost.",
+    "Route13_Text_SusieIntro": "I'm told I'm good for a kid.",
+    "Route13_Text_SusieDefeat": "Ohh!\nI lost!",
+    "Route13_Text_SusiePostBattle": "I want to become a good TRAINER.\nI'll train hard, just watch.",
+    "Route13_Text_ValerieIntro": "Wow!\nYour BADGES are too cool!",
+    "Route13_Text_ValerieDefeat": "Not enough!",
+    "Route13_Text_ValeriePostBattle": "You got those BADGES from GYM\nLEADERS. I know!",
+    "Route13_Text_GwenIntro": "My cute POKéMON wish to make your\nacquaintance.",
+    "Route13_Text_GwenDefeat": "Good going!\nYou totally won!",
+    "Route13_Text_GwenPostBattle": "You have to make POKéMON battle\nto toughen them up.",
+    "Route13_Text_AlmaIntro": "I found CARBOS in a cave once\nwhile I was spelunking.",
+    "Route13_Text_AlmaDefeat": "Oh, too bad!\nI just messed up!",
+    "Route13_Text_AlmaPostBattle": "CARBOS boosted the SPEED of my\nPOKéMON.",
+    "Route13_Text_PerryIntro": "I'm not going to lose.\nNot when the wind's blowing my way!",
+    "Route13_Text_PerryDefeat": "The wind turned!",
+    "Route13_Text_PerryPostBattle": "I'm beat.\nI guess I'll FLY home.",
+    "Route13_Text_LolaIntro": "Sure, I'll play with you, sweetie.",
+    "Route13_Text_LolaDefeat": "Oh!\nYou little beast!",
+    "Route13_Text_LolaPostBattle": "I wonder which is stronger, male or\nfemale POKéMON?",
+    "Route13_Text_SheilaIntro": "Do you want to battle some\nPOKéMON with me?",
+    "Route13_Text_SheilaDefeat": "It's over already?",
+    "Route13_Text_SheilaPostBattle": "I don't know anything about\nPOKéMON actually.\n\nThe ones I use… I picked them\nfor their looks!",
+    "Route13_Text_JaredIntro": "What're you lookin' at?",
+    "Route13_Text_JaredDefeat": "Dang!\nStripped gears!",
+    "Route13_Text_JaredPostBattle": "Get lost!",
+    "Route13_Text_RobertIntro": "I always go with bird POKéMON.\nI've dedicated myself to them.",
+    "Route13_Text_RobertDefeat": "Out of power!",
+    "Route13_Text_RobertPostBattle": "I wish I could fly like PIDGEY and\nPIDGEOTTO…",
+    "Route13_Text_LookToLeftOfThatPost": "TRAINER TIPS\n\nLook, look!\nLook to the left of that post!",
+    "Route13_Text_SelectToSwitchItems": "TRAINER TIPS\n\nUse SELECT to switch items in the\nITEMS window.",
+    "Route13_Text_RouteSign": "ROUTE 13\nNorth to SILENCE BRIDGE"
+  }
+}

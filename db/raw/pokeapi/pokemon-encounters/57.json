@@ -1,0 +1,259 @@
+[
+  {
+    "location_area": {
+      "name": "cerulean-cave-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/323/"
+    },
+    "version_details": [
+      {
+        "version": {
+          "name": "firered",
+          "url": "https://pokeapi.co/api/v2/version/10/"
+        },
+        "max_chance": 11,
+        "encounter_details": [
+          {
+            "min_level": 52,
+            "max_level": 52,
+            "chance": 10,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          },
+          {
+            "min_level": 61,
+            "max_level": 61,
+            "chance": 1,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "leafgreen",
+          "url": "https://pokeapi.co/api/v2/version/11/"
+        },
+        "max_chance": 11,
+        "encounter_details": [
+          {
+            "min_level": 52,
+            "max_level": 52,
+            "chance": 10,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          },
+          {
+            "min_level": 61,
+            "max_level": 61,
+            "chance": 1,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "heartgold",
+          "url": "https://pokeapi.co/api/v2/version/15/"
+        },
+        "max_chance": 24,
+        "encounter_details": [
+          {
+            "min_level": 38,
+            "max_level": 38,
+            "chance": 10,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [
+              {
+                "name": "time-morning",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/3/"
+              },
+              {
+                "name": "radio-off",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/14/"
+              }
+            ],
+            "pokemon_details": null
+          },
+          {
+            "min_level": 38,
+            "max_level": 38,
+            "chance": 10,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [
+              {
+                "name": "time-day",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/4/"
+              },
+              {
+                "name": "radio-off",
+                "url": "https://pokeapi.co/api/v2/encounter-condition-value/14/"
+              }
+            ],
+            "pokemon_details": null
+          },
+          {
+            "min_level": 39,
+            "max_level": 39,
+            "chance": 4,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "location_area": {
+      "name": "kanto-route-23-area",
+      "url": "https://pokeapi.co/api/v2/location-area/329/"
+    },
+    "version_details": [
+      {
+        "version": {
+          "name": "yellow",
+          "url": "https://pokeapi.co/api/v2/version/3/"
+        },
+        "max_chance": 5,
+        "encounter_details": [
+          {
+            "min_level": 41,
+            "max_level": 41,
+            "chance": 4,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          },
+          {
+            "min_level": 46,
+            "max_level": 46,
+            "chance": 1,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "firered",
+          "url": "https://pokeapi.co/api/v2/version/10/"
+        },
+        "max_chance": 5,
+        "encounter_details": [
+          {
+            "min_level": 42,
+            "max_level": 42,
+            "chance": 5,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "leafgreen",
+          "url": "https://pokeapi.co/api/v2/version/11/"
+        },
+        "max_chance": 5,
+        "encounter_details": [
+          {
+            "min_level": 42,
+            "max_level": 42,
+            "chance": 5,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "location_area": {
+      "name": "kanto-victory-road-2-2f",
+      "url": "https://pokeapi.co/api/v2/location-area/332/"
+    },
+    "version_details": [
+      {
+        "version": {
+          "name": "firered",
+          "url": "https://pokeapi.co/api/v2/version/10/"
+        },
+        "max_chance": 10,
+        "encounter_details": [
+          {
+            "min_level": 42,
+            "max_level": 42,
+            "chance": 10,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          }
+        ]
+      },
+      {
+        "version": {
+          "name": "leafgreen",
+          "url": "https://pokeapi.co/api/v2/version/11/"
+        },
+        "max_chance": 10,
+        "encounter_details": [
+          {
+            "min_level": 42,
+            "max_level": 42,
+            "chance": 10,
+            "method": {
+              "name": "walk",
+              "url": "https://pokeapi.co/api/v2/encounter-method/1/"
+            },
+            "condition_values": [],
+            "pokemon_details": null
+          }
+        ]
+      }
+    ]
+  }
+]

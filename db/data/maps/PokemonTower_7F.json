@@ -1,0 +1,181 @@
+{
+  "id": "MAP_POKEMON_TOWER_7F",
+  "name": "PokemonTower_7F",
+  "layout": "LAYOUT_POKEMON_TOWER_7F",
+  "music": "MUS_POKE_TOWER",
+  "region_map_section": "MAPSEC_POKEMON_TOWER",
+  "requires_flash": false,
+  "weather": "WEATHER_FOG_HORIZONTAL",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": false,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_INDOOR_1",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MR_FUJI",
+      "x": 11,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PokemonTower_7F_EventScript_MrFuji",
+      "flag": "FLAG_HIDE_TOWER_FUJI",
+      "dialog": [
+        {
+          "label": "PokemonTower_7F_Text_MrFujiThankYouFollowMe",
+          "text": "MR. FUJI: Heh?\nYou came to save me?\n\nThank you. But, I came here of my\nown free will.\n\nI came to calm the spirit of\nCUBONE's mother.\n\nI think MAROWAK's spirit has\nfinally left us.\n\nI must thank you for your kind\nconcern.\n\nFollow me to my home, POKéMON\nHOUSE, at the foot of this tower."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_POKEMON_TOWER_GRUNT1",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 9,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "PokemonTower_7F_EventScript_Grunt1",
+      "flag": "FLAG_HIDE_TOWER_ROCKET_1",
+      "dialog": [
+        {
+          "label": "PokemonTower_7F_Text_Grunt1Intro",
+          "text": "What do you want?\nWhy are you here?"
+        },
+        {
+          "label": "PokemonTower_7F_Text_Grunt1Defeat",
+          "text": "I give up!"
+        },
+        {
+          "label": "PokemonTower_7F_Text_Grunt1PostBattle",
+          "text": "I'm not going to forget this!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_19"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_POKEMON_TOWER_GRUNT2",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 13,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "PokemonTower_7F_EventScript_Grunt2",
+      "flag": "FLAG_HIDE_TOWER_ROCKET_2",
+      "dialog": [
+        {
+          "label": "PokemonTower_7F_Text_Grunt2Intro",
+          "text": "This old guy marched right up to\nour HIDEOUT.\n\nThen, he starts ranting about how\nTEAM ROCKET's abusing POKéMON.\n\nSo, we're just talking it over as\nadults."
+        },
+        {
+          "label": "PokemonTower_7F_Text_Grunt2Defeat",
+          "text": "Please!\nNo more!"
+        },
+        {
+          "label": "PokemonTower_7F_Text_Grunt2PostBattle",
+          "text": "POKéMON are only good for making\nmoney. Why not use them?\n\nYou stay out of our business!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_20"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_POKEMON_TOWER_GRUNT3",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 9,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "PokemonTower_7F_EventScript_Grunt3",
+      "flag": "FLAG_HIDE_TOWER_ROCKET_3",
+      "dialog": [
+        {
+          "label": "PokemonTower_7F_Text_Grunt3Intro",
+          "text": "You're not saving anyone, kid!"
+        },
+        {
+          "label": "PokemonTower_7F_Text_Grunt3Defeat",
+          "text": "Don't fight us ROCKETS!"
+        },
+        {
+          "label": "PokemonTower_7F_Text_Grunt3PostBattle",
+          "text": "You're not getting away with this!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_TEAM_ROCKET_GRUNT_21"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 16,
+      "elevation": 3,
+      "dest_map": "MAP_POKEMON_TOWER_6F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 11,
+      "y": 4,
+      "elevation": 3,
+      "item": "ITEM_SOOTHE_BELL",
+      "flag": "FLAG_HIDDEN_ITEM_POKEMON_TOWER_7F_SOOTHE_BELL",
+      "quantity": 1,
+      "underfoot": true
+    }
+  ],
+  "layout_info": {
+    "width": 24,
+    "height": 20,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonTower"
+  },
+  "image": "assets/images/maps/PokemonTower_7F.png",
+  "texts": {
+    "PokemonTower_7F_Text_Grunt1Intro": "What do you want?\nWhy are you here?",
+    "PokemonTower_7F_Text_Grunt1Defeat": "I give up!",
+    "PokemonTower_7F_Text_Grunt1PostBattle": "I'm not going to forget this!",
+    "PokemonTower_7F_Text_Grunt2Intro": "This old guy marched right up to\nour HIDEOUT.\n\nThen, he starts ranting about how\nTEAM ROCKET's abusing POKéMON.\n\nSo, we're just talking it over as\nadults.",
+    "PokemonTower_7F_Text_Grunt2Defeat": "Please!\nNo more!",
+    "PokemonTower_7F_Text_Grunt2PostBattle": "POKéMON are only good for making\nmoney. Why not use them?\n\nYou stay out of our business!",
+    "PokemonTower_7F_Text_Grunt3Intro": "You're not saving anyone, kid!",
+    "PokemonTower_7F_Text_Grunt3Defeat": "Don't fight us ROCKETS!",
+    "PokemonTower_7F_Text_Grunt3PostBattle": "You're not getting away with this!",
+    "PokemonTower_7F_Text_MrFujiThankYouFollowMe": "MR. FUJI: Heh?\nYou came to save me?\n\nThank you. But, I came here of my\nown free will.\n\nI came to calm the spirit of\nCUBONE's mother.\n\nI think MAROWAK's spirit has\nfinally left us.\n\nI must thank you for your kind\nconcern.\n\nFollow me to my home, POKéMON\nHOUSE, at the foot of this tower."
+  }
+}

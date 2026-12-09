@@ -1,0 +1,397 @@
+{
+  "id": "MAP_FIVE_ISLAND_RESORT_GORGEOUS",
+  "name": "FiveIsland_ResortGorgeous",
+  "layout": "LAYOUT_FIVE_ISLAND_RESORT_GORGEOUS",
+  "music": "MUS_SEVII_ROUTE",
+  "region_map_section": "MAPSEC_RESORT_GORGEOUS",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_FIVE_ISLAND_WATER_LABYRINTH",
+      "offset": -48,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 44,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "FiveIsland_ResortGorgeous_EventScript_Daisy",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_DaisyIntro",
+          "text": "With these hands, I will create\nmy victory!"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_DaisyDefeat",
+          "text": "The shame of this…\nI'm red-faced…"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_DaisyRematchIntro",
+          "text": "With these hands, I will create\nmy victory today."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_DaisyPostBattle",
+          "text": "Uh-oh, my paint tubes have\nscattered everywhere!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PAINTER_DAISY"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 33,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "FiveIsland_ResortGorgeous_EventScript_Celina",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_CelinaIntro",
+          "text": "Excuse me!\nI'm trying to paint.\nPlease keep out of my sight!"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_CelinaDefeat",
+          "text": "This loss…\nI feel like I'm whiting out…"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_CelinaRematchIntro",
+          "text": "Must I repeat myself?\nI'm trying to paint.\nPlease keep out of my sight!"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_CelinaPostBattle",
+          "text": "GILLIAN?\nPlease tilt your head slightly…\nThere! That's the look I want!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_PAINTER_CELINA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 12,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "FiveIsland_ResortGorgeous_EventScript_Rayna",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_RaynaIntro",
+          "text": "Hmm…\nThe angle, it is not quite there…"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_RaynaDefeat",
+          "text": "Oh…\nMy feelings, they are blue…"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_RaynaRematchIntro",
+          "text": "I haven't made any progress…\nI still can't get the right angle…"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_RaynaPostBattle",
+          "text": "The sky and the sea…\nThey are so fickle.\n\nTheir changing expressions make\nthem difficult to capture."
+        }
+      ],
+      "trainers": [
+        "TRAINER_PAINTER_RAYNA"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 23,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "FiveIsland_ResortGorgeous_EventScript_Jacki",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_JackiIntro",
+          "text": "I am visiting my friend's retreat,\nif you must know."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_JackiDefeat",
+          "text": "Oh, my, so strong."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_JackiRematchIntro",
+          "text": "Oh, you will give me another\nopportunity to match wits with you?"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_JackiPostBattle",
+          "text": "I find it pleasurable to leisurely\nbattle in the gentle sea breeze."
+        }
+      ],
+      "trainers": [
+        "TRAINER_LADY_JACKI"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 33,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "FiveIsland_ResortGorgeous_EventScript_Gillian",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_GillianIntro",
+          "text": "I'm thinking of having a pool\nmade specially for POKéMON."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_GillianDefeat",
+          "text": "Oh, my goodness gracious!"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_GillianRematchIntro",
+          "text": "They're almost finished making the\npool for my POKéMON.\n\nYou must drop in for a visit."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_GillianPostBattle",
+          "text": "A pool would be nice, but I must\nsay, a sun-room may be sublime."
+        }
+      ],
+      "trainers": [
+        "TRAINER_LADY_GILLIAN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 33,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_UP_LEFT",
+      "movement_range_x": 10,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "FiveIsland_ResortGorgeous_EventScript_Destin",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_DestinIntro",
+          "text": "I'm a good runner.\nI'm really fast!"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_DestinDefeat",
+          "text": "Oops!\nI rushed things!"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_DestinRematchIntro",
+          "text": "I'm a good runner.\nI've gotten even faster!"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_DestinPostBattle",
+          "text": "When I run with the wind, it feels\nlike I could fly!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_YOUNGSTER_DESTIN"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 56,
+      "y": 7,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "FiveIsland_ResortGorgeous_EventScript_Toby",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_TobyIntro",
+          "text": "I say, this marine life here at\nthis resort agrees with me."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_TobyDefeat",
+          "text": "That's a shocker!\nYou must be joking."
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_TobyRematchIntro",
+          "text": "I say, friend!\nLet us enjoy our time together!"
+        },
+        {
+          "label": "FiveIsland_ResortGorgeous_Text_TobyPostBattle",
+          "text": "Getting so serious over this…\nHow nonsensical."
+        }
+      ],
+      "trainers": [
+        "TRAINER_SWIMMER_MALE_TOBY"
+      ],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_RESORT_GORGEOUS_SELPHY",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 39,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_RESORT_GORGEOUS_SELPHY",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 64,
+      "y": 13,
+      "elevation": 3,
+      "dest_map": "MAP_FIVE_ISLAND_LOST_CAVE_ENTRANCE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 39,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_FIVE_ISLAND_RESORT_GORGEOUS_HOUSE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 10,
+      "y": 7,
+      "elevation": 3,
+      "item": "ITEM_NEST_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_NEST_BALL",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 27,
+      "y": 11,
+      "elevation": 3,
+      "item": "ITEM_STARDUST",
+      "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STARDUST",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 40,
+      "y": 12,
+      "elevation": 3,
+      "item": "ITEM_STAR_PIECE",
+      "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STAR_PIECE",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 27,
+      "y": 5,
+      "elevation": 3,
+      "item": "ITEM_STARDUST",
+      "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STARDUST_2",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "sign",
+      "x": 42,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_EventScript_SelphysHouseSign",
+      "text": [
+        "SELPHY'S HOUSE"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 72,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_SeviiIslands45"
+  },
+  "image": "assets/images/maps/FiveIsland_ResortGorgeous.png",
+  "texts": {
+    "FiveIsland_ResortGorgeous_Text_DaisyIntro": "With these hands, I will create\nmy victory!",
+    "FiveIsland_ResortGorgeous_Text_DaisyDefeat": "The shame of this…\nI'm red-faced…",
+    "FiveIsland_ResortGorgeous_Text_DaisyPostBattle": "Uh-oh, my paint tubes have\nscattered everywhere!",
+    "FiveIsland_ResortGorgeous_Text_CelinaIntro": "Excuse me!\nI'm trying to paint.\nPlease keep out of my sight!",
+    "FiveIsland_ResortGorgeous_Text_CelinaDefeat": "This loss…\nI feel like I'm whiting out…",
+    "FiveIsland_ResortGorgeous_Text_CelinaPostBattle": "GILLIAN?\nPlease tilt your head slightly…\nThere! That's the look I want!",
+    "FiveIsland_ResortGorgeous_Text_RaynaIntro": "Hmm…\nThe angle, it is not quite there…",
+    "FiveIsland_ResortGorgeous_Text_RaynaDefeat": "Oh…\nMy feelings, they are blue…",
+    "FiveIsland_ResortGorgeous_Text_RaynaPostBattle": "The sky and the sea…\nThey are so fickle.\n\nTheir changing expressions make\nthem difficult to capture.",
+    "FiveIsland_ResortGorgeous_Text_JackiIntro": "I am visiting my friend's retreat,\nif you must know.",
+    "FiveIsland_ResortGorgeous_Text_JackiDefeat": "Oh, my, so strong.",
+    "FiveIsland_ResortGorgeous_Text_JackiPostBattle": "I find it pleasurable to leisurely\nbattle in the gentle sea breeze.",
+    "FiveIsland_ResortGorgeous_Text_GillianIntro": "I'm thinking of having a pool\nmade specially for POKéMON.",
+    "FiveIsland_ResortGorgeous_Text_GillianDefeat": "Oh, my goodness gracious!",
+    "FiveIsland_ResortGorgeous_Text_GillianPostBattle": "A pool would be nice, but I must\nsay, a sun-room may be sublime.",
+    "FiveIsland_ResortGorgeous_Text_DestinIntro": "I'm a good runner.\nI'm really fast!",
+    "FiveIsland_ResortGorgeous_Text_DestinDefeat": "Oops!\nI rushed things!",
+    "FiveIsland_ResortGorgeous_Text_DestinPostBattle": "When I run with the wind, it feels\nlike I could fly!",
+    "FiveIsland_ResortGorgeous_Text_TobyIntro": "I say, this marine life here at\nthis resort agrees with me.",
+    "FiveIsland_ResortGorgeous_Text_TobyDefeat": "That's a shocker!\nYou must be joking.",
+    "FiveIsland_ResortGorgeous_Text_TobyPostBattle": "Getting so serious over this…\nHow nonsensical.",
+    "FiveIsland_ResortGorgeous_Text_SelphyThanksYouMayGoNow": "SELPHY: Thank you.\n\nYou may go now.",
+    "FiveIsland_ResortGorgeous_Text_SelphysHouse": "SELPHY'S HOUSE"
+  }
+}

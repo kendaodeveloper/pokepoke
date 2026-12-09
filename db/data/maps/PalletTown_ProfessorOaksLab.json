@@ -1,0 +1,671 @@
+{
+  "id": "MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB",
+  "name": "PalletTown_ProfessorOaksLab",
+  "layout": "LAYOUT_PALLET_TOWN_PROFESSOR_OAKS_LAB",
+  "music": "MUS_OAK_LAB",
+  "region_map_section": "MAPSEC_PALLET_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 3,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_Aide1",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakIsGoingToHaveRadioShow",
+          "text": "PROF. OAK is going to have his own\nradio show soon.\n\nThe program will be called PROF.\nOAK's POKéMON SEMINAR."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_StudyAsOaksAide",
+          "text": "I study POKéMON as PROF. OAK's\nAIDE."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_F",
+      "x": 2,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_Aide3",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakIsAuthorityOnMons",
+          "text": "PROF. OAK may not look like much,\nbut he's the authority on POKéMON.\n\nMany POKéMON TRAINERS hold him in\nhigh regard."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 11,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_Aide2",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_DaisyWillGroomMons",
+          "text": "Hi, {PLAYER}. I bet you've become\ngood friends with your POKéMON.\n\nBy the way, did you know about\nDAISY?\n\nIf you show DAISY your POKéMON,\nshe can tell how much it likes you.\n\nOccasionally, she will even groom\na POKéMON for you.\n\nThis is a secret, so please don't\ntell anyone."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_StudyAsOaksAide",
+          "text": "I study POKéMON as PROF. OAK's\nAIDE."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_OAKS_LAB_PROF_OAK",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_OAK",
+      "x": 6,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_ProfOak",
+      "flag": "FLAG_HIDE_OAK_IN_HIS_LAB",
+      "dialog": [
+        {
+          "label": "PokedexRating_Text_ThankYouMadeDreamReality",
+          "text": "Thank you, {PLAYER}!\nSincerely, thank you!\nYou've made my dream a reality!"
+        },
+        {
+          "label": "PokedexRating_Text_LoveSeeingYourPokedex",
+          "text": "OAK: Ah, welcome!\n\nTell me, how is your POKéDEX\ncoming along?\n\nWahaha!\n\nActually, I know how it is, but I\nlove seeing it anyway!\n\nLet's see…"
+        },
+        {
+          "label": "PokedexRating_Text_HowIsPokedexComingAlong",
+          "text": "OAK: Good to see you!\nHow is your POKéDEX coming along?\n\nHere, let me take a look."
+        },
+        {
+          "label": "PokedexRating_Text_SeenXOwnedY",
+          "text": "The amount of progress you've made\non your POKéDEX is:\n\n{STR_VAR_1} POKéMON seen and\n{STR_VAR_2} POKéMON owned.\n\n{FONT_NORMAL}PROF. OAK's rating:"
+        },
+        {
+          "label": "PokedexRating_Text_NationalDexSeenXOwnedY",
+          "text": "And your NATIONAL POKéDEX is:\n\n{STR_VAR_1} POKéMON seen and\n{STR_VAR_2} POKéMON owned."
+        },
+        {
+          "label": "PokedexRating_Text_LookForwardToFilledNationalDex",
+          "text": "I'll be looking forward to seeing\nyou fill the NATIONAL POKéDEX!"
+        },
+        {
+          "label": "PokedexRating_Text_YouveCompletedDex",
+          "text": "Finally…\n\nYou've finally completed the\nPOKéDEX!\n\nIt's magnificent!\nTruly, this is a fantastic feat!"
+        },
+        {
+          "label": "PokedexRating_Text_Wroooaaarrr",
+          "text": "Wroooooooaaaaaarrrr!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakMonsAroundWorldWait",
+          "text": "POKéMON around the world wait for\nyou, {PLAYER}!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakFavorToAskYouPlayer",
+          "text": "Ah, now this is excellent!\n\n{PLAYER}, I have another important\nfavor to ask of you.\n\nI need you to listen closely."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakSightingsOfRareMons",
+          "text": "Recently, there have been sightings\nof many rare POKéMON species.\n\nI'm talking about POKéMON that\nhave never been seen in KANTO.\n\nI would love to go see things for\nmyself, but I'm much too old.\n\nSince I can't do it, {PLAYER}, I'd\nlike you to go in my place."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_RivalJustLetMeHandleEverything",
+          "text": "{RIVAL}: Hey, I heard that!\n\nGramps, what's with favoring\n{PLAYER} over me all the time?\n\nI went and collected more POKéMON,\nand faster, too.\n\nYou should just let me handle\neverything."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakNeedYourHelpTooNeedToSeePokedexes",
+          "text": "OAK: I know, I know.\nOf course I need your help, too.\n\nNow, I need to see both your\nPOKéDEXES."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakTookBothPokedexUnits",
+          "text": "PROF. OAK took both POKéDEX\nunits."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakNowTheseUnitsCanRecordMoreData",
+          "text": "… … …  … … …\n\n… … …  … … …\n\n…And that's done!\n\nNow these units can record data on\na lot more POKéMON."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_PlayersPokedexWasUpgraded",
+          "text": "{PLAYER}'s POKéDEX was upgraded!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakMustReallyWorkToFillPokedex",
+          "text": "Now, {PLAYER} and {RIVAL}!\n\nThis time, you really must work\ntowards filling your POKéDEXES.\n\nI urge you to make them the best\nand the most complete of all time!\n\nTruly, this is a monumentally great\nundertaking in POKéMON history!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_RivalIllCompleteThePokedex",
+          "text": "{RIVAL}: Gramps, calm down.\nDon't get so excited.\n\nI'll get the POKéDEX completed,\ndon't you worry about a thing.\n\nI think I'll try looking around\nONE ISLAND first…\n\nAnyways, I'm outta here!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakHaveSomethingForMe",
+          "text": "OAK: Oh, {PLAYER}!\nHow is my old POKéMON?\n\nWell, it seems to be growing more\nattached to you.\n\nYou must be talented as a POKéMON\nTRAINER.\n\nWhat's that?\nYou have something for me?"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_DeliveredOaksParcel",
+          "text": "{PLAYER} delivered OAK'S PARCEL."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakCustomBallIOrdered",
+          "text": "Ah! \nIt's the custom POKé BALL!\n\nI had it on order.\nThank you!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_RivalGramps",
+          "text": "{RIVAL}: Gramps!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_RivalWhatDidYouCallMeFor",
+          "text": "{RIVAL}: I almost forgot!\nWhat did you call me for?"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakHaveRequestForYouTwo",
+          "text": "OAK: Oh, right!\nI have a request for you two."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakPokedexOnDesk",
+          "text": "On the desk there is my invention,\nthe POKéDEX!\n\nIt automatically records data on\nPOKéMON you've seen or caught.\n\nIt's a high-tech encyclopedia!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakTakeTheseWithYou",
+          "text": "OAK: {PLAYER} and {RIVAL}.\nTake these with you."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_ReceivedPokedexFromOak",
+          "text": "{PLAYER} received the POKéDEX\nfrom PROF. OAK."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakCatchMonsForDataTakeThese",
+          "text": "OAK: You can't get detailed data\non POKéMON by just seeing them.\n\nYou must catch them to obtain\ncomplete data.\n\nSo, here are some tools for\ncatching wild POKéMON."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls",
+          "text": "{PLAYER} received five POKé BALLS."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakExplainCatching",
+          "text": "When a wild POKéMON appears,\nit's fair game.\n\nJust throw a POKé BALL at it and\ntry to catch it!\n\nThis won't always work, however.\n\nA healthy POKéMON can escape.\nYou have to be lucky!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakCompleteMonGuideWasMyDream",
+          "text": "To make a complete guide on all\nthe POKéMON in the world…\n\nThat was my dream!\n\nBut, I'm too old.\nI can't get the job done.\n\nSo, I want you two to fulfill my\ndream for me.\n\nGet moving, you two.\n\nThis is a great undertaking in\nPOKéMON history!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_RivalLeaveItToMeGramps",
+          "text": "{RIVAL}: All right, Gramps!\nLeave it all to me!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_RivalTellSisNotToGiveYouMap",
+          "text": "{PLAYER}, I hate to say it, but you\nwon't be necessary for this.\n\nI know! I'll borrow a TOWN MAP\nfrom my sis!\n\nI'll tell her not to lend you one,\n{PLAYER}! Hahaha!\n\nDon't bother coming around to\nmy place after this!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakBattleMonForItToGrow",
+          "text": "OAK: {PLAYER}, raise your young\nPOKéMON by making it battle.\n\nIt has to battle for it to grow."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakCanReachNextTownWithMon",
+          "text": "OAK: If a wild POKéMON appears,\nyour POKéMON can battle it.\n\nWith it at your side, you should be\nable to reach the next town."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakWhichOneWillYouChoose",
+          "text": "OAK: Now, {PLAYER}.\n\nInside those three POKé BALLS are\nPOKéMON.\n\nWhich one will you choose for\nyourself?"
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_POKE_BALL"
+      ]
+    },
+    {
+      "local_id": "LOCALID_BULBASAUR_BALL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 8,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_BulbasaurBall",
+      "flag": "FLAG_HIDE_BULBASAUR_BALL",
+      "dialog": [
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OaksLastMon",
+          "text": "That's PROF. OAK's last POKéMON."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakChoosingBulbasaur",
+          "text": "I see! BULBASAUR is your choice.\nIt's very easy to raise.\n\nSo, {PLAYER}, you want to go with\nthe GRASS POKéMON BULBASAUR?"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic",
+          "text": "This POKéMON is really quite\nenergetic!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_ReceivedMonFromOak",
+          "text": "{PLAYER} received the {STR_VAR_1}\nfrom PROF. OAK!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakChoosingSquirtle",
+          "text": "Hm! SQUIRTLE is your choice.\nIt's one worth raising.\n\nSo, {PLAYER}, you've decided on the\nWATER POKéMON SQUIRTLE?"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakChoosingCharmander",
+          "text": "Ah! CHARMANDER is your choice.\nYou should raise it patiently.\n\nSo, {PLAYER}, you're claiming the\nFIRE POKéMON CHARMANDER?"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls",
+          "text": "Those are POKé BALLS.\nThey contain POKéMON!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_SQUIRTLE_BALL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 9,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_SquirtleBall",
+      "flag": "FLAG_HIDE_SQUIRTLE_BALL",
+      "dialog": [
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OaksLastMon",
+          "text": "That's PROF. OAK's last POKéMON."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakChoosingBulbasaur",
+          "text": "I see! BULBASAUR is your choice.\nIt's very easy to raise.\n\nSo, {PLAYER}, you want to go with\nthe GRASS POKéMON BULBASAUR?"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic",
+          "text": "This POKéMON is really quite\nenergetic!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_ReceivedMonFromOak",
+          "text": "{PLAYER} received the {STR_VAR_1}\nfrom PROF. OAK!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakChoosingSquirtle",
+          "text": "Hm! SQUIRTLE is your choice.\nIt's one worth raising.\n\nSo, {PLAYER}, you've decided on the\nWATER POKéMON SQUIRTLE?"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakChoosingCharmander",
+          "text": "Ah! CHARMANDER is your choice.\nYou should raise it patiently.\n\nSo, {PLAYER}, you're claiming the\nFIRE POKéMON CHARMANDER?"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls",
+          "text": "Those are POKé BALLS.\nThey contain POKéMON!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_CHARMANDER_BALL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 10,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_CharmanderBall",
+      "flag": "FLAG_HIDE_CHARMANDER_BALL",
+      "dialog": [
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OaksLastMon",
+          "text": "That's PROF. OAK's last POKéMON."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakChoosingBulbasaur",
+          "text": "I see! BULBASAUR is your choice.\nIt's very easy to raise.\n\nSo, {PLAYER}, you want to go with\nthe GRASS POKéMON BULBASAUR?"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic",
+          "text": "This POKéMON is really quite\nenergetic!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_ReceivedMonFromOak",
+          "text": "{PLAYER} received the {STR_VAR_1}\nfrom PROF. OAK!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakChoosingSquirtle",
+          "text": "Hm! SQUIRTLE is your choice.\nIt's one worth raising.\n\nSo, {PLAYER}, you've decided on the\nWATER POKéMON SQUIRTLE?"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_OakChoosingCharmander",
+          "text": "Ah! CHARMANDER is your choice.\nYou should raise it patiently.\n\nSo, {PLAYER}, you're claiming the\nFIRE POKéMON CHARMANDER?"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls",
+          "text": "Those are POKé BALLS.\nThey contain POKéMON!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_OAKS_LAB_RIVAL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_Rival",
+      "flag": "FLAG_HIDE_RIVAL_IN_LAB",
+      "dialog": [
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_RivalMyMonLooksTougher",
+          "text": "{RIVAL}: My POKéMON looks a lot\ntougher than yours."
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_RivalGoChoosePlayer",
+          "text": "{RIVAL}: Heh, I don't need to be\ngreedy like you. I'm mature!\n\nGo ahead and choose, {PLAYER}!"
+        },
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_RivalGrampsIsntAround",
+          "text": "{RIVAL}: What, it's only {PLAYER}?\nGramps isn't around."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_POKEDEX_1",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKEDEX",
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_Pokedex",
+      "flag": "FLAG_HIDE_POKEDEX",
+      "dialog": [
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_BlankEncyclopedia",
+          "text": "It's like an encyclopedia, but the\npages are blank."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_POKEDEX_2",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKEDEX",
+      "x": 5,
+      "y": 1,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_Pokedex",
+      "flag": "FLAG_HIDE_POKEDEX",
+      "dialog": [
+        {
+          "label": "PalletTown_ProfessorOaksLab_Text_BlankEncyclopedia",
+          "text": "It's like an encyclopedia, but the\npages are blank."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_PALLET_TOWN",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 7,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_PALLET_TOWN",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 5,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_PALLET_TOWN",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB",
+      "var_value": "2",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_LeaveStarterSceneTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB",
+      "var_value": "2",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_LeaveStarterSceneTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB",
+      "var_value": "2",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_LeaveStarterSceneTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB",
+      "var_value": "3",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_RivalBattleTriggerLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB",
+      "var_value": "3",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_RivalBattleTriggerMid"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB",
+      "var_value": "3",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_RivalBattleTriggerRight"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_Computer",
+      "text": [
+        "There's an e-mail message here.\n\n…\n\nFinally!\nThe ultimate TRAINERS of the\nPOKéMON LEAGUE are ready to\ntake on all comers!\n\nBring your best POKéMON and see\nhow you rate as a TRAINER!\n\nPOKéMON LEAGUE HQ\nINDIGO PLATEAU\n\nPROF. OAK, please visit us!\n…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_Computer",
+      "text": [
+        "There's an e-mail message here.\n\n…\n\nFinally!\nThe ultimate TRAINERS of the\nPOKéMON LEAGUE are ready to\ntake on all comers!\n\nBring your best POKéMON and see\nhow you rate as a TRAINER!\n\nPOKéMON LEAGUE HQ\nINDIGO PLATEAU\n\nPROF. OAK, please visit us!\n…"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_LeftSign",
+      "text": [
+        "Press START to open the MENU!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PalletTown_ProfessorOaksLab_EventScript_RightSign",
+      "text": [
+        "All POKéMON types have strong and\nweak points against others.",
+        "The SAVE option is on the MENU.\nUse it regularly."
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 13,
+    "height": 14,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_Lab"
+  },
+  "image": "assets/images/maps/PalletTown_ProfessorOaksLab.png",
+  "texts": {
+    "PalletTown_ProfessorOaksLab_Text_RivalGrampsIsntAround": "{RIVAL}: What, it's only {PLAYER}?\nGramps isn't around.",
+    "PalletTown_ProfessorOaksLab_Text_RivalFedUpWithWaiting": "{RIVAL}: Gramps!\nI'm fed up with waiting!",
+    "PalletTown_ProfessorOaksLab_Text_RivalNoFairWhatAboutMe": "{RIVAL}: Hey! Gramps! No fair!\nWhat about me?",
+    "PalletTown_ProfessorOaksLab_Text_RivalGoChoosePlayer": "{RIVAL}: Heh, I don't need to be\ngreedy like you. I'm mature!\n\nGo ahead and choose, {PLAYER}!",
+    "PalletTown_ProfessorOaksLab_Text_RivalIllTakeThisOneThen": "{RIVAL}: I'll take this one, then!",
+    "PalletTown_ProfessorOaksLab_Text_RivalReceivedMonFromOak": "{RIVAL} received the {STR_VAR_1}\nfrom PROF. OAK!",
+    "PalletTown_ProfessorOaksLab_Text_RivalMyMonLooksTougher": "{RIVAL}: My POKéMON looks a lot\ntougher than yours.",
+    "PalletTown_ProfessorOaksLab_Text_RivalLetsCheckOutMons": "{RIVAL}: Wait, {PLAYER}!\nLet's check out our POKéMON!\n\nCome on, I'll take you on!",
+    "PalletTown_ProfessorOaksLab_Text_RivalDefeat": "WHAT?\nUnbelievable!\nI picked the wrong POKéMON!",
+    "Text_RivalVictory": "{RIVAL}: Yeah!\nAm I great or what?",
+    "PalletTown_ProfessorOaksLab_Text_RivalGoToughenMyMon": "{RIVAL}: Okay! I'll make my\nPOKéMON battle to toughen it up!\n\n{PLAYER}! Gramps!\nSmell you later!",
+    "PalletTown_ProfessorOaksLab_Text_RivalGramps": "{RIVAL}: Gramps!",
+    "PalletTown_ProfessorOaksLab_Text_RivalWhatDidYouCallMeFor": "{RIVAL}: I almost forgot!\nWhat did you call me for?",
+    "PalletTown_ProfessorOaksLab_Text_RivalLeaveItToMeGramps": "{RIVAL}: All right, Gramps!\nLeave it all to me!",
+    "PalletTown_ProfessorOaksLab_Text_RivalTellSisNotToGiveYouMap": "{PLAYER}, I hate to say it, but you\nwon't be necessary for this.\n\nI know! I'll borrow a TOWN MAP\nfrom my sis!\n\nI'll tell her not to lend you one,\n{PLAYER}! Hahaha!\n\nDon't bother coming around to\nmy place after this!",
+    "PalletTown_ProfessorOaksLab_Text_OakThreeMonsChooseOne": "OAK: {RIVAL}?\nLet me think…\n\nOh, that's right, I told you to\ncome! Just wait!\n\nHere, {PLAYER}.\n\nThere are three POKéMON here.\n\nHaha!\n\nThe POKéMON are held inside\nthese POKé BALLS.\n\nWhen I was young, I was a serious\nPOKéMON TRAINER.\n\nBut now, in my old age, I have\nonly these three left.\n\nYou can have one.\nGo on, choose!",
+    "PalletTown_ProfessorOaksLab_Text_OakBePatientRival": "OAK: Be patient, {RIVAL}.\nYou can have one, too!",
+    "PalletTown_ProfessorOaksLab_Text_OakWhichOneWillYouChoose": "OAK: Now, {PLAYER}.\n\nInside those three POKé BALLS are\nPOKéMON.\n\nWhich one will you choose for\nyourself?",
+    "PalletTown_ProfessorOaksLab_Text_OakHeyDontGoAwayYet": "OAK: Hey!\nDon't go away yet!",
+    "PalletTown_ProfessorOaksLab_Text_OakChoosingCharmander": "Ah! CHARMANDER is your choice.\nYou should raise it patiently.\n\nSo, {PLAYER}, you're claiming the\nFIRE POKéMON CHARMANDER?",
+    "PalletTown_ProfessorOaksLab_Text_OakChoosingSquirtle": "Hm! SQUIRTLE is your choice.\nIt's one worth raising.\n\nSo, {PLAYER}, you've decided on the\nWATER POKéMON SQUIRTLE?",
+    "PalletTown_ProfessorOaksLab_Text_OakChoosingBulbasaur": "I see! BULBASAUR is your choice.\nIt's very easy to raise.\n\nSo, {PLAYER}, you want to go with\nthe GRASS POKéMON BULBASAUR?",
+    "PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic": "This POKéMON is really quite\nenergetic!",
+    "PalletTown_ProfessorOaksLab_Text_ReceivedMonFromOak": "{PLAYER} received the {STR_VAR_1}\nfrom PROF. OAK!",
+    "PalletTown_ProfessorOaksLab_Text_OakCanReachNextTownWithMon": "OAK: If a wild POKéMON appears,\nyour POKéMON can battle it.\n\nWith it at your side, you should be\nable to reach the next town.",
+    "PalletTown_ProfessorOaksLab_Text_OakBattleMonForItToGrow": "OAK: {PLAYER}, raise your young\nPOKéMON by making it battle.\n\nIt has to battle for it to grow.",
+    "PalletTown_ProfessorOaksLab_Text_OakHaveSomethingForMe": "OAK: Oh, {PLAYER}!\nHow is my old POKéMON?\n\nWell, it seems to be growing more\nattached to you.\n\nYou must be talented as a POKéMON\nTRAINER.\n\nWhat's that?\nYou have something for me?",
+    "PalletTown_ProfessorOaksLab_Text_DeliveredOaksParcel": "{PLAYER} delivered OAK'S PARCEL.",
+    "PalletTown_ProfessorOaksLab_Text_OakCustomBallIOrdered": "Ah! \nIt's the custom POKé BALL!\n\nI had it on order.\nThank you!",
+    "PalletTown_ProfessorOaksLab_Text_OakHaveRequestForYouTwo": "OAK: Oh, right!\nI have a request for you two.",
+    "PalletTown_ProfessorOaksLab_Text_OakPokedexOnDesk": "On the desk there is my invention,\nthe POKéDEX!\n\nIt automatically records data on\nPOKéMON you've seen or caught.\n\nIt's a high-tech encyclopedia!",
+    "PalletTown_ProfessorOaksLab_Text_OakTakeTheseWithYou": "OAK: {PLAYER} and {RIVAL}.\nTake these with you.",
+    "PalletTown_ProfessorOaksLab_Text_ReceivedPokedexFromOak": "{PLAYER} received the POKéDEX\nfrom PROF. OAK.",
+    "PalletTown_ProfessorOaksLab_Text_OakCatchMonsForDataTakeThese": "OAK: You can't get detailed data\non POKéMON by just seeing them.\n\nYou must catch them to obtain\ncomplete data.\n\nSo, here are some tools for\ncatching wild POKéMON.",
+    "PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls": "{PLAYER} received five POKé BALLS.",
+    "PalletTown_ProfessorOaksLab_Text_OakExplainCatching": "When a wild POKéMON appears,\nit's fair game.\n\nJust throw a POKé BALL at it and\ntry to catch it!\n\nThis won't always work, however.\n\nA healthy POKéMON can escape.\nYou have to be lucky!",
+    "PalletTown_ProfessorOaksLab_Text_OakCompleteMonGuideWasMyDream": "To make a complete guide on all\nthe POKéMON in the world…\n\nThat was my dream!\n\nBut, I'm too old.\nI can't get the job done.\n\nSo, I want you two to fulfill my\ndream for me.\n\nGet moving, you two.\n\nThis is a great undertaking in\nPOKéMON history!",
+    "PalletTown_ProfessorOaksLab_Text_OakMonsAroundWorldWait": "POKéMON around the world wait for\nyou, {PLAYER}!",
+    "PalletTown_ProfessorOaksLab_Text_OakAddedNothingToPokedex": "Ah, {PLAYER}!\nHow is your POKéDEX shaping up?\n\n{RIVAL} has already caught some\nPOKéMON and added to the data.\n\nSo, {PLAYER}, let's have a look at\nyour POKéDEX.\n\n…What's the matter?\nYou've added no new data at all.\n\nI'll give you these, so do try a\nlittle harder.",
+    "PalletTown_ProfessorOaksLab_Text_OakComeSeeMeSometime": "OAK: Come see me sometime.\n\nAfter all, I want to know how your\nPOKéDEX is coming along.",
+    "PalletTown_ProfessorOaksLab_Text_BlankEncyclopedia": "It's like an encyclopedia, but the\npages are blank.",
+    "PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls": "Those are POKé BALLS.\nThey contain POKéMON!",
+    "PalletTown_ProfessorOaksLab_Text_OaksLastMon": "That's PROF. OAK's last POKéMON.",
+    "PalletTown_ProfessorOaksLab_Text_PressStartToOpenMenu": "Press START to open the MENU!",
+    "PalletTown_ProfessorOaksLab_Text_SaveOptionInMenu": "The SAVE option is on the MENU.\nUse it regularly.",
+    "PalletTown_ProfessorOaksLab_Text_AllMonTypesHaveStrongAndWeakPoints": "All POKéMON types have strong and\nweak points against others.",
+    "PalletTown_ProfessorOaksLab_Text_EmailMessage": "There's an e-mail message here.\n\n…\n\nFinally!\nThe ultimate TRAINERS of the\nPOKéMON LEAGUE are ready to\ntake on all comers!\n\nBring your best POKéMON and see\nhow you rate as a TRAINER!\n\nPOKéMON LEAGUE HQ\nINDIGO PLATEAU\n\nPROF. OAK, please visit us!\n…",
+    "PalletTown_ProfessorOaksLab_Text_StudyAsOaksAide": "I study POKéMON as PROF. OAK's\nAIDE.",
+    "PalletTown_ProfessorOaksLab_Text_DaisyWillGroomMons": "Hi, {PLAYER}. I bet you've become\ngood friends with your POKéMON.\n\nBy the way, did you know about\nDAISY?\n\nIf you show DAISY your POKéMON,\nshe can tell how much it likes you.\n\nOccasionally, she will even groom\na POKéMON for you.\n\nThis is a secret, so please don't\ntell anyone.",
+    "PalletTown_ProfessorOaksLab_Text_OakIsGoingToHaveRadioShow": "PROF. OAK is going to have his own\nradio show soon.\n\nThe program will be called PROF.\nOAK's POKéMON SEMINAR.",
+    "PalletTown_ProfessorOaksLab_Text_OakIsAuthorityOnMons": "PROF. OAK may not look like much,\nbut he's the authority on POKéMON.\n\nMany POKéMON TRAINERS hold him in\nhigh regard.",
+    "PalletTown_ProfessorOaksLab_Text_OakFavorToAskYouPlayer": "Ah, now this is excellent!\n\n{PLAYER}, I have another important\nfavor to ask of you.\n\nI need you to listen closely.",
+    "PalletTown_ProfessorOaksLab_Text_OakSightingsOfRareMons": "Recently, there have been sightings\nof many rare POKéMON species.\n\nI'm talking about POKéMON that\nhave never been seen in KANTO.\n\nI would love to go see things for\nmyself, but I'm much too old.\n\nSince I can't do it, {PLAYER}, I'd\nlike you to go in my place.",
+    "PalletTown_ProfessorOaksLab_Text_RivalJustLetMeHandleEverything": "{RIVAL}: Hey, I heard that!\n\nGramps, what's with favoring\n{PLAYER} over me all the time?\n\nI went and collected more POKéMON,\nand faster, too.\n\nYou should just let me handle\neverything.",
+    "PalletTown_ProfessorOaksLab_Text_OakNeedYourHelpTooNeedToSeePokedexes": "OAK: I know, I know.\nOf course I need your help, too.\n\nNow, I need to see both your\nPOKéDEXES.",
+    "PalletTown_ProfessorOaksLab_Text_OakTookBothPokedexUnits": "PROF. OAK took both POKéDEX\nunits.",
+    "PalletTown_ProfessorOaksLab_Text_OakNowTheseUnitsCanRecordMoreData": "… … …  … … …\n\n… … …  … … …\n\n…And that's done!\n\nNow these units can record data on\na lot more POKéMON.",
+    "PalletTown_ProfessorOaksLab_Text_PlayersPokedexWasUpgraded": "{PLAYER}'s POKéDEX was upgraded!",
+    "PalletTown_ProfessorOaksLab_Text_OakMustReallyWorkToFillPokedex": "Now, {PLAYER} and {RIVAL}!\n\nThis time, you really must work\ntowards filling your POKéDEXES.\n\nI urge you to make them the best\nand the most complete of all time!\n\nTruly, this is a monumentally great\nundertaking in POKéMON history!",
+    "PalletTown_ProfessorOaksLab_Text_RivalIllCompleteThePokedex": "{RIVAL}: Gramps, calm down.\nDon't get so excited.\n\nI'll get the POKéDEX completed,\ndon't you worry about a thing.\n\nI think I'll try looking around\nONE ISLAND first…\n\nAnyways, I'm outta here!"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "id": "MAP_VERMILION_CITY_POKEMON_CENTER_1F",
+  "name": "VermilionCity_PokemonCenter_1F",
+  "layout": "LAYOUT_POKEMON_CENTER_1F",
+  "music": "MUS_POKE_CENTER",
+  "region_map_section": "MAPSEC_VERMILION_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_VERMILION_NURSE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_NURSE",
+      "x": 7,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonCenter_1F_EventScript_Nurse",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "x": 4,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonCenter_1F_EventScript_Man",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_PokemonCenter_1F_Text_PoisonedMonFaintedWhileWalking",
+          "text": "My POKéMON was poisoned!\nIt fainted while we were walking!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 12,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonCenter_1F_EventScript_Hiker",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_PokemonCenter_1F_Text_TrainerMonsStrongerThanWild",
+          "text": "Even if they are the same level,\nPOKéMON can have very different\nstats and abilities.\n\nA POKéMON raised by a TRAINER is\nstronger than one in the wild."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 14,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonCenter_1F_EventScript_Youngster",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "VermilionCity_PokemonCenter_1F_Text_AllMonWeakToSpecificTypes",
+          "text": "It is true that a higher-level\nPOKéMON will be more powerful…\n\nBut, all POKéMON will have weak\npoints against specific types.\n\nSo, there appears to be no\nuniversally strong POKéMON."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 6,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonCenter_1F_EventScript_VSSeekerWoman",
+      "flag": "0",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "0",
+      "x": 2,
+      "y": 1,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonCenter_1F_EventScript_PokemonJournalLtSurge",
+      "flag": "FLAG_HIDE_FAME_CHECKER_LT_SURGE_JOURNAL",
+      "dialog": [
+        {
+          "label": "PokemonJournal_Text_SpecialFeatureLtSurge",
+          "text": "POKéMON JOURNAL\n\nSpecial Feature: VERMILION GYM\nLEADER LT. SURGE!\n\nLT. SURGE is rumored to have been\na pilot while home in America.\n\nHe used the electricity generated\nby POKéMON to power his plane."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "0",
+      "x": 3,
+      "y": 1,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VermilionCity_PokemonCenter_1F_EventScript_PokemonJournalLtSurge",
+      "flag": "FLAG_HIDE_FAME_CHECKER_LT_SURGE_JOURNAL",
+      "dialog": [
+        {
+          "label": "PokemonJournal_Text_SpecialFeatureLtSurge",
+          "text": "POKéMON JOURNAL\n\nSpecial Feature: VERMILION GYM\nLEADER LT. SURGE!\n\nLT. SURGE is rumored to have been\na pilot while home in America.\n\nHe used the electricity generated\nby POKéMON to power his plane."
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_VERMILION_CITY",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "elevation": 4,
+      "dest_map": "MAP_VERMILION_CITY_POKEMON_CENTER_2F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "layout_info": {
+    "width": 15,
+    "height": 10,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_PokemonCenter"
+  },
+  "image": "assets/images/maps/VermilionCity_PokemonCenter_1F.png",
+  "texts": {
+    "VermilionCity_PokemonCenter_1F_Text_TrainerMonsStrongerThanWild": "Even if they are the same level,\nPOKéMON can have very different\nstats and abilities.\n\nA POKéMON raised by a TRAINER is\nstronger than one in the wild.",
+    "VermilionCity_PokemonCenter_1F_Text_PoisonedMonFaintedWhileWalking": "My POKéMON was poisoned!\nIt fainted while we were walking!",
+    "VermilionCity_PokemonCenter_1F_Text_AllMonWeakToSpecificTypes": "It is true that a higher-level\nPOKéMON will be more powerful…\n\nBut, all POKéMON will have weak\npoints against specific types.\n\nSo, there appears to be no\nuniversally strong POKéMON.",
+    "VermilionCity_PokemonCenter_1F_Text_UrgeToBattleSomeoneAgain": "The urge to battle with someone\nyou've tangled with before…\n\nHave you ever had that urge?\nI'm sure you have.\n\nI wanted to battle certain people\nagain over and over, too.\n\nSo, I've been giving these away.\nPlease, take one!",
+    "VermilionCity_PokemonCenter_1F_Text_UseDeviceForRematches": "Use that device and you'll find\nTRAINERS looking for a rematch.\n\nYou have to charge its battery to\nuse it, though.",
+    "VermilionCity_PokemonCenter_1F_Text_ExplainVSSeeker": "How do you use the VS SEEKER?\nThere's nothing to it.\n\nUse it like beep-beep-beep, and\nTRAINERS around you will notice.\n\nIf any TRAINER wants a rematch,\nit will let you know immediately.\n\nCharge its battery and use it\nwhile you're on a road."
+  }
+}

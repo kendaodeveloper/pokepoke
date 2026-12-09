@@ -1,0 +1,199 @@
+{
+  "id": "MAP_SAFFRON_CITY_COPYCATS_HOUSE_2F",
+  "name": "SaffronCity_CopycatsHouse_2F",
+  "layout": "LAYOUT_SAFFRON_CITY_COPYCATS_HOUSE_2F",
+  "music": "MUS_PEWTER",
+  "region_map_section": "MAPSEC_SAFFRON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_DODUO",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_CopycatsHouse_2F_EventScript_Doduo",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_CopycatsHouse_2F_Text_Doduo",
+          "text": "DODUO: Giiih!\n\nPRETTY MIRROR LOOK AT ME,\nSEE HOW PRETTY I CAN BE?"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PIKACHU",
+      "x": 4,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_CopycatsHouse_2F_EventScript_Doll",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_CopycatsHouse_2F_Text_RareMonOnlyDoll",
+          "text": "This is a rare POKéMON!\nHuh? It's only a doll!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_JIGGLYPUFF",
+      "x": 7,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_CopycatsHouse_2F_EventScript_Doll",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "SaffronCity_CopycatsHouse_2F_Text_RareMonOnlyDoll",
+          "text": "This is a rare POKéMON!\nHuh? It's only a doll!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 9,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_CopycatsHouse_2F_EventScript_Copycat",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Text_MimicTaughtMale",
+          "text": "{PLAYER}: Hi!\nThanks for earlier!\n\n{PLAYER}: Pardon?\n\n{PLAYER}: Is it that fun to mimic my\nevery move?\n\nCOPYCAT: You bet!\nIt's a scream!"
+        },
+        {
+          "label": "Text_MimicTaughtFemale",
+          "text": "{PLAYER}: Hi!\nThanks for what you did for us.\n\n{PLAYER}: Pardon?\n\n{PLAYER}: Is it really that fun to\ncopy what I say and do?\n\nCOPYCAT: You bet!\nIt's a scream!"
+        },
+        {
+          "label": "Text_MimicTeach",
+          "text": "Oh wow!\nA POKé DOLL!\n\nFor me?\nThank you!\n\nYou know what?\nI can teach the move MIMIC."
+        },
+        {
+          "label": "Text_MimicDeclined",
+          "text": "Don't you like MIMIC?"
+        },
+        {
+          "label": "Text_MimicWhichMon",
+          "text": "I really love MIMIC!\nWho's going to learn it?"
+        },
+        {
+          "label": "SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyMale",
+          "text": "{PLAYER}: Hi!\nDo you like POKéMON?\n\n{PLAYER}: Uh, no, I just asked you.\n\n{PLAYER}: Huh?\nYou're strange!\n\nCOPYCAT: Hmm? Quit mimicking?\nBut, that's my favorite hobby!"
+        },
+        {
+          "label": "SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyFemale",
+          "text": "{PLAYER}: Hi.\nYou must like POKéMON.\n\n{PLAYER}: No, not me.\nI asked you.\n\n{PLAYER}: Pardon?\nYou're weird!\n \nCOPYCAT: Hmm? Quit mimicking?\nBut that's my favorite hobby!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_SAFFRON_CITY_COPYCATS_HOUSE_1F",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_CopycatsHouse_2F_EventScript_Computer",
+      "text": [
+        "…\n\nMy Secrets!\n\nSkill: Mimicry!\nHobby: Collecting dolls!\nFavorite POKéMON: CLEFAIRY!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SaffronCity_CopycatsHouse_2F_EventScript_Game",
+      "text": [
+        "A game with MARIO wearing a bucket\non his head!"
+      ]
+    },
+    {
+      "type": "hidden_item",
+      "x": 2,
+      "y": 1,
+      "elevation": 0,
+      "item": "ITEM_NUGGET",
+      "flag": "FLAG_HIDDEN_ITEM_SAFFRON_CITY_COPYCATS_HOUSE_2F_NUGGET",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ],
+  "layout_info": {
+    "width": 12,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding1"
+  },
+  "image": "assets/images/maps/SaffronCity_CopycatsHouse_2F.png",
+  "texts": {
+    "SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyMale": "{PLAYER}: Hi!\nDo you like POKéMON?\n\n{PLAYER}: Uh, no, I just asked you.\n\n{PLAYER}: Huh?\nYou're strange!\n\nCOPYCAT: Hmm? Quit mimicking?\nBut, that's my favorite hobby!",
+    "SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyFemale": "{PLAYER}: Hi.\nYou must like POKéMON.\n\n{PLAYER}: No, not me.\nI asked you.\n\n{PLAYER}: Pardon?\nYou're weird!\n \nCOPYCAT: Hmm? Quit mimicking?\nBut that's my favorite hobby!",
+    "Text_MimicTeach": "Oh wow!\nA POKé DOLL!\n\nFor me?\nThank you!\n\nYou know what?\nI can teach the move MIMIC.",
+    "Text_MimicDeclined": "Don't you like MIMIC?",
+    "Text_MimicWhichMon": "I really love MIMIC!\nWho's going to learn it?",
+    "Text_MimicTaughtMale": "{PLAYER}: Hi!\nThanks for earlier!\n\n{PLAYER}: Pardon?\n\n{PLAYER}: Is it that fun to mimic my\nevery move?\n\nCOPYCAT: You bet!\nIt's a scream!",
+    "Text_MimicTaughtFemale": "{PLAYER}: Hi!\nThanks for what you did for us.\n\n{PLAYER}: Pardon?\n\n{PLAYER}: Is it really that fun to\ncopy what I say and do?\n\nCOPYCAT: You bet!\nIt's a scream!",
+    "SaffronCity_CopycatsHouse_2F_Text_TooMuchInBag": "にもつが　いっぱいね！",
+    "SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyMaleJP": "{PLAYER}“やあ！　こんにちは！\nきみ　ポケモン　すきかい？\n\n{PLAYER}“ぼく　じゃなくって\nきみに　きいてるんだ　けど\n\n{PLAYER}“‥‥　えー　なんだよ！\nヘンな　やつ　だなあ！\n\nモノマネむすめ“‥‥　なに？\nひとの　マネ　すんなって？\n\nだって　あたし　\nものまね　しゅみ　なんだ　もん！”",
+    "SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyFemaleJP": "{PLAYER}“こんにちは！\nポケモン　すきなのね？\n\n{PLAYER}“わたし　じゃなくって\nあなたに　きいてるんだ　けど\n\n{PLAYER}“‥　えー　なんなの！\nおかしなこ　ねー！\n\nモノマネむすめ“‥　なに？\nひとの　マネ　すんなって？\n\nだって　あたし\nものまね　しゅみ　なんだ　もん！",
+    "SaffronCity_CopycatsHouse_2F_Text_Doduo": "DODUO: Giiih!\n\nPRETTY MIRROR LOOK AT ME,\nSEE HOW PRETTY I CAN BE?",
+    "SaffronCity_CopycatsHouse_2F_Text_RareMonOnlyDoll": "This is a rare POKéMON!\nHuh? It's only a doll!",
+    "SaffronCity_CopycatsHouse_2F_Text_MarioWearingABucket": "A game with MARIO wearing a bucket\non his head!",
+    "SaffronCity_CopycatsHouse_2F_Text_MySecrets": "…\n\nMy Secrets!\n\nSkill: Mimicry!\nHobby: Collecting dolls!\nFavorite POKéMON: CLEFAIRY!",
+    "SaffronCity_CopycatsHouse_2F_Text_HuhCantSee": "？　みえないぞ‥"
+  }
+}

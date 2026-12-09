@@ -1,0 +1,108 @@
+{
+  "id": "MAP_SIX_ISLAND_DOTTED_HOLE_SAPPHIRE_ROOM",
+  "name": "SixIsland_DottedHole_SapphireRoom",
+  "layout": "LAYOUT_SIX_ISLAND_DOTTED_HOLE_SAPPHIRE_ROOM",
+  "music": "MUS_SEVII_DUNGEON",
+  "region_map_section": "MAPSEC_DOTTED_HOLE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_SAPPHIRE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAPPHIRE",
+      "x": 7,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_DottedHole_SapphireRoom_EventScript_Sapphire",
+      "flag": "FLAG_HIDE_SAPPHIRE",
+      "dialog": [
+        {
+          "label": "SixIsland_DottedHole_SapphireRoom_Text_FoundSapphire",
+          "text": "{PLAYER} found a SAPPHIRE!"
+        },
+        {
+          "label": "SixIsland_DottedHole_SapphireRoom_Text_IWasRightInTailingYou",
+          "text": "Fufu… Fufufufu…\nI guessed right.\n\nI was right in tailing you!"
+        },
+        {
+          "label": "SixIsland_DottedHole_SapphireRoom_Text_SellToTeamRocketTellPassword",
+          "text": "I knew that there was a SAPPHIRE\nhere, so it belongs to me!\n\nI'll sell it to TEAM ROCKET for\nserious money.\n\n…D-don't glare at me like that!\n\nIf you want it back, why don't you\ngo get it after I sell it?\n\nI'll even tell you one of the\npasswords to TEAM ROCKET's\nWAREHOUSE.\n\nThe WAREHOUSE password I know is\n“Yes, nah, CHANSEY.”\n\nI'm done.\nDon't think badly of me!"
+        }
+      ],
+      "trainers": [],
+      "items_given": []
+    },
+    {
+      "local_id": "LOCALID_DOTTED_HOLE_THIEF",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 5,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_DOTTED_HOLE_SCIENTIST",
+      "dialog": [],
+      "trainers": [],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SIX_ISLAND_DOTTED_HOLE_1F",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_SIX_ISLAND_DOTTED_HOLE_B4F",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "SixIsland_DottedHole_SapphireRoom_EventScript_BrailleMessage",
+      "text": []
+    }
+  ],
+  "layout_info": {
+    "width": 16,
+    "height": 15,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_NavelRock"
+  },
+  "image": "assets/images/maps/SixIsland_DottedHole_SapphireRoom.png",
+  "texts": {
+    "SixIsland_DottedHole_SapphireRoom_Text_FoundSapphire": "{PLAYER} found a SAPPHIRE!",
+    "SixIsland_DottedHole_SapphireRoom_Text_IWasRightInTailingYou": "Fufu… Fufufufu…\nI guessed right.\n\nI was right in tailing you!",
+    "SixIsland_DottedHole_SapphireRoom_Text_SellToTeamRocketTellPassword": "I knew that there was a SAPPHIRE\nhere, so it belongs to me!\n\nI'll sell it to TEAM ROCKET for\nserious money.\n\n…D-don't glare at me like that!\n\nIf you want it back, why don't you\ngo get it after I sell it?\n\nI'll even tell you one of the\npasswords to TEAM ROCKET's\nWAREHOUSE.\n\nThe WAREHOUSE password I know is\n“Yes, nah, CHANSEY.”\n\nI'm done.\nDon't think badly of me!"
+  }
+}

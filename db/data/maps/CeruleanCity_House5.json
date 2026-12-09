@@ -1,0 +1,113 @@
+{
+  "id": "MAP_CERULEAN_CITY_HOUSE5",
+  "name": "CeruleanCity_House5",
+  "layout": "LAYOUT_CERULEAN_CITY_HOUSE5",
+  "music": "MUS_FUCHSIA",
+  "region_map_section": "MAPSEC_CERULEAN_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_2",
+      "x": 7,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeruleanCity_House5_EventScript_BerryPowderMan",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "CeruleanCity_House1_Text_HaveYouBroughtBerryPowder",
+          "text": "Er-hem! Have you brought me some\nBERRY POWDER?"
+        },
+        {
+          "label": "CeruleanCity_House5_Text_ExchangeWithWhat",
+          "text": "With what would you like to \nexchange it?"
+        },
+        {
+          "label": "CeruleanCity_House1_Text_AnyInterestInBerries",
+          "text": "I concoct a variety of medicine\nfrom BERRY POWDER.\n\nUsing good BERRY POWDER, I can\nmake any kind of medicine.\n\nNow tell me, have you any interest\nin BERRIES?"
+        },
+        {
+          "label": "CeruleanCity_House1_Text_TakeInterestInAllSortsOfThings",
+          "text": "You have no interest in BERRIES?\n\nYoung one, it's important to take an\ninterest in all sorts of things."
+        },
+        {
+          "label": "CeruleanCity_House1_Text_WhyMustYouLieNoBerries",
+          "text": "Why must you lie to me?\n\nHow many BERRIES do you have?\nNot a one!"
+        },
+        {
+          "label": "CeruleanCity_House1_Text_HaveJustTheThing",
+          "text": "Ah, good! For you, then, I have\njust the thing."
+        },
+        {
+          "label": "Text_TooBadBagFull",
+          "text": "Too bad!\nThe BAG is full…"
+        },
+        {
+          "label": "CeruleanCity_House1_Text_GoCrushBerriesAtDirectCorner",
+          "text": "There's something new on the second\nfloor of POKéMON CENTERS, at the\nDIRECT CORNER.\n\nThey installed a Wireless Adapter\nmachine for crushing BERRIES.\n\nThis is where you come in.\n\nI have a favor to ask, one that\nI can entrust only to you.\n\nCould you make BERRY POWDER for\nme using that machine?\n\nDon't forget, the machine is at the\nDIRECT CORNER of POKéMON CENTERS.\n\nI'll concoct medicine for you if\nyou bring me some BERRY POWDER.\n\nDon't forget, crush BERRIES into\nBERRY POWDER and bring it to me."
+        }
+      ],
+      "trainers": [],
+      "items_given": [
+        "ITEM_POWDER_JAR"
+      ]
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_CERULEAN_CITY",
+      "dest_warp_id": "13"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeruleanCity_House5_EventScript_BerryCrushRankings",
+      "text": []
+    }
+  ],
+  "layout_info": {
+    "width": 11,
+    "height": 9,
+    "primary_tileset": "gTileset_Building",
+    "secondary_tileset": "gTileset_GenericBuilding2"
+  },
+  "image": "assets/images/maps/CeruleanCity_House5.png",
+  "texts": {
+    "CeruleanCity_House1_Text_AnyInterestInBerries": "I concoct a variety of medicine\nfrom BERRY POWDER.\n\nUsing good BERRY POWDER, I can\nmake any kind of medicine.\n\nNow tell me, have you any interest\nin BERRIES?",
+    "CeruleanCity_House1_Text_HaveJustTheThing": "Ah, good! For you, then, I have\njust the thing.",
+    "CeruleanCity_House1_Text_GoCrushBerriesAtDirectCorner": "There's something new on the second\nfloor of POKéMON CENTERS, at the\nDIRECT CORNER.\n\nThey installed a Wireless Adapter\nmachine for crushing BERRIES.\n\nThis is where you come in.\n\nI have a favor to ask, one that\nI can entrust only to you.\n\nCould you make BERRY POWDER for\nme using that machine?\n\nDon't forget, the machine is at the\nDIRECT CORNER of POKéMON CENTERS.\n\nI'll concoct medicine for you if\nyou bring me some BERRY POWDER.\n\nDon't forget, crush BERRIES into\nBERRY POWDER and bring it to me.",
+    "CeruleanCity_House1_Text_WhyMustYouLieNoBerries": "Why must you lie to me?\n\nHow many BERRIES do you have?\nNot a one!",
+    "CeruleanCity_House1_Text_TakeInterestInAllSortsOfThings": "You have no interest in BERRIES?\n\nYoung one, it's important to take an\ninterest in all sorts of things.",
+    "CeruleanCity_House1_Text_HaveYouBroughtBerryPowder": "Er-hem! Have you brought me some\nBERRY POWDER?",
+    "CeruleanCity_House5_Text_ExchangeWithWhat": "With what would you like to \nexchange it?",
+    "CeruleanCity_House1_Text_YoullExchangeBerryPowderForItem": "Fine, you'll exchange your BERRY\nPOWDER for one {STR_VAR_1}?",
+    "CeruleanCity_House1_Text_DontHaveEnoughBerryPowder": "Hm? You don't have enough\nBERRY POWDER.",
+    "CeruleanCity_House1_Text_TradeMoreBerryPowder": "This is fine BERRY POWDER indeed.\nIt will make excellent medicine.\n\nWould you like to trade more BERRY\nPOWDER for something else?",
+    "CeruleanCity_House1_Text_HopeToSeeYouAgain": "That's fine, then.\nI'll hope to see you back again.",
+    "CeruleanCity_House1_Text_SeeMeIfYoudLikeToTradePowder": "Come see me if you'd like to trade\nyour BERRY POWDER."
+  }
+}

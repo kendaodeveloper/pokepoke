@@ -1,0 +1,199 @@
+{
+  "id": "MAP_ROUTE18",
+  "name": "Route18",
+  "layout": "LAYOUT_ROUTE18",
+  "music": "MUS_ROUTE3",
+  "region_map_section": "MAPSEC_ROUTE_18",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE17",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_FUCHSIA_CITY",
+      "offset": -10,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 46,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route18_EventScript_Jacob",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route18_Text_JacobIntro",
+          "text": "This is my turf!\nGet out of here!"
+        },
+        {
+          "label": "Route18_Text_JacobDefeat",
+          "text": "Darn!"
+        },
+        {
+          "label": "Route18_Text_JacobRematchIntro",
+          "text": "I warned you before, this is my\nturf!\n\nI don't want you coming around."
+        },
+        {
+          "label": "Route18_Text_JacobPostBattle",
+          "text": "This is my fave area for catching\nPOKéMON."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_JACOB"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 41,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Route18_EventScript_Ramiro",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route18_Text_RamiroIntro",
+          "text": "Kurukkoo!\nHow do you like my birdcall?"
+        },
+        {
+          "label": "Route18_Text_RamiroDefeat",
+          "text": "I had to bug you!"
+        },
+        {
+          "label": "Route18_Text_RamiroRematchIntro",
+          "text": "Koorukukukoo!\nIs my birdcall getting better?"
+        },
+        {
+          "label": "Route18_Text_RamiroPostBattle",
+          "text": "I collect sea POKéMON on weekends\nbecause the sea is so close."
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_RAMIRO"
+      ],
+      "items_given": []
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
+      "x": 39,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "6",
+      "script": "Route18_EventScript_Wilton",
+      "flag": "0",
+      "dialog": [
+        {
+          "label": "Route18_Text_WiltonIntro",
+          "text": "I always check every grassy area\nfor new POKéMON."
+        },
+        {
+          "label": "Route18_Text_WiltonDefeat",
+          "text": "Tch!"
+        },
+        {
+          "label": "Route18_Text_WiltonRematchIntro",
+          "text": "I've been checking every grassy\narea for new POKéMON.\n\nBut it's not always easy…"
+        },
+        {
+          "label": "Route18_Text_WiltonPostBattle",
+          "text": "I wish I had a BIKE!"
+        }
+      ],
+      "trainers": [
+        "TRAINER_BIRD_KEEPER_WILTON"
+      ],
+      "items_given": []
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 41,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE18_EAST_ENTRANCE_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 48,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE18_EAST_ENTRANCE_1F",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 37,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route18_EventScript_CyclingRoadSign",
+      "text": [
+        "CYCLING ROAD\nNo pedestrians permitted!"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 52,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Route18_EventScript_RouteSign",
+      "text": [
+        "ROUTE 18\nCELADON CITY - FUCHSIA CITY"
+      ]
+    }
+  ],
+  "layout_info": {
+    "width": 60,
+    "height": 20,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_CeladonCity"
+  },
+  "image": "assets/images/maps/Route18.png",
+  "texts": {
+    "Route18_Text_WiltonIntro": "I always check every grassy area\nfor new POKéMON.",
+    "Route18_Text_WiltonDefeat": "Tch!",
+    "Route18_Text_WiltonPostBattle": "I wish I had a BIKE!",
+    "Route18_Text_RamiroIntro": "Kurukkoo!\nHow do you like my birdcall?",
+    "Route18_Text_RamiroDefeat": "I had to bug you!",
+    "Route18_Text_RamiroPostBattle": "I collect sea POKéMON on weekends\nbecause the sea is so close.",
+    "Route18_Text_JacobIntro": "This is my turf!\nGet out of here!",
+    "Route18_Text_JacobDefeat": "Darn!",
+    "Route18_Text_JacobPostBattle": "This is my fave area for catching\nPOKéMON.",
+    "Route18_Text_RouteSign": "ROUTE 18\nCELADON CITY - FUCHSIA CITY",
+    "Route18_Text_CyclingRoadSign": "CYCLING ROAD\nNo pedestrians permitted!"
+  }
+}

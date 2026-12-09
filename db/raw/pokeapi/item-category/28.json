@@ -1,0 +1,46 @@
+{
+  "id": 28,
+  "name": "pp-recovery",
+  "items": [
+    {
+      "name": "ether",
+      "url": "https://pokeapi.co/api/v2/item/38/"
+    },
+    {
+      "name": "max-ether",
+      "url": "https://pokeapi.co/api/v2/item/39/"
+    },
+    {
+      "name": "elixir",
+      "url": "https://pokeapi.co/api/v2/item/40/"
+    },
+    {
+      "name": "max-elixir",
+      "url": "https://pokeapi.co/api/v2/item/41/"
+    },
+    {
+      "name": "hopo-berry",
+      "url": "https://pokeapi.co/api/v2/item/2278/"
+    }
+  ],
+  "names": [
+    {
+      "name": "Récupération de PP",
+      "language": {
+        "name": "fr",
+        "url": "https://pokeapi.co/api/v2/language/5/"
+      }
+    },
+    {
+      "name": "PP recovery",
+      "language": {
+        "name": "en",
+        "url": "https://pokeapi.co/api/v2/language/9/"
+      }
+    }
+  ],
+  "pocket": {
+    "name": "medicine",
+    "url": "https://pokeapi.co/api/v2/item-pocket/2/"
+  }
+}
