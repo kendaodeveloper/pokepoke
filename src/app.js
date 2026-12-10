@@ -15,8 +15,18 @@ const GROUP_LABELS = {
 const SUBTITLES = {
   trainer: 'Escolha seu nome e seu treinador.',
   starter: 'Agora escolha seu primeiro Pokémon.',
-  done: 'Tudo pronto para a jornada.',
+  map: 'Kanto · escolha um lugar no mapa.',
 };
+const METHODS = {
+  grass: 'Grama',
+  surf: 'Surf',
+  old_rod: 'Vara Velha',
+  good_rod: 'Vara Boa',
+  super_rod: 'Super Vara',
+  rock_smash: 'Rock Smash',
+};
+const SPECIAL_METHODS = { gift: 'Presente', 'npc-trade': 'Troca', static: 'Encontro fixo', pokeflute: 'Poké Flute' };
+const VERSION_TAGS = { firered: 'FR', leafgreen: 'LG' };
 
 // Overworld: 3 quadros lado a lado (baixo, cima, esquerda); a direita é a esquerda espelhada.
 // Folha mais estreita que 3 quadros (ex.: old_man_lying_down) fica parada inteira.
@@ -48,7 +58,7 @@ function newId() {
 }
 
 function showStep(name) {
-  for (const s of ['trainer', 'starter', 'done']) $(`step-${s}`).hidden = s !== name;
+  for (const s of ['trainer', 'starter', 'map']) $(`step-${s}`).hidden = s !== name;
   $('subtitle').textContent = SUBTITLES[name];
   window.scrollTo(0, 0);
 }
@@ -272,55 +282,198 @@ function setupStarter(data, onChosen) {
   });
 }
 
-// --- 3. resumo -------------------------------------------------------------------------
+// --- 3. mapa de Kanto -----------------------------------------------------------------
 
-function renderSummary(trainers, data) {
-  const player = loadPlayer();
-  const t = trainers.find((x) => x.id === player.trainer) || trainers.find((x) => x.id === DEFAULT_TRAINER);
-  const mon = player.party[0];
-  const p = data.pokemon[mon.species];
+function setupMap(trainers, data) {
+  const { kanto, encounters } = data;
+  const [mapW, mapH] = kanto.size;
+  const { cols, rows, cell, x: gx, y: gy } = kanto.grid;
+  const pct = (v, total) => `${(v / total) * 100}%`;
+  const secName = (sec) => kanto.sections[sec].name;
+  const cellSecs = (cx, cy) =>
+    [kanto.layers.map[cy][cx], kanto.layers.dungeon[cy][cx]].filter((s) => s !== 'MAPSEC_NONE');
 
-  $('sum-trainer').innerHTML = `
-    <div class="sum-img">${portraitHtml(t, true)}</div>
-    <span class="label">Treinador</span>
-    <strong class="sum-name">${player.nickname}</strong>
-    <span class="muted">${t.name}</span>`;
-  $('sum-pokemon').innerHTML = `
-    <div class="sum-img"><img src="${mon.shiny ? p.images.shiny : p.images.front}" alt="${p.display_name}" width="64" height="64"></div>
-    <span class="label">Pokémon${mon.shiny ? ' · ✨ shiny' : ''}</span>
-    <strong class="sum-name">${p.display_name}</strong>
-    <span class="types">${typeIcons(p.types)}</span>`;
+  // células clicáveis: uma por quadradinho da grade que tenha alguma seção
+  const box = $('cells');
+  const cells = [];
+  for (let cy = 0; cy < rows; cy++) {
+    for (let cx = 0; cx < cols; cx++) {
+      const secs = cellSecs(cx, cy);
+      if (!secs.length) continue;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cell';
+      btn.style.left = pct(gx + cx * cell, mapW);
+      btn.style.top = pct(gy + cy * cell, mapH);
+      btn.style.width = pct(cell, mapW);
+      btn.style.height = pct(cell, mapH);
+      btn.setAttribute('aria-label', secs.map(secName).join(' e '));
+      btn.dataset.sec = secs[0];
+      btn.addEventListener('mouseenter', () => hover(secs));
+      btn.addEventListener('focus', () => hover(secs));
+      btn.addEventListener('click', () => openArea(secs, btn));
+      cells.push(btn);
+      box.appendChild(btn);
+    }
+  }
+  box.addEventListener('mouseleave', () => hover(null));
+
+  function hover(secs) {
+    for (const c of cells) c.classList.toggle('is-hover', !!secs && c.dataset.sec === secs[0]);
+    $('map-hover').textContent = secs ? secs.map(secName).join(' · ') : here();
+  }
+
+  const here = () => `Você está em ${secName(loadPlayer().location || kanto.start)}`;
+
+  // ícone do personagem: 1º quadro do overworld (olhando para baixo) em meia escala,
+  // com os pés no centro da célula
+  const PLAYER_SCALE = 0.5;
+  function placePlayer() {
+    const player = loadPlayer();
+    const t = trainers.find((x) => x.id === player.trainer) || trainers.find((x) => x.id === DEFAULT_TRAINER);
+    const [cx, cy] = kanto.sections[player.location || kanto.start].cell;
+    const img = new Image();
+    img.onload = () => {
+      const { naturalWidth: w, naturalHeight: h } = img;
+      const frameW = w >= OW_FRAMES * MIN_FRAME_W ? w / OW_FRAMES : w;
+      const el = $('player');
+      el.style.backgroundImage = `url(${t.overworld})`;
+      el.style.backgroundSize = `${(w / frameW) * 100}% 100%`;
+      const pw = frameW * PLAYER_SCALE;
+      const ph = h * PLAYER_SCALE;
+      el.style.width = pct(pw, mapW);
+      el.style.height = pct(ph, mapH);
+      el.style.left = pct(gx + cx * cell + cell / 2 - pw / 2, mapW);
+      el.style.top = pct(gy + cy * cell + cell / 2 + 1 - ph, mapH);
+    };
+    img.src = t.overworld;
+    $('map-hover').textContent = here();
+  }
+
+  // --- painel da área: abas com as áreas da célula (cidade, rota, caverna, andares) ---
+
+  function options(secs) {
+    const out = [];
+    for (const sec of secs) {
+      const { areas, special } = encounters[sec];
+      if (areas.length <= 1) {
+        out.push({ label: secName(sec), area: areas[0], special });
+        continue;
+      }
+      for (const area of areas) out.push({ label: `${secName(sec)} ${area.name}`, area, special: [] });
+      if (special.length) out.push({ label: `${secName(sec)} · Especiais`, special });
+    }
+    return out;
+  }
+
+  let openCell = null;
+  function openArea(secs, btn) {
+    openCell?.classList.remove('is-open');
+    openCell = btn;
+    btn.classList.add('is-open');
+    const opts = options(secs);
+    $('area-title').textContent = secs.map(secName).join(' · ');
+    const tabs = $('area-tabs');
+    tabs.hidden = opts.length < 2;
+    tabs.replaceChildren(...opts.map((o, i) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'area-tab';
+      tab.setAttribute('role', 'tab');
+      tab.textContent = o.label;
+      tab.addEventListener('click', () => show(i));
+      return tab;
+    }));
+    const show = (i) => {
+      [...tabs.children].forEach((t, j) => t.setAttribute('aria-selected', String(i === j)));
+      renderArea(opts[i]);
+    };
+    show(0);
+    $('area').hidden = false;
+  }
+
+  function closeArea() {
+    $('area').hidden = true;
+    openCell?.classList.remove('is-open');
+    openCell = null;
+  }
+  $('area-close').addEventListener('click', closeArea);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(); });
+
+  const versionTag = (versions) =>
+    versions ? versions.map((v) => `<span class="ver ver-${v}">${VERSION_TAGS[v]}</span>`).join('') : '';
+  const levels = (min, max) => (min === max ? `Nv. ${min}` : `Nv. ${min}–${max}`);
+  const chance = (c) => {
+    const vals = [...new Set(Object.values(c))];
+    return vals.length === 1 ? `${vals[0]}%` : `${c.firered ?? 0}/${c.leafgreen ?? 0}%`;
+  };
+  const monHtml = (id, line1, line2, versions) => {
+    const p = data.pokemon[id];
+    return `<li class="mon" title="${p.display_name}">
+      <span class="picon" style="background-image:url(${p.images.icon})"></span>
+      <span class="mon-name">${p.display_name}${versionTag(versions)}</span>
+      <span class="mon-info">${line1}${line2 ? ` · ${line2}` : ''}</span></li>`;
+  };
+
+  function renderArea({ area, special }) {
+    const groups = [];
+    for (const [key, label] of Object.entries(METHODS)) {
+      const mons = area?.methods[key];
+      if (!mons?.length) continue;
+      groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) =>
+        monHtml(m.id, levels(m.min, m.max), chance(m.chance), m.versions)).join('')}</ul>`);
+    }
+    if (special?.length) {
+      groups.push(`<h3>Especiais</h3><ul class="mons">${special.map((s) =>
+        monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions)).join('')}</ul>`);
+    }
+    $('area-body').innerHTML = groups.join('') || '<p class="muted">Nenhum Pokémon por aqui.</p>';
+  }
+
+  return { show: () => { closeArea(); placePlayer(); showStep('map'); } };
 }
 
 // --- início ----------------------------------------------------------------------------
 
 async function main() {
-  const [trainers, pokemon, moves, natures, growth] = await Promise.all([
+  const [trainers, pokemon, moves, natures, growth, kanto, encounters] = await Promise.all([
     getJson('data/trainers.json'),
     getJson('data/pokemon.json'),
     getJson('data/moves.json'),
     getJson('data/natures.json'),
     getJson('data/growth_rates.json'),
+    getJson('data/kanto_map.json'),
+    getJson('data/encounters.json'),
   ]);
   const data = {
     pokemon: Object.fromEntries(pokemon.map((p) => [p.id, p])),
     moves: Object.fromEntries(moves.map((m) => [m.name, m])),
     natures,
     growth,
+    kanto,
+    encounters,
   };
 
-  const done = () => { renderSummary(trainers, data); showStep('done'); };
+  const map = setupMap(trainers, data);
+  // escolheu o inicial: a jornada começa na cidade inicial
+  const startJourney = () => {
+    const player = loadPlayer();
+    savePlayer({ ...player, location: kanto.sections[player.location] ? player.location : kanto.start });
+    map.show();
+  };
   setupTrainer(trainers, () => showStep('starter'));
-  setupStarter(data, done);
+  setupStarter(data, startJourney);
 
-  $('reset').addEventListener('click', () => {
+  const reset = () => {
     if (!confirm('Começar um novo jogo? Seu treinador e seu Pokémon atuais serão apagados.')) return;
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
     location.reload();
-  });
+  };
+  $('reset-map').addEventListener('click', reset);
 
   const player = loadPlayer();
-  if (player.party?.length && data.pokemon[player.party[0].species]) done();
+  const hasParty = player.party?.length && data.pokemon[player.party[0].species];
+  if (hasParty) startJourney();
   else if (player.id && player.nickname) showStep('starter');
   else showStep('trainer');
 }

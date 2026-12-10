@@ -56,15 +56,40 @@
       </div>
     </div>
 
-    <!-- 3. resumo -->
-    <div id="step-done" class="step" hidden>
-      <section class="panel summary" aria-label="Seu time">
-        <div id="sum-trainer" class="sum-col"></div>
-        <div id="sum-pokemon" class="sum-col"></div>
+    <!-- 3. mapa de Kanto -->
+    <div id="step-map" class="step step-map" hidden>
+      <aside class="side" aria-label="Menu">
+        <button class="side-btn" type="button" disabled>Time</button>
+        <button class="side-btn" type="button" disabled>Pokédex</button>
+        <button class="side-btn" type="button" disabled>Mochila</button>
+      </aside>
+
+      <section class="panel map-panel" aria-label="Mapa de Kanto">
+        <div class="map-bar">
+          <span id="map-hover" class="map-hover"></span>
+        </div>
+        <div class="map-area">
+          <div id="map" class="map">
+            <img src="assets/map/kanto.png" alt="Mapa de Kanto" width="192" height="144">
+            <div id="cells" class="cells"></div>
+            <div id="player" class="player" aria-hidden="true"></div>
+          </div>
+          <div id="area" class="area" role="dialog" aria-modal="false" aria-labelledby="area-title" hidden>
+            <div class="area-head">
+              <strong id="area-title"></strong>
+              <button id="area-close" class="pager-btn" type="button" aria-label="Fechar">✕</button>
+            </div>
+            <div id="area-tabs" class="area-tabs" role="tablist"></div>
+            <div id="area-body" class="area-body"></div>
+          </div>
+        </div>
       </section>
-      <div class="actions">
-        <button id="reset" class="btn btn-ghost" type="button">Novo jogo</button>
-      </div>
+
+      <aside class="side" aria-label="Opções">
+        <button class="side-btn" type="button" disabled>Treinador</button>
+        <button class="side-btn" type="button" disabled>Salvar</button>
+        <button id="reset-map" class="side-btn" type="button">Novo jogo</button>
+      </aside>
     </div>
   </main>
   <script src="app.js"></script>

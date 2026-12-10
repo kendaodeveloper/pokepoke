@@ -1,0 +1,8372 @@
+{
+ "MAPSEC_CELADON_CITY": {
+  "areas": [
+   {
+    "map": "MAP_CELADON_CITY",
+    "name": null,
+    "encounter_rate": {
+     "surf": 1,
+     "fishing": 10
+    },
+    "methods": {
+     "surf": [
+      {
+       "id": 54,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 99
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "leafgreen": 99
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 109,
+       "min": 30,
+       "max": 40,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 129,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 99,
+        "leafgreen": 99
+       },
+       "versions": null
+      },
+      {
+       "id": 88,
+       "min": 30,
+       "max": 40,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": [
+   {
+    "id": 35,
+    "method": "gift",
+    "level": 8,
+    "versions": null
+   },
+   {
+    "id": 63,
+    "method": "gift",
+    "level": 7,
+    "versions": null
+   },
+   {
+    "id": 123,
+    "method": "gift",
+    "level": 25,
+    "versions": [
+     "firered"
+    ]
+   },
+   {
+    "id": 127,
+    "method": "gift",
+    "level": 18,
+    "versions": [
+     "leafgreen"
+    ]
+   },
+   {
+    "id": 133,
+    "method": "gift",
+    "level": 25,
+    "versions": null
+   },
+   {
+    "id": 137,
+    "method": "gift",
+    "level": 18,
+    "versions": null
+   },
+   {
+    "id": 147,
+    "method": "gift",
+    "level": 18,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_CERULEAN_CAVE": {
+  "areas": [
+   {
+    "map": "MAP_CERULEAN_CAVE_1F",
+    "name": "1F",
+    "encounter_rate": {
+     "grass": 7,
+     "surf": 2,
+     "rock_smash": 50,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 47,
+       "min": 49,
+       "max": 58,
+       "chance": {
+        "firered": 25,
+        "leafgreen": 25
+       },
+       "versions": null
+      },
+      {
+       "id": 82,
+       "min": 49,
+       "max": 49,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 42,
+       "min": 46,
+       "max": 55,
+       "chance": {
+        "firered": 14,
+        "leafgreen": 14
+       },
+       "versions": null
+      },
+      {
+       "id": 57,
+       "min": 52,
+       "max": 61,
+       "chance": {
+        "firered": 11,
+        "leafgreen": 11
+       },
+       "versions": null
+      },
+      {
+       "id": 132,
+       "min": 52,
+       "max": 61,
+       "chance": {
+        "firered": 11,
+        "leafgreen": 11
+       },
+       "versions": null
+      },
+      {
+       "id": 67,
+       "min": 46,
+       "max": 46,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 101,
+       "min": 58,
+       "max": 58,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 54,
+       "min": 30,
+       "max": 50,
+       "chance": {
+        "firered": 65
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 30,
+       "max": 50,
+       "chance": {
+        "leafgreen": 65
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 55,
+       "min": 40,
+       "max": 55,
+       "chance": {
+        "firered": 35
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 80,
+       "min": 40,
+       "max": 55,
+       "chance": {
+        "leafgreen": 35
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "rock_smash": [
+      {
+       "id": 74,
+       "min": 30,
+       "max": 50,
+       "chance": {
+        "firered": 65,
+        "leafgreen": 65
+       },
+       "versions": null
+      },
+      {
+       "id": 75,
+       "min": 40,
+       "max": 55,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 60,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 118,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 60,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 61,
+       "min": 20,
+       "max": 30,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_CERULEAN_CAVE_2F",
+    "name": "2F",
+    "encounter_rate": {
+     "grass": 7,
+     "rock_smash": 50
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 42,
+       "min": 49,
+       "max": 58,
+       "chance": {
+        "firered": 25,
+        "leafgreen": 25
+       },
+       "versions": null
+      },
+      {
+       "id": 67,
+       "min": 49,
+       "max": 49,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 47,
+       "min": 52,
+       "max": 61,
+       "chance": {
+        "firered": 14,
+        "leafgreen": 14
+       },
+       "versions": null
+      },
+      {
+       "id": 64,
+       "min": 55,
+       "max": 64,
+       "chance": {
+        "firered": 11,
+        "leafgreen": 11
+       },
+       "versions": null
+      },
+      {
+       "id": 132,
+       "min": 55,
+       "max": 64,
+       "chance": {
+        "firered": 11,
+        "leafgreen": 11
+       },
+       "versions": null
+      },
+      {
+       "id": 82,
+       "min": 52,
+       "max": 52,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 101,
+       "min": 61,
+       "max": 61,
+       "chance": {
+        "firered": 4,
+        "leafgreen": 4
+       },
+       "versions": null
+      }
+     ],
+     "rock_smash": [
+      {
+       "id": 74,
+       "min": 35,
+       "max": 55,
+       "chance": {
+        "firered": 65,
+        "leafgreen": 65
+       },
+       "versions": null
+      },
+      {
+       "id": 75,
+       "min": 45,
+       "max": 60,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_CERULEAN_CAVE_B1F",
+    "name": "B1F",
+    "encounter_rate": {
+     "grass": 7,
+     "surf": 2,
+     "rock_smash": 50,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 64,
+       "min": 58,
+       "max": 67,
+       "chance": {
+        "firered": 25,
+        "leafgreen": 25
+       },
+       "versions": null
+      },
+      {
+       "id": 132,
+       "min": 58,
+       "max": 67,
+       "chance": {
+        "firered": 25,
+        "leafgreen": 25
+       },
+       "versions": null
+      },
+      {
+       "id": 47,
+       "min": 55,
+       "max": 64,
+       "chance": {
+        "firered": 14,
+        "leafgreen": 14
+       },
+       "versions": null
+      },
+      {
+       "id": 42,
+       "min": 52,
+       "max": 61,
+       "chance": {
+        "firered": 11,
+        "leafgreen": 11
+       },
+       "versions": null
+      },
+      {
+       "id": 67,
+       "min": 52,
+       "max": 52,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 82,
+       "min": 55,
+       "max": 55,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 101,
+       "min": 64,
+       "max": 64,
+       "chance": {
+        "firered": 4,
+        "leafgreen": 4
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 54,
+       "min": 40,
+       "max": 60,
+       "chance": {
+        "firered": 65
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 40,
+       "max": 60,
+       "chance": {
+        "leafgreen": 65
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 55,
+       "min": 50,
+       "max": 65,
+       "chance": {
+        "firered": 35
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 80,
+       "min": 50,
+       "max": 65,
+       "chance": {
+        "leafgreen": 35
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "rock_smash": [
+      {
+       "id": 74,
+       "min": 40,
+       "max": 60,
+       "chance": {
+        "firered": 65,
+        "leafgreen": 65
+       },
+       "versions": null
+      },
+      {
+       "id": 75,
+       "min": 50,
+       "max": 65,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 60,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 118,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 60,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 61,
+       "min": 20,
+       "max": 30,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 16,
+        "leafgreen": 16
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": [
+   {
+    "id": 150,
+    "method": "static",
+    "level": 70,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_CERULEAN_CITY": {
+  "areas": [
+   {
+    "map": "MAP_CERULEAN_CITY",
+    "name": null,
+    "encounter_rate": {
+     "surf": 1,
+     "fishing": 10
+    },
+    "methods": {
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 84
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 84
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": [
+   {
+    "id": 124,
+    "method": "npc-trade",
+    "level": 20,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_CINNABAR_ISLAND": {
+  "areas": [
+   {
+    "map": "MAP_CINNABAR_ISLAND",
+    "name": null,
+    "encounter_rate": {
+     "surf": 1,
+     "fishing": 10
+    },
+    "methods": {
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 90,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 98,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 40
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 120,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 40
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 80,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 117,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": [
+   {
+    "id": 86,
+    "method": "npc-trade",
+    "level": 5,
+    "versions": null
+   },
+   {
+    "id": 101,
+    "method": "npc-trade",
+    "level": 3,
+    "versions": null
+   },
+   {
+    "id": 114,
+    "method": "npc-trade",
+    "level": 5,
+    "versions": null
+   },
+   {
+    "id": 138,
+    "method": "gift",
+    "level": 5,
+    "versions": null
+   },
+   {
+    "id": 140,
+    "method": "gift",
+    "level": 5,
+    "versions": null
+   },
+   {
+    "id": 142,
+    "method": "gift",
+    "level": 5,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_DIGLETTS_CAVE": {
+  "areas": [
+   {
+    "map": "MAP_DIGLETTS_CAVE_B1F",
+    "name": "B1F",
+    "encounter_rate": {
+     "grass": 5
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 50,
+       "min": 15,
+       "max": 22,
+       "chance": {
+        "firered": 95,
+        "leafgreen": 95
+       },
+       "versions": null
+      },
+      {
+       "id": 51,
+       "min": 29,
+       "max": 31,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_FUCHSIA_CITY": {
+  "areas": [
+   {
+    "map": "MAP_FUCHSIA_CITY",
+    "name": null,
+    "encounter_rate": {
+     "surf": 1,
+     "fishing": 10
+    },
+    "methods": {
+     "surf": [
+      {
+       "id": 54,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "firered": 100
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "leafgreen": 100
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 118,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 60,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 118,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 119,
+       "min": 20,
+       "max": 30,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_INDIGO_PLATEAU": {
+  "areas": [],
+  "special": []
+ },
+ "MAPSEC_KANTO_SAFARI_ZONE": {
+  "areas": [
+   {
+    "map": "MAP_SAFARI_ZONE_CENTER",
+    "name": "Center",
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 29,
+       "min": 22,
+       "max": 22,
+       "chance": {
+        "leafgreen": 20
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 32,
+       "min": 22,
+       "max": 22,
+       "chance": {
+        "firered": 20
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 102,
+       "min": 24,
+       "max": 25,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 111,
+       "min": 25,
+       "max": 25,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 48,
+       "min": 22,
+       "max": 22,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 30,
+       "min": 31,
+       "max": 31,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 33,
+       "min": 31,
+       "max": 31,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 47,
+       "min": 30,
+       "max": 30,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 123,
+       "min": 23,
+       "max": 23,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 127,
+       "min": 23,
+       "max": 23,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 113,
+       "min": 23,
+       "max": 23,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 54,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "firered": 100
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "leafgreen": 100
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 118,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 60,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 118,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 119,
+       "min": 20,
+       "max": 30,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 147,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 148,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_SAFARI_ZONE_EAST",
+    "name": "East",
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 29,
+       "min": 24,
+       "max": 24,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 32,
+       "min": 24,
+       "max": 24,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 84,
+       "min": 26,
+       "max": 26,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 102,
+       "min": 23,
+       "max": 25,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 46,
+       "min": 22,
+       "max": 22,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 30,
+       "min": 33,
+       "max": 33,
+       "chance": {
+        "leafgreen": 10
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 33,
+       "min": 33,
+       "max": 33,
+       "chance": {
+        "firered": 10
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 47,
+       "min": 25,
+       "max": 25,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 115,
+       "min": 25,
+       "max": 25,
+       "chance": {
+        "firered": 4,
+        "leafgreen": 4
+       },
+       "versions": null
+      },
+      {
+       "id": 123,
+       "min": 28,
+       "max": 28,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 127,
+       "min": 28,
+       "max": 28,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "surf": [
+      {
+       "id": 54,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "firered": 100
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "leafgreen": 100
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 118,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 60,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 118,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 119,
+       "min": 20,
+       "max": 30,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 147,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 148,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_SAFARI_ZONE_NORTH",
+    "name": "North",
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 29,
+       "min": 30,
+       "max": 30,
+       "chance": {
+        "leafgreen": 20
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 32,
+       "min": 30,
+       "max": 30,
+       "chance": {
+        "firered": 20
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 102,
+       "min": 25,
+       "max": 27,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 111,
+       "min": 26,
+       "max": 26,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 46,
+       "min": 23,
+       "max": 23,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 30,
+       "min": 30,
+       "max": 30,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 33,
+       "min": 30,
+       "max": 30,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 49,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 113,
+       "min": 26,
+       "max": 26,
+       "chance": {
+        "firered": 4,
+        "leafgreen": 4
+       },
+       "versions": null
+      },
+      {
+       "id": 128,
+       "min": 28,
+       "max": 28,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 54,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "firered": 100
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "leafgreen": 100
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 118,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 60,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 118,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 119,
+       "min": 20,
+       "max": 30,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 147,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 148,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_SAFARI_ZONE_WEST",
+    "name": "West",
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 29,
+       "min": 22,
+       "max": 30,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 32,
+       "min": 22,
+       "max": 30,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 84,
+       "min": 26,
+       "max": 26,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 102,
+       "min": 25,
+       "max": 27,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 48,
+       "min": 23,
+       "max": 23,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 30,
+       "min": 30,
+       "max": 30,
+       "chance": {
+        "leafgreen": 10
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 33,
+       "min": 30,
+       "max": 30,
+       "chance": {
+        "firered": 10
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 49,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 128,
+       "min": 25,
+       "max": 25,
+       "chance": {
+        "firered": 4,
+        "leafgreen": 4
+       },
+       "versions": null
+      },
+      {
+       "id": 115,
+       "min": 28,
+       "max": 28,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 54,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "firered": 100
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "leafgreen": 100
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 118,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 60,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 118,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 119,
+       "min": 20,
+       "max": 30,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 147,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 148,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_KANTO_VICTORY_ROAD": {
+  "areas": [
+   {
+    "map": "MAP_VICTORY_ROAD_1F",
+    "name": "1F",
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 95,
+       "min": 40,
+       "max": 46,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 66,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 74,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 41,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 24,
+       "min": 44,
+       "max": 44,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 28,
+       "min": 44,
+       "max": 44,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 42,
+       "min": 44,
+       "max": 44,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 67,
+       "min": 44,
+       "max": 46,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 105,
+       "min": 44,
+       "max": 46,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_VICTORY_ROAD_2F",
+    "name": "2F",
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 66,
+       "min": 34,
+       "max": 34,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 74,
+       "min": 34,
+       "max": 34,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 95,
+       "min": 45,
+       "max": 48,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 41,
+       "min": 34,
+       "max": 34,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 57,
+       "min": 42,
+       "max": 42,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 24,
+       "min": 46,
+       "max": 46,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 28,
+       "min": 46,
+       "max": 46,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 42,
+       "min": 46,
+       "max": 46,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 67,
+       "min": 46,
+       "max": 48,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 105,
+       "min": 46,
+       "max": 48,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_VICTORY_ROAD_3F",
+    "name": "3F",
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 95,
+       "min": 40,
+       "max": 46,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 66,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 74,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 41,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 24,
+       "min": 44,
+       "max": 44,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 28,
+       "min": 44,
+       "max": 44,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 42,
+       "min": 44,
+       "max": 44,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 67,
+       "min": 44,
+       "max": 46,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 105,
+       "min": 44,
+       "max": 46,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_LAVENDER_TOWN": {
+  "areas": [],
+  "special": []
+ },
+ "MAPSEC_MT_MOON": {
+  "areas": [
+   {
+    "map": "MAP_MT_MOON_1F",
+    "name": "1F",
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 41,
+       "min": 7,
+       "max": 10,
+       "chance": {
+        "firered": 69,
+        "leafgreen": 69
+       },
+       "versions": null
+      },
+      {
+       "id": 74,
+       "min": 7,
+       "max": 9,
+       "chance": {
+        "firered": 25,
+        "leafgreen": 25
+       },
+       "versions": null
+      },
+      {
+       "id": 46,
+       "min": 8,
+       "max": 8,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 35,
+       "min": 8,
+       "max": 8,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_MT_MOON_B1F",
+    "name": "B1F",
+    "encounter_rate": {
+     "grass": 5
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 46,
+       "min": 5,
+       "max": 10,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_MT_MOON_B2F",
+    "name": "B2F",
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 41,
+       "min": 8,
+       "max": 11,
+       "chance": {
+        "firered": 49,
+        "leafgreen": 49
+       },
+       "versions": null
+      },
+      {
+       "id": 74,
+       "min": 9,
+       "max": 10,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 46,
+       "min": 10,
+       "max": 12,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 35,
+       "min": 10,
+       "max": 12,
+       "chance": {
+        "firered": 6,
+        "leafgreen": 6
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_PALLET_TOWN": {
+  "areas": [
+   {
+    "map": "MAP_PALLET_TOWN",
+    "name": null,
+    "encounter_rate": {
+     "surf": 1,
+     "fishing": 10
+    },
+    "methods": {
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 10,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 90,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 98,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 40
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 120,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 40
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 99,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 117,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": [
+   {
+    "id": 1,
+    "method": "gift",
+    "level": 5,
+    "versions": null
+   },
+   {
+    "id": 4,
+    "method": "gift",
+    "level": 5,
+    "versions": null
+   },
+   {
+    "id": 7,
+    "method": "gift",
+    "level": 5,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_PEWTER_CITY": {
+  "areas": [],
+  "special": []
+ },
+ "MAPSEC_POKEMON_MANSION": {
+  "areas": [
+   {
+    "map": "MAP_POKEMON_MANSION_1F",
+    "name": "1F",
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 20,
+       "min": 32,
+       "max": 36,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 88,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 109,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 19,
+       "min": 26,
+       "max": 28,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 37,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "leafgreen": 15
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 58,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "firered": 15
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 89,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 110,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_POKEMON_MANSION_2F",
+    "name": "2F",
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 20,
+       "min": 32,
+       "max": 36,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 88,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 109,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 19,
+       "min": 26,
+       "max": 28,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 37,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "leafgreen": 15
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 58,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "firered": 15
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 89,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 110,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_POKEMON_MANSION_3F",
+    "name": "3F",
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 20,
+       "min": 32,
+       "max": 36,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 88,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 109,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 19,
+       "min": 26,
+       "max": 28,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 37,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "leafgreen": 15
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 58,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "firered": 15
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 89,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 110,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_POKEMON_MANSION_B1F",
+    "name": "B1F",
+    "encounter_rate": {
+     "grass": 5
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 20,
+       "min": 34,
+       "max": 38,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 88,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 109,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 37,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "leafgreen": 15
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 58,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "firered": 15
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 132,
+       "min": 30,
+       "max": 30,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 19,
+       "min": 26,
+       "max": 26,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 89,
+       "min": 34,
+       "max": 34,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 110,
+       "min": 34,
+       "max": 34,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_POKEMON_TOWER": {
+  "areas": [
+   {
+    "map": "MAP_POKEMON_TOWER_3F",
+    "name": "3F",
+    "encounter_rate": {
+     "grass": 2
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 92,
+       "min": 13,
+       "max": 19,
+       "chance": {
+        "firered": 90,
+        "leafgreen": 90
+       },
+       "versions": null
+      },
+      {
+       "id": 104,
+       "min": 15,
+       "max": 17,
+       "chance": {
+        "firered": 9,
+        "leafgreen": 9
+       },
+       "versions": null
+      },
+      {
+       "id": 93,
+       "min": 20,
+       "max": 20,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_POKEMON_TOWER_4F",
+    "name": "4F",
+    "encounter_rate": {
+     "grass": 4
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 92,
+       "min": 13,
+       "max": 19,
+       "chance": {
+        "firered": 86,
+        "leafgreen": 86
+       },
+       "versions": null
+      },
+      {
+       "id": 104,
+       "min": 15,
+       "max": 17,
+       "chance": {
+        "firered": 9,
+        "leafgreen": 9
+       },
+       "versions": null
+      },
+      {
+       "id": 93,
+       "min": 20,
+       "max": 20,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_POKEMON_TOWER_5F",
+    "name": "5F",
+    "encounter_rate": {
+     "grass": 6
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 92,
+       "min": 13,
+       "max": 19,
+       "chance": {
+        "firered": 86,
+        "leafgreen": 86
+       },
+       "versions": null
+      },
+      {
+       "id": 104,
+       "min": 15,
+       "max": 17,
+       "chance": {
+        "firered": 9,
+        "leafgreen": 9
+       },
+       "versions": null
+      },
+      {
+       "id": 93,
+       "min": 20,
+       "max": 20,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_POKEMON_TOWER_6F",
+    "name": "6F",
+    "encounter_rate": {
+     "grass": 8
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 92,
+       "min": 14,
+       "max": 19,
+       "chance": {
+        "firered": 85,
+        "leafgreen": 85
+       },
+       "versions": null
+      },
+      {
+       "id": 104,
+       "min": 17,
+       "max": 19,
+       "chance": {
+        "firered": 9,
+        "leafgreen": 9
+       },
+       "versions": null
+      },
+      {
+       "id": 93,
+       "min": 21,
+       "max": 23,
+       "chance": {
+        "firered": 6,
+        "leafgreen": 6
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_POKEMON_TOWER_7F",
+    "name": "7F",
+    "encounter_rate": {
+     "grass": 10
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 92,
+       "min": 15,
+       "max": 19,
+       "chance": {
+        "firered": 75,
+        "leafgreen": 75
+       },
+       "versions": null
+      },
+      {
+       "id": 93,
+       "min": 23,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 104,
+       "min": 17,
+       "max": 19,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_POWER_PLANT": {
+  "areas": [
+   {
+    "map": "MAP_POWER_PLANT",
+    "name": null,
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 81,
+       "min": 22,
+       "max": 25,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 100,
+       "min": 22,
+       "max": 25,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 25,
+       "min": 22,
+       "max": 26,
+       "chance": {
+        "firered": 25,
+        "leafgreen": 25
+       },
+       "versions": null
+      },
+      {
+       "id": 82,
+       "min": 31,
+       "max": 34,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 125,
+       "min": 32,
+       "max": 35,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": [
+   {
+    "id": 101,
+    "method": "static",
+    "level": 34,
+    "versions": null
+   },
+   {
+    "id": 145,
+    "method": "static",
+    "level": 50,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_ROCK_TUNNEL": {
+  "areas": [
+   {
+    "map": "MAP_ROCK_TUNNEL_1F",
+    "name": "1F",
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 74,
+       "min": 15,
+       "max": 17,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 41,
+       "min": 15,
+       "max": 16,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 56,
+       "min": 16,
+       "max": 17,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 66,
+       "min": 16,
+       "max": 17,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 95,
+       "min": 13,
+       "max": 15,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_ROCK_TUNNEL_B1F",
+    "name": "B1F",
+    "encounter_rate": {
+     "grass": 7,
+     "rock_smash": 50
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 74,
+       "min": 15,
+       "max": 17,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 41,
+       "min": 15,
+       "max": 16,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 56,
+       "min": 16,
+       "max": 17,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 66,
+       "min": 17,
+       "max": 17,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 95,
+       "min": 13,
+       "max": 17,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      }
+     ],
+     "rock_smash": [
+      {
+       "id": 74,
+       "min": 5,
+       "max": 30,
+       "chance": {
+        "firered": 95,
+        "leafgreen": 95
+       },
+       "versions": null
+      },
+      {
+       "id": 75,
+       "min": 25,
+       "max": 40,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_1": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE1",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 16,
+       "min": 2,
+       "max": 5,
+       "chance": {
+        "firered": 50,
+        "leafgreen": 50
+       },
+       "versions": null
+      },
+      {
+       "id": 19,
+       "min": 2,
+       "max": 4,
+       "chance": {
+        "firered": 50,
+        "leafgreen": 50
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_10": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE10",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 100,
+       "min": 14,
+       "max": 17,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 21,
+       "min": 13,
+       "max": 17,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 23,
+       "min": 11,
+       "max": 17,
+       "chance": {
+        "firered": 25
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 27,
+       "min": 11,
+       "max": 17,
+       "chance": {
+        "leafgreen": 25
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 84
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 84
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_11": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE11",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 23,
+       "min": 12,
+       "max": 15,
+       "chance": {
+        "firered": 40
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 27,
+       "min": 12,
+       "max": 15,
+       "chance": {
+        "leafgreen": 40
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 21,
+       "min": 13,
+       "max": 17,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 96,
+       "min": 11,
+       "max": 15,
+       "chance": {
+        "firered": 25,
+        "leafgreen": 25
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 84
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 84
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_12": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE12",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 60
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 43,
+       "min": 22,
+       "max": 26,
+       "chance": {
+        "firered": 35
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 69,
+       "min": 22,
+       "max": 26,
+       "chance": {
+        "leafgreen": 35
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 16,
+       "min": 23,
+       "max": 27,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 48,
+       "min": 24,
+       "max": 26,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 44,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 70,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 84
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 84
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": [
+   {
+    "id": 143,
+    "method": "pokeflute",
+    "level": 30,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_ROUTE_13": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE13",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 43,
+       "min": 22,
+       "max": 26,
+       "chance": {
+        "firered": 35
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 69,
+       "min": 22,
+       "max": 26,
+       "chance": {
+        "leafgreen": 35
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 48,
+       "min": 24,
+       "max": 26,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 16,
+       "min": 25,
+       "max": 27,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 17,
+       "min": 29,
+       "max": 29,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 44,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 70,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 132,
+       "min": 25,
+       "max": 25,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 84
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 84
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_14": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE14",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 43,
+       "min": 22,
+       "max": 26,
+       "chance": {
+        "firered": 35
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 69,
+       "min": 22,
+       "max": 26,
+       "chance": {
+        "leafgreen": 35
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 48,
+       "min": 24,
+       "max": 26,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 132,
+       "min": 23,
+       "max": 23,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 16,
+       "min": 27,
+       "max": 27,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 17,
+       "min": 29,
+       "max": 29,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 44,
+       "min": 30,
+       "max": 30,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 70,
+       "min": 30,
+       "max": 30,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_15": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE15",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 43,
+       "min": 22,
+       "max": 26,
+       "chance": {
+        "firered": 35
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 69,
+       "min": 22,
+       "max": 26,
+       "chance": {
+        "leafgreen": 35
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 48,
+       "min": 24,
+       "max": 26,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 16,
+       "min": 25,
+       "max": 27,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 17,
+       "min": 29,
+       "max": 29,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 44,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 70,
+       "min": 28,
+       "max": 30,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 132,
+       "min": 25,
+       "max": 25,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_16": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE16",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 84,
+       "min": 18,
+       "max": 22,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 19,
+       "min": 18,
+       "max": 22,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 21,
+       "min": 20,
+       "max": 22,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 20,
+       "min": 23,
+       "max": 25,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": [
+   {
+    "id": 143,
+    "method": "pokeflute",
+    "level": 30,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_ROUTE_17": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE17",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 84,
+       "min": 24,
+       "max": 28,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 21,
+       "min": 20,
+       "max": 22,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 20,
+       "min": 25,
+       "max": 29,
+       "chance": {
+        "firered": 25,
+        "leafgreen": 25
+       },
+       "versions": null
+      },
+      {
+       "id": 19,
+       "min": 22,
+       "max": 22,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 22,
+       "min": 25,
+       "max": 27,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_18": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE18",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 84,
+       "min": 24,
+       "max": 28,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 21,
+       "min": 20,
+       "max": 22,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 20,
+       "min": 25,
+       "max": 29,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 22,
+       "min": 25,
+       "max": 29,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 19,
+       "min": 22,
+       "max": 22,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": [
+   {
+    "id": 108,
+    "method": "npc-trade",
+    "level": 25,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_ROUTE_19": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE19",
+    "name": null,
+    "encounter_rate": {
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 80
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 80
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 99,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 117,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_2": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE2",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 16,
+       "min": 2,
+       "max": 5,
+       "chance": {
+        "firered": 45,
+        "leafgreen": 45
+       },
+       "versions": null
+      },
+      {
+       "id": 19,
+       "min": 2,
+       "max": 5,
+       "chance": {
+        "firered": 45,
+        "leafgreen": 45
+       },
+       "versions": null
+      },
+      {
+       "id": 10,
+       "min": 4,
+       "max": 5,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 13,
+       "min": 4,
+       "max": 5,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": [
+   {
+    "id": 122,
+    "method": "npc-trade",
+    "level": 5,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_ROUTE_20": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE20",
+    "name": null,
+    "encounter_rate": {
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 80
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 80
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 99,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 117,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_21": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE21_NORTH",
+    "name": "North",
+    "encounter_rate": {
+     "grass": 14,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 114,
+       "min": 17,
+       "max": 28,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 80
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 80
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 99,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 117,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_ROUTE21_SOUTH",
+    "name": "South",
+    "encounter_rate": {
+     "grass": 14,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 114,
+       "min": 17,
+       "max": 28,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 80
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 80
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 99,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 117,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_22": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE22",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 19,
+       "min": 2,
+       "max": 5,
+       "chance": {
+        "firered": 45,
+        "leafgreen": 45
+       },
+       "versions": null
+      },
+      {
+       "id": 56,
+       "min": 2,
+       "max": 5,
+       "chance": {
+        "firered": 45,
+        "leafgreen": 45
+       },
+       "versions": null
+      },
+      {
+       "id": 21,
+       "min": 3,
+       "max": 5,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 54,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "firered": 100
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "leafgreen": 100
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 60,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 118,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 60,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 61,
+       "min": 20,
+       "max": 30,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_23": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE23",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 56,
+       "min": 32,
+       "max": 34,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 22,
+       "min": 40,
+       "max": 44,
+       "chance": {
+        "firered": 25,
+        "leafgreen": 25
+       },
+       "versions": null
+      },
+      {
+       "id": 23,
+       "min": 32,
+       "max": 34,
+       "chance": {
+        "firered": 20
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 27,
+       "min": 32,
+       "max": 34,
+       "chance": {
+        "leafgreen": 20
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 21,
+       "min": 32,
+       "max": 34,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 24,
+       "min": 44,
+       "max": 44,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 28,
+       "min": 44,
+       "max": 44,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 57,
+       "min": 42,
+       "max": 42,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 54,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "firered": 100
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "leafgreen": 100
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 60,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 118,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 60,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 61,
+       "min": 20,
+       "max": 30,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_24": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE24",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 43,
+       "min": 12,
+       "max": 14,
+       "chance": {
+        "firered": 25
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 69,
+       "min": 12,
+       "max": 14,
+       "chance": {
+        "leafgreen": 25
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 10,
+       "min": 7,
+       "max": 7,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 13,
+       "min": 7,
+       "max": 7,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 16,
+       "min": 11,
+       "max": 13,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 63,
+       "min": 8,
+       "max": 12,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 11,
+       "min": 8,
+       "max": 8,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 4
+       },
+       "versions": null
+      },
+      {
+       "id": 14,
+       "min": 8,
+       "max": 8,
+       "chance": {
+        "firered": 4,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 84
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 84
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_25": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE25",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 43,
+       "min": 12,
+       "max": 14,
+       "chance": {
+        "firered": 25
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 69,
+       "min": 12,
+       "max": 14,
+       "chance": {
+        "leafgreen": 25
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 10,
+       "min": 8,
+       "max": 8,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 13,
+       "min": 8,
+       "max": 8,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 16,
+       "min": 11,
+       "max": 13,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 63,
+       "min": 9,
+       "max": 13,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 11,
+       "min": 9,
+       "max": 9,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 4
+       },
+       "versions": null
+      },
+      {
+       "id": 14,
+       "min": 9,
+       "max": 9,
+       "chance": {
+        "firered": 4,
+        "leafgreen": 1
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 54,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "firered": 100
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "leafgreen": 100
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 60,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 118,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 60,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 61,
+       "min": 20,
+       "max": 30,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_3": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE3",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 21,
+       "min": 6,
+       "max": 8,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 16,
+       "min": 6,
+       "max": 7,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 29,
+       "min": 6,
+       "max": 7,
+       "chance": {
+        "firered": 1,
+        "leafgreen": 14
+       },
+       "versions": null
+      },
+      {
+       "id": 32,
+       "min": 6,
+       "max": 7,
+       "chance": {
+        "firered": 14,
+        "leafgreen": 1
+       },
+       "versions": null
+      },
+      {
+       "id": 39,
+       "min": 3,
+       "max": 7,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 56,
+       "min": 7,
+       "max": 7,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_4": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE4",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 19,
+       "min": 8,
+       "max": 12,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 21,
+       "min": 8,
+       "max": 12,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 23,
+       "min": 6,
+       "max": 12,
+       "chance": {
+        "firered": 25
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 27,
+       "min": 6,
+       "max": 12,
+       "chance": {
+        "leafgreen": 25
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 56,
+       "min": 10,
+       "max": 12,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 84
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 84
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_5": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE5",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 16,
+       "min": 13,
+       "max": 16,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 52,
+       "min": 10,
+       "max": 16,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 43,
+       "min": 13,
+       "max": 16,
+       "chance": {
+        "firered": 25
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 69,
+       "min": 13,
+       "max": 16,
+       "chance": {
+        "leafgreen": 25
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_6": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE6",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 16,
+       "min": 13,
+       "max": 16,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 52,
+       "min": 10,
+       "max": 16,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 43,
+       "min": 13,
+       "max": 16,
+       "chance": {
+        "firered": 25
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 69,
+       "min": 13,
+       "max": 16,
+       "chance": {
+        "leafgreen": 25
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "surf": [
+      {
+       "id": 54,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "firered": 100
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "leafgreen": 100
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 60,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 118,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 60,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 61,
+       "min": 20,
+       "max": 30,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_7": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE7",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 52,
+       "min": 17,
+       "max": 20,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 16,
+       "min": 19,
+       "max": 22,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 43,
+       "min": 19,
+       "max": 22,
+       "chance": {
+        "firered": 20
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 69,
+       "min": 19,
+       "max": 22,
+       "chance": {
+        "leafgreen": 20
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 37,
+       "min": 18,
+       "max": 20,
+       "chance": {
+        "leafgreen": 10
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 58,
+       "min": 18,
+       "max": 20,
+       "chance": {
+        "firered": 10
+       },
+       "versions": [
+        "firered"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_8": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE8",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 16,
+       "min": 18,
+       "max": 20,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 52,
+       "min": 18,
+       "max": 20,
+       "chance": {
+        "firered": 30,
+        "leafgreen": 30
+       },
+       "versions": null
+      },
+      {
+       "id": 23,
+       "min": 17,
+       "max": 19,
+       "chance": {
+        "firered": 20
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 27,
+       "min": 17,
+       "max": 19,
+       "chance": {
+        "leafgreen": 20
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 37,
+       "min": 15,
+       "max": 18,
+       "chance": {
+        "leafgreen": 20
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 58,
+       "min": 15,
+       "max": 18,
+       "chance": {
+        "firered": 20
+       },
+       "versions": [
+        "firered"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_ROUTE_9": {
+  "areas": [
+   {
+    "map": "MAP_ROUTE9",
+    "name": null,
+    "encounter_rate": {
+     "grass": 21
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 19,
+       "min": 14,
+       "max": 17,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 21,
+       "min": 13,
+       "max": 17,
+       "chance": {
+        "firered": 35,
+        "leafgreen": 35
+       },
+       "versions": null
+      },
+      {
+       "id": 23,
+       "min": 11,
+       "max": 17,
+       "chance": {
+        "firered": 25
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 27,
+       "min": 11,
+       "max": 17,
+       "chance": {
+        "leafgreen": 25
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_SAFFRON_CITY": {
+  "areas": [],
+  "special": [
+   {
+    "id": 106,
+    "method": "gift",
+    "level": 25,
+    "versions": null
+   },
+   {
+    "id": 107,
+    "method": "gift",
+    "level": 25,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_SEAFOAM_ISLANDS": {
+  "areas": [
+   {
+    "map": "MAP_SEAFOAM_ISLANDS_1F",
+    "name": "1F",
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 54,
+       "min": 26,
+       "max": 33,
+       "chance": {
+        "firered": 55
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 26,
+       "max": 33,
+       "chance": {
+        "leafgreen": 55
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 41,
+       "min": 22,
+       "max": 26,
+       "chance": {
+        "firered": 34,
+        "leafgreen": 34
+       },
+       "versions": null
+      },
+      {
+       "id": 42,
+       "min": 26,
+       "max": 30,
+       "chance": {
+        "firered": 11,
+        "leafgreen": 11
+       },
+       "versions": null
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_SEAFOAM_ISLANDS_B1F",
+    "name": "B1F",
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 54,
+       "min": 29,
+       "max": 31,
+       "chance": {
+        "firered": 40
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 29,
+       "max": 31,
+       "chance": {
+        "leafgreen": 40
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 41,
+       "min": 22,
+       "max": 26,
+       "chance": {
+        "firered": 34,
+        "leafgreen": 34
+       },
+       "versions": null
+      },
+      {
+       "id": 42,
+       "min": 26,
+       "max": 30,
+       "chance": {
+        "firered": 11,
+        "leafgreen": 11
+       },
+       "versions": null
+      },
+      {
+       "id": 86,
+       "min": 28,
+       "max": 28,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 55,
+       "min": 33,
+       "max": 35,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 80,
+       "min": 33,
+       "max": 35,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_SEAFOAM_ISLANDS_B2F",
+    "name": "B2F",
+    "encounter_rate": {
+     "grass": 7
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 54,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "firered": 40
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "leafgreen": 40
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 41,
+       "min": 22,
+       "max": 24,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 86,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 42,
+       "min": 26,
+       "max": 30,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 55,
+       "min": 32,
+       "max": 34,
+       "chance": {
+        "firered": 10
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 80,
+       "min": 32,
+       "max": 34,
+       "chance": {
+        "leafgreen": 10
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_SEAFOAM_ISLANDS_B3F",
+    "name": "B3F",
+    "encounter_rate": {
+     "grass": 7,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 86,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "firered": 20
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 30,
+       "max": 32,
+       "chance": {
+        "leafgreen": 20
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 55,
+       "min": 32,
+       "max": 34,
+       "chance": {
+        "firered": 15
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 80,
+       "min": 32,
+       "max": 34,
+       "chance": {
+        "leafgreen": 15
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 41,
+       "min": 24,
+       "max": 24,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 42,
+       "min": 26,
+       "max": 30,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 87,
+       "min": 32,
+       "max": 34,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 86,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 98,
+       "min": 25,
+       "max": 30,
+       "chance": {
+        "leafgreen": 30
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 25,
+       "max": 30,
+       "chance": {
+        "firered": 30
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 87,
+       "min": 35,
+       "max": 40,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 30,
+       "max": 40,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 30,
+       "max": 40,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 55,
+       "min": 35,
+       "max": 40,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 80,
+       "min": 35,
+       "max": 40,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 30,
+       "chance": {
+        "leafgreen": 80
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 30,
+       "chance": {
+        "firered": 80
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 16,
+        "leafgreen": 16
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "map": "MAP_SEAFOAM_ISLANDS_B4F",
+    "name": "B4F",
+    "encounter_rate": {
+     "grass": 7,
+     "surf": 2,
+     "fishing": 20
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 86,
+       "min": 30,
+       "max": 34,
+       "chance": {
+        "firered": 50,
+        "leafgreen": 50
+       },
+       "versions": null
+      },
+      {
+       "id": 42,
+       "min": 26,
+       "max": 30,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 55,
+       "min": 32,
+       "max": 34,
+       "chance": {
+        "firered": 15
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 80,
+       "min": 32,
+       "max": 34,
+       "chance": {
+        "leafgreen": 15
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 54,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "firered": 10
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 32,
+       "max": 32,
+       "chance": {
+        "leafgreen": 10
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 87,
+       "min": 34,
+       "max": 36,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 10
+       },
+       "versions": null
+      }
+     ],
+     "surf": [
+      {
+       "id": 86,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 98,
+       "min": 25,
+       "max": 30,
+       "chance": {
+        "leafgreen": 30
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 25,
+       "max": 30,
+       "chance": {
+        "firered": 30
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 87,
+       "min": 35,
+       "max": 40,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 30,
+       "max": 40,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 30,
+       "max": 40,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 55,
+       "min": 35,
+       "max": 40,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 80,
+       "min": 35,
+       "max": 40,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 98,
+       "min": 15,
+       "max": 30,
+       "chance": {
+        "leafgreen": 80
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 116,
+       "min": 15,
+       "max": 30,
+       "chance": {
+        "firered": 80
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 16,
+        "leafgreen": 16
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 4
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 4
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": [
+   {
+    "id": 144,
+    "method": "static",
+    "level": 50,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_VERMILION_CITY": {
+  "areas": [
+   {
+    "map": "MAP_VERMILION_CITY",
+    "name": null,
+    "encounter_rate": {
+     "surf": 1,
+     "fishing": 10
+    },
+    "methods": {
+     "surf": [
+      {
+       "id": 72,
+       "min": 5,
+       "max": 40,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 98,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 116,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 116,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 44,
+        "leafgreen": 4
+       },
+       "versions": null
+      },
+      {
+       "id": 90,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 98,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 40
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 120,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "leafgreen": 40
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "firered": 1
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 25,
+       "max": 35,
+       "chance": {
+        "leafgreen": 1
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": [
+   {
+    "id": 83,
+    "method": "npc-trade",
+    "level": 5,
+    "versions": null
+   }
+  ]
+ },
+ "MAPSEC_VIRIDIAN_CITY": {
+  "areas": [
+   {
+    "map": "MAP_VIRIDIAN_CITY",
+    "name": null,
+    "encounter_rate": {
+     "surf": 1,
+     "fishing": 10
+    },
+    "methods": {
+     "surf": [
+      {
+       "id": 54,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "firered": 100
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 20,
+       "max": 40,
+       "chance": {
+        "leafgreen": 100
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ],
+     "old_rod": [
+      {
+       "id": 129,
+       "min": 5,
+       "max": 5,
+       "chance": {
+        "firered": 100,
+        "leafgreen": 100
+       },
+       "versions": null
+      }
+     ],
+     "good_rod": [
+      {
+       "id": 60,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 60,
+        "leafgreen": 60
+       },
+       "versions": null
+      },
+      {
+       "id": 118,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      },
+      {
+       "id": 129,
+       "min": 5,
+       "max": 15,
+       "chance": {
+        "firered": 20,
+        "leafgreen": 20
+       },
+       "versions": null
+      }
+     ],
+     "super_rod": [
+      {
+       "id": 60,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 61,
+       "min": 20,
+       "max": 30,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 130,
+       "min": 15,
+       "max": 25,
+       "chance": {
+        "firered": 15,
+        "leafgreen": 15
+       },
+       "versions": null
+      },
+      {
+       "id": 54,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "firered": 5
+       },
+       "versions": [
+        "firered"
+       ]
+      },
+      {
+       "id": 79,
+       "min": 15,
+       "max": 35,
+       "chance": {
+        "leafgreen": 5
+       },
+       "versions": [
+        "leafgreen"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ },
+ "MAPSEC_VIRIDIAN_FOREST": {
+  "areas": [
+   {
+    "map": "MAP_VIRIDIAN_FOREST",
+    "name": null,
+    "encounter_rate": {
+     "grass": 14
+    },
+    "methods": {
+     "grass": [
+      {
+       "id": 10,
+       "min": 3,
+       "max": 5,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 13,
+       "min": 3,
+       "max": 5,
+       "chance": {
+        "firered": 40,
+        "leafgreen": 40
+       },
+       "versions": null
+      },
+      {
+       "id": 11,
+       "min": 4,
+       "max": 6,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 10
+       },
+       "versions": null
+      },
+      {
+       "id": 14,
+       "min": 4,
+       "max": 6,
+       "chance": {
+        "firered": 10,
+        "leafgreen": 5
+       },
+       "versions": null
+      },
+      {
+       "id": 25,
+       "min": 3,
+       "max": 5,
+       "chance": {
+        "firered": 5,
+        "leafgreen": 5
+       },
+       "versions": null
+      }
+     ]
+    }
+   }
+  ],
+  "special": []
+ }
+}

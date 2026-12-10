@@ -1,0 +1,1119 @@
+{
+ "image": "assets/map/kanto.png",
+ "size": [
+  192,
+  144
+ ],
+ "grid": {
+  "cols": 22,
+  "rows": 15,
+  "cell": 8,
+  "x": 8,
+  "y": 16
+ },
+ "start": "MAPSEC_PALLET_TOWN",
+ "layers": {
+  "map": [
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_24",
+    "MAPSEC_ROUTE_25",
+    "MAPSEC_ROUTE_25",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_24",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_INDIGO_PLATEAU",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_4",
+    "MAPSEC_ROUTE_4",
+    "MAPSEC_ROUTE_4",
+    "MAPSEC_ROUTE_4",
+    "MAPSEC_ROUTE_4",
+    "MAPSEC_ROUTE_4",
+    "MAPSEC_CERULEAN_CITY",
+    "MAPSEC_ROUTE_9",
+    "MAPSEC_ROUTE_9",
+    "MAPSEC_ROUTE_9",
+    "MAPSEC_ROUTE_10",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_23",
+    "MAPSEC_NONE",
+    "MAPSEC_PEWTER_CITY",
+    "MAPSEC_ROUTE_3",
+    "MAPSEC_ROUTE_3",
+    "MAPSEC_ROUTE_3",
+    "MAPSEC_ROUTE_3",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_5",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_10",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_23",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_2",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_5",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_10",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_23",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_2",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_16",
+    "MAPSEC_ROUTE_16",
+    "MAPSEC_ROUTE_16",
+    "MAPSEC_ROUTE_16",
+    "MAPSEC_CELADON_CITY",
+    "MAPSEC_ROUTE_7",
+    "MAPSEC_ROUTE_7",
+    "MAPSEC_SAFFRON_CITY",
+    "MAPSEC_ROUTE_8",
+    "MAPSEC_ROUTE_8",
+    "MAPSEC_ROUTE_8",
+    "MAPSEC_LAVENDER_TOWN",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_23",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_2",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_17",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_6",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_12",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_22",
+    "MAPSEC_ROUTE_22",
+    "MAPSEC_VIRIDIAN_CITY",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_17",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_6",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_12",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_1",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_17",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_VERMILION_CITY",
+    "MAPSEC_ROUTE_11",
+    "MAPSEC_ROUTE_11",
+    "MAPSEC_ROUTE_11",
+    "MAPSEC_ROUTE_12",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_1",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_17",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_12",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_PALLET_TOWN",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_17",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_14",
+    "MAPSEC_ROUTE_13",
+    "MAPSEC_ROUTE_13",
+    "MAPSEC_ROUTE_12",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_21",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_18",
+    "MAPSEC_ROUTE_18",
+    "MAPSEC_ROUTE_18",
+    "MAPSEC_ROUTE_18",
+    "MAPSEC_ROUTE_18",
+    "MAPSEC_FUCHSIA_CITY",
+    "MAPSEC_ROUTE_15",
+    "MAPSEC_ROUTE_15",
+    "MAPSEC_ROUTE_14",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_21",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROUTE_19",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_CINNABAR_ISLAND",
+    "MAPSEC_ROUTE_20",
+    "MAPSEC_ROUTE_20",
+    "MAPSEC_ROUTE_20",
+    "MAPSEC_ROUTE_20",
+    "MAPSEC_ROUTE_20",
+    "MAPSEC_ROUTE_20",
+    "MAPSEC_ROUTE_20",
+    "MAPSEC_ROUTE_19",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ]
+  ],
+  "dungeon": [
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_MT_MOON",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_CERULEAN_CAVE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_ROCK_TUNNEL",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_KANTO_VICTORY_ROAD",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_POWER_PLANT",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_DIGLETTS_CAVE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_VIRIDIAN_FOREST",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_POKEMON_TOWER",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_DIGLETTS_CAVE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_KANTO_SAFARI_ZONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ],
+   [
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_POKEMON_MANSION",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_SEAFOAM_ISLANDS",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE",
+    "MAPSEC_NONE"
+   ]
+  ]
+ },
+ "sections": {
+  "MAPSEC_CELADON_CITY": {
+   "name": "Celadon City",
+   "kind": "town",
+   "cell": [
+    11,
+    6
+   ]
+  },
+  "MAPSEC_CERULEAN_CAVE": {
+   "name": "Cerulean Cave",
+   "kind": "dungeon",
+   "cell": [
+    14,
+    3
+   ]
+  },
+  "MAPSEC_CERULEAN_CITY": {
+   "name": "Cerulean City",
+   "kind": "town",
+   "cell": [
+    14,
+    3
+   ]
+  },
+  "MAPSEC_CINNABAR_ISLAND": {
+   "name": "Cinnabar Island",
+   "kind": "town",
+   "cell": [
+    4,
+    14
+   ]
+  },
+  "MAPSEC_DIGLETTS_CAVE": {
+   "name": "Diglett's Cave",
+   "kind": "dungeon",
+   "cell": [
+    4,
+    5
+   ]
+  },
+  "MAPSEC_FUCHSIA_CITY": {
+   "name": "Fuchsia City",
+   "kind": "town",
+   "cell": [
+    12,
+    12
+   ]
+  },
+  "MAPSEC_INDIGO_PLATEAU": {
+   "name": "Indigo Plateau",
+   "kind": "town",
+   "cell": [
+    2,
+    3
+   ]
+  },
+  "MAPSEC_KANTO_SAFARI_ZONE": {
+   "name": "Safari Zone",
+   "kind": "dungeon",
+   "cell": [
+    12,
+    12
+   ]
+  },
+  "MAPSEC_KANTO_VICTORY_ROAD": {
+   "name": "Victory Road",
+   "kind": "dungeon",
+   "cell": [
+    2,
+    4
+   ]
+  },
+  "MAPSEC_LAVENDER_TOWN": {
+   "name": "Lavender Town",
+   "kind": "town",
+   "cell": [
+    18,
+    6
+   ]
+  },
+  "MAPSEC_MT_MOON": {
+   "name": "Mt. Moon",
+   "kind": "dungeon",
+   "cell": [
+    9,
+    3
+   ]
+  },
+  "MAPSEC_PALLET_TOWN": {
+   "name": "Pallet Town",
+   "kind": "town",
+   "cell": [
+    4,
+    11
+   ]
+  },
+  "MAPSEC_PEWTER_CITY": {
+   "name": "Pewter City",
+   "kind": "town",
+   "cell": [
+    4,
+    4
+   ]
+  },
+  "MAPSEC_POKEMON_MANSION": {
+   "name": "Pokémon Mansion",
+   "kind": "dungeon",
+   "cell": [
+    4,
+    14
+   ]
+  },
+  "MAPSEC_POKEMON_TOWER": {
+   "name": "Pokémon Tower",
+   "kind": "dungeon",
+   "cell": [
+    18,
+    6
+   ]
+  },
+  "MAPSEC_POWER_PLANT": {
+   "name": "Power Plant",
+   "kind": "dungeon",
+   "cell": [
+    18,
+    4
+   ]
+  },
+  "MAPSEC_ROCK_TUNNEL": {
+   "name": "Rock Tunnel",
+   "kind": "dungeon",
+   "cell": [
+    18,
+    3
+   ]
+  },
+  "MAPSEC_ROUTE_1": {
+   "name": "Route 1",
+   "kind": "route",
+   "cell": [
+    4,
+    9
+   ]
+  },
+  "MAPSEC_ROUTE_10": {
+   "name": "Route 10",
+   "kind": "route",
+   "cell": [
+    18,
+    3
+   ]
+  },
+  "MAPSEC_ROUTE_11": {
+   "name": "Route 11",
+   "kind": "route",
+   "cell": [
+    15,
+    9
+   ]
+  },
+  "MAPSEC_ROUTE_12": {
+   "name": "Route 12",
+   "kind": "route",
+   "cell": [
+    18,
+    7
+   ]
+  },
+  "MAPSEC_ROUTE_13": {
+   "name": "Route 13",
+   "kind": "route",
+   "cell": [
+    16,
+    11
+   ]
+  },
+  "MAPSEC_ROUTE_14": {
+   "name": "Route 14",
+   "kind": "route",
+   "cell": [
+    15,
+    11
+   ]
+  },
+  "MAPSEC_ROUTE_15": {
+   "name": "Route 15",
+   "kind": "route",
+   "cell": [
+    13,
+    12
+   ]
+  },
+  "MAPSEC_ROUTE_16": {
+   "name": "Route 16",
+   "kind": "route",
+   "cell": [
+    7,
+    6
+   ]
+  },
+  "MAPSEC_ROUTE_17": {
+   "name": "Route 17",
+   "kind": "route",
+   "cell": [
+    7,
+    7
+   ]
+  },
+  "MAPSEC_ROUTE_18": {
+   "name": "Route 18",
+   "kind": "route",
+   "cell": [
+    7,
+    12
+   ]
+  },
+  "MAPSEC_ROUTE_19": {
+   "name": "Route 19",
+   "kind": "route",
+   "cell": [
+    12,
+    13
+   ]
+  },
+  "MAPSEC_ROUTE_2": {
+   "name": "Route 2",
+   "kind": "route",
+   "cell": [
+    4,
+    5
+   ]
+  },
+  "MAPSEC_ROUTE_20": {
+   "name": "Route 20",
+   "kind": "route",
+   "cell": [
+    5,
+    14
+   ]
+  },
+  "MAPSEC_ROUTE_21": {
+   "name": "Route 21",
+   "kind": "route",
+   "cell": [
+    4,
+    12
+   ]
+  },
+  "MAPSEC_ROUTE_22": {
+   "name": "Route 22",
+   "kind": "route",
+   "cell": [
+    2,
+    8
+   ]
+  },
+  "MAPSEC_ROUTE_23": {
+   "name": "Route 23",
+   "kind": "route",
+   "cell": [
+    2,
+    4
+   ]
+  },
+  "MAPSEC_ROUTE_24": {
+   "name": "Route 24",
+   "kind": "route",
+   "cell": [
+    14,
+    1
+   ]
+  },
+  "MAPSEC_ROUTE_25": {
+   "name": "Route 25",
+   "kind": "route",
+   "cell": [
+    15,
+    1
+   ]
+  },
+  "MAPSEC_ROUTE_3": {
+   "name": "Route 3",
+   "kind": "route",
+   "cell": [
+    5,
+    4
+   ]
+  },
+  "MAPSEC_ROUTE_4": {
+   "name": "Route 4",
+   "kind": "route",
+   "cell": [
+    8,
+    3
+   ]
+  },
+  "MAPSEC_ROUTE_5": {
+   "name": "Route 5",
+   "kind": "route",
+   "cell": [
+    14,
+    4
+   ]
+  },
+  "MAPSEC_ROUTE_6": {
+   "name": "Route 6",
+   "kind": "route",
+   "cell": [
+    14,
+    7
+   ]
+  },
+  "MAPSEC_ROUTE_7": {
+   "name": "Route 7",
+   "kind": "route",
+   "cell": [
+    12,
+    6
+   ]
+  },
+  "MAPSEC_ROUTE_8": {
+   "name": "Route 8",
+   "kind": "route",
+   "cell": [
+    15,
+    6
+   ]
+  },
+  "MAPSEC_ROUTE_9": {
+   "name": "Route 9",
+   "kind": "route",
+   "cell": [
+    15,
+    3
+   ]
+  },
+  "MAPSEC_SAFFRON_CITY": {
+   "name": "Saffron City",
+   "kind": "town",
+   "cell": [
+    14,
+    6
+   ]
+  },
+  "MAPSEC_SEAFOAM_ISLANDS": {
+   "name": "Seafoam Islands",
+   "kind": "dungeon",
+   "cell": [
+    8,
+    14
+   ]
+  },
+  "MAPSEC_VERMILION_CITY": {
+   "name": "Vermilion City",
+   "kind": "town",
+   "cell": [
+    14,
+    9
+   ]
+  },
+  "MAPSEC_VIRIDIAN_CITY": {
+   "name": "Viridian City",
+   "kind": "town",
+   "cell": [
+    4,
+    8
+   ]
+  },
+  "MAPSEC_VIRIDIAN_FOREST": {
+   "name": "Viridian Forest",
+   "kind": "dungeon",
+   "cell": [
+    4,
+    6
+   ]
+  }
+ }
+}
