@@ -29,12 +29,9 @@ const METHODS = {
   rock_smash: 'Rock Smash',
 };
 const SPECIAL_METHODS = { gift: 'Presente', 'npc-trade': 'Troca', static: 'Encontro fixo', pokeflute: 'Poké Flute', event: 'Evento' };
-// etiquetas de versão: par FR/LG e trio R/B/Y completos viram uma etiqueta só
-const VERSION_GROUPS = [
-  { tag: 'FRLG', cls: 'frlg', versions: ['firered', 'leafgreen'] },
-  { tag: 'RBY', cls: 'rby', versions: ['red', 'blue', 'yellow'] },
-];
-const VERSION_TAGS = { firered: 'FR', leafgreen: 'LG', red: 'R', blue: 'B', yellow: 'Y' };
+// etiquetas de versão (Red/Blue/Yellow); sem etiqueta quando aparece nas três
+const VERSION_GROUPS = [{ tag: 'RBY', cls: 'rby', versions: ['red', 'blue', 'yellow'] }];
+const VERSION_TAGS = { red: 'R', blue: 'B', yellow: 'Y' };
 const LEADER_ROLES = { gym: 'Líder de ginásio', elite_four: 'Elite Four', champion: 'Campeão' };
 // o rival escolhe o inicial com vantagem sobre o do jogador (Pikachu: fica com o Squirtle)
 const RIVAL_STARTER = { 1: 4, 4: 7, 7: 1, 25: 7 };

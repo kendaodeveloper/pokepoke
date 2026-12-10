@@ -9,7 +9,7 @@ Saída:
   src/assets/map/kanto.png   mapa da região (sem a moldura e o botão de troca de mapa)
   src/data/kanto_map.json    grade clicável: seção de cada célula nas camadas mapa/dungeon
   src/data/encounters.json   por seção: áreas (mapas/andares) com Pokémon por método + especiais,
-                             de FR/LG (decomp) e de Red/Blue/Yellow (PokeAPI, em scripts/cache/)
+                             de Red/Blue/Yellow (PokeAPI, em scripts/cache/)
   src/data/leaders.json      por seção: líderes de ginásio, Elite Four e campeão, com tipo e time
   src/assets/badges/N.png    as 8 insígnias de Kanto (do cartão de treinador)
 """
@@ -33,25 +33,6 @@ START = "MAPSEC_PALLET_TOWN"
 # células de Pokémon Center na rota contam como a própria rota
 ALIASES = {"MAPSEC_ROUTE_4_POKECENTER": "MAPSEC_ROUTE_4", "MAPSEC_ROUTE_10_POKECENTER": "MAPSEC_ROUTE_10"}
 
-FIELDS = {"land_mons": "grass", "water_mons": "surf", "rock_smash_mons": "rock_smash", "fishing_mons": "fishing"}
-
-# Pokémon que não são selvagens mas são obtidos num lugar fixo (PokeAPI: location-area -> seção)
-SPECIAL_AREAS = {
-    "pallet-town-area": "MAPSEC_PALLET_TOWN",
-    "cerulean-city-area": "MAPSEC_CERULEAN_CITY",
-    "vermilion-city-area": "MAPSEC_VERMILION_CITY",
-    "celadon-city-celadon-mansion": "MAPSEC_CELADON_CITY",
-    "celadon-city-prize-corner": "MAPSEC_CELADON_CITY",
-    "saffron-city-fighting-dojo": "MAPSEC_SAFFRON_CITY",
-    "cinnabar-island-cinnabar-lab": "MAPSEC_CINNABAR_ISLAND",
-    "kanto-route-2-north-towards-pewter-city": "MAPSEC_ROUTE_2",
-    "kanto-route-12-area": "MAPSEC_ROUTE_12",
-    "kanto-route-16-area": "MAPSEC_ROUTE_16",
-    "kanto-route-18-area": "MAPSEC_ROUTE_18",
-    "kanto-power-plant-area": "MAPSEC_POWER_PLANT",
-    "seafoam-islands-b4f": "MAPSEC_SEAFOAM_ISLANDS",
-    "cerulean-cave-b1f": "MAPSEC_CERULEAN_CAVE",
-}
 SPECIAL_METHODS = {"gift", "npc-trade", "static", "pokeflute"}
 LEAGUE = "MAPSEC_INDIGO_PLATEAU"
 # especialidade de cada líder (contar os tipos do time erra: o time da Agatha tem mais Veneno que Fantasma)
@@ -62,7 +43,6 @@ SPECIALTY = {
 }
 BADGE_SHEET = os.path.join(DB, "raw", "game", "ui", "trainer_card", "badges.png")  # 8 x 16x16
 BADGES = ["Boulder", "Cascade", "Thunder", "Rainbow", "Soul", "Marsh", "Volcano", "Earth"]
-VERSIONS = ("firered", "leafgreen")
 
 
 def load(p):
@@ -135,14 +115,13 @@ def sub_area(map_name):
     return map_name.split("_", 1)[1].replace("_", " ") if "_" in map_name else None
 
 
-# --- Red/Blue/Yellow: encontros do PokeAPI, para completar os de FR/LG ----------------
+# --- encontros: Red/Blue/Yellow originais (PokeAPI) -----------------------------------
 # O fetch_pokeapi.py só guardou locais de FR/LG; aqui baixamos tudo uma vez e guardamos
 # só R/B/Y num cache compacto (versionado junto com os scripts).
 RBY = ("red", "blue", "yellow")
-ALL_VERSIONS = VERSIONS + RBY
 RBY_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cache", "rby_encounters.json")
 RBY_WILD = {"walk": "grass", "surf": "surf", "old-rod": "old_rod", "good-rod": "good_rod", "super-rod": "super_rod"}
-# local do PokeAPI -> (seção, mapa de FR/LG onde entra); mapa None = só encontros especiais
+# local do PokeAPI -> (seção, mapa do decomp que dá nome à área); mapa None = só encontros especiais
 RBY_PLACES = {
     "kanto-route-2-north-towards-pewter-city": ("MAPSEC_ROUTE_2", "Route2"),
     "kanto-route-2-south-towards-viridian-city": ("MAPSEC_ROUTE_2", "Route2"),
@@ -219,49 +198,24 @@ def rby_encounters(dex):
 
 def tag_versions(versions):
     """None quando aparece em todas as versões; senão a lista em ordem fixa."""
-    return None if set(versions) >= set(ALL_VERSIONS) else [v for v in ALL_VERSIONS if v in versions]
+    return None if set(versions) >= set(RBY) else [v for v in RBY if v in versions]
 
 
 def build_encounters(sections_used):
+    """Encontros de Red/Blue/Yellow por seção do mapa: áreas (mapas/andares) com os Pokémon
+    por método e os especiais (presente, troca, encontro fixo...)."""
     dex = load(os.path.join(DB, "data", "pokedex.json"))
-    sp = species_index(dex)
     maps = {m["id"]: m for m in map(load, glob.glob(os.path.join(DB, "data", "maps", "*.json")))}
     map_id = {m["name"]: m["id"] for m in maps.values()}
-    group = load(os.path.join(DB, "data", "wild_encounters.json"))["wild_encounter_groups"][0]
-    field_info = {f["type"]: f for f in group["fields"]}
 
     # área = um mapa (ou andar) dentro da seção
     areas = defaultdict(dict)
-    new_area = lambda sec, name: areas[sec].setdefault(
-        name, {"map": map_id.get(name), "name": sub_area(name), "rates": {}, "mons": {}})
+    new_area = lambda sec, name: areas[sec].setdefault(name, {"map": map_id.get(name), "name": sub_area(name), "mons": {}})
 
     def add(area, method, pid, lo, hi, version, chance):
         e = area["mons"].setdefault(method, {}).setdefault(pid, {"id": pid, "min": lo, "max": hi, "chance": {}})
         e["min"], e["max"] = min(e["min"], lo), max(e["max"], hi)
         e["chance"][version] = e["chance"].get(version, 0) + chance
-
-    # FR/LG (decomp): soma a chance dos slots de cada espécie
-    for enc in group["encounters"]:
-        m = maps[enc["map"]]
-        sec = ALIASES.get(m["region_map_section"], m["region_map_section"])
-        if sec not in sections_used:
-            continue
-        label = enc["base_label"]
-        versions = [v for v in VERSIONS if label.lower().endswith(v)] or list(VERSIONS)
-        area = new_area(sec, m["name"])
-        for key, method in FIELDS.items():
-            if key not in enc:
-                continue
-            slot_rates = field_info[key]["encounter_rates"]
-            area["rates"][method] = enc[key]["encounter_rate"]
-            groups = field_info[key].get("groups") or {method: list(range(len(slot_rates)))}
-            for sub, slots in groups.items():
-                for slot in slots:
-                    mon = enc[key]["mons"][slot]
-                    pid = sp.get(mon["species"])
-                    if pid is not None:
-                        for v in versions:
-                            add(area, sub, pid, mon["min_level"], mon["max_level"], v, slot_rates[slot])
 
     # especiais: (seção, id, método) -> nível e versões
     specials = {}
@@ -273,15 +227,7 @@ def build_encounters(sections_used):
         s["level"] = min(s["level"], level)
         s["versions"] |= set(versions)
 
-    for p in dex:
-        for e in p["encounters_frlg"]:
-            sec = SPECIAL_AREAS.get(e["location_area"])
-            methods = {d["method"] for v in e["versions"].values() for d in v["details"]} & SPECIAL_METHODS
-            if sec and methods:
-                levels = [d["min_level"] for v in e["versions"].values() for d in v["details"] if d["method"] in methods]
-                add_special(sec, p["id"], sorted(methods)[0], min(levels), [v for v in e["versions"] if v in VERSIONS])
-
-    # R/B/Y (PokeAPI): selvagens entram nas mesmas áreas; o resto vira especial
+    # selvagens entram na área do mapa; o resto vira especial
     for pid, rows in rby_encounters(dex).items():
         for r in rows:
             sec, name = rby_place(r["area"])
@@ -293,7 +239,7 @@ def build_encounters(sections_used):
                 add_special(sec, pid, r["method"], r["min"], [r["version"]])
 
     for sec, pid, method, level in EXTRA_SPECIALS:
-        add_special(sec, pid, method, level, ALL_VERSIONS)
+        add_special(sec, pid, method, level, RBY)
 
     out = {}
     for sec in sorted(sections_used):
@@ -306,7 +252,7 @@ def build_encounters(sections_used):
                 for e in mons:
                     e["versions"] = tag_versions(e["chance"])
                 methods[sub] = mons
-            lst.append({"map": a["map"], "name": a["name"], "encounter_rate": a["rates"], "methods": methods})
+            lst.append({"map": a["map"], "name": a["name"], "methods": methods})
         special = sorted((s for (k, _, _), s in specials.items() if k == sec), key=lambda s: (s["id"], s["method"]))
         for s in special:
             s["versions"] = tag_versions(s["versions"])

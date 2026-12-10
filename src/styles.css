@@ -346,9 +346,6 @@ img.type { width: 48px; height: 18px; }
 .mon-vers { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px; }
 .mon-vers .ver { margin-left: 0; }
 .ver { display: inline-block; margin-left: 4px; padding: 0 3px; border-radius: 3px; font: 8px/1.5 var(--px); color: #fff; vertical-align: middle; }
-.ver-firered, .ver-frlg { background: #d1401f; }
-.ver-leafgreen { background: #3a9a3e; }
-.ver-frlg { background: linear-gradient(90deg, #d1401f 50%, #3a9a3e 50%); }
 .ver-red { background: #c62828; }
 .ver-blue { background: #2f5fbf; }
 .ver-yellow { background: #d9a400; color: #1f2430; }
