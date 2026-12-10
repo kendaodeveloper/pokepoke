@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PokéPoke</title>
   <meta name="description" content="Escolha seu nickname, seu treinador e seu primeiro Pokémon.">
   <link rel="icon" href="assets/trainers/red/front.png">
@@ -12,20 +12,20 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="wrap">
+  <main class="app">
     <header class="title">
       <h1>PokéPoke</h1>
       <p id="subtitle">Escolha seu nome e seu treinador.</p>
     </header>
 
     <!-- 1. treinador -->
-    <div id="step-trainer" class="step">
-      <section class="card" aria-label="Cartão do treinador">
-        <div id="portrait" class="card-portrait"></div>
-        <div class="card-body">
+    <div id="step-trainer" class="step step-trainer">
+      <section class="panel profile" aria-label="Cartão do treinador">
+        <div id="portrait" class="portrait"></div>
+        <div class="profile-body">
           <label for="nickname" class="label">Nickname</label>
           <input id="nickname" maxlength="12" autocomplete="off" spellcheck="false" placeholder="RED">
-          <div class="card-meta">
+          <div class="profile-meta">
             <div id="walker" class="walker" role="img"></div>
             <span id="trainer-name"></span>
           </div>
@@ -34,8 +34,17 @@
         </div>
       </section>
 
-      <section aria-label="Escolha do treinador">
-        <div id="picker"></div>
+      <section class="panel picker" aria-label="Escolha do treinador">
+        <div class="picker-bar">
+          <label class="sr-only" for="group">Grupo</label>
+          <select id="group"></select>
+          <div class="pager">
+            <button id="prev" class="pager-btn" type="button" aria-label="Página anterior">◀</button>
+            <span id="page" class="pager-info" aria-live="polite"></span>
+            <button id="next" class="pager-btn" type="button" aria-label="Próxima página">▶</button>
+          </div>
+        </div>
+        <div id="grid" class="grid"></div>
       </section>
     </div>
 
@@ -50,7 +59,7 @@
 
     <!-- 3. resumo -->
     <div id="step-done" class="step" hidden>
-      <section class="card summary" aria-label="Seu time">
+      <section class="panel summary" aria-label="Seu time">
         <div id="sum-trainer" class="sum-col"></div>
         <div id="sum-pokemon" class="sum-col"></div>
       </section>

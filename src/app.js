@@ -25,6 +25,11 @@ const SCALE = 2;
 const WALK = [[3], [0], [4], [0]];
 const TURN = [[0], [2], [1], [2, true]];
 
+// tamanho mínimo de cada tile da grade de treinadores (px)
+const TILE = { w: 88, h: 88 };
+const TILE_SM = { w: 72, h: 76 };
+const GRID_GAP = 8;
+
 const $ = (id) => document.getElementById(id);
 const getJson = (path) => fetch(path).then((r) => r.json());
 const randInt = (n) => Math.floor(Math.random() * n);
@@ -100,28 +105,70 @@ function setupTrainer(trainers, onContinue) {
   const nickname = $('nickname');
   nickname.value = player.nickname || '';
 
-  const picker = $('picker');
+  // Grade paginada: quantos tiles cabem é calculado pelo espaço disponível, sem rolagem.
+  const grid = $('grid');
+  const groupSel = $('group');
+  const groups = Object.entries(GROUP_LABELS).filter(([g]) => trainers.some((t) => t.group === g));
+  groupSel.innerHTML = [['all', 'Todos'], ...groups].map(([g, label]) => `<option value="${g}">${label}</option>`).join('');
+  let group = 'all';
+  let page = 0;
+  let perPage = 1;
   const tiles = {};
-  for (const [group, label] of Object.entries(GROUP_LABELS)) {
-    const items = trainers.filter((t) => t.group === group);
-    if (!items.length) continue;
-    const section = document.createElement('div');
-    section.className = 'group';
-    section.innerHTML = `<h2>${label}</h2>`;
-    const grid = document.createElement('div');
-    grid.className = 'grid';
-    for (const t of items) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'tile';
-      btn.innerHTML = `${portraitHtml(t)}<span>${t.name}</span>`;
-      btn.addEventListener('click', () => select(t.id));
-      tiles[t.id] = btn;
-      grid.appendChild(btn);
-    }
-    section.appendChild(grid);
-    picker.appendChild(section);
+
+  const items = () => (group === 'all' ? trainers : trainers.filter((t) => t.group === group));
+  const pages = () => Math.max(1, Math.ceil(items().length / perPage));
+
+  function layout() {
+    const tile = window.matchMedia('(max-width: 720px)').matches ? TILE_SM : TILE;
+    const cols = Math.max(1, Math.floor((grid.clientWidth + GRID_GAP) / (tile.w + GRID_GAP)));
+    const rows = Math.max(1, Math.floor((grid.clientHeight + GRID_GAP) / (tile.h + GRID_GAP)));
+    grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    grid.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+    const first = page * perPage;
+    perPage = cols * rows;
+    page = Math.min(Math.floor(first / perPage), pages() - 1);
+    draw();
   }
+
+  function draw() {
+    const list = items().slice(page * perPage, (page + 1) * perPage);
+    grid.replaceChildren(...list.map((t) => {
+      if (!tiles[t.id]) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile';
+        btn.title = t.name;
+        btn.innerHTML = `${portraitHtml(t)}<span>${t.name}</span>`;
+        btn.addEventListener('click', () => select(t.id));
+        tiles[t.id] = btn;
+      }
+      tiles[t.id].setAttribute('aria-pressed', String(t.id === selected));
+      return tiles[t.id];
+    }));
+    groupSel.value = group;
+    $('page').textContent = `${page + 1}/${pages()}`;
+    $('prev').disabled = page === 0;
+    $('next').disabled = page >= pages() - 1;
+  }
+
+  const go = (delta) => {
+    const next = Math.min(Math.max(page + delta, 0), pages() - 1);
+    if (next !== page) { page = next; draw(); }
+  };
+  $('prev').addEventListener('click', () => go(-1));
+  $('next').addEventListener('click', () => go(1));
+  groupSel.addEventListener('change', () => { group = groupSel.value; page = 0; draw(); });
+
+  let touchX = null;
+  grid.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  grid.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+  });
+
+  new ResizeObserver(layout).observe(grid);
 
   function select(id) {
     selected = id;
@@ -133,6 +180,9 @@ function setupTrainer(trainers, onContinue) {
     for (const [tid, btn] of Object.entries(tiles)) btn.setAttribute('aria-pressed', String(tid === id));
     $('status').textContent = '';
   }
+
+  // posiciona a grade no grupo/página do treinador salvo
+  page = Math.floor(items().findIndex((t) => t.id === selected) / perPage);
 
   $('save').addEventListener('click', () => {
     const name = nickname.value.trim().toUpperCase();
