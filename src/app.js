@@ -18,11 +18,11 @@ const SUBTITLES = {
   done: 'Tudo pronto para a jornada.',
 };
 
-// Overworld: frames de 16x32. Folhas com 9+ frames têm caminhada, com 3+ só as direções;
-// abaixo disso (ex.: old_man_lying_down) a imagem fica parada inteira.
-const FRAME_W = 16;
+// Overworld: 3 quadros lado a lado (baixo, cima, esquerda); a direita é a esquerda espelhada.
+// Folha mais estreita que 3 quadros (ex.: old_man_lying_down) fica parada inteira.
+const OW_FRAMES = 3;
+const MIN_FRAME_W = 16;
 const SCALE = 2;
-const WALK = [[3], [0], [4], [0]];
 const TURN = [[0], [2], [1], [2, true]];
 
 // tamanho mínimo de cada tile da grade de treinadores (px)
@@ -66,22 +66,24 @@ function animateWalker(el, src) {
   const img = new Image();
   img.onload = () => {
     if (el.dataset.src !== src) return; // outro treinador foi escolhido antes de carregar
-    const frames = img.naturalWidth / FRAME_W;
+    const { naturalWidth: w, naturalHeight: h } = img;
+    const animated = w >= OW_FRAMES * MIN_FRAME_W;
+    const frameW = animated ? w / OW_FRAMES : w;
     el.style.backgroundImage = `url(${src})`;
-    el.style.backgroundSize = `${img.naturalWidth * SCALE}px ${img.naturalHeight * SCALE}px`;
+    el.style.backgroundSize = `${w * SCALE}px ${h * SCALE}px`;
     el.style.backgroundPosition = '0 0';
     el.style.transform = '';
-    el.style.width = `${(frames >= 3 ? FRAME_W : img.naturalWidth) * SCALE}px`;
-    if (frames < 3) return;
-    const seq = frames >= 9 ? WALK : TURN;
+    el.style.width = `${frameW * SCALE}px`;
+    el.style.height = `${h * SCALE}px`;
+    if (!animated) return;
     let i = 0;
     const tick = () => {
-      const [frame, flip] = seq[i++ % seq.length];
-      el.style.backgroundPosition = `-${frame * FRAME_W * SCALE}px 0`;
+      const [frame, flip] = TURN[i++ % TURN.length];
+      el.style.backgroundPosition = `-${frame * frameW * SCALE}px 0`;
       el.style.transform = flip ? 'scaleX(-1)' : '';
     };
     tick();
-    walkTimer = setInterval(tick, frames >= 9 ? 220 : 600);
+    walkTimer = setInterval(tick, 600);
   };
   img.src = src;
 }

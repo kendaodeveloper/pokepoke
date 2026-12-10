@@ -13,7 +13,9 @@ Saída:
 
 Rodar depois de build_pokedex.py. Só lê de db/ — nada em db/ é alterado.
 """
-import glob, json, os, shutil, struct, zlib
+import glob, json, os, shutil
+
+from pngtools import crop, read_png, write_png
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DB = os.path.join(ROOT, "db")
@@ -72,57 +74,15 @@ def en(entries, key, vg=None):
             return text(e[key])
 
 
-# --- PNG indexado -> recortes RGBA (para os ícones de tipo) -----------------------------
-
-def read_indexed_png(path):
-    data = open(path, "rb").read()
-    i, idat, plte = 8, b"", None
-    while i < len(data):
-        n, = struct.unpack(">I", data[i:i + 4])
-        kind, body = data[i + 4:i + 8], data[i + 8:i + 8 + n]
-        i += 12 + n
-        if kind == b"IHDR":
-            w, h, depth, ctype = struct.unpack(">IIBB", body[:10])
-            assert depth == 8 and ctype == 3, "esperado PNG indexado de 8 bits"
-        elif kind == b"PLTE":
-            plte = [tuple(body[j:j + 3]) for j in range(0, len(body), 3)]
-        elif kind == b"IDAT":
-            idat += body
-    raw, rows, prev = zlib.decompress(idat), [], bytearray(w)
-    for y in range(h):
-        f, line = raw[y * (w + 1)], bytearray(raw[y * (w + 1) + 1:(y + 1) * (w + 1)])
-        for x in range(w):
-            a, b, c = line[x - 1] if x else 0, prev[x], prev[x - 1] if x else 0
-            if f == 1: line[x] = (line[x] + a) & 255
-            elif f == 2: line[x] = (line[x] + b) & 255
-            elif f == 3: line[x] = (line[x] + (a + b) // 2) & 255
-            elif f == 4:
-                p = a + b - c
-                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
-                line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
-        rows.append(line)
-        prev = line
-    return rows, plte
-
-
-def write_rgba_png(path, pixels, w, h):
-    raw = b"".join(b"\x00" + bytes(c for px in pixels[y * w:(y + 1) * w] for c in px) for y in range(h))
-    chunk = lambda k, b: struct.pack(">I", len(b)) + k + b + struct.pack(">I", zlib.crc32(k + b))
-    with open(path, "wb") as f:
-        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
-                + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
-
-
 def build_type_icons():
-    rows, plte = read_indexed_png(TYPE_ICON_SHEET)
+    _, _, rows = read_png(TYPE_ICON_SHEET)
     bg = rows[0][127]  # canto vazio da folha = cor de fundo
     out = os.path.join(OUT_ASSETS, "types")
     os.makedirs(out, exist_ok=True)
     w, h = TYPE_ICON_SIZE
     for name, (x0, y0) in TYPE_ICON_POS.items():
-        px = [(0, 0, 0, 0) if rows[y][x] == bg else plte[rows[y][x]] + (255,)
-              for y in range(y0, y0 + h) for x in range(x0, x0 + w)]
-        write_rgba_png(os.path.join(out, f"{name}.png"), px, w, h)
+        icon = [[(0, 0, 0, 0) if px == bg else px for px in row] for row in crop(rows, x0, y0, w, h)]
+        write_png(os.path.join(out, f"{name}.png"), icon)
 
 
 # --- dados -----------------------------------------------------------------------------

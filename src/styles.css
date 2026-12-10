@@ -259,7 +259,6 @@ img.type { width: 48px; height: 18px; }
   .profile-body { flex: 1; min-width: 0; }
   #nickname { font-size: 13px; padding: 8px; }
   .profile-meta { margin: 6px 0; font-size: 8px; }
-  .walker { transform-origin: left center; }
   .status { margin-top: 4px; font-size: 12px; min-height: 0; }
   .status:empty { display: none; }
   .btn { padding: 10px 12px; font-size: 10px; }

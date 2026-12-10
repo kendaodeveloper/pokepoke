@@ -2,11 +2,14 @@
 e copia para src/assets/trainers/, gerando src/data/trainers.json.
 
 Entra todo sprite de overworld; quem não tem retrato de batalha sai com front = null.
+O overworld é recortado para só 3 quadros: baixo, cima e esquerda (a direita é a esquerda espelhada).
 Foco na 1ª geração: nada de Ruby/Sapphire/Emerald.
 
 Só lê de db/ — nada em db/ é alterado.
 """
 import json, os, shutil
+
+from pngtools import crop, read_png, write_png
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 IMG = os.path.join(ROOT, "db", "assets", "images")
@@ -67,6 +70,20 @@ NAMES = {
 
 STORY = {"bill", "celio", "daisy", "mom", "mr_fuji"}
 
+OW_FRAMES = 3
+
+
+def save_overworld(src, dst):
+    """Mantém só os 3 primeiros quadros (baixo, cima, esquerda); descarta caminhada e extras.
+    Os quadros têm 16px de largura, exceto folhas largas como a do Biker (bicicleta, 32px)."""
+    w, h, rows = read_png(src)
+    frame_w = 32 if w >= 288 else 16
+    if w <= frame_w * OW_FRAMES:  # já tem 3 quadros ou menos (ex.: old_man_lying_down)
+        shutil.copyfile(src, dst)
+        return
+    write_png(dst, crop(rows, 0, 0, frame_w * OW_FRAMES, h))
+
+
 GROUPS = [("protagonist", {"red", "leaf"}),
           ("rival", {"rival_late", "professor_oak"}),
           ("elite_four", None), ("leader", None), ("class", None),
@@ -112,7 +129,7 @@ def main():
         os.makedirs(d)
         if front:
             shutil.copyfile(os.path.join(FRONT, front + ".png"), os.path.join(d, "front.png"))
-        shutil.copyfile(os.path.join(PEOPLE, ow + ".png"), os.path.join(d, "overworld.png"))
+        save_overworld(os.path.join(PEOPLE, ow + ".png"), os.path.join(d, "overworld.png"))
         trainers.append({
             "id": tid,
             "name": display(tid),
