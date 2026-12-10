@@ -1,0 +1,294 @@
+"""Gera os dados enxutos dos 151 para o site (src/data/) e copia os assets que eles usam.
+
+Saída:
+  src/data/pokemon.json       151 espécies (tipos, stats, learnset FRLG, evolução, drops, imagens, cry)
+  src/data/moves.json         golpes que aparecem nos learnsets
+  src/data/items.json         drops, itens de evolução, Poké Balls e remédios
+  src/data/abilities.json     habilidades usadas pelos 151 (texto de FRLG)
+  src/data/types.json         17 tipos da 3ª geração, ícone e tabela de efetividade
+  src/data/natures.json       25 naturezas
+  src/data/growth_rates.json  exp. total por nível (1-100)
+  src/assets/pokemon/{front,shiny,icon}/NNN.png, src/assets/cries/NNN.wav
+  src/assets/items/<nome>.png, src/assets/types/<tipo>.png
+
+Rodar depois de build_pokedex.py. Só lê de db/ — nada em db/ é alterado.
+"""
+import glob, json, os, shutil, struct, zlib
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+DB = os.path.join(ROOT, "db")
+API = os.path.join(DB, "raw", "pokeapi")
+DATA = os.path.join(DB, "data")
+SRC = os.path.join(ROOT, "src")
+OUT_DATA = os.path.join(SRC, "data")
+OUT_ASSETS = os.path.join(SRC, "assets")
+
+VERSIONS = {"firered", "leafgreen"}
+GEN3_TYPES = ["normal", "fighting", "flying", "poison", "ground", "rock", "bug", "ghost", "steel",
+              "fire", "water", "grass", "electric", "psychic", "ice", "dragon", "dark"]
+GENERATIONS = ["generation-i", "generation-ii", "generation-iii", "generation-iv", "generation-v",
+               "generation-vi", "generation-vii", "generation-viii", "generation-ix"]
+EVO_ITEMS = {"fire-stone", "water-stone", "thunder-stone", "leaf-stone", "moon-stone"}
+ITEM_CATEGORIES = {"healing", "status-cures", "revival", "pp-recovery"}
+STAT_KEYS = {"hp": "hp", "attack": "atk", "defense": "def",
+             "special-attack": "spa", "special-defense": "spd", "speed": "spe"}
+
+# ícones de tipo em raw/game/ui/interface/menu_info.png: 32x12, coordenada (x, y) de cada um
+TYPE_ICON_SHEET = os.path.join(DB, "raw", "game", "ui", "interface", "menu_info.png")
+TYPE_ICON_POS = {
+    "normal": (0, 16), "fire": (32, 16), "water": (64, 16), "grass": (96, 16),
+    "electric": (0, 32), "rock": (32, 32), "ground": (64, 32), "ice": (96, 32),
+    "flying": (0, 48), "fighting": (32, 48), "ghost": (64, 48), "bug": (96, 48),
+    "poison": (0, 64), "psychic": (32, 64), "steel": (64, 64), "dark": (96, 64),
+    "dragon": (0, 80),
+}
+TYPE_ICON_SIZE = (32, 12)
+
+
+def load(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save(name, d):
+    with open(os.path.join(OUT_DATA, name), "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+
+
+def copy(src_rel, dst_rel):
+    dst = os.path.join(SRC, dst_rel)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.copyfile(os.path.join(DB, src_rel), dst)
+    return dst_rel
+
+
+def text(s):
+    return " ".join(s.split()) if s else s
+
+
+def en(entries, key, vg=None):
+    for e in entries:
+        if e["language"]["name"] == "en" and (vg is None or e["version_group"]["name"] == vg):
+            return text(e[key])
+
+
+# --- PNG indexado -> recortes RGBA (para os ícones de tipo) -----------------------------
+
+def read_indexed_png(path):
+    data = open(path, "rb").read()
+    i, idat, plte = 8, b"", None
+    while i < len(data):
+        n, = struct.unpack(">I", data[i:i + 4])
+        kind, body = data[i + 4:i + 8], data[i + 8:i + 8 + n]
+        i += 12 + n
+        if kind == b"IHDR":
+            w, h, depth, ctype = struct.unpack(">IIBB", body[:10])
+            assert depth == 8 and ctype == 3, "esperado PNG indexado de 8 bits"
+        elif kind == b"PLTE":
+            plte = [tuple(body[j:j + 3]) for j in range(0, len(body), 3)]
+        elif kind == b"IDAT":
+            idat += body
+    raw, rows, prev = zlib.decompress(idat), [], bytearray(w)
+    for y in range(h):
+        f, line = raw[y * (w + 1)], bytearray(raw[y * (w + 1) + 1:(y + 1) * (w + 1)])
+        for x in range(w):
+            a, b, c = line[x - 1] if x else 0, prev[x], prev[x - 1] if x else 0
+            if f == 1: line[x] = (line[x] + a) & 255
+            elif f == 2: line[x] = (line[x] + b) & 255
+            elif f == 3: line[x] = (line[x] + (a + b) // 2) & 255
+            elif f == 4:
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        rows.append(line)
+        prev = line
+    return rows, plte
+
+
+def write_rgba_png(path, pixels, w, h):
+    raw = b"".join(b"\x00" + bytes(c for px in pixels[y * w:(y + 1) * w] for c in px) for y in range(h))
+    chunk = lambda k, b: struct.pack(">I", len(b)) + k + b + struct.pack(">I", zlib.crc32(k + b))
+    with open(path, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+
+
+def build_type_icons():
+    rows, plte = read_indexed_png(TYPE_ICON_SHEET)
+    bg = rows[0][127]  # canto vazio da folha = cor de fundo
+    out = os.path.join(OUT_ASSETS, "types")
+    os.makedirs(out, exist_ok=True)
+    w, h = TYPE_ICON_SIZE
+    for name, (x0, y0) in TYPE_ICON_POS.items():
+        px = [(0, 0, 0, 0) if rows[y][x] == bg else plte[rows[y][x]] + (255,)
+              for y in range(y0, y0 + h) for x in range(x0, x0 + w)]
+        write_rgba_png(os.path.join(out, f"{name}.png"), px, w, h)
+
+
+# --- dados -----------------------------------------------------------------------------
+
+def build_types():
+    by_name = {t["name"]: t for t in map(load, glob.glob(os.path.join(API, "type", "*.json")))}
+    gen3 = GENERATIONS.index("generation-iii")
+    chart = {}
+    for name in GEN3_TYPES:
+        t = by_name[name]
+        rel = t["damage_relations"]
+        # past_damage_relations vale até a geração indicada; pega a mais antiga que cobre a 3ª
+        past = [p for p in t["past_damage_relations"] if GENERATIONS.index(p["generation"]["name"]) >= gen3]
+        if past:
+            rel = min(past, key=lambda p: GENERATIONS.index(p["generation"]["name"]))["damage_relations"]
+        mult = {}
+        for key, m in (("no_damage_to", 0), ("half_damage_to", 0.5), ("double_damage_to", 2)):
+            for target in rel[key]:
+                if target["name"] in GEN3_TYPES:
+                    mult[target["name"]] = m
+        chart[name] = mult
+    return [{"name": n, "display_name": n.capitalize(), "icon": f"assets/types/{n}.png",
+             "damage_class": "physical" if GEN3_TYPES.index(n) < GEN3_TYPES.index("fire") else "special",
+             "attack": chart[n]} for n in GEN3_TYPES]
+
+
+def evolution(p, ids):
+    """Só as evoluções dentro dos 151, com a regra de Red/Blue."""
+    def rule(entry):
+        details = [d for d in entry["details"] if d["version_group"]["name"] == "red-blue"] or entry["details"]
+        d = details[0]
+        r = {"trigger": d["trigger"]["name"]}
+        if d.get("min_level"): r["level"] = d["min_level"]
+        if d.get("item"): r["item"] = d["item"]["name"]
+        return r
+
+    chain = [e for e in p["evolution_chain"] if e["id"] in ids]
+    by_species = {e["species"]: e for e in chain}
+    prev = by_species.get(p["name"], {}).get("evolves_from")
+    return {
+        "from": by_species[prev]["id"] if prev in by_species else None,
+        "to": [{"id": e["id"], **rule(e)} for e in chain if e["evolves_from"] == p["name"]],
+    }
+
+
+def held_items(pid):
+    x = load(os.path.join(API, "pokemon", f"{pid}.json"))
+    out = []
+    for h in x.get("held_items", []):
+        rarity = {v["rarity"] for v in h["version_details"] if v["version"]["name"] in VERSIONS}
+        if rarity:
+            out.append({"item": h["item"]["name"], "rarity": max(rarity)})
+    return out
+
+
+def main():
+    for d in (OUT_DATA,):
+        os.makedirs(d, exist_ok=True)
+    for d in ("pokemon", "cries", "items", "types"):
+        shutil.rmtree(os.path.join(OUT_ASSETS, d), ignore_errors=True)
+
+    dex = load(os.path.join(DATA, "pokedex.json"))
+    ids = {p["id"] for p in dex}
+    all_moves = {m["name"]: m for m in load(os.path.join(DATA, "moves.json"))}
+    all_items = {i["name"]: i for i in load(os.path.join(DATA, "items.json"))}
+
+    pokemon, used_moves, used_items, used_abilities = [], set(), set(EVO_ITEMS), set()
+    for p in dex:
+        n = f"{p['id']:03d}"
+        ls = p["learnset_frlg"]
+        drops = held_items(p["id"])
+        used_items |= {d["item"] for d in drops}
+        abilities = [a["name"] for a in p["abilities"] if not a["hidden"]]
+        used_abilities |= set(abilities)
+        learnset = {
+            "level": [[m["level"], m["move"]] for m in ls["level-up"]],
+            "tm": sorted(m["move"] for m in ls["machine"]),
+            "tutor": sorted(m["move"] for m in ls.get("tutor", [])),
+            "egg": sorted(m["move"] for m in ls.get("egg", [])),
+        }
+        used_moves |= {m for _, m in learnset["level"]} | set(learnset["tm"]) | set(learnset["tutor"]) | set(learnset["egg"])
+        pokemon.append({
+            "id": p["id"],
+            "name": p["name"],
+            "display_name": p["display_name"],
+            "genus": p["genus"],
+            "types": p["types"],
+            "stats": {STAT_KEYS[k]: v for k, v in p["base_stats"].items()},
+            "ev_yield": {STAT_KEYS[k]: v for k, v in p["ev_yield"].items()},
+            "abilities": abilities,
+            "height_m": p["height_dm"] / 10,
+            "weight_kg": p["weight_hg"] / 10,
+            "base_exp": p["base_experience"],
+            "capture_rate": p["capture_rate"],
+            "base_happiness": p["base_happiness"],
+            "gender_rate": p["gender_rate"],
+            "growth_rate": p["growth_rate"],
+            "legendary": p["is_legendary"] or p["is_mythical"],
+            "dex_entry": text(p["pokedex_entries"].get("firered")),
+            "evolution": evolution(p, ids),
+            "learnset": learnset,
+            "held_items": drops,
+            "images": {
+                "front": copy(p["images"]["front"], f"assets/pokemon/front/{n}.png"),
+                "shiny": copy(p["images"]["shiny_front"], f"assets/pokemon/shiny/{n}.png"),
+                "icon": copy(p["images"]["icon"], f"assets/pokemon/icon/{n}.png"),
+            },
+            "cry": copy(f"assets/audio/cries/{n}.wav", f"assets/cries/{n}.wav"),
+        })
+
+    missing = used_moves - set(all_moves)
+    assert not missing, f"golpes sem dados: {sorted(missing)}"
+    moves = [{
+        "id": m["id"], "name": m["name"], "display_name": m["display_name"], "type": m["type"],
+        "damage_class": m["damage_class"], "power": m["power"], "accuracy": m["accuracy"], "pp": m["pp"],
+        "priority": m["priority"], "target": m["target"], "effect_chance": m["effect_chance"],
+        "effect": text(m["effect"]), "description": text(m["description"]), "tm": m["tm"],
+    } for m in sorted((all_moves[n] for n in used_moves), key=lambda m: m["id"])]
+
+    for i in all_items.values():
+        if i["pocket"] == "POCKET_POKE_BALLS" or i["category"] in ITEM_CATEGORIES:
+            used_items.add(i["name"])
+    items = []
+    for i in sorted((all_items[n] for n in used_items), key=lambda i: i["id"]):
+        img = i.get("image")
+        has_img = img and os.path.exists(os.path.join(DB, img))
+        items.append({
+            "id": i["id"], "name": i["name"], "display_name": i["display_name"], "price": i["price"],
+            "pocket": i["pocket"].removeprefix("POCKET_").lower(), "category": i["category"],
+            "effect": text(i["effect"]), "description": text(i["description"]),
+            "image": copy(img, f"assets/items/{i['name']}.png") if has_img else None,
+        })
+
+    abilities = []
+    for f in glob.glob(os.path.join(API, "ability", "*.json")):
+        a = load(f)
+        if a["name"] in used_abilities:
+            abilities.append({
+                "name": a["name"],
+                "display_name": next(x["name"] for x in a["names"] if x["language"]["name"] == "en"),
+                "description": en(a["flavor_text_entries"], "flavor_text", "firered-leafgreen"),
+                "effect": en(a["effect_entries"], "short_effect"),
+            })
+    abilities.sort(key=lambda a: a["name"])
+
+    natures = sorted(({
+        "name": n["name"], "display_name": n["name"].capitalize(),
+        "up": STAT_KEYS[n["increased_stat"]["name"]] if n["increased_stat"] else None,
+        "down": STAT_KEYS[n["decreased_stat"]["name"]] if n["decreased_stat"] else None,
+    } for n in map(load, glob.glob(os.path.join(API, "nature", "*.json")))), key=lambda n: n["name"])
+
+    growth = {}
+    for g in map(load, glob.glob(os.path.join(API, "growth-rate", "*.json"))):
+        exp = sorted((lv["level"], lv["experience"]) for lv in g["levels"])
+        growth[g["name"]] = [e for _, e in exp]
+
+    build_type_icons()
+    save("pokemon.json", pokemon)
+    save("moves.json", moves)
+    save("items.json", items)
+    save("abilities.json", abilities)
+    save("types.json", build_types())
+    save("natures.json", natures)
+    save("growth_rates.json", growth)
+    print(f"{len(pokemon)} pokémon, {len(moves)} golpes, {len(items)} itens, {len(abilities)} habilidades")
+
+
+if __name__ == "__main__":
+    main()
