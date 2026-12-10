@@ -670,8 +670,6 @@ const STARTING_MONEY = 3000;
 const BADGE_COUNT = 8;
 const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', berry_pouch: 'Frutas' };
 const STAT_NAMES = { hp: 'HP', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidade' };
-const DEX_TILE = { w: 60, h: 64 };
-const DEX_GAP = 6;
 
 // completa os dados de progresso de saves antigos (e de jogos novos)
 function withProgress(player) {
@@ -786,13 +784,13 @@ function setupMenu(trainers, data) {
       </div></div>`;
   }
 
-  // --- Pokédex: grade paginada (cabe no espaço, sem rolagem) + detalhe ---
-  let dexPage = 0;
-  let dexPer = 1;
+  // --- Pokédex: grade com rolagem + detalhe ---
+  // Clicar num Pokémon o registra como visto; capturado só capturando. Os capturados
+  // mostram a versão normal ou shiny.
   let dexSel = null;
+  let dexShiny = false;
   const grid = $('dex-grid');
   const allIds = Object.keys(data.pokemon).map(Number).sort((a, b) => a - b);
-  const dexPages = () => Math.max(1, Math.ceil(allIds.length / dexPer));
 
   // onde cada Pokémon aparece no mapa (selvagem ou especial), pelo nome do lugar
   const whereFound = {};
@@ -802,41 +800,41 @@ function setupMenu(trainers, data) {
     special.forEach((x) => add(x.id));
   }
 
-  function layoutDex() {
-    const cols = Math.max(1, Math.floor((grid.clientWidth + DEX_GAP) / (DEX_TILE.w + DEX_GAP)));
-    const rows = Math.max(1, Math.floor((grid.clientHeight + DEX_GAP) / (DEX_TILE.h + DEX_GAP)));
-    grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-    grid.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
-    const first = dexPage * dexPer;
-    dexPer = cols * rows;
-    dexPage = Math.min(Math.floor(first / dexPer), dexPages() - 1);
+  // os 151 botões são criados uma vez; depois só o estado (visto/capturado/selecionado) muda
+  grid.innerHTML = allIds.map((id) => `<button type="button" class="dex-tile" data-id="${id}">
+    <span class="picon" style="background-image:url(${data.pokemon[id].images.icon})"></span>
+    <span class="dex-no">${pad3(id)}</span></button>`).join('');
+  const tiles = Object.fromEntries([...grid.children].map((b) => [b.dataset.id, b]));
+  grid.addEventListener('click', (e) => {
+    const tile = e.target.closest('.dex-tile');
+    if (!tile) return;
+    const id = Number(tile.dataset.id);
+    if (id !== dexSel) dexShiny = false;
+    dexSel = id;
+    const player = withProgress(loadPlayer());
+    if (!player.dex.seen.includes(id)) {
+      player.dex.seen.push(id);
+      savePlayer(player);
+    }
+    sound.sfx('click');
     drawDex();
-  }
-  new ResizeObserver(() => { if (current === 'dex') layoutDex(); }).observe(grid);
+    drawDexDetail();
+    $('view-dex').classList.add('has-detail');
+  });
 
   function drawDex() {
     const { dex } = withProgress(loadPlayer());
-    const ids = allIds.slice(dexPage * dexPer, (dexPage + 1) * dexPer);
-    grid.innerHTML = ids.map((id) => {
+    for (const id of allIds) {
       const p = data.pokemon[id];
       const seen = dex.seen.includes(id);
       const caught = dex.caught.includes(id);
-      return `<button type="button" class="dex-tile${seen ? '' : ' unseen'}" data-id="${id}" aria-pressed="${id === dexSel}"
-        title="${seen ? p.display_name : '???'}">
-        <span class="picon" style="background-image:url(${p.images.icon})"></span>
-        <span class="dex-no">${caught ? '● ' : ''}${pad3(id)}</span></button>`;
-    }).join('');
-    grid.querySelectorAll('.dex-tile').forEach((b) => b.addEventListener('click', () => {
-      dexSel = Number(b.dataset.id);
-      sound.sfx('click');
-      drawDex();
-      drawDexDetail();
-      $('view-dex').classList.add('has-detail');
-    }));
+      const t = tiles[id];
+      t.classList.toggle('unseen', !seen);
+      t.setAttribute('aria-pressed', String(id === dexSel));
+      t.title = seen ? p.display_name : '???';
+      t.querySelector('.dex-no').textContent = `${caught ? '● ' : ''}${pad3(id)}`;
+    }
     $('dex-count').textContent = `Vistos ${dex.seen.length} · Capturados ${dex.caught.length}`;
-    $('dex-page').textContent = `${dexPage + 1}/${dexPages()}`;
-    $('dex-prev').disabled = dexPage === 0;
-    $('dex-next').disabled = dexPage >= dexPages() - 1;
   }
 
   function drawDexDetail() {
@@ -844,33 +842,33 @@ function setupMenu(trainers, data) {
     if (!dexSel) { box.innerHTML = '<p class="muted">Escolha um Pokémon.</p>'; return; }
     const { dex } = withProgress(loadPlayer());
     const p = data.pokemon[dexSel];
-    const close = '<button type="button" class="pager-btn dex-close" aria-label="Fechar">✕</button>';
-    if (!dex.seen.includes(dexSel)) {
-      box.innerHTML = `${close}<img class="dex-sprite unseen" src="${p.images.front}" alt="" width="64" height="64">
-        <span class="dex-no">Nº ${pad3(p.id)}</span><strong class="dex-name">???</strong>
-        <p class="muted">Ainda não registrado.</p>`;
-    } else {
-      const where = [...(whereFound[p.id] || [])];
-      box.innerHTML = `${close}<img class="dex-sprite" src="${p.images.front}" alt="${p.display_name}" width="64" height="64">
-        <span class="dex-no">Nº ${pad3(p.id)}</span>
-        <strong class="dex-name">${p.display_name}</strong>
-        <span class="types">${typeIcons(p.types)}</span>
-        <span class="muted">${p.genus} · ${p.height_m} m · ${p.weight_kg} kg</span>
-        <p class="dex-entry">${p.dex_entry ?? ''}</p>
-        <p class="muted"><strong>Onde encontrar:</strong> ${where.length ? where.join(', ') : 'evolução'}</p>`;
-    }
+    const caught = dex.caught.includes(dexSel);
+    const where = [...(whereFound[p.id] || [])];
+    const shiny = caught && dexShiny;
+    const toggle = caught
+      ? `<div class="seg" role="group" aria-label="Versão">
+          <button type="button" class="tab" data-shiny="0" aria-pressed="${!shiny}">Normal</button>
+          <button type="button" class="tab" data-shiny="1" aria-pressed="${shiny}">Shiny</button></div>`
+      : '';
+    box.innerHTML = `<button type="button" class="pager-btn dex-close" aria-label="Fechar">✕</button>
+      <img class="dex-sprite" src="${shiny ? p.images.shiny : p.images.front}" alt="${p.display_name}${shiny ? ' (shiny)' : ''}" width="64" height="64">
+      ${toggle}
+      <span class="dex-no">Nº ${pad3(p.id)} · ${caught ? 'Capturado' : 'Visto'}</span>
+      <strong class="dex-name">${p.display_name}</strong>
+      <span class="types">${typeIcons(p.types)}</span>
+      <span class="muted">${p.genus} · ${p.height_m} m · ${p.weight_kg} kg</span>
+      <p class="dex-entry">${p.dex_entry ?? ''}</p>
+      <p class="muted"><strong>Onde encontrar:</strong> ${where.length ? where.join(', ') : 'evolução'}</p>`;
     box.querySelector('.dex-close').addEventListener('click', () => $('view-dex').classList.remove('has-detail'));
+    box.querySelectorAll('[data-shiny]').forEach((b) => b.addEventListener('click', () => {
+      dexShiny = b.dataset.shiny === '1';
+      sound.sfx('click');
+      drawDexDetail();
+    }));
   }
 
-  const dexGo = (d) => {
-    const next = Math.min(Math.max(dexPage + d, 0), dexPages() - 1);
-    if (next !== dexPage) { dexPage = next; sound.sfx('click'); drawDex(); }
-  };
-  $('dex-prev').addEventListener('click', () => dexGo(-1));
-  $('dex-next').addEventListener('click', () => dexGo(1));
-
   function renderDex() {
-    requestAnimationFrame(layoutDex); // o tamanho da grade só existe com a tela visível
+    drawDex();
     drawDexDetail();
   }
 

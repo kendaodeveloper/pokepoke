@@ -422,7 +422,16 @@ img.type { width: 48px; height: 18px; }
 
 /* Pokédex */
 .dex-body { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 260px; gap: 12px; }
-.dex-grid { min-height: 0; display: grid; gap: 6px; }
+.dex-grid {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  grid-auto-rows: 64px;
+  align-content: start;
+  gap: 6px;
+  padding-right: 4px;
+}
 .dex-tile {
   min-width: 0;
   min-height: 0;
@@ -439,14 +448,19 @@ img.type { width: 48px; height: 18px; }
 }
 .dex-tile[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
 .dex-tile .picon { animation: none; }
-.unseen .picon, .dex-sprite.unseen { filter: brightness(0) opacity(.45); }
+.unseen .picon { filter: brightness(0) opacity(.45); }
 .dex-detail { min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; background: var(--tile); border-radius: 8px; text-align: center; }
 .dex-detail .types { justify-content: center; }
 .dex-sprite { width: 128px; height: 128px; }
 .dex-name { font: 16px/1.5 var(--px); }
 .dex-entry { margin: 0; font-size: 13px; }
 .dex-detail p { margin: 0; font-size: 12px; }
+.seg { display: flex; gap: 4px; }
+.seg .tab[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
 .dex-close { display: none; align-self: flex-end; width: 28px; height: 28px; }
+
+/* barras de rolagem discretas, no tema */
+.dex-grid, .bag-list, .bag-detail, .dex-detail, .area-body { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 
 /* Mochila */
 .bag-pockets { flex: none; display: flex; flex-wrap: wrap; gap: 6px; }
