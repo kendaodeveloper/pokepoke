@@ -1,6 +1,6 @@
 """Leitura/escrita mínima de PNG em Python puro (sem Pillow), para recortes de sprites.
 
-Suporta PNG de 8 bits indexado (tipo 3) e RGBA (tipo 6), sem entrelaçamento.
+Suporta PNG indexado (tipo 3, 1/2/4/8 bits) e RGBA de 8 bits (tipo 6), sem entrelaçamento.
 """
 import struct, zlib
 
@@ -15,15 +15,16 @@ def read_png(path):
         i += 12 + n
         if kind == b"IHDR":
             w, h, depth, ctype, _, _, interlace = struct.unpack(">IIBBBBB", body)
-            assert depth == 8 and ctype in (3, 6) and not interlace, f"PNG não suportado: {path}"
+            assert (ctype == 3 and depth in (1, 2, 4, 8) or ctype == 6 and depth == 8) and not interlace, \
+                f"PNG não suportado: {path}"
         elif kind == b"PLTE":
             plte = [tuple(body[j:j + 3]) for j in range(0, len(body), 3)]
         elif kind == b"tRNS":
             trns = body
         elif kind == b"IDAT":
             idat += body
-    bpp = 4 if ctype == 6 else 1
-    stride = w * bpp
+    bpp = 4 if ctype == 6 else 1           # bytes por pixel para os filtros (mín. 1)
+    stride = w * 4 if ctype == 6 else (w * depth + 7) // 8
     raw, rows, prev = zlib.decompress(idat), [], bytearray(stride)
     for y in range(h):
         f = raw[y * (stride + 1)]
@@ -43,7 +44,9 @@ def read_png(path):
         if ctype == 6:
             rows.append([tuple(line[x:x + 4]) for x in range(0, stride, 4)])
         else:
-            rows.append([plte[v] + ((trns[v] if v < len(trns) else 255),) for v in line])
+            per = 8 // depth  # pixels por byte
+            idx = [(line[x // per] >> (8 - depth * (x % per + 1))) & ((1 << depth) - 1) for x in range(w)]
+            rows.append([plte[v] + ((trns[v] if v < len(trns) else 255),) for v in idx])
     return w, h, rows
 
 

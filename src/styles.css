@@ -354,6 +354,140 @@ img.type { width: 48px; height: 18px; }
 .ver-yellow { background: #d9a400; color: #1f2430; }
 .ver-rby { background: linear-gradient(90deg, #c62828 33%, #2f5fbf 33% 66%, #d9a400 66%); }
 
+/* --- 4. telas do menu (Time, Pokédex, Mochila, Treinador) -------------------------- */
+
+.side-btn[aria-current] { background: var(--tile-on); }
+.view { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.view-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.view-title { font: 8px/1.5 var(--px); color: var(--muted); }
+.tab {
+  font: 11px/1.2 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--tile);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] { background: var(--tile-on); border-color: var(--line); }
+.tab:focus-visible, .slot:focus-visible, .dex-tile:focus-visible, .bag-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.dex-no { font: 8px/1.5 var(--px); color: var(--muted); }
+.bar { display: block; height: 6px; background: var(--tile); border-radius: 3px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: #3a9ad9; }
+
+/* Time */
+.team-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 200px 1fr; gap: 12px; }
+.slots { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 52px; gap: 6px; align-content: start; min-height: 0; }
+.slot {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  color: var(--ink);
+  background: var(--tile);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font: 12px system-ui, sans-serif;
+  text-align: left;
+}
+.slot[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
+.slot .picon { grid-row: auto; }
+.slot-empty { background: transparent; border: 2px dashed var(--tile); border-radius: 8px; }
+.slot-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.slot-lv { font: 8px var(--px); color: var(--muted); }
+.summary { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 12px; }
+.sum-head { display: flex; gap: 12px; align-items: center; }
+.sum-sprite { width: 128px; height: 128px; flex: none; background: radial-gradient(circle at 50% 70%, var(--tile-on), var(--tile) 70%); border-radius: 8px; }
+.sum-id { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.sum-name { font: 16px/1.5 var(--px); }
+.sum-id .types { justify-content: flex-start; }
+.g-f { color: #e0567a; }
+.g-m { color: #3a7bd5; }
+.sum-cols { display: grid; grid-template-columns: minmax(150px, 200px) 1fr; gap: 12px; min-height: 0; }
+.stats { border-collapse: collapse; width: 100%; font-size: 13px; align-self: start; }
+.stats th { text-align: left; font-weight: 400; color: var(--muted); padding: 3px 0; }
+.stats td { text-align: right; font-weight: 700; }
+.stats tr.up th, .stats tr.up td { color: #d1401f; }
+.stats tr.down th, .stats tr.down td { color: #3a7bd5; }
+.sum-side { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.sum-ability { margin: 0; font-size: 13px; }
+.moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.moves li { display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: var(--tile); border-radius: 6px; font-size: 13px; }
+.mv-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mv-pp { font: 8px var(--px); color: var(--muted); }
+
+/* Pokédex */
+.dex-body { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 260px; gap: 12px; }
+.dex-grid { min-height: 0; display: grid; gap: 6px; }
+.dex-tile {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  color: var(--ink);
+  background: var(--tile);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.dex-tile[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
+.dex-tile .picon { animation: none; }
+.unseen .picon, .dex-sprite.unseen { filter: brightness(0) opacity(.45); }
+.dex-detail { min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; background: var(--tile); border-radius: 8px; text-align: center; }
+.dex-detail .types { justify-content: center; }
+.dex-sprite { width: 128px; height: 128px; }
+.dex-name { font: 16px/1.5 var(--px); }
+.dex-entry { margin: 0; font-size: 13px; }
+.dex-detail p { margin: 0; font-size: 12px; }
+.dex-close { display: none; align-self: flex-end; width: 28px; height: 28px; }
+
+/* Mochila */
+.bag-pockets { flex: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.bag-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 260px; gap: 12px; }
+.bag-list { list-style: none; margin: 0; padding: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
+.bag-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  color: var(--ink);
+  background: var(--tile);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font: 13px system-ui, sans-serif;
+  text-align: left;
+}
+.bag-item[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
+.bag-item img, .bag-icon { width: 24px; height: 24px; image-rendering: pixelated; }
+.bag-qty { font: 8px var(--px); color: var(--muted); }
+.bag-detail { min-height: 0; overflow: auto; padding: 10px; background: var(--tile); border-radius: 8px; font-size: 13px; }
+.bag-detail p { margin: 6px 0 0; }
+
+/* Cartão de treinador */
+/* o cartão fica centralizado com largura de cartão, em vez de esticar na tela toda */
+#view-trainer { align-items: center; justify-content: center; }
+#view-trainer > * { width: min(620px, 100%); }
+.card-body { flex: none; min-height: 0; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+.card-info { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-content: center; }
+.card-info dt { font: 8px/2 var(--px); color: var(--muted); text-transform: uppercase; }
+.card-info dd { margin: 0; font: 16px/1 var(--px); }
+.card-pic { width: 160px; height: 160px; display: grid; place-items: center; border-radius: 8px; background: radial-gradient(circle at 50% 70%, var(--tile-on), var(--tile) 70%); }
+.card-pic img { width: 128px; height: 128px; }
+.badges { list-style: none; margin: 0; padding: 10px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; background: var(--tile); border-radius: 8px; }
+.badge { display: grid; place-items: center; }
+.badge img { width: 32px; height: 32px; image-rendering: pixelated; }
+.badge.missing img { filter: brightness(0) opacity(.3); }
+
 /* --- áudio ------------------------------------------------------------------------- */
 
 /* em telas menores fica no rodapé, sem cobrir nada; nas largas, fixo no canto (abaixo) */
@@ -427,6 +561,24 @@ img.type { width: 48px; height: 18px; }
   .side-btn { flex: 1; padding: 9px 4px; font-size: 8px; }
   .map-panel { padding: 6px; }
   .area { width: calc(100% - 12px); }
+  .view { padding: 8px; }
+  .team-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .slots { grid-auto-rows: 44px; grid-template-columns: repeat(6, 1fr); }
+  .slot { grid-template-columns: 1fr; justify-items: center; padding: 2px; }
+  .slot-name, .slot-lv { display: none; }
+  .sum-sprite { width: 96px; height: 96px; }
+  .sum-cols { grid-template-columns: 1fr; }
+  .stats { font-size: 12px; }
+  .dex-body, .bag-body { grid-template-columns: 1fr; }
+  /* no celular o detalhe do Pokédex abre por cima da grade */
+  .dex-detail { display: none; position: absolute; inset: 0; z-index: 2; background: var(--panel); border: 3px solid var(--line); }
+  .view-dex.has-detail .dex-detail, #view-dex.has-detail .dex-detail { display: flex; }
+  .dex-close { display: grid; place-items: center; }
+  .bag-body { grid-template-rows: 1fr auto; }
+  .card-body { grid-template-columns: 1fr; justify-items: center; }
+  .card-pic { width: 112px; height: 112px; }
+  .card-pic img { width: 96px; height: 96px; }
+  .card-info dd { font-size: 8px; line-height: 2; }
   .area-head { font-size: 8px; }
 }
 @media (max-height: 680px) {

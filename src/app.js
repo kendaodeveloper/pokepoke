@@ -1,6 +1,7 @@
 const STORAGE_KEY = 'pokepoke.player';
 const SETTINGS_KEY = 'pokepoke.settings';
 const MUSIC_VOLUME = 0.45;
+const SFX_VOLUME = 0.18;
 const DEFAULT_TRAINER = 'red';
 const STARTERS = [1, 4, 7, 25];
 const STARTER_LEVEL = 5;
@@ -128,21 +129,71 @@ const sound = (() => {
 
   function apply() {
     if (!ctx) return;
+    // o contexto segue ativo com a música desligada: os efeitos sonoros usam o mesmo
     gain.gain.value = settings.music ? MUSIC_VOLUME : 0;
-    if (settings.music) ctx.resume().catch(() => {});
-    else ctx.suspend().catch(() => {});
+    ctx.resume().catch(() => {});
     $('toggle-music').setAttribute('aria-pressed', String(settings.music));
     $('toggle-sound').setAttribute('aria-pressed', String(settings.sound));
   }
 
   // desbloqueio: o navegador só libera o áudio depois de uma interação
-  const unlock = () => { if (settings.music) ctx?.resume().catch(() => {}); };
+  const unlock = () => { ctx?.resume().catch(() => {}); };
+
+  // efeitos sintetizados no estilo Game Boy (onda quadrada / ruído): [freq Hz, duração s]
+  const sfxGain = ctx?.createGain();
+  sfxGain?.connect(ctx.destination);
+  if (sfxGain) sfxGain.gain.value = SFX_VOLUME;
+  const SFX = {
+    click: { wave: 'square', notes: [[1046, 0.035]] },
+    map: { wave: 'square', notes: [[880, 0.045], [1318, 0.06]] },
+    dex: { wave: 'square', notes: [[1046, 0.05], [1318, 0.05], [1568, 0.08]] },
+    trainer: { wave: 'triangle', notes: [[880, 0.08], [1318, 0.14]] },
+    bag: { noise: 0.12 },
+  };
+  function sfx(name) {
+    if (!ctx || !settings.sound || !SFX[name]) return;
+    ctx.resume().catch(() => {});
+    const { wave, notes, noise } = SFX[name];
+    let t = ctx.currentTime;
+    if (noise) {
+      // "zíper" da mochila: ruído branco com filtro subindo
+      const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * noise), ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource();
+      const filter = ctx.createBiquadFilter();
+      const env = ctx.createGain();
+      src.buffer = buf;
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1200, t);
+      filter.frequency.exponentialRampToValueAtTime(6000, t + noise);
+      env.gain.setValueAtTime(0.9, t);
+      env.gain.exponentialRampToValueAtTime(0.01, t + noise);
+      src.connect(filter).connect(env).connect(sfxGain);
+      src.start(t);
+      return;
+    }
+    for (const [freq, dur] of notes) {
+      const osc = ctx.createOscillator();
+      const env = ctx.createGain();
+      osc.type = wave;
+      osc.frequency.value = freq;
+      env.gain.setValueAtTime(0.5, t);
+      env.gain.setValueAtTime(0.5, t + dur * 0.7);
+      env.gain.linearRampToValueAtTime(0, t + dur);
+      osc.connect(env).connect(sfxGain);
+      osc.start(t);
+      osc.stop(t + dur);
+      t += dur;
+    }
+  }
   for (const ev of ['pointerdown', 'keydown', 'touchstart']) {
     window.addEventListener(ev, unlock, { capture: true, passive: true });
   }
 
   return {
     settings,
+    sfx,
     init(data) {
       music = data;
       $('toggle-music').addEventListener('click', () => { settings.music = !settings.music; save(); apply(); });
@@ -605,10 +656,294 @@ function setupMap(trainers, data) {
   };
 }
 
+// --- 4. menu: Time, Pokédex, Mochila e Treinador (substituem o mapa no centro) --------
+
+const VIEW_SUBTITLES = {
+  map: SUBTITLES.map,
+  team: 'Seu time.',
+  dex: 'Pokédex de Kanto.',
+  bag: 'Mochila.',
+  trainer: 'Cartão de treinador.',
+};
+const STARTING_BAG = { 'poke-ball': 5, potion: 1 };
+const STARTING_MONEY = 3000;
+const BADGE_COUNT = 8;
+const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', berry_pouch: 'Frutas' };
+const STAT_NAMES = { hp: 'HP', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidade' };
+const DEX_TILE = { w: 60, h: 64 };
+const DEX_GAP = 6;
+
+// completa os dados de progresso de saves antigos (e de jogos novos)
+function withProgress(player) {
+  const p = { ...player };
+  const party = (p.party || []).map((m) => m.species);
+  p.dex = { seen: [...new Set([...(p.dex?.seen || []), ...party])], caught: [...new Set([...(p.dex?.caught || []), ...party])] };
+  p.bag ??= { ...STARTING_BAG };
+  p.money ??= STARTING_MONEY;
+  p.trainer_no ??= randInt(65536);
+  p.badges ??= [];
+  return p;
+}
+
+// fórmula de atributos da 3ª geração
+function calcStats(mon, species, nature) {
+  const out = {};
+  for (const key of Object.keys(STAT_NAMES)) {
+    const core = Math.floor(((2 * species.stats[key] + (mon.ivs?.[key] ?? 0) + Math.floor((mon.evs?.[key] ?? 0) / 4)) * mon.level) / 100);
+    if (key === 'hp') { out.hp = core + mon.level + 10; continue; }
+    const mult = nature?.up === key && nature?.down !== key ? 1.1 : nature?.down === key && nature?.up !== key ? 0.9 : 1;
+    out[key] = Math.floor((core + 5) * mult);
+  }
+  return out;
+}
+
+const pad3 = (n) => String(n).padStart(3, '0');
+
+function setupMenu(trainers, data) {
+  const views = ['map', 'team', 'dex', 'bag', 'trainer'];
+  const buttons = [...document.querySelectorAll('[data-view]')];
+  let current = 'map';
+
+  function showView(name, quiet = false) {
+    current = name;
+    for (const v of views) $(`view-${v}`).hidden = v !== name;
+    for (const b of buttons) b.toggleAttribute('aria-current', b.dataset.view === name);
+    $('subtitle').textContent = VIEW_SUBTITLES[name];
+    if (name === 'team') renderTeam();
+    if (name === 'dex') renderDex();
+    if (name === 'bag') renderBag();
+    if (name === 'trainer') renderTrainer();
+    if (quiet) return;
+    if (name === 'team') {
+      const lead = loadPlayer().party?.[0];
+      if (lead) playCry(data.pokemon[lead.species].cry); // o Time abre com o cry do 1º Pokémon
+    } else sound.sfx(name);
+  }
+  for (const b of buttons) b.addEventListener('click', () => showView(b.dataset.view));
+
+  // --- Time: lista do grupo à esquerda, resumo do selecionado à direita ---
+  let teamSel = 0;
+  function renderTeam() {
+    const player = loadPlayer();
+    const party = player.party || [];
+    teamSel = Math.min(teamSel, Math.max(0, party.length - 1));
+    const slots = [...Array(6)].map((_, i) => {
+      const mon = party[i];
+      if (!mon) return '<li class="slot slot-empty" aria-hidden="true"></li>';
+      const p = data.pokemon[mon.species];
+      return `<li><button type="button" class="slot" data-i="${i}" aria-pressed="${i === teamSel}">
+        <span class="picon" style="background-image:url(${p.images.icon})"></span>
+        <span class="slot-name">${mon.nickname || p.display_name}</span>
+        <span class="slot-lv">Nv. ${mon.level}</span></button></li>`;
+    }).join('');
+    const mon = party[teamSel];
+    $('view-team').innerHTML = `
+      <div class="view-bar"><span class="view-title">Time</span><span class="view-title">${party.length}/6</span></div>
+      <div class="team-body"><ul class="slots">${slots}</ul>${mon ? summaryHtml(mon) : ''}</div>`;
+    $('view-team').querySelectorAll('.slot[data-i]').forEach((b) => b.addEventListener('click', () => {
+      teamSel = Number(b.dataset.i);
+      sound.sfx('click');
+      renderTeam();
+    }));
+  }
+
+  function summaryHtml(mon) {
+    const p = data.pokemon[mon.species];
+    const nature = data.natures.find((n) => n.name === mon.nature);
+    const ability = data.abilities[mon.ability];
+    const stats = calcStats(mon, p, nature);
+    const growth = data.growth[p.growth_rate];
+    const lo = growth[mon.level - 1];
+    const hi = growth[Math.min(mon.level, growth.length - 1)];
+    const expPct = hi > lo ? Math.round(((mon.exp - lo) / (hi - lo)) * 100) : 100;
+    const gender = mon.gender === 'female' ? '<span class="g-f">♀</span>' : mon.gender === 'male' ? '<span class="g-m">♂</span>' : '';
+    const statRows = Object.entries(STAT_NAMES).map(([k, label]) => {
+      const cls = nature?.up === k && nature?.down !== k ? 'up' : nature?.down === k && nature?.up !== k ? 'down' : '';
+      return `<tr class="${cls}"><th>${label}</th><td>${stats[k]}</td></tr>`;
+    }).join('');
+    const moves = mon.moves.map((m) => {
+      const mv = data.moves[m.name];
+      return `<li>${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
+        <span class="mv-pp">PP ${m.pp}/${mv.pp}</span></li>`;
+    }).join('');
+    return `<div class="summary">
+      <div class="sum-head">
+        <img class="sum-sprite" src="${mon.shiny ? p.images.shiny : p.images.front}" alt="" width="64" height="64">
+        <div class="sum-id">
+          <span class="dex-no">Nº ${pad3(p.id)}${mon.shiny ? ' · ✨' : ''}</span>
+          <strong class="sum-name">${mon.nickname || p.display_name} ${gender}</strong>
+          <span class="types">${typeIcons(p.types)}</span>
+          <span class="muted">Nv. ${mon.level} · ${nature?.display_name ?? ''}</span>
+          <span class="bar" title="Exp. ${mon.exp} (próximo nível: ${hi})"><span style="width:${expPct}%"></span></span>
+        </div>
+      </div>
+      <div class="sum-cols">
+        <table class="stats"><tbody>${statRows}</tbody></table>
+        <div class="sum-side">
+          <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong> <span class="muted">${ability?.description ?? ''}</span></p>
+          <ul class="moves">${moves}</ul>
+        </div>
+      </div></div>`;
+  }
+
+  // --- Pokédex: grade paginada (cabe no espaço, sem rolagem) + detalhe ---
+  let dexPage = 0;
+  let dexPer = 1;
+  let dexSel = null;
+  const grid = $('dex-grid');
+  const allIds = Object.keys(data.pokemon).map(Number).sort((a, b) => a - b);
+  const dexPages = () => Math.max(1, Math.ceil(allIds.length / dexPer));
+
+  // onde cada Pokémon aparece no mapa (selvagem ou especial), pelo nome do lugar
+  const whereFound = {};
+  for (const [sec, { areas, special }] of Object.entries(data.encounters)) {
+    const add = (id) => (whereFound[id] ??= new Set()).add(data.kanto.sections[sec].name);
+    for (const a of areas) for (const ms of Object.values(a.methods)) ms.forEach((m) => add(m.id));
+    special.forEach((x) => add(x.id));
+  }
+
+  function layoutDex() {
+    const cols = Math.max(1, Math.floor((grid.clientWidth + DEX_GAP) / (DEX_TILE.w + DEX_GAP)));
+    const rows = Math.max(1, Math.floor((grid.clientHeight + DEX_GAP) / (DEX_TILE.h + DEX_GAP)));
+    grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    grid.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+    const first = dexPage * dexPer;
+    dexPer = cols * rows;
+    dexPage = Math.min(Math.floor(first / dexPer), dexPages() - 1);
+    drawDex();
+  }
+  new ResizeObserver(() => { if (current === 'dex') layoutDex(); }).observe(grid);
+
+  function drawDex() {
+    const { dex } = withProgress(loadPlayer());
+    const ids = allIds.slice(dexPage * dexPer, (dexPage + 1) * dexPer);
+    grid.innerHTML = ids.map((id) => {
+      const p = data.pokemon[id];
+      const seen = dex.seen.includes(id);
+      const caught = dex.caught.includes(id);
+      return `<button type="button" class="dex-tile${seen ? '' : ' unseen'}" data-id="${id}" aria-pressed="${id === dexSel}"
+        title="${seen ? p.display_name : '???'}">
+        <span class="picon" style="background-image:url(${p.images.icon})"></span>
+        <span class="dex-no">${caught ? '● ' : ''}${pad3(id)}</span></button>`;
+    }).join('');
+    grid.querySelectorAll('.dex-tile').forEach((b) => b.addEventListener('click', () => {
+      dexSel = Number(b.dataset.id);
+      sound.sfx('click');
+      drawDex();
+      drawDexDetail();
+      $('view-dex').classList.add('has-detail');
+    }));
+    $('dex-count').textContent = `Vistos ${dex.seen.length} · Capturados ${dex.caught.length}`;
+    $('dex-page').textContent = `${dexPage + 1}/${dexPages()}`;
+    $('dex-prev').disabled = dexPage === 0;
+    $('dex-next').disabled = dexPage >= dexPages() - 1;
+  }
+
+  function drawDexDetail() {
+    const box = $('dex-detail');
+    if (!dexSel) { box.innerHTML = '<p class="muted">Escolha um Pokémon.</p>'; return; }
+    const { dex } = withProgress(loadPlayer());
+    const p = data.pokemon[dexSel];
+    const close = '<button type="button" class="pager-btn dex-close" aria-label="Fechar">✕</button>';
+    if (!dex.seen.includes(dexSel)) {
+      box.innerHTML = `${close}<img class="dex-sprite unseen" src="${p.images.front}" alt="" width="64" height="64">
+        <span class="dex-no">Nº ${pad3(p.id)}</span><strong class="dex-name">???</strong>
+        <p class="muted">Ainda não registrado.</p>`;
+    } else {
+      const where = [...(whereFound[p.id] || [])];
+      box.innerHTML = `${close}<img class="dex-sprite" src="${p.images.front}" alt="${p.display_name}" width="64" height="64">
+        <span class="dex-no">Nº ${pad3(p.id)}</span>
+        <strong class="dex-name">${p.display_name}</strong>
+        <span class="types">${typeIcons(p.types)}</span>
+        <span class="muted">${p.genus} · ${p.height_m} m · ${p.weight_kg} kg</span>
+        <p class="dex-entry">${p.dex_entry ?? ''}</p>
+        <p class="muted"><strong>Onde encontrar:</strong> ${where.length ? where.join(', ') : 'evolução'}</p>`;
+    }
+    box.querySelector('.dex-close').addEventListener('click', () => $('view-dex').classList.remove('has-detail'));
+  }
+
+  const dexGo = (d) => {
+    const next = Math.min(Math.max(dexPage + d, 0), dexPages() - 1);
+    if (next !== dexPage) { dexPage = next; sound.sfx('click'); drawDex(); }
+  };
+  $('dex-prev').addEventListener('click', () => dexGo(-1));
+  $('dex-next').addEventListener('click', () => dexGo(1));
+
+  function renderDex() {
+    requestAnimationFrame(layoutDex); // o tamanho da grade só existe com a tela visível
+    drawDexDetail();
+  }
+
+  // --- Mochila: bolsos, lista de itens e descrição ---
+  let pocket = 'items';
+  let bagSel = null;
+  function renderBag() {
+    const { bag, money } = withProgress(loadPlayer());
+    $('bag-money').textContent = `₽ ${money.toLocaleString('pt-BR')}`;
+    $('bag-pockets').innerHTML = Object.entries(BAG_POCKETS).map(([k, label]) =>
+      `<button type="button" class="tab" role="tab" data-pocket="${k}" aria-selected="${k === pocket}">${label}</button>`).join('');
+    $('bag-pockets').querySelectorAll('[data-pocket]').forEach((b) => b.addEventListener('click', () => {
+      pocket = b.dataset.pocket;
+      bagSel = null;
+      sound.sfx('click');
+      renderBag();
+    }));
+    const items = Object.entries(bag).filter(([name, qty]) => qty > 0 && data.items[name]?.pocket === pocket);
+    $('bag-list').innerHTML = items.length
+      ? items.map(([name, qty]) => {
+        const it = data.items[name];
+        return `<li><button type="button" class="bag-item" data-item="${name}" aria-pressed="${name === bagSel}">
+          ${it.image ? `<img src="${it.image}" alt="" width="24" height="24">` : '<span></span>'}
+          <span class="bag-name">${it.display_name}</span><span class="bag-qty">×${qty}</span></button></li>`;
+      }).join('')
+      : '<li class="muted">Vazio.</li>';
+    $('bag-list').querySelectorAll('[data-item]').forEach((b) => b.addEventListener('click', () => {
+      bagSel = b.dataset.item;
+      sound.sfx('click');
+      renderBag();
+    }));
+    const it = data.items[bagSel];
+    $('bag-detail').innerHTML = it
+      ? `${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
+        <strong>${it.display_name}</strong><p>${it.description ?? ''}</p>
+        <p class="muted">${it.effect ?? ''}</p>${it.price ? `<p class="muted">Preço: ₽ ${it.price}</p>` : ''}`
+      : '<p class="muted">Escolha um item.</p>';
+  }
+
+  // --- Cartão de treinador ---
+  function renderTrainer() {
+    const player = withProgress(loadPlayer());
+    const t = trainers.find((x) => x.id === player.trainer) || trainers.find((x) => x.id === DEFAULT_TRAINER);
+    const gyms = Object.values(data.leaders).flat().filter((l) => l.role === 'gym').sort((a, b) => a.order - b.order);
+    const since = player.created_at ? new Date(player.created_at).toLocaleDateString('pt-BR') : '—';
+    const badges = gyms.map((g) => {
+      const got = player.badges.includes(g.order);
+      return `<li class="badge${got ? '' : ' missing'}" title="${g.badge} · ${g.name}${got ? '' : ' (não obtida)'}">
+        <img src="${g.badge_icon}" alt="${g.badge}" width="16" height="16"></li>`;
+    }).join('');
+    $('view-trainer').innerHTML = `
+      <div class="view-bar"><span class="view-title">Cartão de treinador</span>
+        <span class="view-title">Nº ID ${String(player.trainer_no).padStart(5, '0')}</span></div>
+      <div class="card-body">
+        <dl class="card-info">
+          <dt>Nome</dt><dd>${player.nickname}</dd>
+          <dt>Dinheiro</dt><dd>₽ ${player.money.toLocaleString('pt-BR')}</dd>
+          <dt>Pokédex</dt><dd>${player.dex.caught.length}</dd>
+          <dt>Insígnias</dt><dd>${player.badges.length}/${BADGE_COUNT}</dd>
+          <dt>Início</dt><dd>${since}</dd>
+        </dl>
+        <div class="card-pic">${portraitHtml(t, true)}</div>
+      </div>
+      <ul class="badges">${badges}</ul>`;
+  }
+
+  return { showView };
+}
+
 // --- início ----------------------------------------------------------------------------
 
 async function main() {
-  const [trainers, pokemon, moves, natures, growth, kanto, encounters, leaders, music] = await Promise.all([
+  const [trainers, pokemon, moves, natures, growth, kanto, encounters, leaders, music, abilities, items] = await Promise.all([
     getJson('data/trainers.json'),
     getJson('data/pokemon.json'),
     getJson('data/moves.json'),
@@ -618,6 +953,8 @@ async function main() {
     getJson('data/encounters.json'),
     getJson('data/leaders.json'),
     getJson('data/music.json'),
+    getJson('data/abilities.json'),
+    getJson('data/items.json'),
   ]);
   sound.init(music);
   const data = {
@@ -628,14 +965,18 @@ async function main() {
     kanto,
     encounters,
     leaders,
+    abilities: Object.fromEntries(abilities.map((a) => [a.name, a])),
+    items: Object.fromEntries(items.map((i) => [i.name, i])),
   };
 
   const map = setupMap(trainers, data);
+  const menu = setupMenu(trainers, data);
   // escolheu o inicial: a jornada começa na cidade inicial
   const startJourney = () => {
     const player = loadPlayer();
-    savePlayer({ ...player, location: kanto.sections[player.location] ? player.location : kanto.start });
+    savePlayer(withProgress({ ...player, location: kanto.sections[player.location] ? player.location : kanto.start }));
     map.show();
+    menu.showView('map', true);
   };
   setupTrainer(trainers, () => showStep('starter'));
   setupStarter(data, startJourney);

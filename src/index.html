@@ -58,13 +58,15 @@
 
     <!-- 3. mapa de Kanto -->
     <div id="step-map" class="step step-map" hidden>
-      <aside class="side" aria-label="Menu">
-        <button class="side-btn" type="button" disabled>Time</button>
-        <button class="side-btn" type="button" disabled>Pokédex</button>
-        <button class="side-btn" type="button" disabled>Mochila</button>
-      </aside>
+      <nav class="side" aria-label="Menu">
+        <button class="side-btn" type="button" data-view="map" aria-current="page">Mapa</button>
+        <button class="side-btn" type="button" data-view="team">Time</button>
+        <button class="side-btn" type="button" data-view="dex">Pokédex</button>
+        <button class="side-btn" type="button" data-view="bag">Mochila</button>
+        <button class="side-btn" type="button" data-view="trainer">Treinador</button>
+      </nav>
 
-      <section class="panel map-panel" aria-label="Mapa de Kanto">
+      <section id="view-map" class="panel map-panel view" aria-label="Mapa de Kanto">
         <div class="map-bar">
           <span id="map-here" class="map-here"></span>
           <span id="map-hover" class="map-hover"></span>
@@ -90,8 +92,39 @@
         </div>
       </section>
 
+      <!-- telas do menu: substituem o mapa no centro -->
+      <section id="view-team" class="panel view" aria-label="Time" hidden></section>
+
+      <section id="view-dex" class="panel view dex" aria-label="Pokédex" hidden>
+        <div class="view-bar">
+          <span id="dex-count" class="view-title"></span>
+          <div class="pager">
+            <button id="dex-prev" class="pager-btn" type="button" aria-label="Página anterior">◀</button>
+            <span id="dex-page" class="pager-info" aria-live="polite"></span>
+            <button id="dex-next" class="pager-btn" type="button" aria-label="Próxima página">▶</button>
+          </div>
+        </div>
+        <div class="dex-body">
+          <div id="dex-grid" class="dex-grid"></div>
+          <div id="dex-detail" class="dex-detail"></div>
+        </div>
+      </section>
+
+      <section id="view-bag" class="panel view bag" aria-label="Mochila" hidden>
+        <div class="view-bar">
+          <span class="view-title">Mochila</span>
+          <span id="bag-money" class="view-title"></span>
+        </div>
+        <div id="bag-pockets" class="bag-pockets" role="tablist"></div>
+        <div class="bag-body">
+          <ul id="bag-list" class="bag-list"></ul>
+          <div id="bag-detail" class="bag-detail"></div>
+        </div>
+      </section>
+
+      <section id="view-trainer" class="panel view trainer-card" aria-label="Cartão de treinador" hidden></section>
+
       <aside class="side" aria-label="Opções">
-        <button class="side-btn" type="button" disabled>Treinador</button>
         <button class="side-btn" type="button" disabled>Salvar</button>
         <button id="reset-map" class="side-btn" type="button">Novo jogo</button>
       </aside>

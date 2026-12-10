@@ -11,6 +11,7 @@ Saída:
   src/data/encounters.json   por seção: áreas (mapas/andares) com Pokémon por método + especiais,
                              de FR/LG (decomp) e de Red/Blue/Yellow (PokeAPI, em scripts/cache/)
   src/data/leaders.json      por seção: líderes de ginásio, Elite Four e campeão, com tipo e time
+  src/assets/badges/N.png    as 8 insígnias de Kanto (do cartão de treinador)
 """
 import glob, json, os, re, struct, sys
 from collections import defaultdict
@@ -59,6 +60,7 @@ SPECIALTY = {
     "leader_koga": "poison", "leader_sabrina": "psychic", "leader_blaine": "fire", "leader_giovanni": "ground",
     "elite_four_lorelei": "ice", "elite_four_bruno": "fighting", "elite_four_agatha": "ghost", "elite_four_lance": "dragon",
 }
+BADGE_SHEET = os.path.join(DB, "raw", "game", "ui", "trainer_card", "badges.png")  # 8 x 16x16
 BADGES = ["Boulder", "Cascade", "Thunder", "Rainbow", "Soul", "Marsh", "Volcano", "Earth"]
 VERSIONS = ("firered", "leafgreen")
 
@@ -329,7 +331,8 @@ def build_leaders(dex, sections_used):
     for g in load(os.path.join(DB, "data", "gym_leaders.json")):
         sec = maps[g["map"]]["region_map_section"]
         number = int(re.search(r"BADGE0?(\d+)", g["badge_flag"]).group(1))
-        out[sec].append(entry(g["leader_data"], "gym", number, badge=f"{BADGES[number - 1]} Badge"))
+        out[sec].append(entry(g["leader_data"], "gym", number, badge=f"{BADGES[number - 1]} Badge",
+                              badge_icon=f"assets/badges/{number}.png"))
 
     league = load(os.path.join(DB, "data", "elite_four_and_champion.json"))
     for order, t in enumerate((t for t in league if t["id"].startswith("TRAINER_ELITE_FOUR_")
@@ -347,6 +350,16 @@ def build_leaders(dex, sections_used):
     return {sec: sorted(v, key=lambda e: e["order"]) for sec, v in sorted(out.items()) if sec in sections_used}
 
 
+def build_badges():
+    w, h, rows = read_png(BADGE_SHEET)
+    bg = rows[0][0]  # cor 0 da paleta = fundo
+    out = os.path.join(SRC, "assets", "badges")
+    os.makedirs(out, exist_ok=True)
+    for n in range(len(BADGES)):
+        icon = [[(0, 0, 0, 0) if px == bg else px for px in row] for row in crop(rows, n * h, 0, h, h)]
+        write_png(os.path.join(out, f"{n + 1}.png"), icon)
+
+
 def main():
     if not DECOMP:
         sys.exit("uso: python scripts/build_site_map.py <caminho/para/pokefirered>")
@@ -355,6 +368,7 @@ def main():
     used = {s for layer in layout.values() for row in layer for s in row} - {"MAPSEC_NONE"}
 
     build_image()
+    build_badges()
     encounters, dex = build_encounters(used)
 
     def first_cell(sec):
