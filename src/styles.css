@@ -443,9 +443,10 @@ img.type { width: 48px; height: 18px; }
   border-radius: 6px;
   cursor: pointer;
 }
+.dex-tile:disabled { cursor: default; }
 .dex-tile[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
 .dex-tile .picon { animation: none; }
-.unseen .picon { filter: brightness(0) opacity(.45); }
+.locked .picon { filter: brightness(0) opacity(.45); }
 .dex-detail { min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; background: var(--tile); border-radius: 8px; text-align: center; }
 .dex-detail .types { justify-content: center; }
 .dex-sprite { width: 128px; height: 128px; }

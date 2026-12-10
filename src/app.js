@@ -672,7 +672,12 @@ const STAT_NAMES = { hp: 'HP', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', sp
 function withProgress(player) {
   const p = { ...player };
   const party = (p.party || []).map((m) => m.species);
-  p.dex = { seen: [...new Set([...(p.dex?.seen || []), ...party])], caught: [...new Set([...(p.dex?.caught || []), ...party])] };
+  const shinies = (p.party || []).filter((m) => m.shiny).map((m) => m.species);
+  // Pokédex: espécies capturadas e as que já teve shiny (libera a versão shiny no detalhe)
+  p.dex = {
+    caught: [...new Set([...(p.dex?.caught || []), ...party])],
+    shiny: [...new Set([...(p.dex?.shiny || []), ...shinies])],
+  };
   p.bag ??= { ...STARTING_BAG };
   p.money ??= STARTING_MONEY;
   p.trainer_no ??= randInt(65536);
@@ -782,8 +787,8 @@ function setupMenu(trainers, data) {
   }
 
   // --- Pokédex: grade com rolagem + detalhe ---
-  // Clicar num Pokémon o registra como visto; capturado só capturando. Os capturados
-  // mostram a versão normal ou shiny.
+  // Só os capturados abrem o detalhe (e tocam o cry); a versão shiny aparece se o
+  // jogador já teve um shiny daquela espécie.
   let dexSel = null;
   let dexShiny = false;
   const grid = $('dex-grid');
@@ -806,14 +811,10 @@ function setupMenu(trainers, data) {
     const tile = e.target.closest('.dex-tile');
     if (!tile) return;
     const id = Number(tile.dataset.id);
+    if (!withProgress(loadPlayer()).dex.caught.includes(id)) return; // não capturado: nada
     if (id !== dexSel) dexShiny = false;
     dexSel = id;
-    const player = withProgress(loadPlayer());
-    if (!player.dex.seen.includes(id)) {
-      player.dex.seen.push(id);
-      savePlayer(player);
-    }
-    sound.sfx('click');
+    playCry(data.pokemon[id].cry);
     drawDex();
     drawDexDetail();
     $('view-dex').classList.add('has-detail');
@@ -823,26 +824,28 @@ function setupMenu(trainers, data) {
     const { dex } = withProgress(loadPlayer());
     for (const id of allIds) {
       const p = data.pokemon[id];
-      const seen = dex.seen.includes(id);
       const caught = dex.caught.includes(id);
       const t = tiles[id];
-      t.classList.toggle('unseen', !seen);
+      t.classList.toggle('locked', !caught);
+      t.disabled = !caught;
       t.setAttribute('aria-pressed', String(id === dexSel));
-      t.title = seen ? p.display_name : '???';
-      t.querySelector('.dex-no').textContent = `${caught ? '● ' : ''}${pad3(id)}`;
+      t.title = caught ? p.display_name : '???';
     }
-    $('dex-count').textContent = `Vistos ${dex.seen.length} · Capturados ${dex.caught.length}`;
+    $('dex-count').textContent = `${dex.caught.length}/${allIds.length}`;
   }
 
   function drawDexDetail() {
     const box = $('dex-detail');
-    if (!dexSel) { box.innerHTML = '<p class="muted">Escolha um Pokémon.</p>'; return; }
     const { dex } = withProgress(loadPlayer());
+    if (!dexSel || !dex.caught.includes(dexSel)) {
+      box.innerHTML = '<p class="muted">Escolha um Pokémon capturado.</p>';
+      return;
+    }
     const p = data.pokemon[dexSel];
-    const caught = dex.caught.includes(dexSel);
     const where = [...(whereFound[p.id] || [])];
-    const shiny = caught && dexShiny;
-    const toggle = caught
+    const hasShiny = dex.shiny.includes(dexSel);
+    const shiny = hasShiny && dexShiny;
+    const toggle = hasShiny
       ? `<div class="seg" role="group" aria-label="Versão">
           <button type="button" class="tab" data-shiny="0" aria-pressed="${!shiny}">Normal</button>
           <button type="button" class="tab" data-shiny="1" aria-pressed="${shiny}">Shiny</button></div>`
@@ -850,7 +853,7 @@ function setupMenu(trainers, data) {
     box.innerHTML = `<button type="button" class="pager-btn dex-close" aria-label="Fechar">✕</button>
       <img class="dex-sprite" src="${shiny ? p.images.shiny : p.images.front}" alt="${p.display_name}${shiny ? ' (shiny)' : ''}" width="64" height="64">
       ${toggle}
-      <span class="dex-no">Nº ${pad3(p.id)} · ${caught ? 'Capturado' : 'Visto'}</span>
+      <span class="dex-no">Nº ${pad3(p.id)}</span>
       <strong class="dex-name">${p.display_name}</strong>
       <span class="types">${typeIcons(p.types)}</span>
       <span class="muted">${p.genus} · ${p.height_m} m · ${p.weight_kg} kg</span>
