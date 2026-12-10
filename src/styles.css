@@ -104,6 +104,7 @@ img, .walker { image-rendering: pixelated; }
 .step-trainer { flex-direction: row; }
 .profile { flex: 0 0 300px; display: flex; flex-direction: column; gap: 16px; padding: 16px; }
 .portrait {
+  position: relative;
   flex: 1;
   min-height: 0;
   border-radius: 8px;
@@ -111,7 +112,10 @@ img, .walker { image-rendering: pixelated; }
   display: grid;
   place-items: center;
 }
+.portrait-img { display: contents; }
 .portrait img { height: min(192px, 100%); width: auto; max-width: 100%; aspect-ratio: 1; }
+/* sprite do mapa girando no canto inferior direito do retrato */
+.walker-slot { position: absolute; right: 8px; bottom: 8px; transform-origin: bottom right; pointer-events: none; }
 .profile-body { flex: none; }
 #nickname {
   width: 100%;
@@ -124,9 +128,8 @@ img, .walker { image-rendering: pixelated; }
   padding: 10px;
 }
 #nickname:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
-.profile-meta { display: flex; align-items: center; gap: 10px; margin: 10px 0; font: 10px/1.6 var(--px); min-width: 0; }
-.walker { width: 32px; height: 64px; background-repeat: no-repeat; flex: none; }
-#save { width: 100%; }
+.walker { width: 32px; height: 64px; background-repeat: no-repeat; }
+#save { width: 100%; margin-top: 12px; }
 
 .picker { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px; }
 .picker-bar { flex: none; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
@@ -213,8 +216,6 @@ img, .walker { image-rendering: pixelated; }
 
 img.type { width: 48px; height: 18px; }
 .types { display: flex; gap: 4px; justify-content: center; }
-.moves { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; text-align: left; }
-.moves li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 
 .starters { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr; gap: var(--gap); }
 .starter {
@@ -274,7 +275,8 @@ img.type { width: 48px; height: 18px; }
   .portrait .unknown { width: 64px; height: 64px; font-size: 26px; }
   .profile-body { flex: 1; min-width: 0; }
   #nickname { font-size: 13px; padding: 8px; }
-  .profile-meta { margin: 6px 0; font-size: 8px; }
+  .walker-slot { right: 4px; bottom: 4px; transform: scale(.5); }
+  #save { margin-top: 8px; }
   .status { margin-top: 4px; font-size: 12px; min-height: 0; }
   .status:empty { display: none; }
   .btn { padding: 10px 12px; font-size: 10px; }
@@ -286,15 +288,14 @@ img.type { width: 48px; height: 18px; }
   .starters { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
   .starter-img { width: clamp(48px, 13vh, 112px); }
   .starter-name, .sum-name { font-size: 10px; }
-  .moves { font-size: 12px; }
   .actions .btn { flex: 1; }
 
   .summary { padding: 10px; }
 }
 @media (max-height: 680px) {
-  .starter .muted, .starter .moves { display: none; }
+  .starter .muted { display: none; }
 }
 @media (max-height: 560px) {
-  .summary .moves, .player-id { display: none; }
+  .player-id { display: none; }
   .title p { display: none; }
 }

@@ -176,8 +176,7 @@ function setupTrainer(trainers, onContinue) {
     selected = id;
     const t = byId[id];
     $('portrait').innerHTML = portraitHtml(t, true);
-    $('trainer-name').textContent = t.name;
-    $('walker').setAttribute('aria-label', `${t.name} andando`);
+    $('walker').setAttribute('aria-label', `${t.name} no mapa`);
     animateWalker($('walker'), t.overworld);
     for (const [tid, btn] of Object.entries(tiles)) btn.setAttribute('aria-pressed', String(tid === id));
     $('status').textContent = '';
@@ -242,8 +241,6 @@ function setupStarter(data, onChosen) {
 
   for (const id of STARTERS) {
     const p = data.pokemon[id];
-    const known = p.learnset.level.filter(([lv]) => lv <= STARTER_LEVEL).map(([, m]) => m);
-    const moves = [...new Set(known)].slice(-4).map((m) => data.moves[m]);
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'starter';
@@ -253,13 +250,11 @@ function setupStarter(data, onChosen) {
       <span class="starter-no">Nº ${String(p.id).padStart(3, '0')}</span>
       <strong class="starter-name">${p.display_name}</strong>
       <span class="types">${typeIcons(p.types)}</span>
-      <span class="muted">${p.genus}</span>
-      <ul class="moves">${moves.map((m) => `<li>${typeIcons([m.type])}${m.display_name}</li>`).join('')}</ul>`;
+      <span class="muted">${p.genus}</span>`;
     card.addEventListener('click', () => {
       selected = id;
       for (const [cid, c] of Object.entries(cards)) c.setAttribute('aria-pressed', String(Number(cid) === id));
       $('choose').disabled = false;
-      $('choose').textContent = `Escolher ${p.display_name}`;
       playCry(p.cry);
     });
     cards[id] = card;
@@ -284,8 +279,6 @@ function renderSummary(trainers, data) {
   const t = trainers.find((x) => x.id === player.trainer) || trainers.find((x) => x.id === DEFAULT_TRAINER);
   const mon = player.party[0];
   const p = data.pokemon[mon.species];
-  const nature = data.natures.find((n) => n.name === mon.nature);
-  const gender = mon.gender === 'female' ? ' ♀' : mon.gender === 'male' ? ' ♂' : '';
 
   $('sum-trainer').innerHTML = `
     <div class="sum-img">${portraitHtml(t, true)}</div>
@@ -295,14 +288,9 @@ function renderSummary(trainers, data) {
     <code class="player-id" title="ID do jogador">${player.id}</code>`;
   $('sum-pokemon').innerHTML = `
     <div class="sum-img"><img src="${mon.shiny ? p.images.shiny : p.images.front}" alt="${p.display_name}" width="64" height="64"></div>
-    <span class="label">Parceiro${mon.shiny ? ' · ✨ shiny' : ''}</span>
-    <strong class="sum-name">${p.display_name}${gender}</strong>
+    <span class="label">Pokémon${mon.shiny ? ' · ✨ shiny' : ''}</span>
+    <strong class="sum-name">${p.display_name}</strong>
     <span class="types">${typeIcons(p.types)}</span>
-    <span class="muted">Nv. ${mon.level} · ${nature.display_name}</span>
-    <ul class="moves">${mon.moves.map((m) => {
-      const mv = data.moves[m.name];
-      return `<li>${typeIcons([mv.type])}${mv.display_name} <span class="muted">${m.pp}/${mv.pp}</span></li>`;
-    }).join('')}</ul>
     <button id="cry" class="btn btn-ghost btn-sm" type="button">Ouvir</button>`;
   $('cry').addEventListener('click', () => playCry(p.cry));
 }

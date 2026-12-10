@@ -21,14 +21,13 @@
     <!-- 1. treinador -->
     <div id="step-trainer" class="step step-trainer">
       <section class="panel profile" aria-label="Cartão do treinador">
-        <div id="portrait" class="portrait"></div>
+        <div class="portrait">
+          <div id="portrait" class="portrait-img"></div>
+          <div class="walker-slot"><div id="walker" class="walker" role="img"></div></div>
+        </div>
         <div class="profile-body">
           <label for="nickname" class="label">Nickname</label>
           <input id="nickname" maxlength="12" autocomplete="off" spellcheck="false" placeholder="RED">
-          <div class="profile-meta">
-            <div id="walker" class="walker" role="img"></div>
-            <span id="trainer-name"></span>
-          </div>
           <button id="save" class="btn" type="button">Continuar</button>
           <p id="status" class="status" aria-live="polite"></p>
         </div>
