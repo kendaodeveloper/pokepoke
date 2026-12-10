@@ -400,7 +400,7 @@ function setupMap(trainers, data) {
       btn.addEventListener('focus', () => hover(secs));
       btn.dataset.cx = cx;
       btn.dataset.cy = cy;
-      btn.addEventListener('click', () => (openCell === btn ? closeArea() : openArea(secs, btn)));
+      btn.addEventListener('click', () => openArea(secs, btn));
       cells.push(btn);
       box.appendChild(btn);
     }
@@ -482,21 +482,16 @@ function setupMap(trainers, data) {
     openCell = btn;
     btn.classList.add('is-open');
     $('map-area').classList.add('is-dim');
+    $('map').inert = true; // com o painel aberto o mapa não recebe clique, hover nem foco
     const opts = options(secs);
     $('area-title').textContent = secs.map(secName).join(' · ');
-    const tabs = $('area-tabs');
-    tabs.hidden = opts.length < 2;
-    tabs.replaceChildren(...opts.map((o, i) => {
-      const tab = document.createElement('button');
-      tab.type = 'button';
-      tab.className = 'area-tab';
-      tab.setAttribute('role', 'tab');
-      tab.textContent = o.label;
-      tab.addEventListener('click', () => show(i));
-      return tab;
-    }));
+    // áreas do mesmo lugar (cidade, rota, caverna, andares) num select; some se houver só uma
+    const pick = $('area-option');
+    $('area-pick').hidden = opts.length < 2;
+    pick.replaceChildren(...opts.map((o, i) => new Option(o.label, i)));
+    pick.onchange = () => show(Number(pick.value));
     const show = (i) => {
-      [...tabs.children].forEach((t, j) => t.setAttribute('aria-selected', String(i === j)));
+      pick.value = i;
       selected = opts[i];
       renderArea(selected);
       renderGo();
@@ -508,6 +503,7 @@ function setupMap(trainers, data) {
   function closeArea() {
     $('area').hidden = true;
     $('map-area').classList.remove('is-dim');
+    $('map').inert = false;
     openCell?.classList.remove('is-open');
     openCell = null;
   }
@@ -527,6 +523,12 @@ function setupMap(trainers, data) {
     sound.setScene('map', selected.sec);
   });
   $('area-close').addEventListener('click', closeArea);
+  // clique no mapa escurecido (fora do painel) só fecha o painel. Com o mapa inerte, esse
+  // clique chega direto no map-area; os que vêm de dentro do mapa são o que abriu o painel.
+  $('map-area').addEventListener('click', (e) => {
+    if ($('area').hidden || $('area').contains(e.target) || $('map').contains(e.target)) return;
+    closeArea();
+  });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(); });
 
   const versionTag = (versions) => {
