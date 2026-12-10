@@ -94,7 +94,6 @@ img, .walker { image-rendering: pixelated; }
 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 .btn-ghost { background: var(--panel); color: var(--ink); }
-.btn-sm { font-size: 9px; padding: 8px 10px; }
 .btn:focus-visible, .pager-btn:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .actions { flex: none; display: flex; gap: var(--gap); justify-content: flex-end; }
@@ -258,7 +257,6 @@ img.type { width: 48px; height: 18px; }
   margin-bottom: 4px;
 }
 .sum-img img { width: 80%; height: auto; aspect-ratio: 1; }
-.player-id { font-size: 10px; color: var(--muted); overflow-wrap: anywhere; max-width: 100%; }
 
 /* --- celular / telas baixas ----------------------------------------------------------- */
 
@@ -296,6 +294,5 @@ img.type { width: 48px; height: 18px; }
   .starter .muted { display: none; }
 }
 @media (max-height: 560px) {
-  .player-id { display: none; }
   .title p { display: none; }
 }

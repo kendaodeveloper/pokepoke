@@ -284,15 +284,12 @@ function renderSummary(trainers, data) {
     <div class="sum-img">${portraitHtml(t, true)}</div>
     <span class="label">Treinador</span>
     <strong class="sum-name">${player.nickname}</strong>
-    <span class="muted">${t.name}</span>
-    <code class="player-id" title="ID do jogador">${player.id}</code>`;
+    <span class="muted">${t.name}</span>`;
   $('sum-pokemon').innerHTML = `
     <div class="sum-img"><img src="${mon.shiny ? p.images.shiny : p.images.front}" alt="${p.display_name}" width="64" height="64"></div>
     <span class="label">Pokémon${mon.shiny ? ' · ✨ shiny' : ''}</span>
     <strong class="sum-name">${p.display_name}</strong>
-    <span class="types">${typeIcons(p.types)}</span>
-    <button id="cry" class="btn btn-ghost btn-sm" type="button">Ouvir</button>`;
-  $('cry').addEventListener('click', () => playCry(p.cry));
+    <span class="types">${typeIcons(p.types)}</span>`;
 }
 
 // --- início ----------------------------------------------------------------------------
