@@ -1,4 +1,6 @@
 const STORAGE_KEY = 'pokepoke.player';
+const SETTINGS_KEY = 'pokepoke.settings';
+const MUSIC_VOLUME = 0.45;
 const DEFAULT_TRAINER = 'red';
 const STARTERS = [1, 4, 7, 25];
 const STARTER_LEVEL = 5;
@@ -60,14 +62,106 @@ function newId() {
 function showStep(name) {
   for (const s of ['trainer', 'starter', 'map']) $(`step-${s}`).hidden = s !== name;
   $('subtitle').textContent = SUBTITLES[name];
+  sound.setScene(name === 'map' ? 'map' : 'intro');
   window.scrollTo(0, 0);
 }
 
 function playCry(src) {
+  if (!sound.settings.sound) return;
   const audio = new Audio(src);
   audio.volume = 0.5;
   audio.play().catch(() => {});
 }
+
+// --- áudio: música de fundo e liga/desliga de música e sons --------------------------
+// Antes do mapa toca a música inicial em loop; no mapa, os temas de cidades e rotas
+// em ordem aleatória. O navegador só deixa tocar depois do primeiro clique/tecla.
+
+const sound = (() => {
+  let settings = { music: true, sound: true };
+  try { settings = { ...settings, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) }; } catch {}
+  const save = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch {} };
+
+  const player = new Audio();
+  player.volume = MUSIC_VOLUME;
+  let tracks = { intro: null, map: [] };
+  let scene = null;
+  let order = [];
+  let pos = 0;
+  let unlocked = false;
+
+  const shuffle = (n, avoidFirst) => {
+    const a = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) {
+      const j = randInt(i + 1);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if (n > 1 && a[0] === avoidFirst) [a[0], a[1]] = [a[1], a[0]]; // não repete a que acabou de tocar
+    return a;
+  };
+  const current = () => (scene === 'map' ? tracks.map[order[pos]] : tracks.intro);
+
+  function load() {
+    const t = current();
+    if (!t) return;
+    player.src = t.file;
+    player.loop = scene !== 'map';
+    $('next-track').title = $('prev-track').title = `Tocando: ${t.name}`;
+    if (settings.music && unlocked) player.play().catch(() => {});
+  }
+
+  function step(delta) {
+    if (scene !== 'map' || !tracks.map.length) return;
+    pos += delta;
+    if (pos >= order.length) { order = shuffle(tracks.map.length, order[order.length - 1]); pos = 0; }
+    if (pos < 0) pos = order.length - 1;
+    load();
+  }
+  player.addEventListener('ended', () => step(1));
+
+  function render() {
+    $('toggle-music').setAttribute('aria-pressed', String(settings.music));
+    $('toggle-sound').setAttribute('aria-pressed', String(settings.sound));
+    $('track-controls').classList.toggle('is-hidden', scene !== 'map');
+  }
+
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    if (settings.music && player.src) player.play().catch(() => {});
+  }
+  window.addEventListener('pointerdown', unlock, { capture: true });
+  window.addEventListener('keydown', unlock, { capture: true });
+
+  return {
+    settings,
+    init(data) {
+      tracks = data;
+      $('prev-track').addEventListener('click', () => step(-1));
+      $('next-track').addEventListener('click', () => step(1));
+      $('toggle-music').addEventListener('click', () => {
+        settings.music = !settings.music;
+        save();
+        if (settings.music) player.play().catch(() => {});
+        else player.pause();
+        render();
+      });
+      $('toggle-sound').addEventListener('click', () => {
+        settings.sound = !settings.sound;
+        save();
+        render();
+      });
+      render();
+    },
+    setScene(name) {
+      if (name === scene) return;
+      scene = name;
+      if (scene === 'map') { order = shuffle(tracks.map.length); pos = 0; }
+      load();
+      render();
+    },
+  };
+})();
 
 let walkTimer;
 function animateWalker(el, src) {
@@ -436,7 +530,7 @@ function setupMap(trainers, data) {
 // --- início ----------------------------------------------------------------------------
 
 async function main() {
-  const [trainers, pokemon, moves, natures, growth, kanto, encounters] = await Promise.all([
+  const [trainers, pokemon, moves, natures, growth, kanto, encounters, music] = await Promise.all([
     getJson('data/trainers.json'),
     getJson('data/pokemon.json'),
     getJson('data/moves.json'),
@@ -444,7 +538,9 @@ async function main() {
     getJson('data/growth_rates.json'),
     getJson('data/kanto_map.json'),
     getJson('data/encounters.json'),
+    getJson('data/music.json'),
   ]);
+  sound.init(music);
   const data = {
     pokemon: Object.fromEntries(pokemon.map((p) => [p.id, p])),
     moves: Object.fromEntries(moves.map((m) => [m.name, m])),

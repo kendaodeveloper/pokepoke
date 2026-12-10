@@ -91,6 +91,26 @@
         <button id="reset-map" class="side-btn" type="button">Novo jogo</button>
       </aside>
     </div>
+
+    <!-- controles de áudio (canto inferior esquerdo) -->
+    <div id="audio" class="audio" role="group" aria-label="Som">
+      <div id="track-controls" class="audio-row">
+        <button id="prev-track" class="audio-btn" type="button" aria-label="Música anterior">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM14 3v10L6 8z"/></svg>
+        </button>
+        <button id="next-track" class="audio-btn" type="button" aria-label="Próxima música">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM2 3v10l8-5z"/></svg>
+        </button>
+      </div>
+      <div class="audio-row">
+        <button id="toggle-music" class="audio-btn" type="button" aria-pressed="true" aria-label="Música">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l8-1.5v10a2.5 2 0 1 1-2-2V4L8 4.8V12a2.5 2 0 1 1-2-2z"/></svg>
+        </button>
+        <button id="toggle-sound" class="audio-btn" type="button" aria-pressed="true" aria-label="Sons">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3.5v11L5 10H2zM11 5.2a4 4 0 0 1 0 5.6l-1-1a2.6 2.6 0 0 0 0-3.6zM12.8 3.4a6.5 6.5 0 0 1 0 9.2l-1-1a5 5 0 0 0 0-7.2z"/></svg>
+        </button>
+      </div>
+    </div>
   </main>
   <script src="app.js"></script>
 </body>

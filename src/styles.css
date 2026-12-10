@@ -332,6 +332,45 @@ img.type { width: 48px; height: 18px; }
 .ver-firered { background: #d1401f; }
 .ver-leafgreen { background: #3a9a3e; }
 
+/* --- áudio ------------------------------------------------------------------------- */
+
+/* em telas menores fica no rodapé, sem cobrir nada; nas largas, fixo no canto (abaixo) */
+.audio { flex: none; display: flex; gap: 6px; align-self: flex-start; }
+.audio-row { display: flex; gap: 6px; }
+.audio-row.is-hidden { display: none; }
+.audio-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--ink);
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+.audio-btn svg { width: 16px; height: 16px; fill: currentColor; }
+.audio-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.audio-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow); }
+/* desligado: ícone apagado e riscado */
+.audio-btn[aria-pressed="false"] { color: var(--muted); }
+.audio-btn[aria-pressed="false"]::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: rotate(-45deg);
+}
+@media (min-width: 1200px) {
+  .audio { position: fixed; left: 16px; bottom: 16px; flex-direction: column; }
+  .audio-row.is-hidden { display: flex; visibility: hidden; } /* mantém liga/desliga no mesmo lugar */
+}
+
 /* --- celular / telas baixas ----------------------------------------------------------- */
 
 @media (max-width: 720px) {
