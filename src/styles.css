@@ -260,11 +260,16 @@ img.type { width: 48px; height: 18px; }
 .side-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .map-panel { flex: 1; display: flex; flex-direction: column; padding: 10px; gap: 8px; }
-.map-bar { flex: none; font: 9px/1.5 var(--px); color: var(--muted); min-height: 1.5em; }
+.map-bar { flex: none; display: flex; gap: 12px; justify-content: space-between; font: 9px/1.5 var(--px); color: var(--muted); min-height: 1.5em; }
+.map-here, .map-hover { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-hover { color: var(--ink); text-align: right; }
 .map-area { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
 /* maior tamanho 4:3 que cabe na área, sem rolagem */
 .map { position: relative; width: min(100cqw, 100cqh * 4 / 3); aspect-ratio: 4 / 3; }
 .map > img { display: block; width: 100%; height: 100%; border-radius: 6px; }
+/* com o painel aberto, o mapa escurece para dar foco nele (as células continuam clicáveis) */
+.map { transition: filter .15s; }
+.map-area.is-dim .map { filter: brightness(.4); }
 .cells, .player { position: absolute; }
 .cells { inset: 0; }
 .cell { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 2px; }
@@ -277,9 +282,11 @@ img.type { width: 48px; height: 18px; }
 
 .area {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
-  width: min(440px, calc(100% - 16px));
+  z-index: 10; /* acima do jogador e dos líderes */
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(600px, calc(100% - 16px));
   max-height: calc(100% - 16px);
   display: flex;
   flex-direction: column;
@@ -325,7 +332,7 @@ img.type { width: 48px; height: 18px; }
 .mon {
   display: grid;
   grid-template-columns: 32px 1fr;
-  grid-template-rows: auto auto;
+  grid-auto-rows: auto;
   column-gap: 4px;
   align-items: center;
   padding: 2px 4px;
@@ -334,7 +341,7 @@ img.type { width: 48px; height: 18px; }
   min-width: 0;
 }
 .picon {
-  grid-row: span 2;
+  grid-row: 1 / span 2;
   width: 32px;
   height: 32px;
   background-size: 32px 64px;
@@ -344,10 +351,18 @@ img.type { width: 48px; height: 18px; }
 @keyframes picon { 50% { background-position: 0 -32px; } }
 @media (prefers-reduced-motion: reduce) { .picon { animation: none; } }
 .mon-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mon-info { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.mon-info { font-size: 11px; color: var(--muted); }
+.nw { white-space: nowrap; }
+.mon-vers { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px; }
+.mon-vers .ver { margin-left: 0; }
 .ver { display: inline-block; margin-left: 4px; padding: 0 3px; border-radius: 3px; font: 7px/1.6 var(--px); color: #fff; vertical-align: middle; }
-.ver-firered { background: #d1401f; }
+.ver-firered, .ver-frlg { background: #d1401f; }
 .ver-leafgreen { background: #3a9a3e; }
+.ver-frlg { background: linear-gradient(90deg, #d1401f 50%, #3a9a3e 50%); }
+.ver-red { background: #c62828; }
+.ver-blue { background: #2f5fbf; }
+.ver-yellow { background: #d9a400; color: #1f2430; }
+.ver-rby { background: linear-gradient(90deg, #c62828 33%, #2f5fbf 33% 66%, #d9a400 66%); }
 
 /* --- áudio ------------------------------------------------------------------------- */
 
@@ -421,7 +436,7 @@ img.type { width: 48px; height: 18px; }
   .side { flex: none; flex-direction: row; }
   .side-btn { flex: 1; padding: 9px 4px; font-size: 8px; }
   .map-panel { padding: 6px; }
-  .area { left: 6px; right: 6px; bottom: 6px; width: auto; }
+  .area { width: calc(100% - 12px); }
 }
 @media (max-height: 680px) {
   .starter .muted { display: none; }

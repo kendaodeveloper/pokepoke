@@ -27,8 +27,13 @@ const METHODS = {
   super_rod: 'Super Vara',
   rock_smash: 'Rock Smash',
 };
-const SPECIAL_METHODS = { gift: 'Presente', 'npc-trade': 'Troca', static: 'Encontro fixo', pokeflute: 'Poké Flute' };
-const VERSION_TAGS = { firered: 'FR', leafgreen: 'LG' };
+const SPECIAL_METHODS = { gift: 'Presente', 'npc-trade': 'Troca', static: 'Encontro fixo', pokeflute: 'Poké Flute', event: 'Evento' };
+// etiquetas de versão: par FR/LG e trio R/B/Y completos viram uma etiqueta só
+const VERSION_GROUPS = [
+  { tag: 'FRLG', cls: 'frlg', versions: ['firered', 'leafgreen'] },
+  { tag: 'RBY', cls: 'rby', versions: ['red', 'blue', 'yellow'] },
+];
+const VERSION_TAGS = { firered: 'FR', leafgreen: 'LG', red: 'R', blue: 'B', yellow: 'Y' };
 const LEADER_ROLES = { gym: 'Líder de ginásio', elite_four: 'Elite Four', champion: 'Campeão' };
 // o rival escolhe o inicial com vantagem sobre o do jogador (Pikachu: fica com o Squirtle)
 const RIVAL_STARTER = { 1: 4, 4: 7, 7: 1, 25: 7 };
@@ -404,7 +409,7 @@ function setupMap(trainers, data) {
 
   function hover(secs) {
     for (const c of cells) c.classList.toggle('is-hover', !!secs && c.dataset.sec === secs[0]);
-    $('map-hover').textContent = secs ? secs.map(secName).join(' · ') : here();
+    $('map-hover').textContent = secs ? secs.map(secName).join(' · ') : '';
   }
 
   const here = () => `Você está em ${secName(loadPlayer().location || kanto.start)}`;
@@ -440,7 +445,7 @@ function setupMap(trainers, data) {
   function placePlayer() {
     const player = loadPlayer();
     placeSprite($('player'), trainerById(player.trainer).overworld, playerCell(player));
-    $('map-hover').textContent = here();
+    $('map-here').textContent = here();
   }
 
   // líderes no mapa: o de ginásio da cidade ou, no Indigo Plateau, o campeão; um pouco à
@@ -476,6 +481,7 @@ function setupMap(trainers, data) {
     openCell?.classList.remove('is-open');
     openCell = btn;
     btn.classList.add('is-open');
+    $('map-area').classList.add('is-dim');
     const opts = options(secs);
     $('area-title').textContent = secs.map(secName).join(' · ');
     const tabs = $('area-tabs');
@@ -501,6 +507,7 @@ function setupMap(trainers, data) {
 
   function closeArea() {
     $('area').hidden = true;
+    $('map-area').classList.remove('is-dim');
     openCell?.classList.remove('is-open');
     openCell = null;
   }
@@ -522,19 +529,31 @@ function setupMap(trainers, data) {
   $('area-close').addEventListener('click', closeArea);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(); });
 
-  const versionTag = (versions) =>
-    versions ? versions.map((v) => `<span class="ver ver-${v}">${VERSION_TAGS[v]}</span>`).join('') : '';
-  const levels = (min, max) => (min === max ? `Nv. ${min}` : `Nv. ${min}–${max}`);
-  const chance = (c) => {
-    const vals = [...new Set(Object.values(c))];
-    return vals.length === 1 ? `${vals[0]}%` : `${c.firered ?? 0}/${c.leafgreen ?? 0}%`;
+  const versionTag = (versions) => {
+    if (!versions) return ''; // aparece em todas as versões
+    return VERSION_GROUPS.map(({ tag, cls, versions: group }) => {
+      const has = group.filter((v) => versions.includes(v));
+      if (has.length === group.length) return `<span class="ver ver-${cls}">${tag}</span>`;
+      return has.map((v) => `<span class="ver ver-${v}">${VERSION_TAGS[v]}</span>`).join('');
+    }).join('');
   };
-  const monHtml = (id, line1, line2, versions) => {
+  const levels = (min, max) => (min === max ? `Nv. ${min}` : `Nv. ${min}–${max}`);
+  // chance igual em todas as versões: "40%"; senão a faixa entre elas: "5–35%"
+  const chance = (c) => {
+    const vals = Object.values(c);
+    const lo = Math.min(...vals);
+    const hi = Math.max(...vals);
+    return lo === hi ? `${lo}%` : `${lo}–${hi}%`;
+  };
+  const chanceTitle = (c) =>
+    Object.entries(c).map(([v, x]) => `${VERSION_TAGS[v]} ${x}%`).join(' · ');
+  const monHtml = (id, line1, line2, versions, hint) => {
     const p = data.pokemon[id];
     return `<li class="mon" title="${p.display_name}">
       <span class="picon" style="background-image:url(${p.images.icon})"></span>
-      <span class="mon-name">${p.display_name}${versionTag(versions)}</span>
-      <span class="mon-info">${line1}${line2 ? ` · ${line2}` : ''}</span></li>`;
+      <span class="mon-name">${p.display_name}</span>
+      <span class="mon-info"${hint ? ` title="${hint}"` : ''}><span class="nw">${line1}</span>${line2 ? ` · <span class="nw">${line2}</span>` : ''}</span>
+      ${versions ? `<span class="mon-vers">${versionTag(versions)}</span>` : ''}</li>`;
   };
 
   const leaderHtml = (l) => {
@@ -565,7 +584,7 @@ function setupMap(trainers, data) {
       const mons = area?.methods[key];
       if (!mons?.length) continue;
       groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) =>
-        monHtml(m.id, levels(m.min, m.max), chance(m.chance), m.versions)).join('')}</ul>`);
+        monHtml(m.id, levels(m.min, m.max), chance(m.chance), m.versions, chanceTitle(m.chance))).join('')}</ul>`);
     }
     if (special?.length) {
       groups.push(`<h3>Especiais</h3><ul class="mons">${special.map((s) =>
