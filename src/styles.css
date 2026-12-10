@@ -130,16 +130,30 @@ img, .walker { image-rendering: pixelated; }
 
 .picker { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px; }
 .picker-bar { flex: none; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.select { position: relative; flex: 1; min-width: 0; max-width: 260px; }
+.select::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
 #group {
-  min-width: 0;
-  flex: 1;
-  max-width: 260px;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
   font: 9px var(--px);
   color: var(--ink);
   background: var(--tile);
   border: 3px solid var(--line);
   border-radius: 6px;
-  padding: 8px;
+  padding: 8px 32px 8px 8px;
+  cursor: pointer;
 }
 .pager { display: flex; align-items: center; gap: 6px; flex: none; }
 .pager-btn {
@@ -186,7 +200,9 @@ img, .walker { image-rendering: pixelated; }
   place-items: center;
   width: 56px;
   height: 56px;
-  font: 22px var(--px);
+  font: 22px/1 var(--px);
+  /* o glifo da fonte pixel tem 1/8 de espaço vazio à direita e embaixo; compensa para centralizar */
+  padding: .125em 0 0 .125em;
   color: var(--muted);
   border: 3px dashed var(--muted);
   border-radius: 50%;
