@@ -1,64 +1,168 @@
 {
- "intro": {
-  "name": "Title Screen",
-  "file": "assets/music/mus_title.mp3",
-  "seconds": 127.3
+ "intro": "mus_title",
+ "sections": {
+  "MAPSEC_CELADON_CITY": "mus_celadon",
+  "MAPSEC_CERULEAN_CAVE": "mus_rocket_hideout",
+  "MAPSEC_CERULEAN_CITY": "mus_fuchsia",
+  "MAPSEC_CINNABAR_ISLAND": "mus_cinnabar",
+  "MAPSEC_DIGLETTS_CAVE": "mus_viridian_forest",
+  "MAPSEC_FUCHSIA_CITY": "mus_fuchsia",
+  "MAPSEC_INDIGO_PLATEAU": "mus_victory_road",
+  "MAPSEC_KANTO_SAFARI_ZONE": "mus_evolution",
+  "MAPSEC_KANTO_VICTORY_ROAD": "mus_mt_moon",
+  "MAPSEC_LAVENDER_TOWN": "mus_lavender",
+  "MAPSEC_MT_MOON": "mus_mt_moon",
+  "MAPSEC_PALLET_TOWN": "mus_pallet",
+  "MAPSEC_PEWTER_CITY": "mus_pewter",
+  "MAPSEC_POKEMON_MANSION": "mus_poke_mansion",
+  "MAPSEC_POKEMON_TOWER": "mus_poke_tower",
+  "MAPSEC_POWER_PLANT": "mus_poke_mansion",
+  "MAPSEC_ROCK_TUNNEL": "mus_mt_moon",
+  "MAPSEC_ROUTE_1": "mus_route1",
+  "MAPSEC_ROUTE_10": "mus_route3",
+  "MAPSEC_ROUTE_11": "mus_route11",
+  "MAPSEC_ROUTE_12": "mus_route11",
+  "MAPSEC_ROUTE_13": "mus_route11",
+  "MAPSEC_ROUTE_14": "mus_route11",
+  "MAPSEC_ROUTE_15": "mus_route11",
+  "MAPSEC_ROUTE_16": "mus_route3",
+  "MAPSEC_ROUTE_17": "mus_route3",
+  "MAPSEC_ROUTE_18": "mus_route3",
+  "MAPSEC_ROUTE_19": "mus_route3",
+  "MAPSEC_ROUTE_2": "mus_route1",
+  "MAPSEC_ROUTE_20": "mus_route3",
+  "MAPSEC_ROUTE_21": "mus_route3",
+  "MAPSEC_ROUTE_22": "mus_route3",
+  "MAPSEC_ROUTE_23": "mus_victory_road",
+  "MAPSEC_ROUTE_24": "mus_route24",
+  "MAPSEC_ROUTE_25": "mus_route24",
+  "MAPSEC_ROUTE_3": "mus_route3",
+  "MAPSEC_ROUTE_4": "mus_route3",
+  "MAPSEC_ROUTE_5": "mus_route3",
+  "MAPSEC_ROUTE_6": "mus_route3",
+  "MAPSEC_ROUTE_7": "mus_route3",
+  "MAPSEC_ROUTE_8": "mus_route3",
+  "MAPSEC_ROUTE_9": "mus_route3",
+  "MAPSEC_SAFFRON_CITY": "mus_pewter",
+  "MAPSEC_SEAFOAM_ISLANDS": "mus_viridian_forest",
+  "MAPSEC_VERMILION_CITY": "mus_vermillion",
+  "MAPSEC_VIRIDIAN_CITY": "mus_pewter",
+  "MAPSEC_VIRIDIAN_FOREST": "mus_viridian_forest"
  },
- "map": [
-  {
-   "name": "Pallet Town",
-   "file": "assets/music/mus_pallet.mp3",
-   "seconds": 130.9
+ "tracks": {
+  "mus_title": {
+   "name": "Title",
+   "file": "assets/music/mus_title.mp3",
+   "loop_start": 3.857,
+   "loop_end": 45.0
   },
-  {
-   "name": "Viridian / Pewter City",
-   "file": "assets/music/mus_pewter.mp3",
-   "seconds": 122.4
-  },
-  {
-   "name": "Cerulean / Fuchsia City",
-   "file": "assets/music/mus_fuchsia.mp3",
-   "seconds": 130.0
-  },
-  {
-   "name": "Vermilion City",
-   "file": "assets/music/mus_vermillion.mp3",
-   "seconds": 149.0
-  },
-  {
-   "name": "Lavender Town",
-   "file": "assets/music/mus_lavender.mp3",
-   "seconds": 157.5
-  },
-  {
-   "name": "Celadon City",
+  "mus_celadon": {
+   "name": "Celadon",
    "file": "assets/music/mus_celadon.mp3",
-   "seconds": 150.5
+   "loop_start": 2.182,
+   "loop_end": 39.273
   },
-  {
-   "name": "Cinnabar Island",
+  "mus_cinnabar": {
+   "name": "Cinnabar",
    "file": "assets/music/mus_cinnabar.mp3",
-   "seconds": 138.0
+   "loop_start": 2.0,
+   "loop_end": 36.0
   },
-  {
+  "mus_evolution": {
+   "name": "Evolution",
+   "file": "assets/music/mus_evolution.mp3",
+   "loop_start": 16.0,
+   "loop_end": 32.0
+  },
+  "mus_fuchsia": {
+   "name": "Fuchsia",
+   "file": "assets/music/mus_fuchsia.mp3",
+   "loop_start": 2.0,
+   "loop_end": 34.0
+  },
+  "mus_lavender": {
+   "name": "Lavender",
+   "file": "assets/music/mus_lavender.mp3",
+   "loop_start": 7.5,
+   "loop_end": 82.5
+  },
+  "mus_mt_moon": {
+   "name": "Mt Moon",
+   "file": "assets/music/mus_mt_moon.mp3",
+   "loop_start": 0.0,
+   "loop_end": 92.094
+  },
+  "mus_pallet": {
+   "name": "Pallet",
+   "file": "assets/music/mus_pallet.mp3",
+   "loop_start": 0.0,
+   "loop_end": 43.636
+  },
+  "mus_pewter": {
+   "name": "Pewter",
+   "file": "assets/music/mus_pewter.mp3",
+   "loop_start": 0.476,
+   "loop_end": 61.429
+  },
+  "mus_poke_mansion": {
+   "name": "Poke Mansion",
+   "file": "assets/music/mus_poke_mansion.mp3",
+   "loop_start": 14.545,
+   "loop_end": 65.454
+  },
+  "mus_poke_tower": {
+   "name": "Poke Tower",
+   "file": "assets/music/mus_poke_tower.mp3",
+   "loop_start": 1.791,
+   "loop_end": 59.104
+  },
+  "mus_rocket_hideout": {
+   "name": "Rocket Hideout",
+   "file": "assets/music/mus_rocket_hideout.mp3",
+   "loop_start": 1.846,
+   "loop_end": 73.846
+  },
+  "mus_route1": {
    "name": "Route 1",
    "file": "assets/music/mus_route1.mp3",
-   "seconds": 124.4
+   "loop_start": 0.259,
+   "loop_end": 25.086
   },
-  {
-   "name": "Route 3",
-   "file": "assets/music/mus_route3.mp3",
-   "seconds": 129.0
-  },
-  {
+  "mus_route11": {
    "name": "Route 11",
    "file": "assets/music/mus_route11.mp3",
-   "seconds": 127.7
+   "loop_start": 3.871,
+   "loop_end": 34.839
   },
-  {
+  "mus_route24": {
    "name": "Route 24",
    "file": "assets/music/mus_route24.mp3",
-   "seconds": 122.5
+   "loop_start": 0.508,
+   "loop_end": 20.847
+  },
+  "mus_route3": {
+   "name": "Route 3",
+   "file": "assets/music/mus_route3.mp3",
+   "loop_start": 5.081,
+   "loop_end": 36.048
+  },
+  "mus_vermillion": {
+   "name": "Vermillion",
+   "file": "assets/music/mus_vermillion.mp3",
+   "loop_start": 0.0,
+   "loop_end": 37.241
+  },
+  "mus_victory_road": {
+   "name": "Victory Road",
+   "file": "assets/music/mus_victory_road.mp3",
+   "loop_start": 3.971,
+   "loop_end": 32.206
+  },
+  "mus_viridian_forest": {
+   "name": "Viridian Forest",
+   "file": "assets/music/mus_viridian_forest.mp3",
+   "loop_start": 0.234,
+   "loop_end": 105.234
   }
- ]
+ }
 }

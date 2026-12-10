@@ -337,7 +337,6 @@ img.type { width: 48px; height: 18px; }
 /* em telas menores fica no rodapé, sem cobrir nada; nas largas, fixo no canto (abaixo) */
 .audio { flex: none; display: flex; gap: 6px; align-self: flex-start; }
 .audio-row { display: flex; gap: 6px; }
-.audio-row.is-hidden { display: none; }
 .audio-btn {
   position: relative;
   width: 36px;
@@ -367,8 +366,7 @@ img.type { width: 48px; height: 18px; }
   transform: rotate(-45deg);
 }
 @media (min-width: 1200px) {
-  .audio { position: fixed; left: 16px; bottom: 16px; flex-direction: column; }
-  .audio-row.is-hidden { display: flex; visibility: hidden; } /* mantém liga/desliga no mesmo lugar */
+  .audio { position: fixed; left: 16px; bottom: 16px; }
 }
 
 /* --- celular / telas baixas ----------------------------------------------------------- */

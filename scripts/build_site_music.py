@@ -3,36 +3,30 @@
 Uso: python scripts/build_site_music.py <soundfont.sf2>
 Requer fluidsynth e ffmpeg no PATH. Só lê de db/ — nada em db/ é alterado.
 
-Os MIDIs do decomp marcam o trecho que repete com os marcadores "[" e "]". Cada faixa
-sai como: introdução + o trecho de loop repetido até passar de MIN_SECONDS + fade-out.
+Os MIDIs do decomp marcam o trecho que repete com os marcadores "[" e "]". Cada faixa sai
+como introdução + uma volta do loop (+ uma sobra), e o site repete o trecho [loop_start,
+loop_end] sem emenda via Web Audio.
+
+A música de cada seção do mapa é a do mapa externo dela no jogo (db/data/maps/*.json).
+Rodar depois de build_site_map.py.
 
 Saída: src/assets/music/<nome>.mp3 e src/data/music.json
 """
-import json, os, shutil, struct, subprocess, sys, tempfile
+import glob, json, os, re, shutil, struct, subprocess, sys, tempfile
+from collections import Counter
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 MIDI_DIR = os.path.join(ROOT, "db", "assets", "audio", "music")
+MAPS = os.path.join(ROOT, "db", "data", "maps")
+KANTO = os.path.join(ROOT, "src", "data", "kanto_map.json")
 OUT_DIR = os.path.join(ROOT, "src", "assets", "music")
 OUT_DATA = os.path.join(ROOT, "src", "data", "music.json")
 
 # música das telas antes do mapa
-INTRO = ("mus_title", "Title Screen")
-# temas principais das cidades e rotas de Kanto, tocados em ordem aleatória no mapa
-MAP_SONGS = [
-    ("mus_pallet", "Pallet Town"),
-    ("mus_pewter", "Viridian / Pewter City"),
-    ("mus_fuchsia", "Cerulean / Fuchsia City"),
-    ("mus_vermillion", "Vermilion City"),
-    ("mus_lavender", "Lavender Town"),
-    ("mus_celadon", "Celadon City"),
-    ("mus_cinnabar", "Cinnabar Island"),
-    ("mus_route1", "Route 1"),
-    ("mus_route3", "Route 3"),
-    ("mus_route11", "Route 11"),
-    ("mus_route24", "Route 24"),
-]
-MIN_SECONDS = 120
-FADE_SECONDS = 5
+INTRO = "mus_title"
+ALIASES = {"MAPSEC_ROUTE_4_POKECENTER": "MAPSEC_ROUTE_4", "MAPSEC_ROUTE_10_POKECENTER": "MAPSEC_ROUTE_10"}
+TAIL_SECONDS = 1.5        # sobra depois do fim do loop (o site volta antes de chegar nela)
+TARGET_MEAN_DB = -20.0    # volume médio alvo; ganho fixo, para o ponto de loop não ter salto
 SAMPLE_RATE = 32000
 BITRATE = "96k"
 
@@ -97,41 +91,63 @@ def loop_points(path):
     return start, stop
 
 
+def section_songs():
+    """Seção do mapa -> música do mapa externo dela (cidade/rota/caverna)."""
+    sections = json.load(open(KANTO, encoding="utf-8"))["sections"]
+    by_sec = {}
+    for m in map(lambda f: json.load(open(f, encoding="utf-8")), glob.glob(os.path.join(MAPS, "*.json"))):
+        sec = ALIASES.get(m["region_map_section"], m["region_map_section"])
+        if sec in sections:
+            by_sec.setdefault(sec, []).append(m)
+    out = {}
+    for sec, maps in by_sec.items():
+        outdoor = [m for m in maps if m["map_type"] != "MAP_TYPE_INDOOR"] or maps
+        out[sec] = Counter(m["music"] for m in outdoor).most_common(1)[0][0].lower()
+    return dict(sorted(out.items()))
+
+
+def title(name):
+    """'mus_route11' -> 'Route 11', 'mus_mt_moon' -> 'Mt Moon'."""
+    return re.sub(r"(\D)(\d)", r"\1 \2", " ".join(w.capitalize() for w in name.removeprefix("mus_").split("_")))
+
+
+def gain_db(wav):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "volumedetect", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    mean = float(re.search(r"mean_volume: (-?[\d.]+)", r.stderr).group(1))
+    peak = float(re.search(r"max_volume: (-?[\d.]+)", r.stderr).group(1))
+    return min(TARGET_MEAN_DB - mean, -1.0 - peak)  # sem clipar
+
+
 def render(sf2, name, tmp):
     mid = os.path.join(MIDI_DIR, f"{name}.mid")
     wav = os.path.join(tmp, f"{name}.wav")
     subprocess.run(["fluidsynth", "-ni", "-q", "-r", str(SAMPLE_RATE), "-F", wav, sf2, mid], check=True)
     start, stop = loop_points(mid)
     if start is None or stop - start < 2:
-        start, stop = 0.0, stop  # sem loop: repete a faixa inteira
-    repeats = 1
-    while stop + (stop - start) * repeats < MIN_SECONDS:
-        repeats += 1
-    total = stop + (stop - start) * repeats
-    parts = [f"[0:a]atrim=0:{stop:.3f},asetpts=PTS-STARTPTS[p0]"]
-    parts += [f"[0:a]atrim={start:.3f}:{stop:.3f},asetpts=PTS-STARTPTS[p{k + 1}]" for k in range(repeats)]
-    chain = "".join(f"[p{k}]" for k in range(repeats + 1))
-    filt = ";".join(parts) + f";{chain}concat=n={repeats + 1}:v=0:a=1," \
-        f"afade=t=out:st={total - FADE_SECONDS:.3f}:d={FADE_SECONDS},loudnorm=I=-18:TP=-1.5[out]"
+        start = 0.0  # sem marcador: a faixa inteira repete
     mp3 = os.path.join(OUT_DIR, f"{name}.mp3")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-filter_complex", filt, "-map", "[out]",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav,
+                    "-af", f"atrim=0:{stop + TAIL_SECONDS:.3f},volume={gain_db(wav):.2f}dB",
                     "-ar", "44100", "-b:a", BITRATE, mp3], check=True)
-    return {"file": f"assets/music/{name}.mp3", "seconds": round(total, 1)}
+    return {"name": title(name), "file": f"assets/music/{name}.mp3",
+            "loop_start": round(start, 3), "loop_end": round(stop, 3)}
 
 
 def main():
     if len(sys.argv) < 2:
         sys.exit("uso: python scripts/build_site_music.py <soundfont.sf2>")
     sf2 = os.path.abspath(sys.argv[1])
+    sections = section_songs()
+    names = [INTRO, *sorted(set(sections.values()))]
     shutil.rmtree(OUT_DIR, ignore_errors=True)
     os.makedirs(OUT_DIR)
     with tempfile.TemporaryDirectory() as tmp:
-        track = lambda name, title: {"name": title, **render(sf2, name, tmp)}
-        data = {"intro": track(*INTRO), "map": [track(*s) for s in MAP_SONGS]}
+        tracks = {n: render(sf2, n, tmp) for n in names}
     with open(OUT_DATA, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
-    for t in [data["intro"], *data["map"]]:
-        print(f"{t['seconds']:6.1f}s  {t['name']}")
+        json.dump({"intro": INTRO, "sections": sections, "tracks": tracks}, f, ensure_ascii=False, indent=1)
+    for n, t in tracks.items():
+        print(f"{t['loop_start']:6.1f}s -> {t['loop_end']:6.1f}s  {n}")
 
 
 if __name__ == "__main__":

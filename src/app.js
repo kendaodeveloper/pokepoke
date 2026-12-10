@@ -62,7 +62,7 @@ function newId() {
 function showStep(name) {
   for (const s of ['trainer', 'starter', 'map']) $(`step-${s}`).hidden = s !== name;
   $('subtitle').textContent = SUBTITLES[name];
-  sound.setScene(name === 'map' ? 'map' : 'intro');
+  if (name !== 'map') sound.setScene('intro');
   window.scrollTo(0, 0);
 }
 
@@ -74,91 +74,75 @@ function playCry(src) {
 }
 
 // --- áudio: música de fundo e liga/desliga de música e sons --------------------------
-// Antes do mapa toca a música inicial em loop; no mapa, os temas de cidades e rotas
-// em ordem aleatória. O navegador só deixa tocar depois do primeiro clique/tecla.
+// Antes do mapa toca a música inicial; no mapa, a música do lugar onde o jogador está.
+// Web Audio repete o trecho [loop_start, loop_end] de cada faixa sem emenda. Tenta tocar
+// já ao carregar; se o navegador bloquear, começa no primeiro clique/tecla.
 
 const sound = (() => {
   let settings = { music: true, sound: true };
   try { settings = { ...settings, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) }; } catch {}
   const save = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch {} };
 
-  const player = new Audio();
-  player.volume = MUSIC_VOLUME;
-  let tracks = { intro: null, map: [] };
-  let scene = null;
-  let order = [];
-  let pos = 0;
-  let unlocked = false;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  const ctx = Ctx ? new Ctx() : null;
+  const gain = ctx?.createGain();
+  gain?.connect(ctx.destination);
 
-  const shuffle = (n, avoidFirst) => {
-    const a = [...Array(n).keys()];
-    for (let i = n - 1; i > 0; i--) {
-      const j = randInt(i + 1);
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    if (n > 1 && a[0] === avoidFirst) [a[0], a[1]] = [a[1], a[0]]; // não repete a que acabou de tocar
-    return a;
+  let music = { intro: null, sections: {}, tracks: {} };
+  let wanted = null;   // id da faixa que deveria estar tocando
+  let source = null;
+  const buffers = {};
+
+  const decode = (id) => {
+    buffers[id] ??= fetch(music.tracks[id].file)
+      .then((r) => r.arrayBuffer())
+      .then((b) => new Promise((ok, fail) => ctx.decodeAudioData(b, ok, fail)));
+    return buffers[id];
   };
-  const current = () => (scene === 'map' ? tracks.map[order[pos]] : tracks.intro);
 
-  function load() {
-    const t = current();
-    if (!t) return;
-    player.src = t.file;
-    player.loop = scene !== 'map';
-    $('next-track').title = $('prev-track').title = `Tocando: ${t.name}`;
-    if (settings.music && unlocked) player.play().catch(() => {});
+  async function play(id) {
+    if (!ctx || !id || id === wanted) return;
+    wanted = id;
+    const buffer = await decode(id).catch(() => null);
+    if (!buffer || wanted !== id) return; // trocou de faixa enquanto carregava
+    source?.stop();
+    const t = music.tracks[id];
+    source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.loopStart = t.loop_start;
+    source.loopEnd = Math.min(t.loop_end, buffer.duration);
+    source.connect(gain);
+    source.start();
+    $('toggle-music').title = `Música: ${t.name}`;
   }
 
-  function step(delta) {
-    if (scene !== 'map' || !tracks.map.length) return;
-    pos += delta;
-    if (pos >= order.length) { order = shuffle(tracks.map.length, order[order.length - 1]); pos = 0; }
-    if (pos < 0) pos = order.length - 1;
-    load();
-  }
-  player.addEventListener('ended', () => step(1));
-
-  function render() {
+  function apply() {
+    if (!ctx) return;
+    gain.gain.value = settings.music ? MUSIC_VOLUME : 0;
+    if (settings.music) ctx.resume().catch(() => {});
+    else ctx.suspend().catch(() => {});
     $('toggle-music').setAttribute('aria-pressed', String(settings.music));
     $('toggle-sound').setAttribute('aria-pressed', String(settings.sound));
-    $('track-controls').classList.toggle('is-hidden', scene !== 'map');
   }
 
-  function unlock() {
-    if (unlocked) return;
-    unlocked = true;
-    if (settings.music && player.src) player.play().catch(() => {});
+  // desbloqueio: o navegador só libera o áudio depois de uma interação
+  const unlock = () => { if (settings.music) ctx?.resume().catch(() => {}); };
+  for (const ev of ['pointerdown', 'keydown', 'touchstart']) {
+    window.addEventListener(ev, unlock, { capture: true, passive: true });
   }
-  window.addEventListener('pointerdown', unlock, { capture: true });
-  window.addEventListener('keydown', unlock, { capture: true });
 
   return {
     settings,
     init(data) {
-      tracks = data;
-      $('prev-track').addEventListener('click', () => step(-1));
-      $('next-track').addEventListener('click', () => step(1));
-      $('toggle-music').addEventListener('click', () => {
-        settings.music = !settings.music;
-        save();
-        if (settings.music) player.play().catch(() => {});
-        else player.pause();
-        render();
-      });
-      $('toggle-sound').addEventListener('click', () => {
-        settings.sound = !settings.sound;
-        save();
-        render();
-      });
-      render();
+      music = data;
+      $('toggle-music').addEventListener('click', () => { settings.music = !settings.music; save(); apply(); });
+      $('toggle-sound').addEventListener('click', () => { settings.sound = !settings.sound; save(); apply(); });
+      apply();
     },
-    setScene(name) {
-      if (name === scene) return;
-      scene = name;
-      if (scene === 'map') { order = shuffle(tracks.map.length); pos = 0; }
-      load();
-      render();
+    // cena 'intro' (telas antes do mapa) ou a seção do mapa onde o jogador está
+    setScene(scene, location) {
+      play(scene === 'map' ? music.sections[location] || music.intro : music.intro);
     },
   };
 })();
@@ -524,7 +508,14 @@ function setupMap(trainers, data) {
     $('area-body').innerHTML = groups.join('') || '<p class="muted">Nenhum Pokémon por aqui.</p>';
   }
 
-  return { show: () => { closeArea(); placePlayer(); showStep('map'); } };
+  return {
+    show: () => {
+      closeArea();
+      placePlayer();
+      showStep('map');
+      sound.setScene('map', loadPlayer().location || kanto.start);
+    },
+  };
 }
 
 // --- início ----------------------------------------------------------------------------
