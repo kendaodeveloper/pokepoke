@@ -9,6 +9,7 @@ Saída:
   src/assets/map/kanto.png   mapa da região (sem a moldura e o botão de troca de mapa)
   src/data/kanto_map.json    grade clicável: seção de cada célula nas camadas mapa/dungeon
   src/data/encounters.json   por seção: áreas (mapas/andares) com Pokémon por método + especiais
+  src/data/leaders.json      por seção: líderes de ginásio, Elite Four e campeão, com tipo e time
 """
 import glob, json, os, re, struct, sys
 from collections import defaultdict
@@ -50,6 +51,14 @@ SPECIAL_AREAS = {
     "cerulean-cave-b1f": "MAPSEC_CERULEAN_CAVE",
 }
 SPECIAL_METHODS = {"gift", "npc-trade", "static", "pokeflute"}
+LEAGUE = "MAPSEC_INDIGO_PLATEAU"
+# especialidade de cada líder (contar os tipos do time erra: o time da Agatha tem mais Veneno que Fantasma)
+SPECIALTY = {
+    "leader_brock": "rock", "leader_misty": "water", "leader_lt_surge": "electric", "leader_erika": "grass",
+    "leader_koga": "poison", "leader_sabrina": "psychic", "leader_blaine": "fire", "leader_giovanni": "ground",
+    "elite_four_lorelei": "ice", "elite_four_bruno": "fighting", "elite_four_agatha": "ghost", "elite_four_lance": "dragon",
+}
+BADGES = ["Boulder", "Cascade", "Thunder", "Rainbow", "Soul", "Marsh", "Volcano", "Earth"]
 VERSIONS = ("firered", "leafgreen")
 
 
@@ -188,6 +197,41 @@ def build_encounters(sections_used):
     return out, dex
 
 
+def build_leaders(dex, sections_used):
+    """Líderes de ginásio, Elite Four e campeão, por seção do mapa. Times da 1ª vez (as revanches têm Pokémon da 2ª geração). O time do campeão
+    (rival) depende do inicial que ele escolheu: chave = Pokémon inicial do rival."""
+    sp = species_index(dex)
+    maps = {m["name"]: m for m in map(load, glob.glob(os.path.join(DB, "data", "maps", "*.json")))}
+
+    def entry(d, role, order, **extra):
+        trainer = d["trainerPic"].removeprefix("TRAINER_PIC_").lower()  # id em trainers.json
+        return {"role": role, "order": order, "trainer": trainer,
+                "name": " ".join(w.capitalize() for w in d["trainerName"].split()),
+                "type": SPECIALTY.get(trainer),
+                "team": [{"id": sp[m["species"]], "level": m["lvl"]} for m in d["party"]], **extra}
+
+    out = defaultdict(list)
+    for g in load(os.path.join(DB, "data", "gym_leaders.json")):
+        sec = maps[g["map"]]["region_map_section"]
+        number = int(re.search(r"BADGE0?(\d+)", g["badge_flag"]).group(1))
+        out[sec].append(entry(g["leader_data"], "gym", number, badge=f"{BADGES[number - 1]} Badge"))
+
+    league = load(os.path.join(DB, "data", "elite_four_and_champion.json"))
+    for order, t in enumerate((t for t in league if t["id"].startswith("TRAINER_ELITE_FOUR_")
+                               and not t["id"].endswith("_2")), start=1):
+        out[LEAGUE].append(entry(t, "elite_four", order))  # salões da Liga ficam no Indigo Plateau
+    champions = [t for t in league if t["id"].startswith("TRAINER_CHAMPION_FIRST_")]
+    champ = entry(champions[0], "champion", 5, name="Blue")
+    champ["trainer"] = "rival_late"  # o retrato/overworld do rival no site
+    champ.pop("team")
+    champ["teams"] = {sp["SPECIES_" + t["id"].removeprefix("TRAINER_CHAMPION_FIRST_")]:
+                      [{"id": sp[m["species"]], "level": m["lvl"]} for m in t["party"]] for t in champions}
+    champ.pop("type")  # time misto, sem especialidade
+    out[LEAGUE].append(champ)
+
+    return {sec: sorted(v, key=lambda e: e["order"]) for sec, v in sorted(out.items()) if sec in sections_used}
+
+
 def main():
     if not DECOMP:
         sys.exit("uso: python scripts/build_site_map.py <caminho/para/pokefirered>")
@@ -219,6 +263,7 @@ def main():
         "sections": {s: {"name": pretty(sections[s]["name"]), "kind": kind(s), "cell": first_cell(s)} for s in sorted(used)},
     })
     save("data/encounters.json", encounters)
+    save("data/leaders.json", build_leaders(dex, used))
 
     wild = {e["id"] for sec in encounters.values() for a in sec["areas"] for ms in a["methods"].values() for e in ms}
     special = {s["id"] for sec in encounters.values() for s in sec["special"]}

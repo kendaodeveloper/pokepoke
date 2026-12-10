@@ -1,0 +1,410 @@
+{
+ "MAPSEC_CELADON_CITY": [
+  {
+   "role": "gym",
+   "order": 4,
+   "trainer": "leader_erika",
+   "name": "Erika",
+   "type": "grass",
+   "team": [
+    {
+     "id": 71,
+     "level": 29
+    },
+    {
+     "id": 114,
+     "level": 24
+    },
+    {
+     "id": 45,
+     "level": 29
+    }
+   ],
+   "badge": "Rainbow Badge"
+  }
+ ],
+ "MAPSEC_CERULEAN_CITY": [
+  {
+   "role": "gym",
+   "order": 2,
+   "trainer": "leader_misty",
+   "name": "Misty",
+   "type": "water",
+   "team": [
+    {
+     "id": 120,
+     "level": 18
+    },
+    {
+     "id": 121,
+     "level": 21
+    }
+   ],
+   "badge": "Cascade Badge"
+  }
+ ],
+ "MAPSEC_CINNABAR_ISLAND": [
+  {
+   "role": "gym",
+   "order": 7,
+   "trainer": "leader_blaine",
+   "name": "Blaine",
+   "type": "fire",
+   "team": [
+    {
+     "id": 58,
+     "level": 42
+    },
+    {
+     "id": 77,
+     "level": 40
+    },
+    {
+     "id": 78,
+     "level": 42
+    },
+    {
+     "id": 59,
+     "level": 47
+    }
+   ],
+   "badge": "Volcano Badge"
+  }
+ ],
+ "MAPSEC_FUCHSIA_CITY": [
+  {
+   "role": "gym",
+   "order": 5,
+   "trainer": "leader_koga",
+   "name": "Koga",
+   "type": "poison",
+   "team": [
+    {
+     "id": 109,
+     "level": 37
+    },
+    {
+     "id": 89,
+     "level": 39
+    },
+    {
+     "id": 109,
+     "level": 37
+    },
+    {
+     "id": 110,
+     "level": 43
+    }
+   ],
+   "badge": "Soul Badge"
+  }
+ ],
+ "MAPSEC_INDIGO_PLATEAU": [
+  {
+   "role": "elite_four",
+   "order": 1,
+   "trainer": "elite_four_lorelei",
+   "name": "Lorelei",
+   "type": "ice",
+   "team": [
+    {
+     "id": 87,
+     "level": 52
+    },
+    {
+     "id": 91,
+     "level": 51
+    },
+    {
+     "id": 80,
+     "level": 52
+    },
+    {
+     "id": 124,
+     "level": 54
+    },
+    {
+     "id": 131,
+     "level": 54
+    }
+   ]
+  },
+  {
+   "role": "elite_four",
+   "order": 2,
+   "trainer": "elite_four_bruno",
+   "name": "Bruno",
+   "type": "fighting",
+   "team": [
+    {
+     "id": 95,
+     "level": 51
+    },
+    {
+     "id": 107,
+     "level": 53
+    },
+    {
+     "id": 106,
+     "level": 53
+    },
+    {
+     "id": 95,
+     "level": 54
+    },
+    {
+     "id": 68,
+     "level": 56
+    }
+   ]
+  },
+  {
+   "role": "elite_four",
+   "order": 3,
+   "trainer": "elite_four_agatha",
+   "name": "Agatha",
+   "type": "ghost",
+   "team": [
+    {
+     "id": 94,
+     "level": 54
+    },
+    {
+     "id": 42,
+     "level": 54
+    },
+    {
+     "id": 93,
+     "level": 53
+    },
+    {
+     "id": 24,
+     "level": 56
+    },
+    {
+     "id": 94,
+     "level": 58
+    }
+   ]
+  },
+  {
+   "role": "elite_four",
+   "order": 4,
+   "trainer": "elite_four_lance",
+   "name": "Lance",
+   "type": "dragon",
+   "team": [
+    {
+     "id": 130,
+     "level": 56
+    },
+    {
+     "id": 148,
+     "level": 54
+    },
+    {
+     "id": 148,
+     "level": 54
+    },
+    {
+     "id": 142,
+     "level": 58
+    },
+    {
+     "id": 149,
+     "level": 60
+    }
+   ]
+  },
+  {
+   "role": "champion",
+   "order": 5,
+   "trainer": "rival_late",
+   "name": "Blue",
+   "teams": {
+    "7": [
+     {
+      "id": 18,
+      "level": 59
+     },
+     {
+      "id": 65,
+      "level": 57
+     },
+     {
+      "id": 112,
+      "level": 59
+     },
+     {
+      "id": 59,
+      "level": 59
+     },
+     {
+      "id": 103,
+      "level": 61
+     },
+     {
+      "id": 9,
+      "level": 63
+     }
+    ],
+    "1": [
+     {
+      "id": 18,
+      "level": 59
+     },
+     {
+      "id": 65,
+      "level": 57
+     },
+     {
+      "id": 112,
+      "level": 59
+     },
+     {
+      "id": 130,
+      "level": 59
+     },
+     {
+      "id": 59,
+      "level": 61
+     },
+     {
+      "id": 3,
+      "level": 63
+     }
+    ],
+    "4": [
+     {
+      "id": 18,
+      "level": 59
+     },
+     {
+      "id": 65,
+      "level": 57
+     },
+     {
+      "id": 112,
+      "level": 59
+     },
+     {
+      "id": 103,
+      "level": 59
+     },
+     {
+      "id": 130,
+      "level": 61
+     },
+     {
+      "id": 6,
+      "level": 63
+     }
+    ]
+   }
+  }
+ ],
+ "MAPSEC_PEWTER_CITY": [
+  {
+   "role": "gym",
+   "order": 1,
+   "trainer": "leader_brock",
+   "name": "Brock",
+   "type": "rock",
+   "team": [
+    {
+     "id": 74,
+     "level": 12
+    },
+    {
+     "id": 95,
+     "level": 14
+    }
+   ],
+   "badge": "Boulder Badge"
+  }
+ ],
+ "MAPSEC_SAFFRON_CITY": [
+  {
+   "role": "gym",
+   "order": 6,
+   "trainer": "leader_sabrina",
+   "name": "Sabrina",
+   "type": "psychic",
+   "team": [
+    {
+     "id": 64,
+     "level": 38
+    },
+    {
+     "id": 122,
+     "level": 37
+    },
+    {
+     "id": 49,
+     "level": 38
+    },
+    {
+     "id": 65,
+     "level": 43
+    }
+   ],
+   "badge": "Marsh Badge"
+  }
+ ],
+ "MAPSEC_VERMILION_CITY": [
+  {
+   "role": "gym",
+   "order": 3,
+   "trainer": "leader_lt_surge",
+   "name": "Lt. Surge",
+   "type": "electric",
+   "team": [
+    {
+     "id": 100,
+     "level": 21
+    },
+    {
+     "id": 25,
+     "level": 18
+    },
+    {
+     "id": 26,
+     "level": 24
+    }
+   ],
+   "badge": "Thunder Badge"
+  }
+ ],
+ "MAPSEC_VIRIDIAN_CITY": [
+  {
+   "role": "gym",
+   "order": 8,
+   "trainer": "leader_giovanni",
+   "name": "Giovanni",
+   "type": "ground",
+   "team": [
+    {
+     "id": 111,
+     "level": 45
+    },
+    {
+     "id": 51,
+     "level": 42
+    },
+    {
+     "id": 31,
+     "level": 44
+    },
+    {
+     "id": 34,
+     "level": 45
+    },
+    {
+     "id": 111,
+     "level": 50
+    }
+   ],
+   "badge": "Earth Badge"
+  }
+ ]
+}

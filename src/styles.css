@@ -270,7 +270,10 @@ img.type { width: 48px; height: 18px; }
 .cell { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 2px; }
 .cell.is-hover, .cell:focus-visible { background: rgba(255, 255, 255, .45); outline: none; }
 .cell.is-open { background: rgba(227, 53, 13, .55); }
-.player { background-repeat: no-repeat; image-rendering: pixelated; pointer-events: none; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .6)); }
+.player, .leader { position: absolute; background-repeat: no-repeat; image-rendering: pixelated; pointer-events: none; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .6)); }
+/* o jogador pisca no mapa, como o ícone do jogo */
+.player { z-index: 1; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 
 .area {
   position: absolute;
@@ -302,6 +305,20 @@ img.type { width: 48px; height: 18px; }
 .area-tab[aria-selected="true"] { background: var(--tile-on); border-color: var(--line); }
 .area-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 .area-body { min-height: 0; overflow: auto; }
+.area-foot { flex: none; display: flex; justify-content: flex-end; }
+.area-foot .btn { padding: 10px 12px; font-size: 9px; }
+
+.leaders { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.leader-card { display: flex; gap: 8px; align-items: center; padding: 4px 6px; background: var(--tile); border-radius: 6px; }
+.leader-pic { flex: none; width: 48px; height: 48px; display: grid; place-items: center; }
+.leader-pic img { width: 48px; height: 48px; }
+.leader-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.leader-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.leader-name img.type { width: 32px; height: 12px; }
+.leader-team { display: flex; flex-wrap: wrap; gap: 2px; }
+.team-mon { position: relative; width: 32px; height: 32px; }
+.team-mon .picon { display: block; }
+.team-mon small { position: absolute; right: -2px; bottom: -2px; font: 7px var(--px); color: var(--ink); background: var(--panel); border-radius: 3px; padding: 1px 2px; }
 .area-body h3 { font: 8px var(--px); color: var(--muted); text-transform: uppercase; margin: 8px 0 6px; }
 .area-body h3:first-child { margin-top: 0; }
 .mons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px; }

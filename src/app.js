@@ -29,6 +29,10 @@ const METHODS = {
 };
 const SPECIAL_METHODS = { gift: 'Presente', 'npc-trade': 'Troca', static: 'Encontro fixo', pokeflute: 'Poké Flute' };
 const VERSION_TAGS = { firered: 'FR', leafgreen: 'LG' };
+const LEADER_ROLES = { gym: 'Líder de ginásio', elite_four: 'Elite Four', champion: 'Campeão' };
+// o rival escolhe o inicial com vantagem sobre o do jogador (Pikachu: fica com o Squirtle)
+const RIVAL_STARTER = { 1: 4, 4: 7, 7: 1, 25: 7 };
+const OW_SCALE = 0.5; // sprites no mapa em meia escala
 
 // Overworld: 3 quadros lado a lado (baixo, cima, esquerda); a direita é a esquerda espelhada.
 // Folha mais estreita que 3 quadros (ex.: old_man_lying_down) fica parada inteira.
@@ -363,7 +367,7 @@ function setupStarter(data, onChosen) {
 // --- 3. mapa de Kanto -----------------------------------------------------------------
 
 function setupMap(trainers, data) {
-  const { kanto, encounters } = data;
+  const { kanto, encounters, leaders } = data;
   const [mapW, mapH] = kanto.size;
   const { cols, rows, cell, x: gx, y: gy } = kanto.grid;
   const pct = (v, total) => `${(v / total) * 100}%`;
@@ -389,7 +393,9 @@ function setupMap(trainers, data) {
       btn.dataset.sec = secs[0];
       btn.addEventListener('mouseenter', () => hover(secs));
       btn.addEventListener('focus', () => hover(secs));
-      btn.addEventListener('click', () => openArea(secs, btn));
+      btn.dataset.cx = cx;
+      btn.dataset.cy = cy;
+      btn.addEventListener('click', () => (openCell === btn ? closeArea() : openArea(secs, btn)));
       cells.push(btn);
       box.appendChild(btn);
     }
@@ -403,29 +409,49 @@ function setupMap(trainers, data) {
 
   const here = () => `Você está em ${secName(loadPlayer().location || kanto.start)}`;
 
-  // ícone do personagem: 1º quadro do overworld (olhando para baixo) em meia escala,
-  // com os pés no centro da célula
-  const PLAYER_SCALE = 0.5;
-  function placePlayer() {
-    const player = loadPlayer();
-    const t = trainers.find((x) => x.id === player.trainer) || trainers.find((x) => x.id === DEFAULT_TRAINER);
-    const [cx, cy] = kanto.sections[player.location || kanto.start].cell;
+  const trainerById = (id) => trainers.find((x) => x.id === id) || trainers.find((x) => x.id === DEFAULT_TRAINER);
+
+  // desenha o 1º quadro do overworld (olhando para baixo) em meia escala, com os pés no
+  // centro da célula; dx desloca na horizontal (px do mapa)
+  function placeSprite(el, overworld, [cx, cy], dx = 0) {
     const img = new Image();
     img.onload = () => {
       const { naturalWidth: w, naturalHeight: h } = img;
       const frameW = w >= OW_FRAMES * MIN_FRAME_W ? w / OW_FRAMES : w;
-      const el = $('player');
-      el.style.backgroundImage = `url(${t.overworld})`;
+      const sw = frameW * OW_SCALE;
+      const sh = h * OW_SCALE;
+      el.style.backgroundImage = `url(${overworld})`;
       el.style.backgroundSize = `${(w / frameW) * 100}% 100%`;
-      const pw = frameW * PLAYER_SCALE;
-      const ph = h * PLAYER_SCALE;
-      el.style.width = pct(pw, mapW);
-      el.style.height = pct(ph, mapH);
-      el.style.left = pct(gx + cx * cell + cell / 2 - pw / 2, mapW);
-      el.style.top = pct(gy + cy * cell + cell / 2 + 1 - ph, mapH);
+      el.style.width = pct(sw, mapW);
+      el.style.height = pct(sh, mapH);
+      el.style.left = pct(gx + cx * cell + cell / 2 - sw / 2 + dx, mapW);
+      el.style.top = pct(gy + cy * cell + cell / 2 + 1 - sh, mapH);
     };
-    img.src = t.overworld;
+    img.src = overworld;
+  }
+
+  // posição do jogador: a célula salva (se for da seção) ou a célula principal da seção
+  const playerCell = (player) => {
+    const sec = player.location || kanto.start;
+    const c = player.cell;
+    return c && cellSecs(c[0], c[1]).includes(sec) ? c : kanto.sections[sec].cell;
+  };
+
+  function placePlayer() {
+    const player = loadPlayer();
+    placeSprite($('player'), trainerById(player.trainer).overworld, playerCell(player));
     $('map-hover').textContent = here();
+  }
+
+  // líderes no mapa: o de ginásio da cidade ou, no Indigo Plateau, o campeão; um pouco à
+  // direita, para o jogador não cobrir quando estiver na mesma cidade
+  for (const [sec, list] of Object.entries(leaders)) {
+    const l = list.find((e) => e.role === 'gym') || list.find((e) => e.role === 'champion');
+    const el = document.createElement('div');
+    el.className = 'leader';
+    el.title = `${LEADER_ROLES[l.role]}: ${l.name}`;
+    $('map').insertBefore(el, $('player'));
+    placeSprite(el, trainerById(l.trainer).overworld, kanto.sections[sec].cell, cell / 2);
   }
 
   // --- painel da área: abas com as áreas da célula (cidade, rota, caverna, andares) ---
@@ -435,16 +461,17 @@ function setupMap(trainers, data) {
     for (const sec of secs) {
       const { areas, special } = encounters[sec];
       if (areas.length <= 1) {
-        out.push({ label: secName(sec), area: areas[0], special });
+        out.push({ sec, first: true, label: secName(sec), area: areas[0], special });
         continue;
       }
-      for (const area of areas) out.push({ label: `${secName(sec)} ${area.name}`, area, special: [] });
-      if (special.length) out.push({ label: `${secName(sec)} · Especiais`, special });
+      areas.forEach((area, i) => out.push({ sec, first: i === 0, label: `${secName(sec)} ${area.name}`, area, special: [] }));
+      if (special.length) out.push({ sec, label: `${secName(sec)} · Especiais`, special });
     }
     return out;
   }
 
   let openCell = null;
+  let selected = null; // aba aberta no painel
   function openArea(secs, btn) {
     openCell?.classList.remove('is-open');
     openCell = btn;
@@ -464,7 +491,9 @@ function setupMap(trainers, data) {
     }));
     const show = (i) => {
       [...tabs.children].forEach((t, j) => t.setAttribute('aria-selected', String(i === j)));
-      renderArea(opts[i]);
+      selected = opts[i];
+      renderArea(selected);
+      renderGo();
     };
     show(0);
     $('area').hidden = false;
@@ -475,6 +504,21 @@ function setupMap(trainers, data) {
     openCell?.classList.remove('is-open');
     openCell = null;
   }
+
+  // botão de viajar para a seção da aba aberta
+  function renderGo() {
+    const isHere = (loadPlayer().location || kanto.start) === selected.sec;
+    $('area-go').disabled = isHere;
+    $('area-go').textContent = isHere ? 'Você está aqui' : `Ir para ${secName(selected.sec)}`;
+  }
+  $('area-go').addEventListener('click', () => {
+    if (!selected || !openCell) return;
+    const cellXY = [Number(openCell.dataset.cx), Number(openCell.dataset.cy)];
+    savePlayer({ ...loadPlayer(), location: selected.sec, cell: cellXY });
+    closeArea();
+    placePlayer();
+    sound.setScene('map', selected.sec);
+  });
   $('area-close').addEventListener('click', closeArea);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(); });
 
@@ -493,8 +537,30 @@ function setupMap(trainers, data) {
       <span class="mon-info">${line1}${line2 ? ` · ${line2}` : ''}</span></li>`;
   };
 
-  function renderArea({ area, special }) {
+  const leaderHtml = (l) => {
+    const t = trainerById(l.trainer);
+    const starter = loadPlayer().party?.[0]?.species;
+    const team = l.team || l.teams[RIVAL_STARTER[starter] || 7];
+    return `<li class="leader-card">
+      <span class="leader-pic">${portraitHtml(t)}</span>
+      <span class="leader-info">
+        <span class="leader-name">${l.name}${l.type ? typeIcons([l.type]) : ''}</span>
+        <span class="mon-info">${LEADER_ROLES[l.role]}${l.badge ? ` · ${l.badge}` : ''}</span>
+        <span class="leader-team">${team.map((m) => {
+          const p = data.pokemon[m.id];
+          return `<span class="team-mon" title="${p.display_name} Nv. ${m.level}">
+            <span class="picon" style="background-image:url(${p.images.icon})"></span><small>${m.level}</small></span>`;
+        }).join('')}</span>
+      </span></li>`;
+  };
+
+  function renderArea({ sec, first, area, special }) {
     const groups = [];
+    const list = first && leaders[sec];
+    if (list) {
+      const title = list[0].role === 'gym' ? 'Ginásio' : 'Pokémon League';
+      groups.push(`<h3>${title}</h3><ul class="leaders">${list.map(leaderHtml).join('')}</ul>`);
+    }
     for (const [key, label] of Object.entries(METHODS)) {
       const mons = area?.methods[key];
       if (!mons?.length) continue;
@@ -521,7 +587,7 @@ function setupMap(trainers, data) {
 // --- início ----------------------------------------------------------------------------
 
 async function main() {
-  const [trainers, pokemon, moves, natures, growth, kanto, encounters, music] = await Promise.all([
+  const [trainers, pokemon, moves, natures, growth, kanto, encounters, leaders, music] = await Promise.all([
     getJson('data/trainers.json'),
     getJson('data/pokemon.json'),
     getJson('data/moves.json'),
@@ -529,6 +595,7 @@ async function main() {
     getJson('data/growth_rates.json'),
     getJson('data/kanto_map.json'),
     getJson('data/encounters.json'),
+    getJson('data/leaders.json'),
     getJson('data/music.json'),
   ]);
   sound.init(music);
@@ -539,6 +606,7 @@ async function main() {
     growth,
     kanto,
     encounters,
+    leaders,
   };
 
   const map = setupMap(trainers, data);
