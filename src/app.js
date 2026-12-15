@@ -809,6 +809,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
 
   // --- Time: lista do grupo e do PC à esquerda, resumo do selecionado à direita ---
   let teamSel = { where: 'party', i: 0 };
+  let moveSel = null; // golpe (0–3) escolhido para ser trocado na tela Time
   function renderTeam() {
     const player = withProgress(loadPlayer());
     const lists = { party: player.party, pc: player.pc };
@@ -838,15 +839,17 @@ function setupMenu(trainers, data, onLeaveBattle) {
       </div>`;
     $('view-team').querySelectorAll('.slot[data-i]').forEach((b) => b.addEventListener('click', () => {
       teamSel = { where: b.dataset.where, i: Number(b.dataset.i) };
+      moveSel = null;
       sound.sfx('click');
       renderTeam();
     }));
     $('view-team').querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => teamAction(b.dataset.act, b.dataset.arg)));
     // os golpes são <li> clicáveis: Enter/espaço também ligam/desligam
-    $('view-team').querySelectorAll('li[data-act="move"]').forEach((li) => li.addEventListener('keydown', (e) => {
+    // golpes clicáveis (escolher/trocar): Enter ou espaço
+    $('view-team').querySelectorAll('li[data-act]').forEach((li) => li.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
-      teamAction('move', li.dataset.arg);
+      teamAction(li.dataset.act, li.dataset.arg);
     }));
     // arrastar e soltar: muda a ordem do time
     $('view-team').querySelectorAll('.slot[data-where="party"]').forEach((b) => {
@@ -883,6 +886,12 @@ function setupMenu(trainers, data, onLeaveBattle) {
 
   // ações fora da batalha: trocar time/PC, mudar quem luta primeiro, evoluir
   function teamAction(act, arg) {
+    // escolher qual dos 4 golpes trocar (não muda nada no save ainda)
+    if (act === 'pick-move') {
+      moveSel = moveSel === Number(arg) ? null : Number(arg);
+      sound.sfx('click');
+      return renderTeam();
+    }
     const player = withProgress(loadPlayer());
     const list = teamSel.where === 'party' ? player.party : player.pc;
     const mon = list[teamSel.i];
@@ -896,9 +905,14 @@ function setupMenu(trainers, data, onLeaveBattle) {
       player.pc.splice(teamSel.i, 1);
       player.party.push(mon);
       teamSel = { where: 'party', i: player.party.length - 1 };
-    } else if (act === 'move') {
-      const m = mon.moves[Number(arg)];
-      m.on = !isMoveOn(m, data);
+    } else if (act === 'swap-move') {
+      // troca o golpe escolhido por `arg`; com espaço livre e nenhum escolhido, só adiciona
+      const mv = data.moves[arg];
+      const entry = { name: arg, pp: mv.pp, on: isDamaging(mv) };
+      if (moveSel != null && mon.moves[moveSel]) mon.moves[moveSel] = entry;
+      else if (mon.moves.length < 4) mon.moves.push(entry);
+      else return;
+      moveSel = null;
     } else if (act === 'evolve') {
       const opt = evolutionOptions(mon, data.pokemon[mon.species], player.bag)[Number(arg)];
       if (!opt) return;
@@ -927,14 +941,20 @@ function setupMenu(trainers, data, onLeaveBattle) {
       return `<tr class="${cls}"><th>${label}</th><td>${k === 'hp' ? `${mon.hp ?? stats.hp}/${stats.hp}` : stats[k]}</td></tr>`;
     }).join('');
     // liga/desliga de cada golpe: só os ligados entram na sequência da batalha
-    const moves = mon.moves.map((m, i) => {
-      const mv = data.moves[m.name];
-      const on = isMoveOn(m, data);
-      // clicar no golpe liga/desliga (como na batalha); nome em cima, poder e precisão embaixo
-      return `<li class="mv-row${on ? '' : ' off'}" data-act="move" data-arg="${i}" role="button" tabindex="0" aria-pressed="${on}"
-        title="Clique para ${on ? 'desligar' : 'ligar'}">${typeIcons([mv.type])}
-        <span class="mv-text"><span class="mv-name">${mv.display_name}</span><span class="mv-pp">${moveInfo(mv)}</span></span></li>`;
+    // os 4 golpes de batalha (clicar escolhe qual trocar) e os outros que ele já sabe pelo nível
+    const moveLi = (mv, attrs) => `<li class="mv-row" ${attrs}>${typeIcons([mv.type])}
+      <span class="mv-text"><span class="mv-name">${mv.display_name}</span><span class="mv-pp">${moveInfo(mv)}</span></span></li>`;
+    const moves = [0, 1, 2, 3].map((i) => {
+      const m = mon.moves[i];
+      if (!m) return '<li class="mv-row empty"><span class="mv-name muted">—</span></li>';
+      return moveLi(data.moves[m.name], `data-act="pick-move" data-arg="${i}" role="button" tabindex="0"
+        aria-pressed="${moveSel === i}" title="Escolher para trocar"`);
     }).join('');
+    const known = new Set(mon.moves.map((m) => m.name));
+    const others = learnableMoves(p, mon.level, data).filter((n) => !known.has(n));
+    const canSwap = moveSel != null || mon.moves.length < 4;
+    const otherMoves = others.map((n) => moveLi(data.moves[n], `data-act="swap-move" data-arg="${n}" role="button" tabindex="0"
+      ${canSwap ? '' : 'aria-disabled="true"'} title="${canSwap ? 'Trocar por este' : 'Escolha antes um dos golpes acima'}"`)).join('');
     return `<div class="summary">
       <div class="sum-head">
         <img class="sum-sprite" src="${mon.shiny ? p.images.shiny : p.images.front}" alt="" width="64" height="64">
@@ -951,6 +971,8 @@ function setupMenu(trainers, data, onLeaveBattle) {
         <div class="sum-side">
           <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong> <span class="muted">${ability?.description ?? ''}</span></p>
           <ul class="moves">${moves}</ul>
+          ${others.length ? `<span class="view-title">Outros golpes ${canSwap ? '· escolha o novo' : '· clique num golpe acima para trocar'}</span>
+            <ul class="moves moves-alt">${otherMoves}</ul>` : ''}
         </div>
       </div>
       <div class="sum-actions">
