@@ -135,8 +135,9 @@ const sound = (() => {
     gain.gain.value = settings.music ? settings.musicLevel * 2 * MUSIC_VOLUME : 0;
     sfxGain.gain.value = settings.soundLevel * 2 * SFX_VOLUME;
     ctx.resume().catch(() => {});
-    $('toggle-music').setAttribute('aria-pressed', String(settings.music));
-    $('toggle-sound').setAttribute('aria-pressed', String(settings.sound));
+    // com a barra no zero o botão aparece desligado (não está tocando nada)
+    $('toggle-music').setAttribute('aria-pressed', String(settings.music && settings.musicLevel > 0));
+    $('toggle-sound').setAttribute('aria-pressed', String(settings.sound && settings.soundLevel > 0));
     for (const [id, level] of [['vol-music', settings.musicLevel], ['vol-sound', settings.soundLevel]]) {
       $(id).value = Math.round(level * 100);
       $(id).style.setProperty('--v', level); // parte preenchida da barra
@@ -202,8 +203,15 @@ const sound = (() => {
     sfx,
     init(data) {
       music = data;
-      $('toggle-music').addEventListener('click', () => { settings.music = !settings.music; save(); apply(); });
-      $('toggle-sound').addEventListener('click', () => { settings.sound = !settings.sound; save(); apply(); });
+      // ligar com a barra no zero não teria som: volta para o meio
+      const toggle = (on, level) => $(`toggle-${on}`).addEventListener('click', () => {
+        settings[on] = !(settings[on] && settings[level] > 0);
+        if (settings[on] && settings[level] === 0) settings[level] = 0.5;
+        save();
+        apply();
+      });
+      toggle('music', 'musicLevel');
+      toggle('sound', 'soundLevel');
       // mexer na barra também liga o canal, senão o ajuste não teria efeito audível
       const slider = (id, on, level) => $(id).addEventListener('input', (e) => {
         settings[level] = Number(e.target.value) / 100;
@@ -542,20 +550,27 @@ function setupMap(trainers, data, onArrive) {
     openCell = null;
   }
 
-  // botão de viajar para a seção da aba aberta
+  // botões da aba aberta: Visitar (só viaja) e Batalhar (viaja, se preciso, e luta).
+  // Batalhar só aparece com selvagens; no lugar onde o jogador já está, só ele aparece.
   function renderGo() {
     const isHere = (loadPlayer().location || kanto.start) === selected.sec;
-    $('area-go').disabled = isHere;
-    $('area-go').textContent = isHere ? 'Você está aqui' : `Ir para ${secName(selected.sec)}`;
+    const wild = wildTable(selected.sec, encounters).length > 0;
+    $('area-visit').hidden = isHere && wild;
+    $('area-visit').disabled = isHere;
+    $('area-visit').textContent = isHere ? 'Você está aqui' : 'Visitar';
+    $('area-fight').hidden = !wild;
   }
-  $('area-go').addEventListener('click', () => {
+  const go = (fight) => {
     if (!selected || !openCell) return;
     const cellXY = [Number(openCell.dataset.cx), Number(openCell.dataset.cy)];
-    savePlayer({ ...loadPlayer(), location: selected.sec, cell: cellXY });
+    const moved = (loadPlayer().location || kanto.start) !== selected.sec;
+    savePlayer({ ...loadPlayer(), location: selected.sec, cell: moved ? cellXY : loadPlayer().cell });
     closeArea();
     placePlayer();
-    onArrive(selected.sec);
-  });
+    onArrive(selected.sec, { fight, moved });
+  };
+  $('area-visit').addEventListener('click', () => go(false));
+  $('area-fight').addEventListener('click', () => go(true));
   $('area-close').addEventListener('click', closeArea);
   // clique no mapa escurecido (fora do painel) só fecha o painel. Com o mapa inerte, esse
   // clique chega direto no map-area; os que vêm de dentro do mapa são o que abriu o painel.
@@ -1022,15 +1037,16 @@ async function main() {
 
   let battle = null;
   const here = () => loadPlayer().location || kanto.start;
-  // chegou num lugar: Pokémon Center cura; com selvagens e alguém de pé, começa a batalha
-  const arrive = (sec) => {
+  // chegou num lugar (moved) com Pokémon Center: cura e vira o ponto de volta. Batalhar só
+  // começa com selvagens e alguém de pé
+  const arrive = (sec, { fight, moved }) => {
     const p = withProgress(loadPlayer());
-    if (CENTERS.includes(sec)) {
+    if (moved && CENTERS.includes(sec)) {
       healParty(p.party);
       p.center = sec;
     }
     savePlayer(p);
-    if (!wildTable(sec, encounters).length) return sound.setScene('map', sec);
+    if (!fight || !wildTable(sec, encounters).length) return sound.setScene('map', sec);
     if (!p.party.some(isAlive)) {
       toast('Seu time precisa de um Pokémon Center.');
       return sound.setScene('map', sec);

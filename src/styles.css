@@ -302,7 +302,7 @@ img.type { width: 48px; height: 18px; }
 .area-head .pager-btn { width: 30px; height: 30px; font-size: 12px; flex: none; }
 .area-select { flex: none; max-width: 360px; }
 .area-body { min-height: 0; overflow: auto; }
-.area-foot { flex: none; display: flex; justify-content: flex-end; }
+.area-foot { flex: none; display: flex; justify-content: flex-end; gap: 8px; }
 .area-foot .btn { padding: 10px 12px; font-size: 8px; }
 
 .leaders { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -618,6 +618,8 @@ img.type { width: 48px; height: 18px; }
 }
 .audio-col:hover .vol-pop,
 .audio-col:focus-within .vol-pop { opacity: 1; visibility: visible; }
+/* ponte invisível sobre o vão até o botão: o mouse passa sem a barra sumir */
+.vol-pop::after { content: ''; position: absolute; left: -3px; right: -3px; top: 100%; height: 12px; }
 /* barra própria (a nativa na vertical não chega nas pontas); --v é o nível (0–1), posto pelo JS */
 .vol-slider {
   -webkit-appearance: none;
