@@ -94,6 +94,9 @@ img, .walker { image-rendering: pixelated; }
 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 .btn-ghost { background: var(--panel); color: var(--ink); }
+/* botões do painel do lugar: uma cor para cada ação */
+.btn.btn-visit { background: #2f5fbf; color: #fff; }
+.btn.btn-shop { background: #2e9d5b; color: #fff; }
 .btn:focus-visible, .pager-btn:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .actions { flex: none; display: flex; gap: var(--gap); justify-content: flex-end; }
@@ -540,9 +543,9 @@ img.type { width: 48px; height: 18px; }
   border-radius: 8px;
   overflow: hidden;
 }
-.stage .foe { position: absolute; left: 60%; top: 5%; width: 26.7%; }
+.stage .foe { position: absolute; left: 60%; top: 13%; width: 26.7%; }
 .stage .foe-img { display: block; width: 100%; height: auto; }
-.stage .me-img { position: absolute; left: 16.6%; bottom: 0; width: 26.7%; height: auto; }
+.stage .me-img { position: absolute; left: 16.6%; bottom: -9%; width: 26.7%; height: auto; }
 .foe-info {
   position: absolute; left: 3%; top: 6%; z-index: 1;
   display: grid; gap: 4px; min-width: 34%; padding: 5px 8px;
@@ -600,10 +603,15 @@ img.type { width: 48px; height: 18px; }
 .me-moves .off .bar { visibility: hidden; }
 .me-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .me-foot .btn { width: auto; padding: 6px 10px; font-size: 7px; }
-.team-dots { display: flex; gap: 4px; }
-.dot { width: 10px; height: 10px; border-radius: 50%; background: #3cb371; border: 2px solid var(--line); }
-.dot.out { background: var(--muted); }
-.dot.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* time na batalha: clicar troca quem luta */
+.team-swap { display: flex; flex-wrap: wrap; gap: 4px; }
+.swap { display: grid; place-items: center; width: 36px; height: 34px; padding: 0; background: var(--tile); border: 2px solid transparent; border-radius: 6px; cursor: pointer; }
+.swap:hover:not(:disabled) { background: var(--tile-on); }
+.swap.on { border-color: var(--accent); background: var(--tile-on); cursor: default; }
+.swap.out { opacity: .4; filter: grayscale(1); cursor: not-allowed; }
+.swap:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.struggle { display: grid; gap: 3px; font: 8px var(--px); color: var(--accent); }
+.caught-icon { vertical-align: -1px; margin-right: 4px; image-rendering: pixelated; }
 
 /* dano e avisos flutuando sobre quem apanhou */
 .fx { position: absolute; inset: 0; pointer-events: none; }
@@ -635,6 +643,9 @@ img.type { width: 48px; height: 18px; }
 .heal-toggle[aria-pressed="false"] { color: var(--muted); }
 .float-heal { color: #2e9d5b; }
 .float-idle { color: var(--muted); }
+.float-move { color: var(--ink); }
+.float-move.float-foe { top: 20%; }
+.float-move.float-me { top: 56%; }
 /* golpe da vez (os golpes são usados em sequência) */
 .me-moves li.is-next { outline: 2px solid var(--line); }
 /* ataque: o atacante avança na direção do outro; quem leva dano treme */

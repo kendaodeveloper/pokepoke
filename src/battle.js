@@ -23,7 +23,8 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
   const tLevel = () => trainerLevel(player.trainer_exp, data.growth);
   const myStats = (mon) => statsOf(mon, data, tLevel());
   const hpOf = (mon) => mon.hp ?? myStats(mon).hp;
-  const active = () => player.party.find(isAlive);
+  let chosen = null; // uid escolhido pelo jogador para lutar (senão, o 1º de pé)
+  const active = () => player.party.find((m) => m.uid === chosen && isAlive(m)) ?? player.party.find(isAlive);
   const save = () => savePlayer(player);
 
   const foeOf = (mon, trainer = null) => {
@@ -44,6 +45,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
       : Array.from({ length: QUEUE_SIZE }, wild);
     grays = [];
     cds = {};
+    chosen = null;
     ball = bestBall(player.bag);
     drawHeader();
 
@@ -288,7 +290,8 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     $('battle-foe').innerHTML = `
       <img class="foe-img${fresh ? ' is-new' : ''}" src="${sprite(foe.mon)}" alt="${species(foe.mon).display_name}" width="64" height="64">`;
     $('battle-foe-info').innerHTML = `
-      <span class="fighter-name">${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''} <span class="muted">Nv. ${foe.mon.level}</span></span>
+      <span class="fighter-name">${player.dex.caught.includes(foe.mon.species)
+        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="Já capturado" title="Já capturado" width="12" height="12">` : ''}${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''} <span class="muted">Nv. ${foe.mon.level}</span></span>
       <span class="bar hp"><span id="foe-hp"></span></span>`;
     $('battle-queue').innerHTML = queue.slice(1).map((w) =>
       `<li><img src="${sprite(w.mon)}" alt="" width="32" height="32"></li>`).join('');
@@ -315,6 +318,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     const lo = growth[me.level - 1];
     const hi = growth[Math.min(me.level, growth.length - 1)];
     const canEvolve = evolutionOptions(me, sp, player.bag).length > 0;
+    const struggling = activeMoves(me, data)[0].name === STRUGGLE.name;
     $('battle-me-img').src = backSprite(me);
     $('battle-me-img').alt = nameOf(me);
     $('battle-me').innerHTML = `
@@ -322,12 +326,18 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
       <span class="muted">Nv. ${me.level} · <span id="me-hp-text"></span></span>
       <span class="bar hp"><span id="me-hp"></span></span>
       <span class="bar" title="Exp."><span style="width:${hi > lo ? pct(me.exp - lo, hi - lo) : '100%'}"></span></span>
-      <span class="team-dots">${player.party.map((m) =>
-        `<span class="dot${isAlive(m) ? '' : ' out'}${m === me ? ' on' : ''}" title="${nameOf(m)}"></span>`).join('')}</span>
+      <span class="team-swap">${player.party.map((m) => {
+        const on = m === me;
+        const tip = `${nameOf(m)} Nv. ${m.level}${isAlive(m) ? (on ? ' (lutando)' : ' · clique para trocar') : ' (desmaiado)'}`;
+        return `<button type="button" class="swap${on ? ' on' : ''}${isAlive(m) ? '' : ' out'}" data-swap="${m.uid}"
+          title="${tip}" aria-label="${tip}"${on || !isAlive(m) ? ' disabled' : ''}>
+          <span class="picon" style="background-image:url(${species(m).images.icon})"></span></button>`;
+      }).join('')}</span>
+      ${struggling ? `<span class="struggle" title="Todos os golpes desligados: perde ${Math.round(STRUGGLE_RECOIL * 100)}% do HP a cada uso">
+        Struggle <span class="bar cd"><span data-cd="${STRUGGLE.name}"></span></span></span>` : ''}
       <span class="muted">Treinador Nv. ${tLevel()}</span>`;
-    // clicar num golpe liga/desliga; desligados aparecem apagados. Todos desligados: entra o
-    // Struggle no fim da lista
-    const struggling = activeMoves(me, data)[0].name === STRUGGLE.name;
+    // clicar num golpe liga/desliga; desligados aparecem apagados (todos desligados: o Struggle
+    // aparece no cartão, fora da grade de golpes)
     const row = (m, i) => {
       const mv = data.moves[m.name];
       const on = i == null || isMoveOn(m, data);
@@ -336,7 +346,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
         ${mv.type ? typeIcons([mv.type]) : '<span></span>'}<span class="mv-name">${mv.display_name}</span>
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
     };
-    $('battle-moves').innerHTML = me.moves.map(row).join('') + (struggling ? row({ name: STRUGGLE.name }) : '');
+    $('battle-moves').innerHTML = me.moves.map(row).join('');
   }
 
   // cura automática e seletor de bola: só mudam com a mochila (redesenhar fecharia o <select> aberto)
@@ -370,9 +380,9 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     const mine = { stats: myStats(me) };
     const seq = activeMoves(me, data);
     const current = seq[(s.i ?? 0) % seq.length].name;
-    for (const el of $('battle-moves').querySelectorAll('[data-cd]')) {
+    for (const el of $('battle-body').querySelectorAll('[data-cd]')) {
       const now = el.dataset.cd === current;
-      el.closest('li').classList.toggle('is-next', now);
+      el.closest('li')?.classList.toggle('is-next', now);
       const full = chargeOf(mine, el.dataset.cd);
       el.style.width = now ? pct(full - (s.t ?? full), full) : '0%';
     }
@@ -391,7 +401,8 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
   function strike(side, hit) {
     const target = side === 'me' ? 'foe' : 'me';
     replay(document.querySelector(`.${side}-img`), `lunge-${side}`);
-    if (hit.idle) return feedback(side, { text: `${data.moves[hit.name].display_name}!` });
+    feedback(side, { text: `${data.moves[hit.name].display_name}!`, move: true });
+    if (hit.idle) return;
     if (!hit.miss) typeBurst(document.querySelector(`.${target}-img`), data.moves[hit.name].type);
     if (hit.damage > 0) replay(document.querySelector(`.${target}-img`), 'shake');
     feedback(target, hit);
@@ -425,10 +436,22 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
       if (hit.eff < 1) words.push('Não é muito eficaz...');
     }
     const el = document.createElement('span');
-    el.className = `float float-${side}${hit.heal ? ' float-heal' : ''}${hit.text ? ' float-idle' : ''}`;
+    el.className = `float float-${side}${hit.heal ? ' float-heal' : ''}${hit.move ? ' float-move' : hit.text ? ' float-idle' : ''}`;
     el.textContent = words.join(' ');
     $('battle-fx').appendChild(el);
     setTimeout(() => el.remove(), 900);
+  }
+
+  // troca o Pokémon que está lutando (o que sai guarda a carga do golpe dele)
+  function switchTo(uid) {
+    const prev = active();
+    const next = player.party.find((m) => m.uid === uid);
+    if (!next || next === prev || !isAlive(next)) return;
+    chosen = uid;
+    note(`Volte, ${nameOf(prev)}! Vai, ${nameOf(next)}!`);
+    sound.sfx('click');
+    drawMe();
+    drawBars();
   }
 
   // liga/desliga um golpe no meio da batalha; a sequência recomeça do primeiro ligado
@@ -450,6 +473,8 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     if (c) return capture(c.dataset.catch);
     const mv = e.target.closest('[data-move]');
     if (mv) return toggleMove(Number(mv.dataset.move));
+    const sw = e.target.closest('[data-swap]');
+    if (sw) return switchTo(sw.dataset.swap);
     if (e.target.closest('[data-heal]')) {
       player.auto_heal = !player.auto_heal;
       save();
