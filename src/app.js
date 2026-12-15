@@ -86,7 +86,7 @@ function playCry(src) {
 // já ao carregar; se o navegador bloquear, começa no primeiro clique/tecla.
 
 const sound = (() => {
-  let settings = { music: true, sound: true };
+  let settings = { music: true, sound: true, musicVolume: MUSIC_VOLUME, soundVolume: SFX_VOLUME };
   try { settings = { ...settings, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) }; } catch {}
   const save = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch {} };
 
@@ -94,6 +94,9 @@ const sound = (() => {
   const ctx = Ctx ? new Ctx() : null;
   const gain = ctx?.createGain();
   gain?.connect(ctx.destination);
+  const sfxGain = ctx?.createGain();
+  sfxGain?.connect(ctx.destination);
+  if (sfxGain) sfxGain.gain.value = SFX_VOLUME;
 
   let music = { intro: null, sections: {}, tracks: {} };
   let wanted = null;   // id da faixa que deveria estar tocando
@@ -126,20 +129,21 @@ const sound = (() => {
 
   function apply() {
     if (!ctx) return;
-    // o contexto segue ativo com a música desligada: os efeitos sonoros usam o mesmo
-    gain.gain.value = settings.music ? MUSIC_VOLUME : 0;
+    gain.gain.value = settings.music ? settings.musicVolume : 0;
+    if (sfxGain) sfxGain.gain.value = settings.sound ? settings.soundVolume : 0;
     ctx.resume().catch(() => {});
     $('toggle-music').setAttribute('aria-pressed', String(settings.music));
     $('toggle-sound').setAttribute('aria-pressed', String(settings.sound));
+    const volMusic = $('vol-music');
+    const volSound = $('vol-sound');
+    if (volMusic) volMusic.value = String(Math.round((settings.musicVolume ?? MUSIC_VOLUME) * 100));
+    if (volSound) volSound.value = String(Math.round((settings.soundVolume ?? SFX_VOLUME) * 100));
   }
 
   // desbloqueio: o navegador só libera o áudio depois de uma interação
   const unlock = () => { ctx?.resume().catch(() => {}); };
 
   // efeitos sintetizados no estilo Game Boy (onda quadrada / ruído): [freq Hz, duração s]
-  const sfxGain = ctx?.createGain();
-  sfxGain?.connect(ctx.destination);
-  if (sfxGain) sfxGain.gain.value = SFX_VOLUME;
   const SFX = {
     click: { wave: 'square', notes: [[1046, 0.035]] },
     map: { wave: 'square', notes: [[880, 0.045], [1318, 0.06]] },
@@ -153,7 +157,6 @@ const sound = (() => {
     const { wave, notes, noise } = SFX[name];
     let t = ctx.currentTime;
     if (noise) {
-      // "zíper" da mochila: ruído branco com filtro subindo
       const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * noise), ctx.sampleRate);
       const ch = buf.getChannelData(0);
       for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
@@ -195,6 +198,26 @@ const sound = (() => {
       music = data;
       $('toggle-music').addEventListener('click', () => { settings.music = !settings.music; save(); apply(); });
       $('toggle-sound').addEventListener('click', () => { settings.sound = !settings.sound; save(); apply(); });
+      const volMusic = $('vol-music');
+      const volSound = $('vol-sound');
+      if (volMusic) {
+        volMusic.value = String(Math.round((settings.musicVolume ?? MUSIC_VOLUME) * 100));
+        volMusic.addEventListener('input', (e) => {
+          settings.musicVolume = Number(e.target.value) / 100;
+          save();
+          if (ctx) {
+            gain.gain.value = settings.music ? settings.musicVolume : 0;
+          }
+        });
+      }
+      if (volSound) {
+        volSound.value = String(Math.round((settings.soundVolume ?? SFX_VOLUME) * 100));
+        volSound.addEventListener('input', (e) => {
+          settings.soundVolume = Number(e.target.value) / 100;
+          save();
+          if (ctx && sfxGain) sfxGain.gain.value = settings.sound ? settings.soundVolume : 0;
+        });
+      }
       apply();
     },
     // cena 'intro' (telas antes do mapa) ou a seção do mapa onde o jogador está
