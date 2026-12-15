@@ -15,6 +15,14 @@ const PLAYER_GROWTH = 'medium';      // curva de XP do treinador (a medium-fast 
 const EXP_SHARE = 0.5;               // fração da XP para o resto do time não desmaiado
 const COOLDOWN_PER_PP = 40;          // recarga do golpe em s = COOLDOWN_PER_PP / pp
 const SPEED_COOLDOWN = 200;          // recarga ÷ (1 + spe / SPEED_COOLDOWN)
+const WILD_COOLDOWN_MULT = 1.5;      // selvagens atacam mais devagar (líderes e Elite 4, não)
+const HEAL_ON_DEFEAT = 0.15;         // quem derrota um selvagem recupera 15% do HP máximo
+const STRUGGLE_RECOIL = 0.25;        // Struggle tira 25% do HP máximo de quem usa
+// usado quando todos os golpes estão desligados; sem tipo (nem STAB nem efetividade)
+const STRUGGLE = {
+  name: 'struggle', display_name: 'Struggle', type: null, damage_class: 'physical',
+  power: 50, accuracy: null, pp: 20, // pp só define o tempo de carga (40 ÷ 20 = 2 s)
+};
 const TRADE_EVO_ITEM = 'link-cable'; // substitui a evolução por troca
 const LEGENDARY_HOMES = {            // seção onde cada lendário aparece
   144: 'MAPSEC_SEAFOAM_ISLANDS', 145: 'MAPSEC_POWER_PLANT',
@@ -193,34 +201,30 @@ function createPokemon(species, level, data, rng = Math.random, { shiny } = {}) 
     ability: pick(species.abilities, rng),
     ivs: Object.fromEntries(STAT_KEYS.map((k) => [k, Math.floor(rng() * 32)])),
     evs: Object.fromEntries(STAT_KEYS.map((k) => [k, 0])),
-    moves: pickMoves(species, level, data, rng).map((name) => ({ name, pp: data.moves[name].pp })),
+    moves: pickMoves(species, level, data, rng).map((name) => ({ name, pp: data.moves[name].pp, on: isDamaging(data.moves[name]) })),
     met_at: new Date().toISOString(),
   };
 }
 
 // --- combate ---
 
-// recarga (s) de um golpe: menos PP = golpe mais forte = espera maior
+// tempo (s) que um golpe carrega antes de ser usado: menos PP = golpe mais forte = espera maior
 const moveCooldown = (move, spe) => COOLDOWN_PER_PP / move.pp / (1 + spe / SPEED_COOLDOWN);
 
 const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 
-// lutador = { mon, stats, cd }. Escolhe, entre os golpes prontos, o de maior dano esperado
-function chooseMove(att, def, ready, data) {
-  const attTypes = data.pokemon[att.mon.species].types;
-  const defTypes = data.pokemon[def.mon.species].types;
-  let best = null;
-  let bestScore = 0;
-  for (const name of ready) {
-    const mv = data.moves[name];
-    if (!isDamaging(mv)) continue;
-    const score = mv.power * stab(mv, attTypes) * effectiveness(mv.type, defTypes, data.types) * (mv.accuracy ?? 100) / 100;
-    if (score > bestScore) {
-      best = name;
-      bestScore = score;
-    }
-  }
-  return best;
+// golpe ligado (entra na sequência do jogador); sem o campo, os de dano vêm ligados
+const isMoveOn = (m, data) => m.on ?? isDamaging(data.moves[m.name]);
+// sequência de golpes do jogador: os ligados; nenhum ligado = Struggle
+const activeMoves = (mon, data) => {
+  const on = mon.moves.filter((m) => isMoveOn(m, data));
+  return on.length ? on : [{ name: STRUGGLE.name }];
+};
+
+// golpe sem dano (status, dano fixo): gasta a vez e o tempo dele, mas não faz nada por ora
+function useMove(att, def, name, data, rng = Math.random) {
+  if (!isDamaging(data.moves[name])) return { damage: 0, miss: false, crit: false, eff: 1, idle: true };
+  return attack(att, def, name, data, rng);
 }
 
 // dano da 3ª geração; físico/especial vem do golpe (divisão da 4ª geração)
@@ -254,9 +258,14 @@ function wildTable(sec, encounters) {
   return rows;
 }
 
-function rollWild(sec, data, rng = Math.random) {
-  const rows = wildTable(sec, data.encounters);
-  if (!rows.length) return null;
+// `maxLevel`: nível do Pokémon mais forte do time. Só vêm entradas que começam até ele, no
+// máximo nesse nível; se nenhuma couber, a de menor nível, no mínimo dela. Lendários: fora disso
+function rollWild(sec, data, rng = Math.random, maxLevel = Infinity) {
+  const all = wildTable(sec, data.encounters);
+  if (!all.length) return null;
+  const lowest = Math.min(...all.map((x) => x.min));
+  const fits = all.filter((x) => x.min <= maxLevel);
+  const rows = fits.length ? fits : all.filter((x) => x.min === lowest);
   const home = Object.keys(LEGENDARY_HOMES).find((id) => LEGENDARY_HOMES[id] === sec);
   let id = null;
   if (home && rng() < LEGENDARY_CHANCE) id = Number(home);
@@ -266,7 +275,8 @@ function rollWild(sec, data, rng = Math.random) {
     let r = rng() * rows.reduce((s, x) => s + x.weight, 0);
     const row = rows.find((x) => (r -= x.weight) < 0) ?? rows[rows.length - 1];
     id = row.id;
-    level = row.min + Math.floor(rng() * (row.max - row.min + 1));
+    const top = Math.max(row.min, Math.min(row.max, maxLevel));
+    level = row.min + Math.floor(rng() * (top - row.min + 1));
   }
   return createPokemon(data.pokemon[id], Math.min(level, MAX_LEVEL), data, rng);
 }
@@ -309,7 +319,7 @@ const trainerMaxExp = (growth) => growth[PLAYER_GROWTH][Math.min(PLAYER_MAX_LEVE
 function learnMove(mon, name, data) {
   if (mon.moves.some((m) => m.name === name)) return false;
   const mv = data.moves[name];
-  const entry = { name, pp: mv.pp };
+  const entry = { name, pp: mv.pp, on: isDamaging(mv) };
   if (mon.moves.length < 4) {
     mon.moves.push(entry);
     return true;

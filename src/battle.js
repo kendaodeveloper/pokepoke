@@ -12,7 +12,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
   let player = null; // save carregado no início; salvo a cada evento
   let queue = [];    // adversários: { mon, stats, hp, cd, trainer }
   let grays = [];    // derrotados que ainda dá pra capturar: { mon }
-  let cds = {};      // recarga dos golpes do time, por uid: { golpe: s }
+  let cds = {};      // golpe da vez de cada um do time, por uid: { i: slot, t: s até usar }
   let ball = null;   // bola escolhida no seletor
   let raf = null;
   let last = 0;
@@ -27,9 +27,10 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
 
   const foeOf = (mon, trainer = null) => {
     const stats = statsOf(mon, data);
-    return { mon, stats, hp: stats.hp, cd: {}, trainer };
+    return { mon, stats, hp: stats.hp, cd: {}, trainer, slow: trainer ? 1 : WILD_COOLDOWN_MULT };
   };
-  const wild = () => foeOf(rollWild(sec, data));
+  // selvagem até o nível do mais forte do time (ele já entra carregando o 1º golpe)
+  const wild = () => foeOf(rollWild(sec, data, Math.random, Math.max(...player.party.map((m) => m.level))));
 
   function start(section, opts = {}) {
     stop();
@@ -75,14 +76,22 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
   // fechou a aba no meio da batalha: guarda o HP dos golpes desde o último evento
   window.addEventListener('pagehide', () => { if (raf) save(); });
 
-  // um lado: desconta a recarga dos golpes e, se algum estiver pronto, ataca
+  // tempo que o golpe da vez carrega (selvagens, mais devagar)
+  const chargeOf = (att, name) => moveCooldown(data.moves[name], att.stats.spe) * (att.slow ?? 1);
+
+  // um lado: um golpe por vez, na ordem dos slots. O da vez carrega o tempo dele e é usado;
+  // então passa para o próximo (golpes sem dano também gastam a vez)
   function turn(att, def, dt) {
-    for (const k of Object.keys(att.cd)) att.cd[k] = Math.max(0, att.cd[k] - dt);
-    const ready = att.mon.moves.map((m) => m.name).filter((n) => !(att.cd[n] > 0));
-    const name = chooseMove(att, def, ready, data);
-    if (!name) return null;
-    att.cd[name] = moveCooldown(data.moves[name], att.stats.spe);
-    return attack(att, def, name, data);
+    const moves = att.moves ?? att.mon.moves; // jogador: só os ligados; selvagens: todos
+    if (!moves.length) return null;
+    const s = att.cd;
+    s.i = (s.i ?? 0) % moves.length;
+    const { name } = moves[s.i];
+    s.t = (s.t ?? chargeOf(att, name)) - dt;
+    if (s.t > 0) return null;
+    s.i = (s.i + 1) % moves.length;
+    s.t = undefined;
+    return { name, ...useMove(att, def, name, data) };
   }
 
   // rAF para sozinho com a aba escondida; ao voltar, o salto de tempo é limitado (sem compensar)
@@ -92,17 +101,23 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     last = now;
     const me = active();
     const foe = queue[0];
-    const mine = { mon: me, stats: myStats(me), cd: (cds[me.uid] ??= {}) };
+    const mine = { mon: me, moves: activeMoves(me, data), stats: myStats(me), cd: (cds[me.uid] ??= {}) };
     const hit = turn(mine, foe, dt);
     if (hit) {
       foe.hp = Math.max(0, foe.hp - hit.damage);
-      feedback('foe', hit);
+      strike('me', hit);
+      // Struggle: o próprio Pokémon perde parte do HP máximo
+      if (hit.name === STRUGGLE.name) {
+        me.hp = Math.max(0, hpOf(me) - Math.ceil(mine.stats.hp * STRUGGLE_RECOIL));
+        feedback('me', { text: `-${Math.ceil(mine.stats.hp * STRUGGLE_RECOIL)} recuo` });
+      }
       if (foe.hp === 0) return defeat(me);
+      if (me.hp === 0) return faint(me);
     }
     const back = turn(foe, mine, dt);
     if (back) {
       me.hp = Math.max(0, hpOf(me) - back.damage);
-      feedback('me', back);
+      strike('foe', back);
       if (me.hp === 0) return faint(me);
       autoHeal(me);
     }
@@ -132,6 +147,11 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
         if (queue.length) news.push(`${queue[0].trainer.name} entra na batalha!`);
       }
     } else {
+      // recupera um pouco a cada selvagem derrotado (contra treinadores, não)
+      if (isAlive(me)) {
+        const max = myStats(me).hp;
+        me.hp = Math.min(max, hpOf(me) + Math.ceil(max * HEAL_ON_DEFEAT));
+      }
       player.defeats[sec] = defeatsIn(sec, player) + 1;
       if (player.defeats[sec] === CLEAR_DEFEATS) news.push('Área concluída! Novos caminhos liberados.');
       grays.push({ mon: foe.mon });
@@ -260,10 +280,13 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
       <span class="team-dots">${player.party.map((m) =>
         `<span class="dot${isAlive(m) ? '' : ' out'}${m === me ? ' on' : ''}" title="${nameOf(m)}"></span>`).join('')}</span>
       <span class="muted">Treinador Nv. ${tLevel()}</span>`;
-    $('battle-moves').innerHTML = me.moves.map((m) => {
+    // desligados aparecem apagados; todos desligados: só o Struggle
+    const list = activeMoves(me, data)[0].name === STRUGGLE.name ? [{ name: STRUGGLE.name }] : me.moves;
+    $('battle-moves').innerHTML = list.map((m) => {
       const mv = data.moves[m.name];
-      return `<li class="${isDamaging(mv) ? '' : 'nodmg'}" title="${isDamaging(mv) ? `Poder ${mv.power}` : 'Sem dano'}">
-        ${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
+      const on = m.name === STRUGGLE.name || isMoveOn(m, data);
+      return `<li class="${isDamaging(mv) ? '' : 'nodmg'}${on ? '' : ' off'}" title="${on ? (isDamaging(mv) ? `Poder ${mv.power}` : 'Sem dano') : 'Desligado (ligue na tela Time)'}">
+        ${mv.type ? typeIcons([mv.type]) : '<span></span>'}<span class="mv-name">${mv.display_name}</span>
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
     }).join('');
   }
@@ -294,18 +317,42 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     $('foe-hp').style.width = pct(foe.hp, foe.stats.hp);
     $('me-hp').style.width = pct(hpOf(me), max);
     $('me-hp-text').textContent = `HP ${hpOf(me)}/${max}`;
-    const cd = cds[me.uid] || {};
-    const spe = myStats(me).spe;
+    // só o golpe da vez enche a barra; os outros esperam vazios
+    const s = cds[me.uid] || {};
+    const mine = { stats: myStats(me) };
+    const seq = activeMoves(me, data);
+    const current = seq[(s.i ?? 0) % seq.length].name;
     for (const el of $('battle-moves').querySelectorAll('[data-cd]')) {
-      const full = moveCooldown(data.moves[el.dataset.cd], spe);
-      el.style.width = pct(full - (cd[el.dataset.cd] || 0), full);
+      const now = el.dataset.cd === current;
+      el.closest('li').classList.toggle('is-next', now);
+      const full = chargeOf(mine, el.dataset.cd);
+      el.style.width = now ? pct(full - (s.t ?? full), full) : '0%';
     }
+  }
+
+  // reinicia uma animação CSS no elemento
+  const replay = (el, cls) => {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  };
+
+  // golpe usado por `side` ('me' ou 'foe'): o atacante avança, quem apanha treme (se levou
+  // dano) e o resultado flutua. Golpe sem dano: só o nome dele, sobre o atacante
+  function strike(side, hit) {
+    const target = side === 'me' ? 'foe' : 'me';
+    replay(document.querySelector(`.${side}-img`), `lunge-${side}`);
+    if (hit.idle) return feedback(side, { text: `${data.moves[hit.name].display_name}!` });
+    if (hit.damage > 0) replay(document.querySelector(`.${target}-img`), 'shake');
+    feedback(target, hit);
   }
 
   // número de dano ou aviso flutuando sobre quem apanhou
   function feedback(side, hit) {
     const words = [];
-    if (hit.heal) words.push(`+ ${hit.heal}`);
+    if (hit.text) words.push(hit.text);
+    else if (hit.heal) words.push(`+ ${hit.heal}`);
     else if (hit.miss) words.push('Errou!');
     else if (hit.eff === 0) words.push('Não afetou...');
     else {
@@ -315,7 +362,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
       if (hit.eff < 1) words.push('Não é muito eficaz...');
     }
     const el = document.createElement('span');
-    el.className = `float float-${side}${hit.heal ? ' float-heal' : ''}`;
+    el.className = `float float-${side}${hit.heal ? ' float-heal' : ''}${hit.text ? ' float-idle' : ''}`;
     el.textContent = words.join(' ');
     $('battle-fx').appendChild(el);
     setTimeout(() => el.remove(), 900);

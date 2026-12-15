@@ -826,6 +826,9 @@ function setupMenu(trainers, data, onLeaveBattle) {
       player.pc.splice(teamSel.i, 1);
       player.party.push(mon);
       teamSel = { where: 'party', i: player.party.length - 1 };
+    } else if (act === 'move') {
+      const m = mon.moves[Number(arg)];
+      m.on = !isMoveOn(m, data);
     } else if (act === 'evolve') {
       const opt = evolutionOptions(mon, data.pokemon[mon.species], player.bag)[Number(arg)];
       if (!opt) return;
@@ -853,11 +856,16 @@ function setupMenu(trainers, data, onLeaveBattle) {
       const cls = nature?.up === k && nature?.down !== k ? 'up' : nature?.down === k && nature?.up !== k ? 'down' : '';
       return `<tr class="${cls}"><th>${label}</th><td>${k === 'hp' ? `${mon.hp ?? stats.hp}/${stats.hp}` : stats[k]}</td></tr>`;
     }).join('');
-    const moves = mon.moves.map((m) => {
+    // liga/desliga de cada golpe: só os ligados entram na sequência da batalha
+    const moves = mon.moves.map((m, i) => {
       const mv = data.moves[m.name];
-      return `<li>${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
-        <span class="mv-pp">PP ${m.pp}/${mv.pp}</span></li>`;
+      const on = isMoveOn(m, data);
+      return `<li class="${on ? '' : 'off'}">${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
+        <span class="mv-pp">${isDamaging(mv) ? `Poder ${mv.power}` : 'Sem dano'}</span>
+        <button type="button" class="mv-toggle" data-act="move" data-arg="${i}" aria-pressed="${on}"
+          aria-label="${on ? 'Desligar' : 'Ligar'} ${mv.display_name}">${on ? 'ON' : 'OFF'}</button></li>`;
     }).join('');
+    const allOff = !mon.moves.some((m) => isMoveOn(m, data));
     return `<div class="summary">
       <div class="sum-head">
         <img class="sum-sprite" src="${mon.shiny ? p.images.shiny : p.images.front}" alt="" width="64" height="64">
@@ -874,6 +882,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
         <div class="sum-side">
           <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong> <span class="muted">${ability?.description ?? ''}</span></p>
           <ul class="moves">${moves}</ul>
+          ${allOff ? `<p class="muted">Todos desligados: usa Struggle (perde ${Math.round(STRUGGLE_RECOIL * 100)}% do HP a cada uso).</p>` : ''}
         </div>
       </div>
       <div class="sum-actions">
@@ -1143,7 +1152,7 @@ async function main() {
   sound.init(music);
   const data = {
     pokemon: Object.fromEntries(pokemon.map((p) => [p.id, p])),
-    moves: Object.fromEntries(moves.map((m) => [m.name, m])),
+    moves: Object.fromEntries([...moves, STRUGGLE].map((m) => [m.name, m])),
     natures,
     growth,
     kanto,

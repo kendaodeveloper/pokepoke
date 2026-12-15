@@ -559,8 +559,9 @@ img.type { width: 48px; height: 18px; }
 .me-moves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .me-moves li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 6px; padding: 6px; background: var(--tile); border-radius: 6px; }
 .me-moves .bar { grid-column: 1 / -1; }
-.me-moves .nodmg .mv-name { text-decoration: line-through; color: var(--muted); }
-.me-moves .nodmg .bar { visibility: hidden; }
+.me-moves .nodmg .mv-name { color: var(--muted); }
+.me-moves .off { opacity: .45; }
+.me-moves .off .bar { visibility: hidden; }
 .me-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .me-foot .btn { width: auto; padding: 6px 10px; font-size: 7px; }
 .team-dots { display: flex; gap: 4px; }
@@ -576,17 +577,33 @@ img.type { width: 48px; height: 18px; }
 @keyframes float-foe { to { translate: -50% -28px; opacity: 0; } }
 @keyframes float-me { to { translate: 0 -28px; opacity: 0; } }
 
-@media (prefers-reduced-motion: reduce) { .gray.is-new, .foe-img.is-new, .float { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .gray.is-new, .foe-img.is-new, .float, .lunge-me, .lunge-foe, .shake { animation: none; } }
 
 /* cura automática: liga/desliga */
 .heal-toggle[aria-pressed="true"] { background: var(--tile-on); }
 .heal-toggle[aria-pressed="false"] { color: var(--muted); }
 .float-heal { color: #2e9d5b; }
+.float-idle { color: var(--muted); }
+/* golpe da vez (os golpes são usados em sequência) */
+.me-moves li.is-next { outline: 2px solid var(--line); }
+/* ataque: o atacante avança na direção do outro; quem leva dano treme */
+.lunge-me { animation: lunge-me .25s ease-out; }
+.lunge-foe { animation: lunge-foe .25s ease-out; }
+.shake { animation: shake .3s linear; }
+@keyframes lunge-me { 50% { translate: 14px -6px; } }
+@keyframes lunge-foe { 50% { translate: -14px 6px; } }
+@keyframes shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
 
 /* Hall of Fame no cartão de treinador */
 .hof { display: grid; gap: 6px; }
 .hof-row { display: flex; align-items: center; gap: 10px; margin: 0; }
 .hof-team { display: flex; gap: 2px; }
+
+/* liga/desliga dos golpes (tela Time) */
+.moves li.off { opacity: .55; }
+.mv-toggle { padding: 2px 6px; font: 7px var(--px); color: var(--ink); background: var(--panel); border: 2px solid var(--line); border-radius: 4px; cursor: pointer; }
+.mv-toggle[aria-pressed="true"] { background: var(--tile-on); }
+.mv-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* --- loja -------------------------------------------------------------------------- */
 
