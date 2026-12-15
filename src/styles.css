@@ -543,7 +543,9 @@ img, .walker { image-rendering: pixelated; }
 @keyframes log-in { from { translate: 0 -8px; background: var(--tile-on); } 40% { background: var(--tile-on); } }
 @media (prefers-reduced-motion: reduce) { .battle-log li.log-new { animation: none; } }
 .battle-log li { padding: 3px 6px; border-radius: 4px; background: var(--tile); }
+.battle-log li { display: grid; gap: 1px; }
 .battle-log time { font: 7px var(--px); color: var(--muted); }
+.battle-log .log-line { display: block; }
 .log-good { box-shadow: inset 3px 0 0 #3cb371; }
 .log-bad { box-shadow: inset 3px 0 0 var(--accent); }
 .log-rare { box-shadow: inset 3px 0 0 #d9a400; font-weight: 600; }
@@ -612,9 +614,7 @@ img, .walker { image-rendering: pixelated; }
 .queue { position: absolute; right: 2%; top: 4%; list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; opacity: .55; }
 
 /* colunas de largura fixa: o conteúdo (nome comprido, selo, ícones) não estica o layout */
-.me { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 10px 12px; align-items: start; }
-.me-card { display: grid; gap: 4px; min-width: 0; }
-.me-card .fighter-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.me { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 12px; align-items: start; }
 .evo-tag { justify-self: start; font: 7px var(--px); color: var(--accent-ink); background: var(--accent); border-radius: 3px; padding: 1px 3px; }
 .me-moves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .me-moves li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 6px; padding: 6px; background: var(--tile); border-radius: 6px; }
@@ -639,8 +639,12 @@ img, .walker { image-rendering: pixelated; }
 .team-card { width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto auto; align-items: center; gap: 2px 6px; padding: 6px; text-align: left; color: var(--ink); background: var(--tile); border: 2px solid transparent; border-radius: 8px; cursor: pointer; font: inherit; }
 .team-card .picon { grid-row: 1 / 3; }
 .team-card .tc-name { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.team-card .tc-lv { font: 7px var(--px); color: var(--muted); }
+.team-card .tc-lv { font: 7px var(--px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .team-card .bar { grid-column: 1 / -1; }
+.team-card .bar.xp { height: 4px; }
+.team-card .bar.xp > span { background: #3a9ad9; }
+.team-card { position: relative; }
+.team-card .evo-tag { position: absolute; top: 4px; right: 4px; font-size: 6px; }
 .team-card:hover:not(:disabled) { background: var(--tile-on); }
 .team-card.on { border-color: var(--accent); background: var(--tile-on); cursor: default; }
 .team-card.out { opacity: .4; filter: grayscale(1); cursor: not-allowed; }
@@ -683,16 +687,18 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 
 /* rodapé da batalha: cura e captura automáticas + Poções/bolas fixas (checkbox e prioridade) */
 .me-foot { flex-direction: column; align-items: stretch; gap: 6px; }
-.auto-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.me-foot .auto-toggle { width: 190px; white-space: nowrap; }
+/* botão | itens em ordem de prioridade | (captura) o que capturar */
+.auto-row { display: grid; grid-template-columns: 175px minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; }
+.me-foot .auto-toggle { width: 175px; white-space: nowrap; }
 .auto-toggle[aria-pressed="true"] { background: var(--tile-on); }
 .auto-toggle[aria-pressed="false"] { color: var(--muted); }
 .catch-mode .tab { padding: 4px 8px; font-size: 7px; }
-.prefs { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
-.pref { display: flex; align-items: center; gap: 2px; padding: 2px 6px 2px 2px; background: var(--tile); border: 2px solid transparent; border-radius: 6px; cursor: grab; }
-.pref img { image-rendering: pixelated; }
+.prefs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px; }
+.pref { display: flex; align-items: center; gap: 1px; padding: 2px 4px 2px 1px; background: var(--tile); border: 2px solid transparent; border-radius: 6px; cursor: grab; }
+.pref img { width: 20px; height: 20px; image-rendering: pixelated; }
 .pref input { margin: 0 2px; cursor: pointer; }
 .pref-qty { font: 7px var(--px); color: var(--muted); min-width: 3ch; }
+.pref input { width: 12px; height: 12px; }
 .pref.off img, .pref.empty img { opacity: .35; filter: grayscale(1); }
 .pref.dragging { opacity: .4; }
 .pref:hover { border-color: var(--line); }

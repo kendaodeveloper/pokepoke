@@ -61,10 +61,9 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
         <div class="fx" id="battle-fx" aria-hidden="true"></div>
       </div>
       <div class="me">
-        <div class="me-card" id="battle-me"></div>
         <ul class="me-moves" id="battle-moves"></ul>
-        <div class="me-foot" id="battle-foot"></div>
         <ul class="team-cards" id="battle-team"></ul>
+        <div class="me-foot" id="battle-foot"></div>
       </div>
       </div>
       <aside class="battle-log" aria-label="Acontecimentos">
@@ -177,7 +176,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       player.defeats[sec] = defeatsIn(sec, player) + 1;
       if (player.defeats[sec] === CLEAR_DEFEATS) big.push('Área concluída! Novos caminhos liberados.');
       grays.push({ mon: foe.mon });
-      autoCatch(foe.mon);
+      autoCatch();
       // o cinza mais antigo (não capturado) sai para dar lugar ao novo
       if (grays.length > MAX_GRAYS) {
         const gone = grays.shift().mon;
@@ -191,7 +190,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       }
       queue.push(wild());
     }
-    note(parts.join(' · '), good ? 'good' : '');
+    note(parts, good ? 'good' : '');
     for (const n of big) note(n, 'good');
     // o golpe que derrubou o adversário também pode ter derrubado quem usou (recuo do Struggle)
     if (!isAlive(me)) note(`${nameOf(me)} desmaiou!`, 'bad');
@@ -224,10 +223,20 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
   }
 
   // captura automática: logo depois do derrotado virar cinza (todos ou só os novos)
-  function autoCatch(mon) {
-    if (!player.auto.catch) return;
-    const wanted = () => player.auto.catchMode === 'all' || isNewCatch(mon, player.dex);
-    if (wanted()) setTimeout(() => { if (raf && wanted()) capture(mon.uid); }, 450);
+  // (também os cinzas que já estavam esperando, do mais antigo ao mais novo, um por vez)
+  let catching = false;
+  const wantsCatch = (mon) => player.auto.catch && (player.auto.catchMode === 'all' || isNewCatch(mon, player.dex));
+  function autoCatch() {
+    if (catching || !player.auto.catch) return;
+    const next = grays.find((g) => wantsCatch(g.mon));
+    if (!next) return;
+    catching = true;
+    setTimeout(() => {
+      catching = false;
+      if (!raf || !grays.includes(next) || !wantsCatch(next.mon) || !firstUsable(player.ball_prefs, player.bag)) return;
+      capture(next.mon.uid);
+      autoCatch(); // o próximo pendente, se houver
+    }, 450);
   }
 
   // gasta a 1ª bola habilitada (na ordem de prioridade) que o jogador tem
@@ -285,8 +294,9 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
 
   // --- log lateral ---
 
+  // `text`: um acontecimento ou uma lista deles (cada um vira uma linha "- …")
   function note(text, kind = '') {
-    log.unshift({ text, kind, time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) });
+    log.unshift({ lines: [].concat(text), kind, time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) });
     log.length = Math.min(log.length, BATTLE_LOG_SIZE);
     drawLog(true);
   }
@@ -308,7 +318,8 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     // as 3 mais novas com cor cheia; as mais antigas vão clareando até 40%
     const fade = (i) => (i < 3 ? 1 : Math.max(0.4, 1 - (i - 2) * 0.08));
     el.innerHTML = log.map((e, i) =>
-      `<li class="${e.kind ? `log-${e.kind}` : ''}${fresh && i === 0 ? ' log-new' : ''}" style="opacity:${fade(i)}"><time>${e.time}</time> ${e.text}</li>`).join('');
+      `<li class="${e.kind ? `log-${e.kind}` : ''}${fresh && i === 0 ? ' log-new' : ''}" style="opacity:${fade(i)}">
+        <time>${e.time}</time>${e.lines.map((l) => `<span class="log-line">- ${l}</span>`).join('')}</li>`).join('');
   }
 
   // lugar e progresso da área (selvagens) ou o treinador da vez
@@ -357,23 +368,14 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     }).join('');
   }
 
+  // o Pokémon do jogador: sprite no palco e golpes (nome, nível, PS e XP ficam no card do time)
   function drawMe() {
     const me = active();
     const sp = species(me);
-    const growth = data.growth[sp.growth_rate];
-    const lo = growth[me.level - 1];
-    const hi = growth[Math.min(me.level, growth.length - 1)];
-    const canEvolve = evolutionOptions(me, sp, player.bag).length > 0;
     const struggling = activeMoves(me, data)[0].name === STRUGGLE.name;
     $('battle-me-img').src = backSprite(me);
     $('battle-me-img').style.setProperty('--pad', sp.sprite_pad.back);
     $('battle-me-img').alt = nameOf(me);
-    $('battle-me').innerHTML = `
-      <span class="fighter-name">${nameOf(me)}${me.shiny ? ' ✨' : ''}</span>
-      ${canEvolve ? '<span class="evo-tag">pode evoluir</span>' : ''}
-      <span class="muted">Nv. ${me.level} · <span id="me-hp-text"></span></span>
-      <span class="bar hp"><span id="me-hp"></span></span>
-      <span class="bar" title="Exp."><span style="width:${hi > lo ? pct(me.exp - lo, hi - lo) : '100%'}"></span></span>`;
     // sempre 4 espaços de golpe (vazios: "—", sem clique) e, embaixo, uma linha fixa e
     // pequena que só mostra o Struggle quando todos estão desligados (o layout não mexe)
     const row = (m, i) => {
@@ -399,13 +401,21 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       const m = player.party[i];
       if (!m) return '<li class="team-card empty" aria-hidden="true"></li>';
       const on = m === me;
+      const sp = species(m);
       const max = myStats(m).hp;
+      const growth = data.growth[sp.growth_rate];
+      const lo = growth[m.level - 1];
+      const hi = growth[Math.min(m.level, growth.length - 1)];
+      const canEvolve = evolutionOptions(m, sp, player.bag).length > 0;
       const tip = `${nameOf(m)} Nv. ${m.level}${isAlive(m) ? (on ? ' (lutando)' : ' · clique para trocar') : ' (desmaiado)'}`;
       return `<li><button type="button" class="team-card${on ? ' on' : ''}${isAlive(m) ? '' : ' out'}" data-swap="${m.uid}"
         title="${tip}" aria-label="${tip}"${on || !isAlive(m) ? ' disabled' : ''}>
-        <span class="picon" style="background-image:url(${species(m).images.icon})"></span>
-        <span class="tc-name">${nameOf(m)}</span><span class="tc-lv">Nv. ${m.level}</span>
+        <span class="picon" style="background-image:url(${sp.images.icon})"></span>
+        <span class="tc-name">${nameOf(m)}${m.shiny ? ' ✨' : ''}</span>
+        <span class="tc-lv">Nv. ${m.level} · <span data-hp-text="${m.uid}">${hpOf(m)}/${max}</span></span>
+        ${canEvolve ? '<span class="evo-tag" title="Pode evoluir (na tela Time)">evoluir</span>' : ''}
         <span class="bar hp"><span data-hp="${m.uid}" style="width:${pct(hpOf(m), max)}"></span></span>
+        <span class="bar xp" title="Exp."><span style="width:${hi > lo ? pct(m.exp - lo, hi - lo) : '100%'}"></span></span>
       </button></li>`;
     }).join('');
   }
@@ -436,11 +446,11 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       <div class="auto-row">
         <button type="button" class="btn btn-ghost auto-toggle" data-auto="catch" aria-pressed="${auto}"
           title="Joga a 1ª bola habilitada nos derrotados">Captura automática</button>
+        <ol class="prefs" aria-label="Bolas, em ordem de prioridade">${row('ball', player.ball_prefs)}</ol>
         <span class="seg catch-mode" role="group" aria-label="O que capturar">
           <button type="button" class="tab" data-mode="all" aria-pressed="${catchMode === 'all'}">Todos</button>
           <button type="button" class="tab" data-mode="new" aria-pressed="${catchMode === 'new'}">Só novos</button>
         </span>
-        <ol class="prefs" aria-label="Bolas, em ordem de prioridade">${row('ball', player.ball_prefs)}</ol>
       </div>`;
   }
 
@@ -449,10 +459,11 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     const foe = queue[0];
     const max = myStats(me).hp;
     $('foe-hp').style.width = pct(foe.hp, foe.stats.hp);
-    $('me-hp').style.width = pct(hpOf(me), max);
-    $('me-hp-text').textContent = `PS ${hpOf(me)}/${max}`;
+    // o PS do que está lutando muda a cada golpe: só o card dele é atualizado
     const card = $('battle-team').querySelector(`[data-hp="${me.uid}"]`);
     if (card) card.style.width = pct(hpOf(me), max);
+    const text = $('battle-team').querySelector(`[data-hp-text="${me.uid}"]`);
+    if (text) text.textContent = `${hpOf(me)}/${max}`;
     // só o golpe da vez enche a barra; os outros esperam vazios
     const s = cds[me.uid] || {};
     const mine = { stats: myStats(me) };
@@ -553,12 +564,14 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     const auto = e.target.closest('[data-auto]');
     if (auto) {
       player.auto[auto.dataset.auto] = !player.auto[auto.dataset.auto];
-      return prefsChanged();
+      prefsChanged();
+      return autoCatch(); // ligou a captura: começa pelos cinzas pendentes
     }
     const mode = e.target.closest('[data-mode]');
     if (mode) {
       player.auto.catchMode = mode.dataset.mode;
-      return prefsChanged();
+      prefsChanged();
+      return autoCatch();
     }
   });
   $('battle-body').addEventListener('keydown', (e) => {
