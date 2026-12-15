@@ -6,7 +6,7 @@ const QUEUE_SIZE = 3; // selvagem ativo + 2 esperando
 
 // sem `trainers`: selvagens sem fim. Com `trainers` (ginásio, Elite 4): os times deles em
 // sequência, sem captura; vencer o último chama onVictory
-function setupBattle(data, { onLeave, onWipe, onVictory }) {
+function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
   let sec = null;
   let trainers = null; // [{ name, role, order, badge, team: [{ id, level }] }] ou null
   let player = null; // save carregado no início; salvo a cada evento
@@ -65,6 +65,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
         <div class="me-card" id="battle-me"></div>
         <ul class="me-moves" id="battle-moves"></ul>
         <div class="me-foot" id="battle-foot"></div>
+        <ul class="team-cards" id="battle-team"></ul>
       </div>
       </div>
       <aside class="battle-log" aria-label="Acontecimentos">
@@ -287,6 +288,8 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
   function drawField(fresh) {
     const foe = queue[0];
     $('battle-stage').style.backgroundImage = `url(${battleBg(sec, data.kanto.sections[sec].kind, foe.trainer)})`;
+    // --pad: linhas vazias na base do sprite; o CSS desce o Pokémon para os pés ficarem na plataforma
+    $('battle-foe').style.setProperty('--pad', species(foe.mon).sprite_pad.front);
     $('battle-foe').innerHTML = `
       <img class="foe-img${fresh ? ' is-new' : ''}" src="${sprite(foe.mon)}" alt="${species(foe.mon).display_name}" width="64" height="64">`;
     $('battle-foe-info').innerHTML = `
@@ -320,33 +323,61 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     const canEvolve = evolutionOptions(me, sp, player.bag).length > 0;
     const struggling = activeMoves(me, data)[0].name === STRUGGLE.name;
     $('battle-me-img').src = backSprite(me);
+    $('battle-me-img').style.setProperty('--pad', sp.sprite_pad.back);
     $('battle-me-img').alt = nameOf(me);
     $('battle-me').innerHTML = `
       <span class="fighter-name">${nameOf(me)}${me.shiny ? ' ✨' : ''}${canEvolve ? ' <span class="evo-tag">pode evoluir</span>' : ''}</span>
       <span class="muted">Nv. ${me.level} · <span id="me-hp-text"></span></span>
       <span class="bar hp"><span id="me-hp"></span></span>
-      <span class="bar" title="Exp."><span style="width:${hi > lo ? pct(me.exp - lo, hi - lo) : '100%'}"></span></span>
-      <span class="team-swap">${player.party.map((m) => {
-        const on = m === me;
-        const tip = `${nameOf(m)} Nv. ${m.level}${isAlive(m) ? (on ? ' (lutando)' : ' · clique para trocar') : ' (desmaiado)'}`;
-        return `<button type="button" class="swap${on ? ' on' : ''}${isAlive(m) ? '' : ' out'}" data-swap="${m.uid}"
-          title="${tip}" aria-label="${tip}"${on || !isAlive(m) ? ' disabled' : ''}>
-          <span class="picon" style="background-image:url(${species(m).images.icon})"></span></button>`;
-      }).join('')}</span>
-      ${struggling ? `<span class="struggle" title="Todos os golpes desligados: perde ${Math.round(STRUGGLE_RECOIL * 100)}% do HP a cada uso">
-        Struggle <span class="bar cd"><span data-cd="${STRUGGLE.name}"></span></span></span>` : ''}
-      <span class="muted">Treinador Nv. ${tLevel()}</span>`;
-    // clicar num golpe liga/desliga; desligados aparecem apagados (todos desligados: o Struggle
-    // aparece no cartão, fora da grade de golpes)
+      <span class="bar" title="Exp."><span style="width:${hi > lo ? pct(me.exp - lo, hi - lo) : '100%'}"></span></span>`;
+    // sempre 4 espaços de golpe (vazios: "—", sem clique) e, embaixo, uma linha fixa e
+    // pequena que só mostra o Struggle quando todos estão desligados (o layout não mexe)
     const row = (m, i) => {
+      if (!m) return '<li class="empty" aria-disabled="true"><span></span><span class="mv-name">—</span><span class="bar cd"></span></li>';
       const mv = data.moves[m.name];
-      const on = i == null || isMoveOn(m, data);
-      return `<li class="${isDamaging(mv) ? '' : 'nodmg'}${on ? '' : ' off'}"${i == null ? '' : ` data-move="${i}" role="button" tabindex="0"`}
-        title="${moveInfo(mv)}${i == null ? '' : ` · clique para ${on ? 'desligar' : 'ligar'}`}" aria-pressed="${on}">
-        ${mv.type ? typeIcons([mv.type]) : '<span></span>'}<span class="mv-name">${mv.display_name}</span>
+      const on = isMoveOn(m, data);
+      return `<li class="${isDamaging(mv) ? '' : 'nodmg'}${on ? '' : ' off'}" data-move="${i}" role="button" tabindex="0"
+        title="${moveInfo(mv)} · clique para ${on ? 'desligar' : 'ligar'}" aria-pressed="${on}">
+        ${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
     };
-    $('battle-moves').innerHTML = me.moves.map(row).join('');
+    $('battle-moves').innerHTML = [0, 1, 2, 3].map((i) => row(me.moves[i], i)).join('') + `
+      <li class="struggle-row${struggling ? '' : ' idle'}" title="Todos os golpes desligados: perde ${Math.round(STRUGGLE_RECOIL * 100)}% do HP a cada uso">
+        Struggle <span class="bar cd"><span data-cd="${STRUGGLE.name}"></span></span></li>`;
+    drawTeam();
+    drawTrainer();
+  }
+
+  // time em cards de largura fixa (6 colunas): clicar troca quem luta
+  function drawTeam() {
+    const me = active();
+    $('battle-team').innerHTML = [...Array(PARTY_SIZE)].map((_, i) => {
+      const m = player.party[i];
+      if (!m) return '<li class="team-card empty" aria-hidden="true"></li>';
+      const on = m === me;
+      const max = myStats(m).hp;
+      const tip = `${nameOf(m)} Nv. ${m.level}${isAlive(m) ? (on ? ' (lutando)' : ' · clique para trocar') : ' (desmaiado)'}`;
+      return `<li><button type="button" class="team-card${on ? ' on' : ''}${isAlive(m) ? '' : ' out'}" data-swap="${m.uid}"
+        title="${tip}" aria-label="${tip}"${on || !isAlive(m) ? ' disabled' : ''}>
+        <span class="picon" style="background-image:url(${species(m).images.icon})"></span>
+        <span class="tc-name">${nameOf(m)}</span><span class="tc-lv">Nv. ${m.level}</span>
+        <span class="bar hp"><span data-hp="${m.uid}" style="width:${pct(hpOf(m), max)}"></span></span>
+      </button></li>`;
+    }).join('');
+  }
+
+  // treinador no cabeçalho: retrato, nível e XP até o próximo nível
+  function drawTrainer() {
+    const t = people.find((x) => x.id === player.trainer) || people[0];
+    const table = data.growth[PLAYER_GROWTH];
+    const lv = tLevel();
+    const lo = table[lv - 1];
+    const hi = table[Math.min(lv, table.length - 1)];
+    $('battle-trainer').innerHTML = `
+      ${t.front ? `<img src="${t.front}" alt="" width="28" height="28">` : ''}
+      <span class="bt-info"><span>Treinador Nv. ${lv}</span>
+        <span class="bar" title="${player.trainer_exp.toLocaleString('pt-BR')} XP"><span style="width:${hi > lo ? pct(player.trainer_exp - lo, hi - lo) : '100%'}"></span></span>
+        <span class="muted">${player.trainer_exp.toLocaleString('pt-BR')} XP</span></span>`;
   }
 
   // cura automática e seletor de bola: só mudam com a mochila (redesenhar fecharia o <select> aberto)
@@ -375,6 +406,8 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     $('foe-hp').style.width = pct(foe.hp, foe.stats.hp);
     $('me-hp').style.width = pct(hpOf(me), max);
     $('me-hp-text').textContent = `HP ${hpOf(me)}/${max}`;
+    const card = $('battle-team').querySelector(`[data-hp="${me.uid}"]`);
+    if (card) card.style.width = pct(hpOf(me), max);
     // só o golpe da vez enche a barra; os outros esperam vazios
     const s = cds[me.uid] || {};
     const mine = { stats: myStats(me) };
@@ -429,14 +462,11 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     else if (hit.heal) words.push(`+ ${hit.heal}`);
     else if (hit.miss) words.push('Errou!');
     else if (hit.eff === 0) words.push('Não afetou...');
-    else {
-      words.push(`-${hit.damage}`);
-      if (hit.crit) words.push('Crítico!');
-      if (hit.eff > 1) words.push('É super eficaz!');
-      if (hit.eff < 1) words.push('Não é muito eficaz...');
-    }
+    else words.push(`-${hit.damage}`);
+    // a cor diz o tipo do acerto: crítico, forte (super eficaz), fraco (pouco eficaz) ou normal
+    const hitKind = hit.damage > 0 ? (hit.crit ? ' hit-crit' : hit.eff > 1 ? ' hit-strong' : hit.eff < 1 ? ' hit-weak' : ' hit-normal') : '';
     const el = document.createElement('span');
-    el.className = `float float-${side}${hit.heal ? ' float-heal' : ''}${hit.move ? ' float-move' : hit.text ? ' float-idle' : ''}`;
+    el.className = `float float-${side}${hit.heal ? ' float-heal' : ''}${hit.move ? ' float-move' : hit.text ? ' float-idle' : ''}${hitKind}`;
     el.textContent = words.join(' ');
     $('battle-fx').appendChild(el);
     setTimeout(() => el.remove(), 900);

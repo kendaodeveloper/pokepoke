@@ -543,9 +543,11 @@ img.type { width: 48px; height: 18px; }
   border-radius: 8px;
   overflow: hidden;
 }
-.stage .foe { position: absolute; left: 60%; top: 13%; width: 26.7%; }
+/* --pad (linhas vazias na base do sprite, de 64) desce cada um até a plataforma; 1 px do
+   cenário = 100% / 112 da altura. Referências: Pidgey de frente (13) e Charmander de costas (10) */
+.stage .foe { position: absolute; left: 60%; top: calc(13% + (var(--pad, 13) - 13) * 100% / 112); width: 26.7%; }
 .stage .foe-img { display: block; width: 100%; height: auto; }
-.stage .me-img { position: absolute; left: 16.6%; bottom: -9%; width: 26.7%; height: auto; }
+.stage .me-img { position: absolute; left: 16.6%; bottom: calc(-9% - (var(--pad, 10) - 10) * 100% / 112); width: 26.7%; height: auto; }
 .foe-info {
   position: absolute; left: 3%; top: 6%; z-index: 1;
   display: grid; gap: 4px; min-width: 34%; padding: 5px 8px;
@@ -589,11 +591,14 @@ img.type { width: 48px; height: 18px; }
 /* próximos da fila, apagados, no canto de cima à direita */
 .queue { position: absolute; right: 2%; top: 4%; list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; opacity: .55; }
 
-.me { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: start; }
-.me-card { display: grid; gap: 4px; min-width: 150px; }
+/* colunas de largura fixa: o conteúdo (nome comprido, selo, ícones) não estica o layout */
+.me { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 10px 12px; align-items: start; }
+.me-card { display: grid; gap: 4px; min-width: 0; }
+.me-card .fighter-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .evo-tag { font: 7px var(--px); color: var(--accent-ink); background: var(--accent); border-radius: 3px; padding: 1px 3px; }
 .me-moves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.me-moves li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 6px; padding: 6px; background: var(--tile); border-radius: 6px; }
+.me-moves li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 6px; padding: 6px; background: var(--tile); border-radius: 6px; }
+.me-moves .mv-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .me-moves .bar { grid-column: 1 / -1; }
 .me-moves .nodmg .mv-name { color: var(--muted); }
 .me-moves [data-move] { cursor: pointer; }
@@ -601,16 +606,34 @@ img.type { width: 48px; height: 18px; }
 .me-moves [data-move]:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 .me-moves .off { opacity: .45; }
 .me-moves .off .bar { visibility: hidden; }
+.me-moves li.empty { opacity: .4; color: var(--muted); }
+.me-moves li.empty .bar { visibility: hidden; }
+/* linha fixa do Struggle: o espaço fica reservado mesmo quando não aparece */
+.me-moves li.struggle-row { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; height: 22px; padding: 0 6px; background: transparent; font: 7px var(--px); color: var(--accent); }
+.me-moves li.struggle-row .bar { grid-column: auto; }
+.me-moves li.struggle-row.idle { visibility: hidden; }
 .me-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .me-foot .btn { width: auto; padding: 6px 10px; font-size: 7px; }
-/* time na batalha: clicar troca quem luta */
-.team-swap { display: flex; flex-wrap: wrap; gap: 4px; }
-.swap { display: grid; place-items: center; width: 36px; height: 34px; padding: 0; background: var(--tile); border: 2px solid transparent; border-radius: 6px; cursor: pointer; }
-.swap:hover:not(:disabled) { background: var(--tile-on); }
-.swap.on { border-color: var(--accent); background: var(--tile-on); cursor: default; }
-.swap.out { opacity: .4; filter: grayscale(1); cursor: not-allowed; }
-.swap:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
-.struggle { display: grid; gap: 3px; font: 8px var(--px); color: var(--accent); }
+/* time na batalha: 6 cards (3 × 2) de largura fixa; clicar troca quem luta */
+.team-cards { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.team-card { width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto auto; align-items: center; gap: 2px 6px; padding: 6px; text-align: left; color: var(--ink); background: var(--tile); border: 2px solid transparent; border-radius: 8px; cursor: pointer; font: inherit; }
+.team-card .picon { grid-row: 1 / 3; }
+.team-card .tc-name { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team-card .tc-lv { font: 7px var(--px); color: var(--muted); }
+.team-card .bar { grid-column: 1 / -1; }
+.team-card:hover:not(:disabled) { background: var(--tile-on); }
+.team-card.on { border-color: var(--accent); background: var(--tile-on); cursor: default; }
+.team-card.out { opacity: .4; filter: grayscale(1); cursor: not-allowed; }
+.team-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); background: transparent; cursor: default; }
+
+/* treinador no cabeçalho da batalha */
+.battle .view-bar { gap: 12px; }
+.battle-trainer { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.battle-trainer img { image-rendering: pixelated; object-fit: contain; }
+.bt-info { display: grid; gap: 2px; width: 140px; font: 7px var(--px); }
+.bt-info .muted { font: 7px var(--px); }
+
 .caught-icon { vertical-align: -1px; margin-right: 4px; image-rendering: pixelated; }
 
 /* dano e avisos flutuando sobre quem apanhou */
@@ -644,6 +667,11 @@ img.type { width: 48px; height: 18px; }
 .float-heal { color: #2e9d5b; }
 .float-idle { color: var(--muted); }
 .float-move { color: var(--ink); }
+/* cor do acerto: normal, forte (super eficaz), fraco (pouco eficaz), crítico */
+.hit-normal { color: var(--ink); }
+.hit-strong { color: #e3350d; font-size: 11px; }
+.hit-weak { color: var(--muted); }
+.hit-crit { color: #d9a400; font-size: 12px; text-shadow: 1px 1px 0 var(--line); }
 .float-move.float-foe { top: 20%; }
 .float-move.float-me { top: 56%; }
 /* golpe da vez (os golpes são usados em sequência) */
@@ -805,6 +833,11 @@ img.type { width: 48px; height: 18px; }
 }
 @media (min-width: 1200px) {
   .audio { position: fixed; left: 16px; bottom: 16px; }
+}
+
+/* área da batalha estreita (telas médias, celular deitado): golpes embaixo do cartão */
+@media (max-width: 1100px) {
+  .me { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* --- celular / telas baixas ----------------------------------------------------------- */

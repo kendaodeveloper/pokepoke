@@ -1203,6 +1203,7 @@ async function main() {
     sound.setScene('map', here());
   });
   battle = setupBattle(data, {
+    trainers,
     onLeave: () => menu.showView('map', true),
     // time todo desmaiado: volta para o último Pokémon Center (em Pallet, para casa), curado
     onWipe: (lostTo) => {

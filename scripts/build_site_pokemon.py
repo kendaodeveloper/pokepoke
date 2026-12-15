@@ -57,6 +57,12 @@ def save(name, d):
         json.dump(d, f, ensure_ascii=False, indent=1)
 
 
+def bottom_pad(rel):
+    """Linhas transparentes na base do sprite (para alinhar os pés na plataforma da batalha)."""
+    _, h, rows = read_png(os.path.join(DB, rel))
+    return next((h - 1 - y for y in range(h - 1, -1, -1) if any(px[3] for px in rows[y])), h)
+
+
 def copy(src_rel, dst_rel):
     dst = os.path.join(SRC, dst_rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -192,6 +198,7 @@ def main():
                 "shiny_back": copy(p["images"]["shiny_back"], f"assets/pokemon/shiny_back/{n}.png"),
                 "icon": copy(p["images"]["icon"], f"assets/pokemon/icon/{n}.png"),
             },
+            "sprite_pad": {"front": bottom_pad(p["images"]["front"]), "back": bottom_pad(p["images"]["back"])},
             "cry": copy(f"assets/audio/cries/{n}.wav", f"assets/cries/{n}.wav"),
         })
 
