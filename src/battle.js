@@ -119,6 +119,10 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
     last = now;
     const me = active();
     const foe = queue[0];
+    if (!me) { // segurança: ninguém de pé (não deveria acontecer) é derrota, não tela travada
+      stop();
+      return onWipe(foe?.trainer?.name ?? null);
+    }
     const mine = { mon: me, moves: activeMoves(me, data), stats: myStats(me), cd: (cds[me.uid] ??= {}) };
     const hit = turn(mine, foe, dt);
     if (hit) {
@@ -168,14 +172,11 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
       }
     } else {
       // recupera um pouco a cada selvagem derrotado (contra treinadores, não)
-      if (isAlive(me)) {
-        const max = myStats(me).hp;
-        me.hp = Math.min(max, hpOf(me) + Math.ceil(max * HEAL_ON_DEFEAT));
-      }
+      if (isAlive(me)) heal(me, Math.ceil(myStats(me).hp * HEAL_ON_DEFEAT));
       player.defeats[sec] = defeatsIn(sec, player) + 1;
       if (player.defeats[sec] === CLEAR_DEFEATS) news.push('Área concluída! Novos caminhos liberados.');
       grays.push({ mon: foe.mon });
-      if (grays.length > MAX_GRAYS) news.push(`${nameOf(grays.shift().mon)} fugiu...`);
+      if (grays.length > MAX_GRAYS) news.push(`${nameOf(grays.shift().mon)} escapou...`);
       const treasure = rollTreasure(foe.mon.level);
       if (treasure) {
         player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
@@ -184,10 +185,16 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
       queue.push(wild());
     }
     for (const n of news) note(n, 'good');
+    // o golpe que derrubou o adversário também pode ter derrubado quem usou (recuo do Struggle)
+    if (!isAlive(me)) note(`${nameOf(me)} desmaiou!`, 'bad');
     save();
     if (!queue.length) {
       stop();
       return onVictory(trainers);
+    }
+    if (!active()) {
+      stop();
+      return onWipe(queue[0].trainer?.name ?? null);
     }
     playCry(species(queue[0].mon).cry);
     announce();
@@ -222,13 +229,20 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
       markCaught(player.dex, caught);
       playCry(sp.cry);
       note(`Capturou ${sp.display_name}!${toParty ? '' : ' Foi para o PC.'}`, 'good');
-    } else note(`${sp.display_name} escapou e fugiu!`, 'bad');
+    } else note(`${sp.display_name} escapou!`, 'bad');
     if (!(player.bag[ball] > 0)) ball = bestBall(player.bag);
     save();
     drawGrays(null);
     drawMe();
     drawFoot();
     drawBars();
+  }
+
+  // recupera até `amount` de HP (sem passar do máximo) e mostra o quanto em verde: "+15"
+  function heal(me, amount) {
+    const before = hpOf(me);
+    me.hp = Math.min(myStats(me).hp, before + amount);
+    if (me.hp > before) feedback('me', { heal: me.hp - before });
   }
 
   // HP abaixo de AUTO_HEAL_AT: usa a menor Potion que cobre o que falta (se a cura está ligada)
@@ -238,9 +252,8 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
     if (hpOf(me) >= max * AUTO_HEAL_AT) return;
     const potion = pickPotion(max - hpOf(me), player.bag);
     if (!potion) return;
-    me.hp = Math.min(max, hpOf(me) + POTIONS[potion]);
+    heal(me, POTIONS[potion]);
     player.bag[potion]--;
-    feedback('me', { heal: data.items[potion].display_name });
     note(`Usou ${data.items[potion].display_name} em ${nameOf(me)}.`);
     save();
     drawFoot();
@@ -459,7 +472,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
   function feedback(side, hit) {
     const words = [];
     if (hit.text) words.push(hit.text);
-    else if (hit.heal) words.push(`+ ${hit.heal}`);
+    else if (hit.heal) words.push(`+${hit.heal}`);
     else if (hit.miss) words.push('Errou!');
     else if (hit.eff === 0) words.push('Não afetou...');
     else words.push(`-${hit.damage}`);

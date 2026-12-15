@@ -273,7 +273,9 @@ img.type { width: 48px; height: 18px; }
 /* com o painel aberto, o mapa escurece para dar foco nele (as células continuam clicáveis) */
 .map { transition: filter .15s; }
 .map-area.is-dim .map { filter: brightness(.4); }
-.map-area.is-dim { cursor: pointer; }
+/* com o painel aberto: cursor normal no mapa escurecido (clicar fora fecha o painel, mas não
+   é um botão) e nas células desativadas; a mãozinha fica só nos botões do painel */
+.map[inert] .cell { cursor: default; }
 .cells, .player { position: absolute; }
 .cells { inset: 0; }
 .cell { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 2px; }
@@ -603,7 +605,7 @@ img.type { width: 48px; height: 18px; }
 .me-moves .nodmg .mv-name { color: var(--muted); }
 .me-moves [data-move] { cursor: pointer; }
 .me-moves [data-move]:hover { background: var(--tile-on); }
-.me-moves [data-move]:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.me-moves [data-move]:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .me-moves .off { opacity: .45; }
 .me-moves .off .bar { visibility: hidden; }
 .me-moves li.empty { opacity: .4; color: var(--muted); }
@@ -624,7 +626,7 @@ img.type { width: 48px; height: 18px; }
 .team-card:hover:not(:disabled) { background: var(--tile-on); }
 .team-card.on { border-color: var(--accent); background: var(--tile-on); cursor: default; }
 .team-card.out { opacity: .4; filter: grayscale(1); cursor: not-allowed; }
-.team-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.team-card:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); background: transparent; cursor: default; }
 
 /* treinador no cabeçalho da batalha */
@@ -675,7 +677,8 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .float-move.float-foe { top: 20%; }
 .float-move.float-me { top: 56%; }
 /* golpe da vez (os golpes são usados em sequência) */
-.me-moves li.is-next { outline: 2px solid var(--line); }
+/* (contornos por dentro: a área da batalha tem rolagem e cortaria o que passa da borda) */
+.me-moves li.is-next { box-shadow: inset 0 0 0 2px var(--line); }
 /* ataque: o atacante avança na direção do outro; quem leva dano treme */
 .lunge-me { animation: lunge-me .25s ease-out; }
 .lunge-foe { animation: lunge-foe .25s ease-out; }
