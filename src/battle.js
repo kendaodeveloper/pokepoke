@@ -61,6 +61,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
         <div class="fx" id="battle-fx" aria-hidden="true"></div>
       </div>
       <div class="me">
+        <span class="view-title moves-title">Sequência de golpes</span>
         <ul class="me-moves" id="battle-moves"></ul>
         <ul class="team-cards" id="battle-team"></ul>
         <div class="me-foot" id="battle-foot"></div>
@@ -182,7 +183,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       const treasure = rollTreasure(foe.mon.level);
       if (treasure) {
         player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
-        parts.push(data.items[treasure].display_name);
+        parts.push(`+${data.items[treasure].display_name}`);
         good = true;
       }
       queue.push(wild());
@@ -291,7 +292,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
 
   // --- log lateral ---
 
-  // `text`: um acontecimento ou uma lista deles (cada um vira uma linha "- …")
+  // `text`: um acontecimento ou uma lista deles (cada um vira uma linha "· …")
   function note(text, kind = '') {
     log.unshift({ lines: [].concat(text), kind, time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) });
     log.length = Math.min(log.length, BATTLE_LOG_SIZE);
@@ -316,7 +317,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     const fade = (i) => (i < 3 ? 1 : Math.max(0.4, 1 - (i - 2) * 0.08));
     el.innerHTML = log.map((e, i) =>
       `<li class="${e.kind ? `log-${e.kind}` : ''}${fresh && i === 0 ? ' log-new' : ''}" style="opacity:${fade(i)}">
-        <time>${e.time}</time>${e.lines.map((l) => `<span class="log-line">- ${l}</span>`).join('')}</li>`).join('');
+        <time>${e.time}</time>${e.lines.map((l) => `<span class="log-line">· ${l}</span>`).join('')}</li>`).join('');
   }
 
   // lugar e progresso da área (selvagens) ou o treinador da vez
@@ -376,11 +377,12 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     // sempre 4 espaços de golpe (vazios: "—", sem clique) e, embaixo, uma linha fixa e
     // pequena que só mostra o Struggle quando todos estão desligados (o layout não mexe)
     const row = (m, i) => {
-      if (!m) return '<li class="empty" aria-disabled="true"><span></span><span class="mv-name">—</span><span class="bar cd"></span></li>';
+      if (!m) return '<li class="empty" aria-disabled="true"><span></span><span></span><span class="mv-name">—</span><span class="bar cd"></span></li>';
       const mv = data.moves[m.name];
       const on = isMoveOn(m, data);
-      return `<li class="${isDamaging(mv) ? '' : 'nodmg'}${on ? '' : ' off'}" data-move="${i}" role="button" tabindex="0"
-        title="${moveInfo(mv)} · clique para ${on ? 'desligar' : 'ligar'}" aria-pressed="${on}">
+      // o checkbox habilita o golpe na sequência (o golpe em si não é um botão de "usar agora")
+      return `<li class="${isDamaging(mv) ? '' : 'nodmg'}${on ? '' : ' off'}" title="${moveInfo(mv)}">
+        <input type="checkbox" data-move="${i}"${on ? ' checked' : ''} aria-label="Usar ${mv.display_name} na sequência">
         ${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
     };
@@ -556,8 +558,6 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
   $('battle-body').addEventListener('click', (e) => {
     const c = e.target.closest('[data-catch]');
     if (c) return capture(c.dataset.catch);
-    const mv = e.target.closest('[data-move]');
-    if (mv) return toggleMove(Number(mv.dataset.move));
     const sw = e.target.closest('[data-swap]');
     if (sw) return switchTo(sw.dataset.swap);
     const auto = e.target.closest('[data-auto]');
@@ -573,15 +573,10 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       return autoCatch();
     }
   });
-  $('battle-body').addEventListener('keydown', (e) => {
-    const mv = e.target.closest('[data-move]');
-    if (mv && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      toggleMove(Number(mv.dataset.move));
-    }
-  });
-  // checkbox de cada Poção/bola: habilita ou não
+  // checkbox de cada golpe (sequência) e de cada Poção/bola: habilita ou não
   $('battle-body').addEventListener('change', (e) => {
+    const move = e.target.closest('[data-move]');
+    if (move) return toggleMove(Number(move.dataset.move));
     const box = e.target.closest('[data-pref]');
     if (!box) return;
     prefsOf(box.dataset.pref)[Number(box.dataset.i)].on = box.checked;
