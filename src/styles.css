@@ -532,7 +532,16 @@ img, .walker { image-rendering: pixelated; }
 
 /* log lateral: últimos acontecimentos, o mais novo em cima */
 .battle-log { min-height: 0; display: flex; flex-direction: column; gap: 6px; padding-left: 12px; border-left: 2px solid var(--tile); }
-.battle-log ol { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; font-size: 12px; }
+/* mais novo em cima; a parte de baixo vai sumindo (os mais antigos) */
+.battle-log ol {
+  flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0 0 24px;
+  display: grid; gap: 4px; align-content: start; font-size: 12px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+}
+.battle-log li.log-new { animation: log-in .5s ease-out; }
+@keyframes log-in { from { translate: 0 -8px; background: var(--tile-on); } 40% { background: var(--tile-on); } }
+@media (prefers-reduced-motion: reduce) { .battle-log li.log-new { animation: none; } }
 .battle-log li { padding: 3px 6px; border-radius: 4px; background: var(--tile); }
 .battle-log time { font: 7px var(--px); color: var(--muted); }
 .log-good { box-shadow: inset 3px 0 0 #3cb371; }
@@ -672,9 +681,21 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 
 @media (prefers-reduced-motion: reduce) { .gray.is-new, .foe-img.is-new, .float, .lunge-me, .lunge-foe, .shake { animation: none; } .burst { display: none; } }
 
-/* cura automática: liga/desliga */
-.heal-toggle[aria-pressed="true"] { background: var(--tile-on); }
-.heal-toggle[aria-pressed="false"] { color: var(--muted); }
+/* rodapé da batalha: cura e captura automáticas + Poções/bolas fixas (checkbox e prioridade) */
+.me-foot { flex-direction: column; align-items: stretch; gap: 6px; }
+.auto-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.me-foot .auto-toggle { width: 190px; white-space: nowrap; }
+.auto-toggle[aria-pressed="true"] { background: var(--tile-on); }
+.auto-toggle[aria-pressed="false"] { color: var(--muted); }
+.catch-mode .tab { padding: 4px 8px; font-size: 7px; }
+.prefs { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.pref { display: flex; align-items: center; gap: 2px; padding: 2px 6px 2px 2px; background: var(--tile); border: 2px solid transparent; border-radius: 6px; cursor: grab; }
+.pref img { image-rendering: pixelated; }
+.pref input { margin: 0 2px; cursor: pointer; }
+.pref-qty { font: 7px var(--px); color: var(--muted); min-width: 3ch; }
+.pref.off img, .pref.empty img { opacity: .35; filter: grayscale(1); }
+.pref.dragging { opacity: .4; }
+.pref:hover { border-color: var(--line); }
 .float-heal { color: #2e9d5b; }
 .float-idle { color: var(--muted); }
 .float-move { color: var(--ink); }
@@ -692,7 +713,8 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .lunge-me { animation: lunge-me .25s ease-out; }
 .lunge-foe { animation: lunge-foe .25s ease-out; }
 .shake { animation: shake .3s linear; }
-@keyframes lunge-me { 50% { translate: 14px -6px; } }
+/* o do jogador só vai para frente e volta: subir mostraria o corte do sprite na base do palco */
+@keyframes lunge-me { 50% { translate: 14px 0; } }
 @keyframes lunge-foe { 50% { translate: -14px 6px; } }
 @keyframes shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
 

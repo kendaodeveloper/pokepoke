@@ -745,7 +745,11 @@ function withProgress(player) {
   p.badges ??= [];
   p.trainer_exp ??= 0;
   p.center ??= 'MAPSEC_PALLET_TOWN';
-  p.auto_heal ??= true;
+  // automáticos da batalha e a prioridade de Poções/bolas (saves antigos tinham só auto_heal)
+  p.auto ??= { heal: p.auto_heal ?? true, catch: false, catchMode: 'new' };
+  delete p.auto_heal;
+  p.potion_prefs ??= DEFAULT_POTION_PREFS.map((x) => ({ ...x }));
+  p.ball_prefs ??= DEFAULT_BALL_PREFS.map((x) => ({ ...x }));
   p.defeats ??= {};
   p.champion ??= false;
   p.hall_of_fame ??= [];

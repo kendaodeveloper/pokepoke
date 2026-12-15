@@ -30,8 +30,14 @@ const LEGENDARY_HOMES = {            // seção onde cada lendário aparece
 };
 const MEW_ID = 151;
 const LEGENDARY_LEVELS = { 144: 50, 145: 50, 146: 50, 150: 70, 151: 30 };
+const CATCH_RATE_MULT = 0.35;        // deixa a captura mais difícil (1 = fórmula do jogo; Master Ball sempre pega)
 const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'ultra-ball': 2, 'master-ball': Infinity };
-const BALL_ORDER = ['ultra-ball', 'great-ball', 'poke-ball']; // bola padrão: a melhor, sem a Master
+// prioridade padrão do jogador (arrastável na batalha); a Master Ball começa desligada
+const DEFAULT_POTION_PREFS = ['potion', 'super-potion', 'hyper-potion', 'max-potion'].map((item) => ({ item, on: true }));
+const DEFAULT_BALL_PREFS = [
+  { item: 'poke-ball', on: true }, { item: 'great-ball', on: true },
+  { item: 'ultra-ball', on: true }, { item: 'master-ball', on: false },
+];
 const PARTY_SIZE = 6;
 const MAX_GRAYS = 3;
 const BATTLE_LOG_SIZE = 100;        // acontecimentos guardados no log lateral da batalha
@@ -288,14 +294,17 @@ function rollWild(sec, data, rng = Math.random, maxLevel = Infinity) {
 
 // --- captura e Pokédex ---
 
-// chance da 3ª geração com o HP no mínimo (o capturável já foi derrotado)
+// chance da 3ª geração com o HP no mínimo (o capturável já foi derrotado), × CATCH_RATE_MULT
 function catchChance(species, ball, maxHp) {
   const bonus = BALL_BONUS[ball] ?? 1;
   if (bonus === Infinity) return 1;
-  return Math.min(1, (species.capture_rate * bonus * (3 * maxHp - 2)) / (3 * maxHp) / 255);
+  return Math.min(1, (species.capture_rate * bonus * CATCH_RATE_MULT * (3 * maxHp - 2)) / (3 * maxHp) / 255);
 }
 
-const bestBall = (bag) => BALL_ORDER.find((b) => bag[b] > 0) ?? null;
+// 1º item habilitado da lista de prioridade que o jogador tem na mochila (ou null)
+const firstUsable = (prefs, bag) => prefs.find((p) => p.on && bag[p.item] > 0)?.item ?? null;
+// "novo" para a captura automática: espécie fora da Pokédex ou shiny que ainda não tem
+const isNewCatch = (mon, dex) => !dex.caught.includes(mon.species) || (mon.shiny && !dex.shiny.includes(mon.species));
 
 function markCaught(dex, mon) {
   if (!dex.caught.includes(mon.species)) dex.caught.push(mon.species);
@@ -411,12 +420,6 @@ function rollTreasure(level, rng = Math.random) {
   const open = TREASURES.filter((t) => level >= t.min);
   let r = rng() * open.reduce((s, t) => s + t.weight, 0);
   return (open.find((t) => (r -= t.weight) < 0) ?? open[open.length - 1]).item;
-}
-
-// a menor Potion que cobre o HP que falta; se nenhuma cobre, a mais forte que tiver
-function pickPotion(missing, bag) {
-  const have = Object.keys(POTIONS).filter((p) => bag[p] > 0).sort((a, b) => POTIONS[a] - POTIONS[b]);
-  return have.find((p) => POTIONS[p] >= missing) ?? have[have.length - 1] ?? null;
 }
 
 // --- progressão: áreas liberadas, ginásios e Liga ---
