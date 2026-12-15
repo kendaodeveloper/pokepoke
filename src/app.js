@@ -133,8 +133,10 @@ const sound = (() => {
     ctx.resume().catch(() => {});
     $('toggle-music').setAttribute('aria-pressed', String(settings.music));
     $('toggle-sound').setAttribute('aria-pressed', String(settings.sound));
-    $('vol-music').value = Math.round(settings.musicLevel * 100);
-    $('vol-sound').value = Math.round(settings.soundLevel * 100);
+    for (const [id, level] of [['vol-music', settings.musicLevel], ['vol-sound', settings.soundLevel]]) {
+      $(id).value = Math.round(level * 100);
+      $(id).style.setProperty('--v', level); // parte preenchida da barra
+    }
   }
 
   // desbloqueio: o navegador só libera o áudio depois de uma interação

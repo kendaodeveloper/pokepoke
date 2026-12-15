@@ -278,8 +278,8 @@ img.type { width: 48px; height: 18px; }
 .cell.is-open { background: rgba(227, 53, 13, .55); }
 .player, .leader { position: absolute; background-repeat: no-repeat; image-rendering: pixelated; pointer-events: none; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .6)); }
 /* o jogador pisca no mapa, como o ícone do jogo */
-.player { z-index: 1; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
+.player { z-index: 1; animation: blink .8s ease-in-out infinite alternate; }
+@keyframes blink { to { opacity: .45; } }
 
 .area {
   position: absolute;
@@ -339,7 +339,7 @@ img.type { width: 48px; height: 18px; }
   animation: picon .5s steps(1) infinite;
 }
 @keyframes picon { 50% { background-position: 0 -32px; } }
-@media (prefers-reduced-motion: reduce) { .picon { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .picon, .player { animation: none; } }
 .mon-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mon-info { font-size: 11px; color: var(--muted); }
 .nw { white-space: nowrap; }
@@ -508,34 +508,68 @@ img.type { width: 48px; height: 18px; }
 .audio-row { display: flex; gap: 6px; }
 /* barra de volume vertical que aparece acima do botão (hover/foco; em toque, sempre) */
 .audio-col { position: relative; }
-.vol-slider {
+.vol-pop {
   position: absolute;
   left: 50%;
   bottom: calc(100% + 6px);
   z-index: 1;
-  width: 24px;
-  height: 88px;
-  margin: 0;
-  padding: 8px 0;
-  writing-mode: vertical-lr;
-  direction: rtl;
+  display: flex;
+  padding: 8px 6px;
   translate: -50% 0;
-  accent-color: var(--accent);
   background: var(--panel);
   border: 3px solid var(--line);
   border-radius: 8px;
   box-shadow: 2px 2px 0 var(--shadow);
-  cursor: pointer;
   opacity: 0;
   visibility: hidden;
   transition: opacity .12s, visibility .12s;
 }
-.audio-col:hover .vol-slider,
-.audio-col:focus-within .vol-slider { opacity: 1; visibility: visible; }
-.vol-slider:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.audio-col:hover .vol-pop,
+.audio-col:focus-within .vol-pop { opacity: 1; visibility: visible; }
+/* barra própria (a nativa na vertical não chega nas pontas); --v é o nível (0–1), posto pelo JS */
+.vol-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 12px;
+  height: 80px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.vol-slider:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.vol-slider::-webkit-slider-runnable-track {
+  width: 6px;
+  margin: 0 auto;
+  border-radius: 3px;
+  background: linear-gradient(to top, var(--accent) calc(6px + (100% - 12px) * var(--v, .5)), var(--line) 0);
+}
+.vol-slider::-moz-range-track {
+  width: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to top, var(--accent) calc(6px + (100% - 12px) * var(--v, .5)), var(--line) 0);
+}
+.vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-left: -3px;
+  background: var(--accent);
+  border: 2px solid var(--line);
+  border-radius: 2px;
+}
+.vol-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  background: var(--accent);
+  border: 2px solid var(--line);
+  border-radius: 2px;
+}
 @media (hover: none) {
   .audio-col { display: flex; flex-direction: column; align-items: center; }
-  .vol-slider { position: static; translate: none; opacity: 1; visibility: visible; margin-bottom: 6px; }
+  .vol-pop { position: static; translate: none; opacity: 1; visibility: visible; margin-bottom: 6px; }
 }
 .audio-btn {
   position: relative;
