@@ -394,6 +394,9 @@ img, .walker { image-rendering: pixelated; }
 .team-lists { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; }
 .slots.pc { grid-auto-rows: 44px; }
 .slot.fainted { opacity: .5; }
+.slot[draggable="true"] { cursor: grab; }
+.slot.dragging { opacity: .4; }
+.slot.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; }
 .sum-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .sum-actions .btn { width: auto; padding: 6px 10px; font-size: 7px; }
 .slot {
@@ -524,7 +527,6 @@ img, .walker { image-rendering: pixelated; }
 /* --- batalha ----------------------------------------------------------------------- */
 
 .battle { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; }
-.battle-leave { width: auto; padding: 6px 10px; }
 .battle-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; }
 .battle-main { min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
 
@@ -703,9 +705,9 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .moves .mv-text { flex: 1; min-width: 0; display: grid; }
 .moves .mv-text .mv-pp { font-size: 7px; }
 .moves li.off { opacity: .55; }
-.mv-toggle { padding: 2px 6px; font: 7px var(--px); color: var(--ink); background: var(--panel); border: 2px solid var(--line); border-radius: 4px; cursor: pointer; }
-.mv-toggle[aria-pressed="true"] { background: var(--tile-on); }
-.mv-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.moves .mv-row { cursor: pointer; }
+.moves .mv-row:hover { background: var(--tile-on); }
+.moves .mv-row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 
 /* --- loja -------------------------------------------------------------------------- */
 
@@ -718,8 +720,10 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .shop-name { display: grid; gap: 2px; font-weight: 600; min-width: 0; }
 .shop-name small { font-weight: 400; font-size: 11px; }
 .stepper { display: flex; align-items: center; gap: 6px; }
-.stepper-qty { min-width: 2ch; text-align: center; font: 9px var(--px); }
-.shop-row .btn { width: auto; padding: 6px 10px; font-size: 7px; }
+/* larguras fixas: mais dígitos na quantidade ou no total não empurram a linha */
+.stepper-qty { width: 3ch; text-align: center; font: 9px var(--px); }
+.stepper-max { width: auto; padding: 0 8px; font: 7px var(--px); }
+.shop-row .btn { width: 170px; padding: 6px 10px; font-size: 7px; white-space: nowrap; }
 @media (max-width: 720px) {
   .shop-row { grid-template-columns: 24px 1fr; }
   .stepper, .shop-row .btn { grid-column: 2; justify-self: start; }
@@ -843,8 +847,18 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
   border-radius: 2px;
   transform: rotate(-45deg);
 }
+/* resetar o jogo: canto inferior direito (espelha o áudio); em telas menores, no rodapé à direita */
+.app-foot { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.reset-btn {
+  flex: none; padding: 8px 10px;
+  font: 7px var(--px); color: var(--muted); background: var(--panel);
+  border: 3px solid var(--line); border-radius: 8px; box-shadow: 2px 2px 0 var(--shadow); cursor: pointer;
+}
+.reset-btn:hover { color: var(--accent); border-color: var(--accent); }
+.reset-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (min-width: 1200px) {
   .audio { position: fixed; left: 16px; bottom: 16px; }
+  .reset-btn { position: fixed; right: 16px; bottom: 16px; }
 }
 
 /* área da batalha estreita (telas médias, celular deitado): golpes embaixo do cartão */

@@ -3,10 +3,11 @@
 // ($, loadPlayer, savePlayer, withProgress, playCry, toast, typeIcons) só dentro das funções.
 
 const QUEUE_SIZE = 3; // selvagem ativo + 2 esperando
+const CAUGHT_SOUND = 'assets/sfx/caught.mp3'; // mus_caught_intro, renderizado com o soundfont das músicas
 
 // sem `trainers`: selvagens sem fim. Com `trainers` (ginásio, Elite 4): os times deles em
 // sequência, sem captura; vencer o último chama onVictory
-function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
+function setupBattle(data, { onWipe, onVictory, trainers: people }) {
   let sec = null;
   let trainers = null; // [{ name, role, order, badge, team: [{ id, level }] }] ou null
   let player = null; // save carregado no início; salvo a cada evento
@@ -232,7 +233,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
       const toParty = player.party.length < PARTY_SIZE;
       (toParty ? player.party : player.pc).push(caught);
       markCaught(player.dex, caught);
-      playCry(sp.cry);
+      playCry(CAUGHT_SOUND); // fanfarra de captura do FireRed
       note(`Capturou ${sp.display_name}!${toParty ? '' : ' Foi para o PC.'}`, 'good');
     } else note(`${sp.display_name} Nv. ${mon.level} escapou da ${data.items[usedBall].display_name}!`, 'bad');
     if (!(player.bag[ball] > 0)) ball = bestBall(player.bag);
@@ -533,7 +534,6 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
     ball = e.target.value || null;
     drawGrays(null);
   });
-  $('battle-leave').addEventListener('click', () => onLeave());
 
   return { start, stop };
 }

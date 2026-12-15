@@ -61,6 +61,7 @@ function savePlayer(player) {
 }
 
 function showStep(name) {
+  $('reset-map').hidden = name !== 'map'; // resetar só faz sentido com o jogo começado
   for (const s of ['trainer', 'starter', 'map']) $(`step-${s}`).hidden = s !== name;
   $('subtitle').textContent = SUBTITLES[name];
   if (name !== 'map') sound.setScene('intro');
@@ -147,39 +148,18 @@ const sound = (() => {
   // desbloqueio: o navegador só libera o áudio depois de uma interação
   const unlock = () => { ctx?.resume().catch(() => {}); };
 
-  // efeitos sintetizados no estilo Game Boy (onda quadrada / ruído): [freq Hz, duração s]
+  // efeitos sintetizados no estilo Game Boy (onda quadrada): [freq Hz, duração s]
   const sfxGain = ctx?.createGain();
   sfxGain?.connect(ctx.destination);
   const SFX = {
     click: { wave: 'square', notes: [[1046, 0.035]] },
-    map: { wave: 'square', notes: [[880, 0.045], [1318, 0.06]] },
-    dex: { wave: 'square', notes: [[1046, 0.05], [1318, 0.05], [1568, 0.08]] },
-    trainer: { wave: 'triangle', notes: [[880, 0.08], [1318, 0.14]] },
-    bag: { noise: 0.12 },
+    menu: { wave: 'square', notes: [[880, 0.045], [1318, 0.06]] }, // qualquer opção do menu lateral
   };
   function sfx(name) {
     if (!ctx || !settings.sound || !SFX[name]) return;
     ctx.resume().catch(() => {});
-    const { wave, notes, noise } = SFX[name];
+    const { wave, notes } = SFX[name];
     let t = ctx.currentTime;
-    if (noise) {
-      // "zíper" da mochila: ruído branco com filtro subindo
-      const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * noise), ctx.sampleRate);
-      const ch = buf.getChannelData(0);
-      for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
-      const src = ctx.createBufferSource();
-      const filter = ctx.createBiquadFilter();
-      const env = ctx.createGain();
-      src.buffer = buf;
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(1200, t);
-      filter.frequency.exponentialRampToValueAtTime(6000, t + noise);
-      env.gain.setValueAtTime(0.9, t);
-      env.gain.exponentialRampToValueAtTime(0.01, t + noise);
-      src.connect(filter).connect(env).connect(sfxGain);
-      src.start(t);
-      return;
-    }
     for (const [freq, dur] of notes) {
       const osc = ctx.createOscillator();
       const env = ctx.createGain();
@@ -375,10 +355,16 @@ function setupTrainer(trainers, onContinue) {
   // posiciona a grade no grupo/página do treinador salvo
   page = Math.floor(items().findIndex((t) => t.id === selected) / perPage);
 
+  // Enter no campo do apelido = Continuar
+  nickname.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    $('save').click();
+  });
   $('save').addEventListener('click', () => {
     const name = nickname.value.trim().toUpperCase();
     if (!name) {
-      $('status').textContent = 'Digite um nickname.';
+      $('status').textContent = 'Digite um apelido.';
       nickname.focus();
       return;
     }
@@ -784,11 +770,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     if (name === 'bag') renderBag();
     if (name === 'trainer') renderTrainer();
     if (name === 'shop') renderShop();
-    if (quiet) return;
-    if (name === 'team') {
-      const lead = loadPlayer().party?.[0];
-      if (lead) playCry(data.pokemon[lead.species].cry); // o Time abre com o cry do 1º Pokémon
-    } else sound.sfx(name);
+    if (!quiet) sound.sfx('menu'); // o mesmo som para todas as opções do menu
   }
   for (const b of buttons) b.addEventListener('click', () => showView(b.dataset.view));
 
@@ -801,7 +783,8 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const slot = (mon, where, i) => {
       const p = data.pokemon[mon.species];
       const on = teamSel.where === where && teamSel.i === i;
-      return `<li><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}">
+      // os do time podem ser arrastados para mudar a ordem (o 1º é quem luta primeiro)
+      return `<li><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}"${where === 'party' ? ' draggable="true" title="Arraste para mudar a ordem"' : ''}>
         <span class="picon" style="background-image:url(${p.images.icon})"></span>
         <span class="slot-name">${mon.nickname || p.display_name}</span>
         <span class="slot-lv">Nv. ${mon.level}</span></button></li>`;
@@ -826,6 +809,43 @@ function setupMenu(trainers, data, onLeaveBattle) {
       renderTeam();
     }));
     $('view-team').querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => teamAction(b.dataset.act, b.dataset.arg)));
+    // os golpes são <li> clicáveis: Enter/espaço também ligam/desligam
+    $('view-team').querySelectorAll('li[data-act="move"]').forEach((li) => li.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      teamAction('move', li.dataset.arg);
+    }));
+    // arrastar e soltar: muda a ordem do time
+    $('view-team').querySelectorAll('.slot[data-where="party"]').forEach((b) => {
+      b.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', b.dataset.i);
+        e.dataTransfer.effectAllowed = 'move';
+        b.classList.add('dragging');
+      });
+      b.addEventListener('dragend', () => b.classList.remove('dragging'));
+      b.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        b.classList.add('drop-target');
+      });
+      b.addEventListener('dragleave', () => b.classList.remove('drop-target'));
+      b.addEventListener('drop', (e) => {
+        e.preventDefault();
+        moveInParty(Number(e.dataTransfer.getData('text/plain')), Number(b.dataset.i));
+      });
+    });
+  }
+
+  // tira o Pokémon da posição `from` e o coloca em `to`; a seleção acompanha quem foi movido
+  function moveInParty(from, to) {
+    const player = withProgress(loadPlayer());
+    if (from === to || !player.party[from] || !player.party[to]) return renderTeam();
+    const selUid = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i]?.uid;
+    const [mon] = player.party.splice(from, 1);
+    player.party.splice(to, 0, mon);
+    if (teamSel.where === 'party') teamSel.i = Math.max(0, player.party.findIndex((m) => m.uid === selUid));
+    savePlayer(player);
+    sound.sfx('click');
+    renderTeam();
   }
 
   // ações fora da batalha: trocar time/PC, mudar quem luta primeiro, evoluir
@@ -834,11 +854,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const list = teamSel.where === 'party' ? player.party : player.pc;
     const mon = list[teamSel.i];
     if (!mon) return;
-    if (act === 'first' && teamSel.where === 'party') {
-      player.party.splice(teamSel.i, 1);
-      player.party.unshift(mon);
-      teamSel.i = 0;
-    } else if (act === 'to-pc' && player.party.length > 1) {
+    if (act === 'to-pc' && player.party.length > 1) {
       player.party.splice(teamSel.i, 1);
       delete mon.hp; // o PC cura, como no jogo
       player.pc.push(mon);
@@ -881,13 +897,11 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const moves = mon.moves.map((m, i) => {
       const mv = data.moves[m.name];
       const on = isMoveOn(m, data);
-      // nome em cima, poder e precisão embaixo (os nomes em português são mais longos)
-      return `<li class="${on ? '' : 'off'}">${typeIcons([mv.type])}
-        <span class="mv-text"><span class="mv-name">${mv.display_name}</span><span class="mv-pp">${moveInfo(mv)}</span></span>
-        <button type="button" class="mv-toggle" data-act="move" data-arg="${i}" aria-pressed="${on}"
-          aria-label="${on ? 'Desligar' : 'Ligar'} ${mv.display_name}">${on ? 'Lig.' : 'Desl.'}</button></li>`;
+      // clicar no golpe liga/desliga (como na batalha); nome em cima, poder e precisão embaixo
+      return `<li class="mv-row${on ? '' : ' off'}" data-act="move" data-arg="${i}" role="button" tabindex="0" aria-pressed="${on}"
+        title="Clique para ${on ? 'desligar' : 'ligar'}">${typeIcons([mv.type])}
+        <span class="mv-text"><span class="mv-name">${mv.display_name}</span><span class="mv-pp">${moveInfo(mv)}</span></span></li>`;
     }).join('');
-    const allOff = !mon.moves.some((m) => isMoveOn(m, data));
     return `<div class="summary">
       <div class="sum-head">
         <img class="sum-sprite" src="${mon.shiny ? p.images.shiny : p.images.front}" alt="" width="64" height="64">
@@ -904,13 +918,11 @@ function setupMenu(trainers, data, onLeaveBattle) {
         <div class="sum-side">
           <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong> <span class="muted">${ability?.description ?? ''}</span></p>
           <ul class="moves">${moves}</ul>
-          ${allOff ? `<p class="muted">Todos desligados: usa ${STRUGGLE.display_name} (perde ${Math.round(STRUGGLE_RECOIL * 100)}% dos PS a cada uso).</p>` : ''}
         </div>
       </div>
       <div class="sum-actions">
         ${where === 'party'
-          ? `<button type="button" class="btn btn-ghost" data-act="first"${teamSel.i === 0 ? ' disabled' : ''}>Primeiro</button>
-             <button type="button" class="btn btn-ghost" data-act="to-pc"${player.party.length > 1 ? '' : ' disabled'}>Para o PC</button>`
+          ? `<button type="button" class="btn btn-ghost" data-act="to-pc"${player.party.length > 1 ? '' : ' disabled'}>Para o PC</button>`
           : `<button type="button" class="btn btn-ghost" data-act="to-party"${player.party.length < PARTY_SIZE ? '' : ' disabled'}>Para o time</button>`}
         ${evolutionOptions(mon, p, player.bag).map((o, k) =>
           `<button type="button" class="btn" data-act="evolve" data-arg="${k}">Evoluir para ${data.pokemon[o.id].display_name}${o.item ? ` (${data.items[o.item]?.display_name ?? o.item})` : ''}</button>`).join('')}
@@ -1097,6 +1109,8 @@ function setupMenu(trainers, data, onLeaveBattle) {
         const it = data.items[name];
         const qty = Math.min(shopQty[name] ?? 1, max);
         const total = price * qty;
+        // Máx.: comprando, o que o dinheiro paga (até 99, mínimo 1); vendendo, tudo o que tem
+        const top = shopTab === 'buy' ? Math.max(1, Math.min(max, Math.floor(player.money / price))) : max;
         const can = shopTab === 'sell' || total <= player.money;
         return `<li class="shop-row">
           <img src="${it.image}" alt="" width="24" height="24">
@@ -1105,6 +1119,8 @@ function setupMenu(trainers, data, onLeaveBattle) {
             <button type="button" class="pager-btn" data-step="-1" data-item="${name}" aria-label="Menos"${qty <= 1 ? ' disabled' : ''}>−</button>
             <span class="stepper-qty">${qty}</span>
             <button type="button" class="pager-btn" data-step="1" data-item="${name}" aria-label="Mais"${qty >= max ? ' disabled' : ''}>+</button>
+            <button type="button" class="pager-btn stepper-max" data-qty-max="${top}" data-item="${name}"
+              aria-label="Quantidade máxima (${top})"${qty === top ? ' disabled' : ''}>Máx.</button>
           </span>
           <button type="button" class="btn" data-deal="${name}" data-qty="${qty}"${can ? '' : ' disabled'}>
             ${shopTab === 'buy' ? 'Comprar' : 'Vender'} · ₽ ${total.toLocaleString('pt-BR')}</button>
@@ -1119,6 +1135,10 @@ function setupMenu(trainers, data, onLeaveBattle) {
     view.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
       const { item } = b.dataset;
       shopQty[item] = Math.max(1, (shopQty[item] ?? 1) + Number(b.dataset.step));
+      renderShop();
+    }));
+    view.querySelectorAll('[data-qty-max]').forEach((b) => b.addEventListener('click', () => {
+      shopQty[b.dataset.item] = Number(b.dataset.qtyMax);
       renderShop();
     }));
     view.querySelectorAll('[data-deal]').forEach((b) => b.addEventListener('click', () => deal(b.dataset.deal, Number(b.dataset.qty))));
@@ -1245,7 +1265,6 @@ async function main() {
   });
   battle = setupBattle(data, {
     trainers,
-    onLeave: () => menu.showView('map', true),
     // time todo desmaiado: volta para o último Pokémon Center (em Pallet, para casa), curado
     onWipe: (lostTo) => {
       const p = withProgress(loadPlayer());
@@ -1283,7 +1302,7 @@ async function main() {
   setupStarter(data, startJourney);
 
   const reset = () => {
-    if (!confirm('Começar um novo jogo? Seu treinador e seu Pokémon atuais serão apagados.')) return;
+    if (!confirm('Resetar o jogo? Seu treinador, seus Pokémon e todo o progresso serão apagados.')) return;
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
     location.reload();
   };
