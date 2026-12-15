@@ -397,6 +397,21 @@ img, .walker { image-rendering: pixelated; }
 .team-lists { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; }
 .slots.pc { grid-auto-rows: 44px; }
 .slot.fainted { opacity: .5; }
+/* botão de ícone "mandar para o PC" à direita de cada slot do time */
+.slot-li { position: relative; }
+.slot-pc {
+  position: absolute; right: 8px; top: 50%; translate: 0 -50%;
+  display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  color: var(--ink); background: var(--panel); border: 2px solid var(--line); border-radius: 6px; cursor: pointer;
+}
+.slot-pc svg { width: 14px; height: 14px; fill: currentColor; }
+.slot-pc:hover:not(:disabled) { background: var(--tile-on); }
+.slot-pc:disabled { opacity: .3; cursor: not-allowed; }
+.slot-pc:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+/* com o botão do PC ao lado, o nível desce para baixo do nome (o nome não corta) */
+.slot-li:has(.slot-pc) .slot { grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto; row-gap: 0; padding-right: 40px; }
+.slot-li:has(.slot-pc) .slot .picon { grid-row: 1 / 3; }
+.slot-li:has(.slot-pc) .slot .slot-lv { grid-column: 2; }
 .slot[draggable="true"] { cursor: grab; }
 .slot.dragging { opacity: .4; }
 .slot.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; }
@@ -626,7 +641,8 @@ img, .walker { image-rendering: pixelated; }
 .me-moves .nodmg .mv-name { color: var(--muted); }
 .moves-title { display: block; }
 .me-moves input { width: 12px; height: 12px; margin: 0; cursor: pointer; }
-.me-moves .off { opacity: .45; }
+/* desligado: apaga tipo, nome e barra, mas o checkbox continua com cara de clicável */
+.me-moves .off > :not(input) { opacity: .45; }
 .me-moves .off .bar { visibility: hidden; }
 .me-moves li.empty { opacity: .4; color: var(--muted); }
 .me-moves li.empty .bar { visibility: hidden; }
@@ -696,7 +712,9 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .me-foot .auto-toggle { width: 175px; white-space: nowrap; }
 .auto-toggle[aria-pressed="true"] { background: var(--tile-on); }
 .auto-toggle[aria-pressed="false"] { color: var(--muted); }
-.catch-mode .tab { padding: 4px 8px; font-size: 7px; }
+.catch-mode { flex: none; width: 120px; }
+.catch-mode select { padding: 6px 26px 6px 8px; font-size: 7px; }
+.catch-mode::after { right: 10px; }
 .prefs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px; }
 .pref { display: flex; align-items: center; gap: 1px; padding: 2px 4px 2px 1px; background: var(--tile); border: 2px solid transparent; border-radius: 6px; cursor: grab; }
 .pref img { width: 20px; height: 20px; image-rendering: pixelated; }

@@ -785,6 +785,9 @@ function withProgress(player) {
   return p;
 }
 
+// ícone do PC (monitor) do botão de mandar para o PC
+const PC_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v9H2zM4 4v5h8V4zM6 12h4v1h2v1H4v-1h2z"/></svg>';
+
 const pad3 = (n) => String(n).padStart(3, '0');
 
 function setupMenu(trainers, data, onLeaveBattle) {
@@ -818,10 +821,15 @@ function setupMenu(trainers, data, onLeaveBattle) {
       const p = data.pokemon[mon.species];
       const on = teamSel.where === where && teamSel.i === i;
       // os do time podem ser arrastados para mudar a ordem (o 1º é quem luta primeiro)
-      return `<li><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}"${where === 'party' ? ' draggable="true" title="Arraste para mudar a ordem"' : ''}>
+      // no time, um botão de ícone manda direto para o PC (o time nunca fica vazio)
+      const toPc = where === 'party'
+        ? `<button type="button" class="slot-pc" data-act="to-pc" data-arg="${i}" title="Mandar para o PC"
+            aria-label="Mandar ${mon.nickname || p.display_name} para o PC"${player.party.length > 1 ? '' : ' disabled'}>${PC_ICON}</button>`
+        : '';
+      return `<li class="slot-li"><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}"${where === 'party' ? ' draggable="true" title="Arraste para mudar a ordem"' : ''}>
         <span class="picon" style="background-image:url(${p.images.icon})"></span>
         <span class="slot-name">${mon.nickname || p.display_name}</span>
-        <span class="slot-lv">Nv. ${mon.level}</span></button></li>`;
+        <span class="slot-lv">Nv. ${mon.level}</span></button>${toPc}</li>`;
     };
     const slots = [...Array(PARTY_SIZE)].map((_, i) =>
       player.party[i] ? slot(player.party[i], 'party', i) : '<li class="slot slot-empty" aria-hidden="true"></li>').join('');
@@ -893,15 +901,25 @@ function setupMenu(trainers, data, onLeaveBattle) {
       return renderTeam();
     }
     const player = withProgress(loadPlayer());
+    if (act === 'to-pc') { // `arg`: posição no time (botão de ícone do slot)
+      const i = Number(arg);
+      const mon = player.party[i];
+      if (!mon || player.party.length < 2) return;
+      const selUid = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i]?.uid;
+      player.party.splice(i, 1);
+      delete mon.hp; // o PC cura, como no jogo
+      player.pc.push(mon);
+      // a seleção acompanha quem estava selecionado (ou vai para o que foi ao PC)
+      const at = player.party.findIndex((m) => m.uid === selUid);
+      teamSel = at >= 0 ? { where: 'party', i: at } : { where: 'pc', i: player.pc.length - 1 };
+      savePlayer(player);
+      sound.sfx('click');
+      return renderTeam();
+    }
     const list = teamSel.where === 'party' ? player.party : player.pc;
     const mon = list[teamSel.i];
     if (!mon) return;
-    if (act === 'to-pc' && player.party.length > 1) {
-      player.party.splice(teamSel.i, 1);
-      delete mon.hp; // o PC cura, como no jogo
-      player.pc.push(mon);
-      teamSel = { where: 'pc', i: player.pc.length - 1 };
-    } else if (act === 'to-party' && player.party.length < PARTY_SIZE) {
+    if (act === 'to-party' && player.party.length < PARTY_SIZE) {
       player.pc.splice(teamSel.i, 1);
       player.party.push(mon);
       teamSel = { where: 'party', i: player.party.length - 1 };
@@ -976,9 +994,9 @@ function setupMenu(trainers, data, onLeaveBattle) {
         </div>
       </div>
       <div class="sum-actions">
-        ${where === 'party'
-          ? `<button type="button" class="btn btn-ghost" data-act="to-pc"${player.party.length > 1 ? '' : ' disabled'}>Para o PC</button>`
-          : `<button type="button" class="btn btn-ghost" data-act="to-party"${player.party.length < PARTY_SIZE ? '' : ' disabled'}>Para o time</button>`}
+        ${where === 'pc'
+          ? `<button type="button" class="btn btn-ghost" data-act="to-party"${player.party.length < PARTY_SIZE ? '' : ' disabled'}>Para o time</button>`
+          : ''}
         ${evolutionOptions(mon, p, player.bag).map((o, k) =>
           `<button type="button" class="btn" data-act="evolve" data-arg="${k}">Evoluir para ${data.pokemon[o.id].display_name}${o.item ? ` (${data.items[o.item]?.display_name ?? o.item})` : ''}</button>`).join('')}
       </div></div>`;

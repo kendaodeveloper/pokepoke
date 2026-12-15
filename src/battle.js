@@ -250,9 +250,10 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       const caught = { ...mon, met_at: new Date().toISOString() };
       const toParty = player.party.length < PARTY_SIZE;
       (toParty ? player.party : player.pc).push(caught);
+      const firstTime = !player.dex.caught.includes(mon.species);
       markCaught(player.dex, caught);
       drawFoeInfo(); // se for a mesma espécie do selvagem atual, a pokébola aparece já
-      playCry(CAUGHT_SOUND); // fanfarra de captura do FireRed
+      if (firstTime) playCry(CAUGHT_SOUND); // fanfarra de captura do FireRed: só espécie nova
       note(`Capturou ${sp.display_name} Nv. ${mon.level}${toParty ? '' : ' (PC)'}`, 'good');
     } else note(`${sp.display_name} Nv. ${mon.level} escapou da ${data.items[ball].display_name}`, 'bad');
     save();
@@ -446,9 +447,12 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
         <button type="button" class="btn btn-ghost auto-toggle" data-auto="catch" aria-pressed="${auto}"
           title="Joga a 1ª bola habilitada nos derrotados">Captura automática</button>
         <ol class="prefs" aria-label="Bolas, em ordem de prioridade">${row('ball', player.ball_prefs)}</ol>
-        <span class="seg catch-mode" role="group" aria-label="O que capturar">
-          <button type="button" class="tab" data-mode="new" aria-pressed="${catchMode === 'new'}">Só novos</button>
-          <button type="button" class="tab" data-mode="all" aria-pressed="${catchMode === 'all'}">Todos</button>
+        <span class="select catch-mode">
+          <label class="sr-only" for="catch-mode">O que capturar</label>
+          <select id="catch-mode">
+            <option value="new"${catchMode === 'new' ? ' selected' : ''}>Só novos</option>
+            <option value="all"${catchMode === 'all' ? ' selected' : ''}>Todos</option>
+          </select>
         </span>
       </div>`;
   }
@@ -566,15 +570,14 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       prefsChanged();
       return autoCatch(); // ligou a captura: começa pelos cinzas pendentes
     }
-    const mode = e.target.closest('[data-mode]');
-    if (mode) {
-      player.auto.catchMode = mode.dataset.mode;
-      prefsChanged();
-      return autoCatch();
-    }
   });
   // checkbox de cada golpe (sequência) e de cada Poção/bola: habilita ou não
   $('battle-body').addEventListener('change', (e) => {
+    if (e.target.id === 'catch-mode') { // o que a captura automática pega: só novos ou todos
+      player.auto.catchMode = e.target.value;
+      prefsChanged();
+      return autoCatch();
+    }
     const move = e.target.closest('[data-move]');
     if (move) return toggleMove(Number(move.dataset.move));
     const box = e.target.closest('[data-pref]');
