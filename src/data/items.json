@@ -790,5 +790,16 @@
   "effect": "Raises Farfetch’d’s critical hit ratio by two stages.",
   "description": "A stick of leek to be held by a FARFETCH’D. It raises FARFETCH’D’s critical-hit ratio.",
   "image": "assets/items/stick.png"
+ },
+ {
+  "id": 237,
+  "name": "link-cable",
+  "display_name": "Link Cable",
+  "price": 0,
+  "pocket": "items",
+  "category": "evolution",
+  "effect": "Faz evoluir os Pokémon que só evoluem por troca.",
+  "description": "Um cabo de conexão. Certos POKéMON evoluem quando ligados a ele.",
+  "image": "assets/items/magnet.png"
  }
 ]

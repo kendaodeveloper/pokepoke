@@ -120,6 +120,14 @@
 
       <section id="view-trainer" class="panel view trainer-card" aria-label="Cartão de treinador" hidden></section>
 
+      <section id="view-battle" class="panel view battle" aria-label="Batalha" hidden>
+        <div class="view-bar">
+          <span id="battle-place" class="view-title"></span>
+          <button id="battle-leave" class="side-btn battle-leave" type="button">Voltar ao mapa</button>
+        </div>
+        <div id="battle-body" class="battle-body"></div>
+      </section>
+
       <aside class="side" aria-label="Opções">
         <button class="side-btn" type="button" disabled>Salvar</button>
         <button id="reset-map" class="side-btn" type="button">Novo jogo</button>
@@ -143,7 +151,11 @@
         </div>
       </div>
     </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   </main>
+  <script src="game.js"></script>
+  <script src="battle.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

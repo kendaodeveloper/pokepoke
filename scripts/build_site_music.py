@@ -1,6 +1,7 @@
 """Renderiza as músicas do site (MIDI do jogo -> MP3) com FluidSynth + um SoundFont.
 
-Uso: python scripts/build_site_music.py <soundfont.sf2>
+Uso: python scripts/build_site_music.py <soundfont.sf2> [--only mus_nome]
+     (--only: renderiza só essa faixa e mescla no music.json, sem regravar as outras)
 Requer fluidsynth e ffmpeg no PATH. Só lê de db/ — nada em db/ é alterado.
 
 Os MIDIs do decomp marcam o trecho que repete com os marcadores "[" e "]". Cada faixa sai
@@ -24,6 +25,8 @@ OUT_DATA = os.path.join(ROOT, "src", "data", "music.json")
 
 # música das telas antes do mapa
 INTRO = "mus_title"
+# música das batalhas contra selvagens
+BATTLE = "mus_vs_wild"
 ALIASES = {"MAPSEC_ROUTE_4_POKECENTER": "MAPSEC_ROUTE_4", "MAPSEC_ROUTE_10_POKECENTER": "MAPSEC_ROUTE_10"}
 TAIL_SECONDS = 1.5        # sobra depois do fim do loop (o site volta antes de chegar nela)
 TARGET_MEAN_DB = -20.0    # volume médio alvo; ganho fixo, para o ponto de loop não ter salto
@@ -135,17 +138,35 @@ def render(sf2, name, tmp):
 
 
 def main():
-    if len(sys.argv) < 2:
-        sys.exit("uso: python scripts/build_site_music.py <soundfont.sf2>")
-    sf2 = os.path.abspath(sys.argv[1])
+    args = sys.argv[1:]
+    only = None
+    if "--only" in args:
+        i = args.index("--only")
+        only = args[i + 1]
+        del args[i:i + 2]
+    if not args:
+        sys.exit("uso: python scripts/build_site_music.py <soundfont.sf2> [--only mus_nome]")
+    sf2 = os.path.abspath(args[0])
+    if only:
+        # uma faixa só, sem regravar as outras (ex.: faixa nova)
+        with open(OUT_DATA, encoding="utf-8") as f:
+            out = json.load(f)
+        with tempfile.TemporaryDirectory() as tmp:
+            out["tracks"][only] = render(sf2, only, tmp)
+        out["battle"] = BATTLE
+        with open(OUT_DATA, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+        t = out["tracks"][only]
+        print(f"{t['loop_start']:6.1f}s -> {t['loop_end']:6.1f}s  {only}")
+        return
     sections = section_songs()
-    names = [INTRO, *sorted(set(sections.values()))]
+    names = [INTRO, BATTLE, *sorted(set(sections.values()))]
     shutil.rmtree(OUT_DIR, ignore_errors=True)
     os.makedirs(OUT_DIR)
     with tempfile.TemporaryDirectory() as tmp:
         tracks = {n: render(sf2, n, tmp) for n in names}
     with open(OUT_DATA, "w", encoding="utf-8") as f:
-        json.dump({"intro": INTRO, "sections": sections, "tracks": tracks}, f, ensure_ascii=False, indent=1)
+        json.dump({"intro": INTRO, "battle": BATTLE, "sections": sections, "tracks": tracks}, f, ensure_ascii=False, indent=1)
     for n, t in tracks.items():
         print(f"{t['loop_start']:6.1f}s -> {t['loop_end']:6.1f}s  {n}")
 

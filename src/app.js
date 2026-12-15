@@ -5,7 +5,6 @@ const SFX_VOLUME = 0.18;
 const DEFAULT_TRAINER = 'red';
 const STARTERS = [1, 4, 7, 25];
 const STARTER_LEVEL = 5;
-const SHINY_ODDS = 8192;
 const GROUP_LABELS = {
   protagonist: 'Protagonistas',
   rival: 'Rival e professor',
@@ -61,16 +60,21 @@ function savePlayer(player) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(player)); return true; } catch { return false; }
 }
 
-function newId() {
-  if (crypto.randomUUID) return crypto.randomUUID();
-  return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-}
-
 function showStep(name) {
   for (const s of ['trainer', 'starter', 'map']) $(`step-${s}`).hidden = s !== name;
   $('subtitle').textContent = SUBTITLES[name];
   if (name !== 'map') sound.setScene('intro');
   window.scrollTo(0, 0);
+}
+
+// aviso curto que some sozinho (level up, captura, time desmaiado…)
+let toastTimer;
+function toast(text) {
+  const el = $('toast');
+  el.textContent = text;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
 }
 
 function playCry(src) {
@@ -211,8 +215,9 @@ const sound = (() => {
       slider('vol-sound', 'sound', 'soundLevel');
       apply();
     },
-    // cena 'intro' (telas antes do mapa) ou a seção do mapa onde o jogador está
+    // cena 'intro' (telas antes do mapa), 'map' ou 'battle', com a seção onde o jogador está
     setScene(scene, location) {
+      if (scene === 'battle') return play(music.battle || music.sections[location] || music.intro);
       play(scene === 'map' ? music.sections[location] || music.intro : music.intro);
     },
   };
@@ -371,28 +376,6 @@ function setupTrainer(trainers, onContinue) {
 
 // --- 2. pokémon inicial ----------------------------------------------------------------
 
-function makePokemon(species, level, data) {
-  const ivs = Object.fromEntries(['hp', 'atk', 'def', 'spa', 'spd', 'spe'].map((s) => [s, randInt(32)]));
-  const known = species.learnset.level.filter(([lv]) => lv <= level).map(([, m]) => m);
-  const moves = [...new Set(known)].slice(-4).map((name) => ({ name, pp: data.moves[name].pp }));
-  const gender = species.gender_rate < 0 ? null : randInt(8) < species.gender_rate ? 'female' : 'male';
-  return {
-    uid: newId(),
-    species: species.id,
-    nickname: null,
-    level,
-    exp: data.growth[species.growth_rate][level - 1],
-    shiny: randInt(SHINY_ODDS) === 0,
-    gender,
-    nature: data.natures[randInt(data.natures.length)].name,
-    ability: species.abilities[randInt(species.abilities.length)],
-    ivs,
-    evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
-    moves,
-    met_at: new Date().toISOString(),
-  };
-}
-
 function setupStarter(data, onChosen) {
   const box = $('starters');
   let selected = null;
@@ -424,7 +407,7 @@ function setupStarter(data, onChosen) {
   $('choose').addEventListener('click', () => {
     if (!selected) return;
     const player = loadPlayer();
-    player.party = [makePokemon(data.pokemon[selected], STARTER_LEVEL, data)];
+    player.party = [createPokemon(data.pokemon[selected], STARTER_LEVEL, data)];
     player.starter = selected;
     savePlayer(player);
     onChosen();
@@ -433,7 +416,7 @@ function setupStarter(data, onChosen) {
 
 // --- 3. mapa de Kanto -----------------------------------------------------------------
 
-function setupMap(trainers, data) {
+function setupMap(trainers, data, onArrive) {
   const { kanto, encounters, leaders } = data;
   const [mapW, mapH] = kanto.size;
   const { cols, rows, cell, x: gx, y: gy } = kanto.grid;
@@ -571,7 +554,7 @@ function setupMap(trainers, data) {
     savePlayer({ ...loadPlayer(), location: selected.sec, cell: cellXY });
     closeArea();
     placePlayer();
-    sound.setScene('map', selected.sec);
+    onArrive(selected.sec);
   });
   $('area-close').addEventListener('click', closeArea);
   // clique no mapa escurecido (fora do painel) só fecha o painel. Com o mapa inerte, esse
@@ -686,6 +669,7 @@ const VIEW_SUBTITLES = {
   dex: 'Pokédex de Kanto.',
   bag: 'Mochila.',
   trainer: 'Cartão de treinador.',
+  battle: 'Batalha! Os golpes são automáticos.',
 };
 const STARTING_BAG = { 'poke-ball': 5, potion: 1 };
 const STARTING_MONEY = 3000;
@@ -696,40 +680,32 @@ const STAT_NAMES = { hp: 'HP', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', sp
 // completa os dados de progresso de saves antigos (e de jogos novos)
 function withProgress(player) {
   const p = { ...player };
-  const party = (p.party || []).map((m) => m.species);
-  const shinies = (p.party || []).filter((m) => m.shiny).map((m) => m.species);
+  p.party ??= [];
+  p.pc ??= [];
+  const owned = [...p.party, ...p.pc];
   // Pokédex: espécies capturadas e as que já teve shiny (libera a versão shiny no detalhe)
   p.dex = {
-    caught: [...new Set([...(p.dex?.caught || []), ...party])],
-    shiny: [...new Set([...(p.dex?.shiny || []), ...shinies])],
+    caught: [...new Set([...(p.dex?.caught || []), ...owned.map((m) => m.species)])],
+    shiny: [...new Set([...(p.dex?.shiny || []), ...owned.filter((m) => m.shiny).map((m) => m.species)])],
   };
   p.bag ??= { ...STARTING_BAG };
   p.money ??= STARTING_MONEY;
   p.trainer_no ??= randInt(65536);
   p.badges ??= [];
+  p.trainer_exp ??= 0;
+  p.center ??= 'MAPSEC_PALLET_TOWN';
   return p;
-}
-
-// fórmula de atributos da 3ª geração
-function calcStats(mon, species, nature) {
-  const out = {};
-  for (const key of Object.keys(STAT_NAMES)) {
-    const core = Math.floor(((2 * species.stats[key] + (mon.ivs?.[key] ?? 0) + Math.floor((mon.evs?.[key] ?? 0) / 4)) * mon.level) / 100);
-    if (key === 'hp') { out.hp = core + mon.level + 10; continue; }
-    const mult = nature?.up === key && nature?.down !== key ? 1.1 : nature?.down === key && nature?.up !== key ? 0.9 : 1;
-    out[key] = Math.floor((core + 5) * mult);
-  }
-  return out;
 }
 
 const pad3 = (n) => String(n).padStart(3, '0');
 
-function setupMenu(trainers, data) {
-  const views = ['map', 'team', 'dex', 'bag', 'trainer'];
+function setupMenu(trainers, data, onLeaveBattle) {
+  const views = ['map', 'team', 'dex', 'bag', 'trainer', 'battle'];
   const buttons = [...document.querySelectorAll('[data-view]')];
   let current = 'map';
 
   function showView(name, quiet = false) {
+    if (current === 'battle' && name !== 'battle') onLeaveBattle();
     current = name;
     for (const v of views) $(`view-${v}`).hidden = v !== name;
     for (const b of buttons) b.toggleAttribute('aria-current', b.dataset.view === name);
@@ -746,37 +722,79 @@ function setupMenu(trainers, data) {
   }
   for (const b of buttons) b.addEventListener('click', () => showView(b.dataset.view));
 
-  // --- Time: lista do grupo à esquerda, resumo do selecionado à direita ---
-  let teamSel = 0;
+  // --- Time: lista do grupo e do PC à esquerda, resumo do selecionado à direita ---
+  let teamSel = { where: 'party', i: 0 };
   function renderTeam() {
-    const player = loadPlayer();
-    const party = player.party || [];
-    teamSel = Math.min(teamSel, Math.max(0, party.length - 1));
-    const slots = [...Array(6)].map((_, i) => {
-      const mon = party[i];
-      if (!mon) return '<li class="slot slot-empty" aria-hidden="true"></li>';
+    const player = withProgress(loadPlayer());
+    const lists = { party: player.party, pc: player.pc };
+    if (!lists[teamSel.where][teamSel.i]) teamSel = { where: 'party', i: 0 };
+    const slot = (mon, where, i) => {
       const p = data.pokemon[mon.species];
-      return `<li><button type="button" class="slot" data-i="${i}" aria-pressed="${i === teamSel}">
+      const on = teamSel.where === where && teamSel.i === i;
+      return `<li><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}">
         <span class="picon" style="background-image:url(${p.images.icon})"></span>
         <span class="slot-name">${mon.nickname || p.display_name}</span>
         <span class="slot-lv">Nv. ${mon.level}</span></button></li>`;
-    }).join('');
-    const mon = party[teamSel];
+    };
+    const slots = [...Array(PARTY_SIZE)].map((_, i) =>
+      player.party[i] ? slot(player.party[i], 'party', i) : '<li class="slot slot-empty" aria-hidden="true"></li>').join('');
+    const pc = player.pc.map((m, i) => slot(m, 'pc', i)).join('');
+    const mon = lists[teamSel.where][teamSel.i];
     $('view-team').innerHTML = `
-      <div class="view-bar"><span class="view-title">Time</span><span class="view-title">${party.length}/6</span></div>
-      <div class="team-body"><ul class="slots">${slots}</ul>${mon ? summaryHtml(mon) : ''}</div>`;
+      <div class="view-bar"><span class="view-title">Time</span><span class="view-title">${player.party.length}/${PARTY_SIZE}</span></div>
+      <div class="team-body">
+        <div class="team-lists">
+          <ul class="slots">${slots}</ul>
+          <span class="view-title">PC (${player.pc.length})</span>
+          <ul class="slots pc">${pc || '<li class="muted">Vazio.</li>'}</ul>
+        </div>
+        ${mon ? summaryHtml(mon, player, teamSel.where) : ''}
+      </div>`;
     $('view-team').querySelectorAll('.slot[data-i]').forEach((b) => b.addEventListener('click', () => {
-      teamSel = Number(b.dataset.i);
+      teamSel = { where: b.dataset.where, i: Number(b.dataset.i) };
       sound.sfx('click');
       renderTeam();
     }));
+    $('view-team').querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => teamAction(b.dataset.act, b.dataset.arg)));
   }
 
-  function summaryHtml(mon) {
+  // ações fora da batalha: trocar time/PC, mudar quem luta primeiro, evoluir
+  function teamAction(act, arg) {
+    const player = withProgress(loadPlayer());
+    const list = teamSel.where === 'party' ? player.party : player.pc;
+    const mon = list[teamSel.i];
+    if (!mon) return;
+    if (act === 'first' && teamSel.where === 'party') {
+      player.party.splice(teamSel.i, 1);
+      player.party.unshift(mon);
+      teamSel.i = 0;
+    } else if (act === 'to-pc' && player.party.length > 1) {
+      player.party.splice(teamSel.i, 1);
+      delete mon.hp; // o PC cura, como no jogo
+      player.pc.push(mon);
+      teamSel = { where: 'pc', i: player.pc.length - 1 };
+    } else if (act === 'to-party' && player.party.length < PARTY_SIZE) {
+      player.pc.splice(teamSel.i, 1);
+      player.party.push(mon);
+      teamSel = { where: 'party', i: player.party.length - 1 };
+    } else if (act === 'evolve') {
+      const opt = evolutionOptions(mon, data.pokemon[mon.species], player.bag)[Number(arg)];
+      if (!opt) return;
+      evolve(mon, opt, data, player.bag, trainerLevel(player.trainer_exp, data.growth));
+      markCaught(player.dex, mon);
+      playCry(data.pokemon[mon.species].cry);
+      toast(`Evoluiu para ${data.pokemon[mon.species].display_name}!`);
+    } else return;
+    savePlayer(player);
+    sound.sfx('click');
+    renderTeam();
+  }
+
+  function summaryHtml(mon, player, where) {
     const p = data.pokemon[mon.species];
     const nature = data.natures.find((n) => n.name === mon.nature);
     const ability = data.abilities[mon.ability];
-    const stats = calcStats(mon, p, nature);
+    const stats = calcStats(mon, p, nature, trainerLevel(player.trainer_exp, data.growth));
     const growth = data.growth[p.growth_rate];
     const lo = growth[mon.level - 1];
     const hi = growth[Math.min(mon.level, growth.length - 1)];
@@ -784,7 +802,7 @@ function setupMenu(trainers, data) {
     const gender = mon.gender === 'female' ? '<span class="g-f">♀</span>' : mon.gender === 'male' ? '<span class="g-m">♂</span>' : '';
     const statRows = Object.entries(STAT_NAMES).map(([k, label]) => {
       const cls = nature?.up === k && nature?.down !== k ? 'up' : nature?.down === k && nature?.up !== k ? 'down' : '';
-      return `<tr class="${cls}"><th>${label}</th><td>${stats[k]}</td></tr>`;
+      return `<tr class="${cls}"><th>${label}</th><td>${k === 'hp' ? `${mon.hp ?? stats.hp}/${stats.hp}` : stats[k]}</td></tr>`;
     }).join('');
     const moves = mon.moves.map((m) => {
       const mv = data.moves[m.name];
@@ -808,6 +826,14 @@ function setupMenu(trainers, data) {
           <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong> <span class="muted">${ability?.description ?? ''}</span></p>
           <ul class="moves">${moves}</ul>
         </div>
+      </div>
+      <div class="sum-actions">
+        ${where === 'party'
+          ? `<button type="button" class="btn btn-ghost" data-act="first"${teamSel.i === 0 ? ' disabled' : ''}>Primeiro</button>
+             <button type="button" class="btn btn-ghost" data-act="to-pc"${player.party.length > 1 ? '' : ' disabled'}>Para o PC</button>`
+          : `<button type="button" class="btn btn-ghost" data-act="to-party"${player.party.length < PARTY_SIZE ? '' : ' disabled'}>Para o time</button>`}
+        ${evolutionOptions(mon, p, player.bag).map((o, k) =>
+          `<button type="button" class="btn" data-act="evolve" data-arg="${k}">Evoluir para ${data.pokemon[o.id].display_name}${o.item ? ` (${data.items[o.item]?.display_name ?? o.item})` : ''}</button>`).join('')}
       </div></div>`;
   }
 
@@ -966,7 +992,7 @@ function setupMenu(trainers, data) {
 // --- início ----------------------------------------------------------------------------
 
 async function main() {
-  const [trainers, pokemon, moves, natures, growth, kanto, encounters, leaders, music, abilities, items] = await Promise.all([
+  const [trainers, pokemon, moves, natures, growth, kanto, encounters, leaders, music, abilities, items, types] = await Promise.all([
     getJson('data/trainers.json'),
     getJson('data/pokemon.json'),
     getJson('data/moves.json'),
@@ -978,6 +1004,7 @@ async function main() {
     getJson('data/music.json'),
     getJson('data/abilities.json'),
     getJson('data/items.json'),
+    getJson('data/types.json'),
   ]);
   sound.init(music);
   const data = {
@@ -990,10 +1017,47 @@ async function main() {
     leaders,
     abilities: Object.fromEntries(abilities.map((a) => [a.name, a])),
     items: Object.fromEntries(items.map((i) => [i.name, i])),
+    types: Object.fromEntries(types.map((t) => [t.name, t.attack])),
   };
 
-  const map = setupMap(trainers, data);
-  const menu = setupMenu(trainers, data);
+  let battle = null;
+  const here = () => loadPlayer().location || kanto.start;
+  // chegou num lugar: Pokémon Center cura; com selvagens e alguém de pé, começa a batalha
+  const arrive = (sec) => {
+    const p = withProgress(loadPlayer());
+    if (CENTERS.includes(sec)) {
+      healParty(p.party);
+      p.center = sec;
+    }
+    savePlayer(p);
+    if (!wildTable(sec, encounters).length) return sound.setScene('map', sec);
+    if (!p.party.some(isAlive)) {
+      toast('Seu time precisa de um Pokémon Center.');
+      return sound.setScene('map', sec);
+    }
+    menu.showView('battle', true);
+    battle.start(sec);
+    sound.setScene('battle', sec);
+  };
+  const map = setupMap(trainers, data, arrive);
+  // sair da batalha (por qualquer botão do menu) para o laço e volta a música do lugar
+  const menu = setupMenu(trainers, data, () => {
+    battle.stop();
+    sound.setScene('map', here());
+  });
+  battle = setupBattle(data, {
+    onLeave: () => menu.showView('map', true),
+    // time todo desmaiado: volta para o último Pokémon Center (em Pallet, para casa), curado
+    onWipe: () => {
+      const p = withProgress(loadPlayer());
+      healParty(p.party);
+      savePlayer({ ...p, location: p.center, cell: null });
+      const place = kanto.sections[p.center].name;
+      toast(`Seu time desmaiou… voltando ${p.center === 'MAPSEC_PALLET_TOWN' ? 'para casa' : `para o Pokémon Center de ${place}`}.`);
+      menu.showView('map', true);
+      map.show();
+    },
+  });
   // escolheu o inicial: a jornada começa na cidade inicial
   const startJourney = () => {
     const player = loadPlayer();
