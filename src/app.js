@@ -751,7 +751,7 @@ const VIEW_SUBTITLES = {
   shop: 'Loja.',
   battle: 'Batalha! Os golpes são automáticos.',
 };
-const STARTING_BAG = { 'poke-ball': 5, potion: 1 };
+const STARTING_BAG = { 'poke-ball': 25, potion: 5 };
 const STARTING_MONEY = 3000;
 const BADGE_COUNT = 8;
 const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', berry_pouch: 'Frutas', treasures: 'Tesouros' };
