@@ -344,8 +344,23 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     const target = side === 'me' ? 'foe' : 'me';
     replay(document.querySelector(`.${side}-img`), `lunge-${side}`);
     if (hit.idle) return feedback(side, { text: `${data.moves[hit.name].display_name}!` });
+    if (!hit.miss) typeBurst(document.querySelector(`.${target}-img`), data.moves[hit.name].type);
     if (hit.damage > 0) replay(document.querySelector(`.${target}-img`), 'shake');
     feedback(target, hit);
+  }
+
+  // efeito do tipo do golpe sobre quem apanha: um anel na cor do tipo e o ícone dele
+  // surgindo e sumindo (Struggle, sem tipo: só o anel neutro)
+  // (posição pelo offset do sprite no cartão: não muda com as animações de avanço/tremor)
+  function typeBurst(img, type) {
+    if (!img) return;
+    const el = document.createElement('span');
+    el.className = `burst${type ? ` t-${type}` : ''}`;
+    el.style.left = `${img.offsetLeft + img.offsetWidth / 2}px`;
+    el.style.top = `${img.offsetTop + img.offsetHeight / 2}px`;
+    el.innerHTML = `<span class="burst-ring"></span>${type ? `<img src="assets/types/${type}.png" alt="" width="32" height="12">` : ''}`;
+    img.parentElement.appendChild(el);
+    setTimeout(() => el.remove(), 600);
   }
 
   // número de dano ou aviso flutuando sobre quem apanhou
