@@ -538,11 +538,11 @@ function setupMap(trainers, data) {
     for (const sec of secs) {
       const { areas, special } = encounters[sec];
       if (areas.length <= 1) {
-        out.push({ sec, first: true, label: secName(sec), area: areas[0], special });
+        out.push({ sec, first: true, label: secName(sec), area: areas[0], special, multi: false });
         continue;
       }
-      areas.forEach((area, i) => out.push({ sec, first: i === 0, label: `${secName(sec)} ${area.name}`, area, special: [] }));
-      if (special.length) out.push({ sec, label: `${secName(sec)} · Especiais`, special });
+      // agrega todos os andares/áreas em uma única visão (evita clicar item por item)
+      out.push({ sec, first: true, label: secName(sec), areas, special, multi: true });
     }
     return out;
   }
@@ -647,22 +647,41 @@ function setupMap(trainers, data) {
       </span></li>`;
   };
 
-  function renderArea({ sec, first, area, special }) {
+  function renderArea(opt) {
     const groups = [];
-    const list = first && leaders[sec];
+    const list = opt.first && leaders[opt.sec];
     if (list) {
       const title = list[0].role === 'gym' ? 'Ginásio' : 'Pokémon League';
       groups.push(`<h3>${title}</h3><ul class="leaders">${list.map(leaderHtml).join('')}</ul>`);
     }
-    for (const [key, label] of Object.entries(METHODS)) {
-      const mons = area?.methods[key];
-      if (!mons?.length) continue;
-      groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) =>
-        monHtml(m.id, levels(m.min, m.max), chance(m.chance), m.versions, chanceTitle(m.chance))).join('')}</ul>`);
-    }
-    if (special?.length) {
-      groups.push(`<h3>Especiais</h3><ul class="mons">${special.map((s) =>
-        monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions)).join('')}</ul>`);
+    if (opt.multi) {
+      for (const area of opt.areas) {
+        const hasMons = Object.values(METHODS).some((_, i) => (area.methods[Object.keys(METHODS)[i]] || []).length);
+        const areaLabel = area.name || '';
+        if (areaLabel) groups.push(`<h3 class="subarea">${areaLabel}</h3>`);
+        for (const [key, label] of Object.entries(METHODS)) {
+          const mons = area.methods?.[key];
+          if (!mons?.length) continue;
+          groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) =>
+            monHtml(m.id, levels(m.min, m.max), chance(m.chance), m.versions, chanceTitle(m.chance))).join('')}</ul>`);
+        }
+      }
+      if (opt.special?.length) {
+        groups.push(`<h3>Especiais</h3><ul class="mons">${opt.special.map((s) =>
+          monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions)).join('')}</ul>`);
+      }
+    } else {
+      const area = opt.area;
+      for (const [key, label] of Object.entries(METHODS)) {
+        const mons = area?.methods?.[key];
+        if (!mons?.length) continue;
+        groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) =>
+          monHtml(m.id, levels(m.min, m.max), chance(m.chance), m.versions, chanceTitle(m.chance))).join('')}</ul>`);
+      }
+      if (opt.special?.length) {
+        groups.push(`<h3>Especiais</h3><ul class="mons">${opt.special.map((s) =>
+          monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions)).join('')}</ul>`);
+      }
     }
     $('area-body').innerHTML = groups.join('') || '<p class="muted">Nenhum Pokémon por aqui.</p>';
   }
