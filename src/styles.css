@@ -513,22 +513,47 @@ img.type { width: 48px; height: 18px; }
 
 .battle { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; }
 .battle-leave { width: auto; padding: 6px 10px; }
-.battle-body { flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr auto; gap: 10px; }
-.field { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; min-height: 0; }
+.battle-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+
+/* palco: o cenário do FireRed (240×112) com as duas plataformas; as posições em % seguem o
+   jogo (selvagem centrado em x 176, jogador em x 72; sprites de 64 px = 26.7% da largura) */
+.stage {
+  position: relative;
+  flex: none;
+  width: min(100%, calc(50vh * 240 / 112));
+  aspect-ratio: 240 / 112;
+  margin: 0 auto;
+  background: var(--tile) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.stage .foe { position: absolute; left: 60%; top: 5%; width: 26.7%; }
+.stage .foe-img { display: block; width: 100%; height: auto; }
+.stage .me-img { position: absolute; left: 16.6%; bottom: 0; width: 26.7%; height: auto; }
+.foe-info {
+  position: absolute; left: 3%; top: 6%; z-index: 1;
+  display: grid; gap: 4px; min-width: 34%; padding: 5px 8px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  border: 2px solid var(--line); border-radius: 6px;
+}
+.foe-info .muted { font: 8px var(--px); }
 .fighter-name { font: 9px/1.5 var(--px); }
 .bar.hp > span { background: #3cb371; transition: width .15s; }
 .bar.cd > span { background: var(--accent); }
 
 /* derrotados: até 3, sobrepostos, em cinza, com o botão de capturar */
-.grays { list-style: none; margin: 0; padding: 0; display: flex; justify-self: start; }
-.gray { display: grid; justify-items: center; gap: 4px; width: 64px; margin-right: -22px; }
+/* entre o Pokémon do jogador e a plataforma do selvagem, no chão livre */
+.grays { position: absolute; left: 45%; bottom: 4%; z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; }
+.gray { display: grid; justify-items: center; gap: 2px; width: 48px; margin-right: -14px; }
 .gray:last-child { margin-right: 0; }
 .gray > img { filter: grayscale(1) opacity(.7); image-rendering: pixelated; }
 .gray-catch {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   background: var(--panel);
   border: 3px solid var(--line);
@@ -543,18 +568,15 @@ img.type { width: 48px; height: 18px; }
 .gray.is-new { animation: to-gray .4s ease-out; }
 @keyframes to-gray { from { translate: 120px 0; opacity: 0; } }
 
-.foe { display: grid; justify-items: center; gap: 4px; min-width: 140px; }
-.foe .bar { width: 120px; }
 .foe-img, .me-img, .queue img { image-rendering: pixelated; }
 .foe-img.is-new { animation: enter .35s ease-out; }
 @keyframes enter { from { translate: 80px 0; opacity: 0; } }
 
-/* próximos da fila, apagados, à direita */
-.queue { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; justify-self: end; opacity: .45; }
+/* próximos da fila, apagados, no canto de cima à direita */
+.queue { position: absolute; right: 2%; top: 4%; list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; opacity: .55; }
 
 .me { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: start; }
 .me-card { display: grid; gap: 4px; min-width: 150px; }
-.me-img { transform: scaleX(-1); } /* sem sprite de costas: a frente espelhada */
 .evo-tag { font: 7px var(--px); color: var(--accent-ink); background: var(--accent); border-radius: 3px; padding: 1px 3px; }
 .me-moves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .me-moves li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 6px; padding: 6px; background: var(--tile); border-radius: 6px; }
@@ -575,7 +597,6 @@ img.type { width: 48px; height: 18px; }
 /* dano e avisos flutuando sobre quem apanhou */
 .fx { position: absolute; inset: 0; pointer-events: none; }
 /* tipo do golpe sobre quem apanha: anel na cor do tipo + ícone */
-.foe, .me-card { position: relative; }
 .burst { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 2; --tc: #a8a8a8; }
 .burst-ring {
   position: absolute; left: -36px; top: -36px; width: 72px; height: 72px;
@@ -591,10 +612,10 @@ img.type { width: 48px; height: 18px; }
 .t-ground { --tc: #e0c068; } .t-flying { --tc: #a890f0; } .t-psychic { --tc: #f85888; } .t-bug { --tc: #a8b820; }
 .t-rock { --tc: #b8a038; } .t-ghost { --tc: #705898; } .t-dragon { --tc: #7038f8; } .t-dark { --tc: #705848; } .t-steel { --tc: #b8b8d0; }
 .float { position: absolute; font: 9px/1.4 var(--px); color: var(--accent); text-shadow: 1px 1px 0 var(--panel); white-space: nowrap; }
-.float-foe { left: 50%; top: 22%; translate: -50% 0; animation: float-foe .9s ease-out forwards; }
-.float-me { left: 16px; top: 58%; animation: float-me .9s ease-out forwards; }
+.float-foe { left: 73%; top: 8%; translate: -50% 0; animation: float-foe .9s ease-out forwards; }
+.float-me { left: 30%; top: 46%; translate: -50% 0; animation: float-me .9s ease-out forwards; }
 @keyframes float-foe { to { translate: -50% -28px; opacity: 0; } }
-@keyframes float-me { to { translate: 0 -28px; opacity: 0; } }
+@keyframes float-me { to { translate: -50% -28px; opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { .gray.is-new, .foe-img.is-new, .float, .lunge-me, .lunge-foe, .shake { animation: none; } .burst { display: none; } }
 
@@ -767,8 +788,6 @@ img.type { width: 48px; height: 18px; }
 /* --- celular / telas baixas ----------------------------------------------------------- */
 
 @media (max-width: 720px) {
-  .field { grid-template-columns: 1fr; justify-items: center; }
-  .grays, .queue { justify-self: center; }
   .me { grid-template-columns: 1fr; }
   :root { --gap: 10px; }
   .app { padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }

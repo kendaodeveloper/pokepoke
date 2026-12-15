@@ -46,18 +46,21 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     ball = bestBall(player.bag);
     drawHeader();
     if (trainers) toast(`${queue[0].trainer.name} quer batalhar!`);
+    // palco com o cenário: o selvagem na plataforma de cima, o do jogador na de baixo
     $('battle-body').innerHTML = `
-      <div class="field">
+      <div class="stage" id="battle-stage">
+        <div class="foe-info" id="battle-foe-info"></div>
+        <ul class="queue" id="battle-queue"></ul>
         <ul class="grays" id="battle-grays"></ul>
         <div class="foe" id="battle-foe"></div>
-        <ul class="queue" id="battle-queue"></ul>
+        <img class="me-img" id="battle-me-img" alt="">
+        <div class="fx" id="battle-fx" aria-hidden="true"></div>
       </div>
       <div class="me">
         <div class="me-card" id="battle-me"></div>
         <ul class="me-moves" id="battle-moves"></ul>
         <div class="me-foot" id="battle-foot"></div>
-      </div>
-      <div class="fx" id="battle-fx" aria-hidden="true"></div>`;
+      </div>`;
     playCry(species(queue[0].mon).cry);
     drawField(false);
     drawMe();
@@ -227,6 +230,8 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
   // --- tela: cada parte se redesenha só quando muda; as barras, a cada quadro ---
 
   const sprite = (mon) => (mon.shiny ? species(mon).images.shiny : species(mon).images.front);
+  // o Pokémon do jogador aparece de costas, como no jogo
+  const backSprite = (mon) => (mon.shiny ? species(mon).images.shiny_back : species(mon).images.back);
   const pct = (a, b) => `${Math.max(0, Math.min(100, (a / b) * 100))}%`;
 
   // lugar e progresso da área (selvagens) ou o treinador da vez
@@ -241,13 +246,14 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
   // `fresh`: chegou um selvagem novo (anima a entrada dele e a ida do derrotado para os cinzas)
   function drawField(fresh) {
     const foe = queue[0];
+    $('battle-stage').style.backgroundImage = `url(${battleBg(sec, data.kanto.sections[sec].kind, foe.trainer)})`;
     $('battle-foe').innerHTML = `
-      <img class="foe-img${fresh ? ' is-new' : ''}" src="${sprite(foe.mon)}" alt="${species(foe.mon).display_name}" width="96" height="96">
-      <span class="fighter-name">${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''}</span>
-      <span class="muted">Nv. ${foe.mon.level}</span>
+      <img class="foe-img${fresh ? ' is-new' : ''}" src="${sprite(foe.mon)}" alt="${species(foe.mon).display_name}" width="64" height="64">`;
+    $('battle-foe-info').innerHTML = `
+      <span class="fighter-name">${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''} <span class="muted">Nv. ${foe.mon.level}</span></span>
       <span class="bar hp"><span id="foe-hp"></span></span>`;
     $('battle-queue').innerHTML = queue.slice(1).map((w) =>
-      `<li><img src="${sprite(w.mon)}" alt="" width="48" height="48"></li>`).join('');
+      `<li><img src="${sprite(w.mon)}" alt="" width="32" height="32"></li>`).join('');
     drawGrays(fresh ? grays[grays.length - 1]?.mon.uid : null);
   }
 
@@ -257,7 +263,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     $('battle-grays').innerHTML = grays.map((g) => {
       const label = `${species(g.mon).display_name} · Nv. ${g.mon.level}`;
       return `<li class="gray${g.mon.uid === newUid ? ' is-new' : ''}" title="${label}">
-        <img src="${sprite(g.mon)}" alt="${label}" width="64" height="64">
+        <img src="${sprite(g.mon)}" alt="${label}" width="48" height="48">
         <button type="button" class="gray-catch" data-catch="${g.mon.uid}" aria-label="Capturar ${label}"${ball ? '' : ' disabled'}>
           <img src="${icon}" alt="" width="24" height="24"></button>
       </li>`;
@@ -271,8 +277,9 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     const lo = growth[me.level - 1];
     const hi = growth[Math.min(me.level, growth.length - 1)];
     const canEvolve = evolutionOptions(me, sp, player.bag).length > 0;
+    $('battle-me-img').src = backSprite(me);
+    $('battle-me-img').alt = nameOf(me);
     $('battle-me').innerHTML = `
-      <img class="me-img" src="${sprite(me)}" alt="${nameOf(me)}" width="96" height="96">
       <span class="fighter-name">${nameOf(me)}${me.shiny ? ' ✨' : ''}${canEvolve ? ' <span class="evo-tag">pode evoluir</span>' : ''}</span>
       <span class="muted">Nv. ${me.level} · <span id="me-hp-text"></span></span>
       <span class="bar hp"><span id="me-hp"></span></span>

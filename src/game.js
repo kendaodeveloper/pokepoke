@@ -375,6 +375,26 @@ function evolve(mon, option, data, bag, trainerLv = 1) {
   if (option.item) bag[option.item]--;
 }
 
+// --- fundo da batalha (cenários do FireRed, em assets/battle) ---
+
+const BG_CAVES = ['MAPSEC_MT_MOON', 'MAPSEC_ROCK_TUNNEL', 'MAPSEC_DIGLETTS_CAVE', 'MAPSEC_KANTO_VICTORY_ROAD', 'MAPSEC_SEAFOAM_ISLANDS', 'MAPSEC_CERULEAN_CAVE'];
+const BG_BUILDINGS = ['MAPSEC_POKEMON_TOWER', 'MAPSEC_POKEMON_MANSION', 'MAPSEC_POWER_PLANT'];
+const BG_LONGGRASS = ['MAPSEC_VIRIDIAN_FOREST', 'MAPSEC_KANTO_SAFARI_ZONE'];
+const BG_SEA = ['MAPSEC_ROUTE_19', 'MAPSEC_ROUTE_20', 'MAPSEC_ROUTE_21'];
+const BG_TRAINERS = { Lorelei: 'lorelei', Bruno: 'bruno', Agatha: 'agatha', Lance: 'lance' };
+
+// cenário: do treinador (ginásio, Elite 4, Campeão) ou do tipo de lugar
+function battleBg(sec, kind, trainer) {
+  let name = 'grass';
+  if (trainer) name = trainer.role === 'gym' ? 'gym' : trainer.role === 'champion' ? 'champion' : BG_TRAINERS[trainer.name] ?? 'gym';
+  else if (BG_CAVES.includes(sec)) name = 'cave';
+  else if (BG_BUILDINGS.includes(sec)) name = 'building';
+  else if (BG_LONGGRASS.includes(sec)) name = 'longgrass';
+  else if (BG_SEA.includes(sec)) name = 'water';
+  else if (kind === 'town') name = 'pond';
+  return `assets/battle/${name}.png`;
+}
+
 // --- loja, tesouros e Potions ---
 
 const priceOf = (item) => SHOP_PRICES[item.name] ?? item.price;

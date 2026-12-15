@@ -8,7 +8,7 @@ Saída:
   src/data/types.json         17 tipos da 3ª geração, ícone e tabela de efetividade
   src/data/natures.json       25 naturezas
   src/data/growth_rates.json  exp. total por nível (1-100)
-  src/assets/pokemon/{front,shiny,icon}/NNN.png, src/assets/cries/NNN.wav
+  src/assets/pokemon/{front,shiny,back,shiny_back,icon}/NNN.png, src/assets/cries/NNN.wav
   src/assets/items/<nome>.png, src/assets/types/<tipo>.png
 
 Rodar depois de build_pokedex.py. Só lê de db/ — nada em db/ é alterado.
@@ -188,6 +188,8 @@ def main():
             "images": {
                 "front": copy(p["images"]["front"], f"assets/pokemon/front/{n}.png"),
                 "shiny": copy(p["images"]["shiny_front"], f"assets/pokemon/shiny/{n}.png"),
+                "back": copy(p["images"]["back"], f"assets/pokemon/back/{n}.png"),
+                "shiny_back": copy(p["images"]["shiny_back"], f"assets/pokemon/shiny_back/{n}.png"),
                 "icon": copy(p["images"]["icon"], f"assets/pokemon/icon/{n}.png"),
             },
             "cry": copy(f"assets/audio/cries/{n}.wav", f"assets/cries/{n}.wav"),
@@ -215,6 +217,13 @@ def main():
             "effect": text(i["effect"]), "description": text(i["description"]),
             "image": copy(img, f"assets/items/{i['name']}.png") if has_img else None,
         })
+    # Link Cable: não existe no jogo; substitui a evolução por troca (ícone do Itemfinder)
+    items.append({
+        "id": 237, "name": "link-cable", "display_name": "Link Cable", "price": 0, "pocket": "items",
+        "category": "evolution", "effect": "Faz evoluir os Pokémon que só evoluem por troca.",
+        "description": "Um cabo de conexão. Certos POKéMON evoluem quando ligados a ele.",
+        "image": copy("assets/images/items/itemfinder.png", "assets/items/link-cable.png"),
+    })
 
     abilities = []
     for f in glob.glob(os.path.join(API, "ability", "*.json")):
