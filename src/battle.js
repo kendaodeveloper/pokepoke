@@ -478,9 +478,11 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
   }
 
   // reinicia uma animação CSS no elemento
+  // (tira as outras animações do sprite antes: a que sobrasse — entrada, tremor — teria
+  // prioridade no CSS e a nova não tocaria)
   const replay = (el, cls) => {
     if (!el) return;
-    el.classList.remove(cls);
+    el.classList.remove('is-new', 'shake', 'lunge-me', 'lunge-foe');
     void el.offsetWidth;
     el.classList.add(cls);
   };

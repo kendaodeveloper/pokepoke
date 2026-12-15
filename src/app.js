@@ -465,6 +465,21 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   }
   box.addEventListener('mouseleave', () => hover(null));
 
+  // contorno das áreas: uma linha em cada lado da célula cujo vizinho é de outra área (ou de
+  // nenhuma); células com as mesmas seções formam uma área só
+  const areaAt = new Map(cells.map((b) => [`${b.dataset.cx},${b.dataset.cy}`, b.dataset.secs]));
+  for (const b of cells) {
+    const x = Number(b.dataset.cx);
+    const y = Number(b.dataset.cy);
+    const edge = (dx, dy) => areaAt.get(`${x + dx},${y + dy}`) !== b.dataset.secs;
+    b.style.boxShadow = [
+      edge(0, -1) && 'inset 0 var(--edge) 0 var(--area-edge)',
+      edge(1, 0) && 'inset calc(-1 * var(--edge)) 0 0 var(--area-edge)',
+      edge(0, 1) && 'inset 0 calc(-1 * var(--edge)) 0 var(--area-edge)',
+      edge(-1, 0) && 'inset var(--edge) 0 0 var(--area-edge)',
+    ].filter(Boolean).join(', ');
+  }
+
   function hover(secs) {
     for (const c of cells) c.classList.toggle('is-hover', !!secs && c.dataset.sec === secs[0]);
     $('map-hover').textContent = secs ? secs.map(secName).join(' · ') : '';

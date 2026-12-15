@@ -285,7 +285,9 @@ img, .walker { image-rendering: pixelated; }
 .map[inert] .cell { cursor: default; }
 .cells, .player { position: absolute; }
 .cells { inset: 0; }
-.cell { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 2px; }
+.cell { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; }
+/* contorno de cada área do mapa (o JS marca os lados que fazem divisa com outra área) */
+.cells { --edge: 1.5px; --area-edge: rgba(20, 23, 31, .6); }
 .cell.is-hover, .cell:focus-visible { background: rgba(255, 255, 255, .45); outline: none; }
 .cell.is-open { background: rgba(227, 53, 13, .55); }
 .cell.locked { background: rgba(20, 23, 31, .45); }
@@ -721,9 +723,10 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .lunge-me { animation: lunge-me .25s ease-out; }
 .lunge-foe { animation: lunge-foe .25s ease-out; }
 .shake { animation: shake .3s linear; }
-/* o do jogador só vai para frente e volta: subir mostraria o corte do sprite na base do palco */
+/* ataque: os dois só vão para frente e voltam, na horizontal (o do jogador, subindo, mostraria
+   o corte do sprite na base do palco) */
 @keyframes lunge-me { 50% { translate: 14px 0; } }
-@keyframes lunge-foe { 50% { translate: -14px 6px; } }
+@keyframes lunge-foe { 50% { translate: -14px 0; } }
 @keyframes shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
 
 /* Hall of Fame no cartão de treinador */
