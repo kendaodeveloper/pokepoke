@@ -424,7 +424,7 @@ function setupStarter(data, onChosen) {
 
 // --- 3. mapa de Kanto -----------------------------------------------------------------
 
-function setupMap(trainers, data, onArrive, onShop) {
+function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   const { kanto, encounters, leaders } = data;
   const [mapW, mapH] = kanto.size;
   const { cols, rows, cell, x: gx, y: gy } = kanto.grid;
@@ -449,6 +449,7 @@ function setupMap(trainers, data, onArrive, onShop) {
       btn.style.height = pct(cell, mapH);
       btn.setAttribute('aria-label', secs.map(secName).join(' e '));
       btn.dataset.sec = secs[0];
+      btn.dataset.secs = secs.join(' ');
       btn.addEventListener('mouseenter', () => hover(secs));
       btn.addEventListener('focus', () => hover(secs));
       btn.dataset.cx = cx;
@@ -499,6 +500,13 @@ function setupMap(trainers, data, onArrive, onShop) {
     const player = loadPlayer();
     placeSprite($('player'), trainerById(player.trainer).overworld, playerCell(player));
     $('map-here').textContent = here();
+    drawLocks();
+  }
+
+  // células só com áreas bloqueadas ficam apagadas
+  function drawLocks() {
+    const p = withProgress(loadPlayer());
+    for (const btn of cells) btn.classList.toggle('locked', btn.dataset.secs.split(' ').every((s) => !isUnlocked(s, p)));
   }
 
   // líderes no mapa: o de ginásio da cidade ou, no Indigo Plateau, o campeão; um pouco à
@@ -552,14 +560,22 @@ function setupMap(trainers, data, onArrive, onShop) {
 
   // botões da aba aberta: Visitar (só viaja) e Batalhar (viaja, se preciso, e luta).
   // Batalhar só aparece com selvagens; no lugar onde o jogador já está, só ele aparece.
+  // Bloqueada: mostra o que falta e desabilita tudo. Ginásio e Liga só no lugar onde está.
   function renderGo() {
-    const isHere = (loadPlayer().location || kanto.start) === selected.sec;
+    const p = withProgress(loadPlayer());
+    const isHere = (p.location || kanto.start) === selected.sec;
     const wild = wildTable(selected.sec, encounters).length > 0;
+    const open = isUnlocked(selected.sec, p);
+    $('area-lock').hidden = open;
+    $('area-lock').textContent = open ? '' : `🔒 ${lockReason(selected.sec, p, data)}.`;
     $('area-visit').hidden = isHere && wild;
-    $('area-visit').disabled = isHere;
+    $('area-visit').disabled = isHere || !open;
     $('area-visit').textContent = isHere ? 'Você está aqui' : 'Visitar';
     $('area-fight').hidden = !wild;
+    $('area-fight').disabled = !open;
     $('area-shop').hidden = !(isHere && SHOPS[selected.sec]);
+    $('area-gym').hidden = !(isHere && gymChallenge(selected.sec, p, leaders));
+    $('area-league').hidden = !(isHere && leagueOpen(selected.sec, p, leaders));
   }
   const go = (fight) => {
     if (!selected || !openCell) return;
@@ -576,6 +592,13 @@ function setupMap(trainers, data, onArrive, onShop) {
     closeArea();
     onShop();
   });
+  for (const kind of ['gym', 'league']) {
+    $(`area-${kind}`).addEventListener('click', () => {
+      const sec = selected.sec;
+      closeArea();
+      onChallenge(sec, kind);
+    });
+  }
   $('area-close').addEventListener('click', closeArea);
   // clique no mapa escurecido (fora do painel) só fecha o painel. Com o mapa inerte, esse
   // clique chega direto no map-area; os que vêm de dentro do mapa são o que abriu o painel.
@@ -716,6 +739,9 @@ function withProgress(player) {
   p.trainer_exp ??= 0;
   p.center ??= 'MAPSEC_PALLET_TOWN';
   p.auto_heal ??= true;
+  p.defeats ??= {};
+  p.champion ??= false;
+  p.hall_of_fame ??= [];
   return p;
 }
 
@@ -1007,7 +1033,12 @@ function setupMenu(trainers, data, onLeaveBattle) {
         </dl>
         <div class="card-pic">${portraitHtml(t, true)}</div>
       </div>
-      <ul class="badges">${badges}</ul>`;
+      <ul class="badges">${badges}</ul>
+      ${player.champion ? `<div class="hof"><span class="view-title">Hall of Fame</span>
+        ${player.hall_of_fame.slice(-3).reverse().map((h) => `<p class="hof-row">
+          <span class="muted">${new Date(h.date).toLocaleDateString('pt-BR')}</span>
+          <span class="hof-team">${h.team.map((m) => `<span class="picon" title="${data.pokemon[m.species].display_name} Nv. ${m.level}"
+            style="background-image:url(${data.pokemon[m.species].images.icon})"></span>`).join('')}</span></p>`).join('')}</div>` : ''}`;
   }
 
   // --- Loja (Poké Mart da cidade onde o jogador está): comprar o estoque, vender tesouros ---
@@ -1143,7 +1174,19 @@ async function main() {
     battle.start(sec);
     sound.setScene('battle', sec);
   };
-  const map = setupMap(trainers, data, arrive, () => menu.showView('shop'));
+  // ginásio da cidade ou Liga (Elite 4 + Campeão, em sequência): os times dos treinadores
+  const challenge = (sec, kind) => {
+    const p = withProgress(loadPlayer());
+    if (!p.party.some(isAlive)) return toast('Seu time precisa de um Pokémon Center.');
+    const starter = p.starter ?? p.party[0]?.species;
+    const list = kind === 'gym'
+      ? [gymChallenge(sec, p, leaders)]
+      : leaders[sec].filter((l) => l.role !== 'gym').sort((a, b) => a.order - b.order);
+    menu.showView('battle', true);
+    battle.start(sec, { trainers: list.map((l) => ({ ...l, team: l.team || l.teams[RIVAL_STARTER[starter] || 7] })) });
+    sound.setScene('battle', sec);
+  };
+  const map = setupMap(trainers, data, { onArrive: arrive, onShop: () => menu.showView('shop'), onChallenge: challenge });
   // sair da batalha (por qualquer botão do menu) para o laço e volta a música do lugar
   const menu = setupMenu(trainers, data, () => {
     battle.stop();
@@ -1152,12 +1195,27 @@ async function main() {
   battle = setupBattle(data, {
     onLeave: () => menu.showView('map', true),
     // time todo desmaiado: volta para o último Pokémon Center (em Pallet, para casa), curado
-    onWipe: () => {
+    onWipe: (lostTo) => {
       const p = withProgress(loadPlayer());
       healParty(p.party);
       savePlayer({ ...p, location: p.center, cell: null });
       const place = kanto.sections[p.center].name;
-      toast(`Seu time desmaiou… voltando ${p.center === 'MAPSEC_PALLET_TOWN' ? 'para casa' : `para o Pokémon Center de ${place}`}.`);
+      toast(`${lostTo ? `Você perdeu para ${lostTo}…` : 'Seu time desmaiou…'} voltando ${p.center === 'MAPSEC_PALLET_TOWN' ? 'para casa' : `para o Pokémon Center de ${place}`}.`);
+      menu.showView('map', true);
+      map.show();
+    },
+    // venceu o ginásio (a insígnia já foi salva pela batalha) ou a Liga inteira
+    onVictory: (beaten) => {
+      const p = withProgress(loadPlayer());
+      if (beaten.some((t) => t.role === 'champion')) {
+        p.champion = true;
+        p.hall_of_fame.push({
+          date: new Date().toISOString(),
+          team: p.party.map((m) => ({ species: m.species, level: m.level, shiny: m.shiny })),
+        });
+        savePlayer(p);
+        toast('Parabéns! Você é o novo Campeão da Liga Pokémon!');
+      }
       menu.showView('map', true);
       map.show();
     },

@@ -4,10 +4,13 @@
 
 const QUEUE_SIZE = 3; // selvagem ativo + 2 esperando
 
-function setupBattle(data, { onLeave, onWipe }) {
+// sem `trainers`: selvagens sem fim. Com `trainers` (ginásio, Elite 4): os times deles em
+// sequência, sem captura; vencer o último chama onVictory
+function setupBattle(data, { onLeave, onWipe, onVictory }) {
   let sec = null;
+  let trainers = null; // [{ name, role, order, badge, team: [{ id, level }] }] ou null
   let player = null; // save carregado no início; salvo a cada evento
-  let queue = [];    // selvagens: { mon, stats, hp, cd }
+  let queue = [];    // adversários: { mon, stats, hp, cd, trainer }
   let grays = [];    // derrotados que ainda dá pra capturar: { mon }
   let cds = {};      // recarga dos golpes do time, por uid: { golpe: s }
   let ball = null;   // bola escolhida no seletor
@@ -22,21 +25,26 @@ function setupBattle(data, { onLeave, onWipe }) {
   const active = () => player.party.find(isAlive);
   const save = () => savePlayer(player);
 
-  function wild() {
-    const mon = rollWild(sec, data);
+  const foeOf = (mon, trainer = null) => {
     const stats = statsOf(mon, data);
-    return { mon, stats, hp: stats.hp, cd: {} };
-  }
+    return { mon, stats, hp: stats.hp, cd: {}, trainer };
+  };
+  const wild = () => foeOf(rollWild(sec, data));
 
-  function start(section) {
+  function start(section, opts = {}) {
     stop();
     sec = section;
+    trainers = opts.trainers ?? null;
     player = withProgress(loadPlayer());
-    queue = Array.from({ length: QUEUE_SIZE }, wild);
+    queue = trainers
+      ? trainers.flatMap((t) => t.team.map((m) =>
+        foeOf(createPokemon(data.pokemon[m.id], m.level, data, Math.random, { shiny: false }), t)))
+      : Array.from({ length: QUEUE_SIZE }, wild);
     grays = [];
     cds = {};
     ball = bestBall(player.bag);
-    $('battle-place').textContent = data.kanto.sections[sec].name;
+    drawHeader();
+    if (trainers) toast(`${queue[0].trainer.name} quer batalhar!`);
     $('battle-body').innerHTML = `
       <div class="field">
         <ul class="grays" id="battle-grays"></ul>
@@ -103,7 +111,7 @@ function setupBattle(data, { onLeave, onWipe }) {
 
   function defeat(me) {
     const foe = queue.shift();
-    const exp = expYield(species(foe.mon), foe.mon.level);
+    const exp = Math.floor(expYield(species(foe.mon), foe.mon.level) * (foe.trainer ? TRAINER_EXP_MULT : 1));
     const before = tLevel();
     const news = [];
     for (const m of player.party) {
@@ -113,17 +121,36 @@ function setupBattle(data, { onLeave, onWipe }) {
     }
     player.trainer_exp = Math.min(player.trainer_exp + exp, trainerMaxExp(data.growth));
     if (tLevel() > before) news.push(`Treinador subiu para o Nv. ${tLevel()}!`);
-    grays.push({ mon: foe.mon });
-    if (grays.length > MAX_GRAYS) news.push(`${nameOf(grays.shift().mon)} fugiu...`);
-    const treasure = rollTreasure(foe.mon.level);
-    if (treasure) {
-      player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
-      news.push(`Encontrou ${data.items[treasure].display_name}!`);
+    if (foe.trainer) {
+      // último Pokémon do treinador: prêmio (e insígnia, se for líder de ginásio)
+      if (queue[0]?.trainer !== foe.trainer) {
+        const t = foe.trainer;
+        const prize = foe.mon.level * (t.role === 'champion' ? CHAMPION_PRIZE_PER_LEVEL : PRIZE_PER_LEVEL);
+        player.money += prize;
+        if (t.role === 'gym' && !player.badges.includes(t.order)) player.badges.push(t.order);
+        news.push(`Venceu ${t.name}!${t.role === 'gym' ? ` Ganhou a ${t.badge}.` : ''} ₽ ${prize.toLocaleString('pt-BR')}.`);
+        if (queue.length) news.push(`${queue[0].trainer.name} entra na batalha!`);
+      }
+    } else {
+      player.defeats[sec] = defeatsIn(sec, player) + 1;
+      if (player.defeats[sec] === CLEAR_DEFEATS) news.push('Área concluída! Novos caminhos liberados.');
+      grays.push({ mon: foe.mon });
+      if (grays.length > MAX_GRAYS) news.push(`${nameOf(grays.shift().mon)} fugiu...`);
+      const treasure = rollTreasure(foe.mon.level);
+      if (treasure) {
+        player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
+        news.push(`Encontrou ${data.items[treasure].display_name}!`);
+      }
+      queue.push(wild());
     }
     if (news.length) toast(news.join(' '));
-    queue.push(wild());
-    playCry(species(queue[0].mon).cry);
     save();
+    if (!queue.length) {
+      stop();
+      return onVictory(trainers);
+    }
+    playCry(species(queue[0].mon).cry);
+    drawHeader();
     drawField(true);
     drawMe();
     drawBars();
@@ -134,7 +161,7 @@ function setupBattle(data, { onLeave, onWipe }) {
     save();
     if (!active()) {
       stop();
-      return onWipe();
+      return onWipe(queue[0].trainer?.name ?? null);
     }
     drawMe();
     drawBars();
@@ -181,6 +208,15 @@ function setupBattle(data, { onLeave, onWipe }) {
 
   const sprite = (mon) => (mon.shiny ? species(mon).images.shiny : species(mon).images.front);
   const pct = (a, b) => `${Math.max(0, Math.min(100, (a / b) * 100))}%`;
+
+  // lugar e progresso da área (selvagens) ou o treinador da vez
+  function drawHeader() {
+    const place = data.kanto.sections[sec].name;
+    const n = defeatsIn(sec, player);
+    $('battle-place').textContent = trainers
+      ? `${place} · ${queue[0].trainer.name}`
+      : `${place} · ${n >= CLEAR_DEFEATS ? 'concluída' : `${n}/${CLEAR_DEFEATS}`}`;
+  }
 
   // `fresh`: chegou um selvagem novo (anima a entrada dele e a ida do derrotado para os cinzas)
   function drawField(fresh) {

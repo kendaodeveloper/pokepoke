@@ -276,6 +276,9 @@ img.type { width: 48px; height: 18px; }
 .cell { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 2px; }
 .cell.is-hover, .cell:focus-visible { background: rgba(255, 255, 255, .45); outline: none; }
 .cell.is-open { background: rgba(227, 53, 13, .55); }
+.cell.locked { background: rgba(20, 23, 31, .45); }
+.cell.locked.is-hover, .cell.locked:focus-visible { background: rgba(20, 23, 31, .25); }
+.area-lock { flex: none; margin: 0; font-size: 12px; color: var(--muted); }
 .player, .leader { position: absolute; background-repeat: no-repeat; image-rendering: pixelated; pointer-events: none; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .6)); }
 /* o jogador pisca no mapa, como o ícone do jogo */
 .player { z-index: 1; animation: blink .8s ease-in-out infinite alternate; }
@@ -302,7 +305,7 @@ img.type { width: 48px; height: 18px; }
 .area-head .pager-btn { width: 30px; height: 30px; font-size: 12px; flex: none; }
 .area-select { flex: none; max-width: 360px; }
 .area-body { min-height: 0; overflow: auto; }
-.area-foot { flex: none; display: flex; justify-content: flex-end; gap: 8px; }
+.area-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .area-foot .btn { padding: 10px 12px; font-size: 8px; }
 
 .leaders { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -579,6 +582,11 @@ img.type { width: 48px; height: 18px; }
 .heal-toggle[aria-pressed="true"] { background: var(--tile-on); }
 .heal-toggle[aria-pressed="false"] { color: var(--muted); }
 .float-heal { color: #2e9d5b; }
+
+/* Hall of Fame no cartão de treinador */
+.hof { display: grid; gap: 6px; }
+.hof-row { display: flex; align-items: center; gap: 10px; margin: 0; }
+.hof-team { display: flex; gap: 2px; }
 
 /* --- loja -------------------------------------------------------------------------- */
 

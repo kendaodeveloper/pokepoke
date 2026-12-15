@@ -58,6 +58,61 @@ const CENTERS = [                    // seções que curam o time e viram ponto 
   'MAPSEC_CINNABAR_ISLAND', 'MAPSEC_SAFFRON_CITY', 'MAPSEC_INDIGO_PLATEAU',
   'MAPSEC_ROUTE_4', 'MAPSEC_ROUTE_10',
 ];                                   // Pallet não tem centro, mas a mãe cura
+const CLEAR_DEFEATS = 20;            // selvagens derrotados numa rota/caverna para concluí-la
+const TRAINER_EXP_MULT = 1.5;        // XP contra treinadores (líderes, Elite 4)
+const PRIZE_PER_LEVEL = 100;         // prêmio = nível do último Pokémon do treinador × isto
+const CHAMPION_PRIZE_PER_LEVEL = 200;
+// o que libera cada seção: uma lista de alternativas (basta uma); dentro de cada uma, tudo vale:
+// after = seção concluída, open = seção liberada, badge = insígnia nº, champion = venceu a Liga
+const PROGRESSION = {
+  MAPSEC_PALLET_TOWN: [{}],
+  MAPSEC_ROUTE_1: [{}],
+  MAPSEC_VIRIDIAN_CITY: [{ after: 'MAPSEC_ROUTE_1' }],
+  MAPSEC_ROUTE_2: [{ open: 'MAPSEC_VIRIDIAN_CITY' }],
+  MAPSEC_ROUTE_22: [{ open: 'MAPSEC_VIRIDIAN_CITY' }],
+  MAPSEC_VIRIDIAN_FOREST: [{ after: 'MAPSEC_ROUTE_2' }],
+  MAPSEC_PEWTER_CITY: [{ after: 'MAPSEC_VIRIDIAN_FOREST' }],
+  MAPSEC_ROUTE_3: [{ badge: 1 }],
+  MAPSEC_MT_MOON: [{ after: 'MAPSEC_ROUTE_3' }],
+  MAPSEC_ROUTE_4: [{ after: 'MAPSEC_MT_MOON' }],
+  MAPSEC_CERULEAN_CITY: [{ after: 'MAPSEC_ROUTE_4' }],
+  MAPSEC_ROUTE_24: [{ open: 'MAPSEC_CERULEAN_CITY' }],
+  MAPSEC_ROUTE_25: [{ after: 'MAPSEC_ROUTE_24' }],
+  MAPSEC_ROUTE_5: [{ badge: 2 }],
+  MAPSEC_ROUTE_6: [{ after: 'MAPSEC_ROUTE_5' }],
+  MAPSEC_VERMILION_CITY: [{ after: 'MAPSEC_ROUTE_6' }],
+  MAPSEC_ROUTE_11: [{ open: 'MAPSEC_VERMILION_CITY' }],
+  MAPSEC_DIGLETTS_CAVE: [{ after: 'MAPSEC_ROUTE_11' }],
+  MAPSEC_ROUTE_9: [{ badge: 3 }],
+  MAPSEC_ROUTE_10: [{ after: 'MAPSEC_ROUTE_9' }],
+  MAPSEC_ROCK_TUNNEL: [{ after: 'MAPSEC_ROUTE_10' }],
+  MAPSEC_LAVENDER_TOWN: [{ after: 'MAPSEC_ROCK_TUNNEL' }],
+  MAPSEC_ROUTE_8: [{ open: 'MAPSEC_LAVENDER_TOWN' }],
+  MAPSEC_ROUTE_7: [{ after: 'MAPSEC_ROUTE_8' }],
+  MAPSEC_CELADON_CITY: [{ after: 'MAPSEC_ROUTE_7' }],
+  MAPSEC_POKEMON_TOWER: [{ badge: 4 }],
+  MAPSEC_ROUTE_12: [{ after: 'MAPSEC_POKEMON_TOWER' }],
+  MAPSEC_ROUTE_13: [{ after: 'MAPSEC_ROUTE_12' }],
+  MAPSEC_ROUTE_14: [{ after: 'MAPSEC_ROUTE_13' }],
+  MAPSEC_ROUTE_15: [{ after: 'MAPSEC_ROUTE_14' }],
+  MAPSEC_ROUTE_16: [{ badge: 4 }],
+  MAPSEC_ROUTE_17: [{ after: 'MAPSEC_ROUTE_16' }],
+  MAPSEC_ROUTE_18: [{ after: 'MAPSEC_ROUTE_17' }],
+  MAPSEC_FUCHSIA_CITY: [{ after: 'MAPSEC_ROUTE_15' }, { after: 'MAPSEC_ROUTE_18' }],
+  MAPSEC_KANTO_SAFARI_ZONE: [{ open: 'MAPSEC_FUCHSIA_CITY' }],
+  MAPSEC_SAFFRON_CITY: [{ badge: 5 }],
+  MAPSEC_POWER_PLANT: [{ badge: 5 }],
+  MAPSEC_ROUTE_19: [{ badge: 5 }],
+  MAPSEC_ROUTE_20: [{ after: 'MAPSEC_ROUTE_19' }],
+  MAPSEC_SEAFOAM_ISLANDS: [{ after: 'MAPSEC_ROUTE_20' }],
+  MAPSEC_ROUTE_21: [{ badge: 5 }],
+  MAPSEC_CINNABAR_ISLAND: [{ after: 'MAPSEC_SEAFOAM_ISLANDS' }, { after: 'MAPSEC_ROUTE_21' }],
+  MAPSEC_POKEMON_MANSION: [{ open: 'MAPSEC_CINNABAR_ISLAND' }],
+  MAPSEC_ROUTE_23: [{ badge: 8 }],
+  MAPSEC_KANTO_VICTORY_ROAD: [{ after: 'MAPSEC_ROUTE_23' }],
+  MAPSEC_INDIGO_PLATEAU: [{ after: 'MAPSEC_KANTO_VICTORY_ROAD' }],
+  MAPSEC_CERULEAN_CAVE: [{ champion: true }],
+};
 const STAT_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 const VERSIONS = ['red', 'blue', 'yellow'];
 
@@ -326,3 +381,55 @@ function pickPotion(missing, bag) {
   const have = Object.keys(POTIONS).filter((p) => bag[p] > 0).sort((a, b) => POTIONS[a] - POTIONS[b]);
   return have.find((p) => POTIONS[p] >= missing) ?? have[have.length - 1] ?? null;
 }
+
+// --- progressão: áreas liberadas, ginásios e Liga ---
+
+const defeatsIn = (sec, player) => player.defeats?.[sec] ?? 0;
+// rota/caverna concluída: derrotou CLEAR_DEFEATS selvagens nela
+const isCleared = (sec, player) => defeatsIn(sec, player) >= CLEAR_DEFEATS;
+
+const meets = (alt, player) =>
+  (!alt.after || isCleared(alt.after, player)) &&
+  (!alt.open || isUnlocked(alt.open, player)) &&
+  (!alt.badge || player.badges.includes(alt.badge)) &&
+  (!alt.champion || player.champion);
+
+// o lugar onde o jogador está nunca fica bloqueado (saves de antes da progressão)
+function isUnlocked(sec, player) {
+  if (sec === player.location) return true;
+  return (PROGRESSION[sec] ?? [{}]).some((alt) => meets(alt, player));
+}
+
+// líder dono da insígnia nº `order`
+const gymLeader = (order, leaders) =>
+  Object.values(leaders).flat().find((l) => l.role === 'gym' && l.order === order);
+
+// o que falta para liberar a seção, em texto (alternativas separadas por "ou")
+function lockReason(sec, player, data) {
+  const name = (s) => data.kanto.sections[s].name;
+  const one = (alt) => {
+    const out = [];
+    if (alt.after && !isCleared(alt.after, player)) {
+      out.push(`derrote ${CLEAR_DEFEATS} selvagens em ${name(alt.after)} (${defeatsIn(alt.after, player)}/${CLEAR_DEFEATS})`);
+    }
+    if (alt.open && !isUnlocked(alt.open, player)) out.push(`libere ${name(alt.open)}`);
+    if (alt.badge && !player.badges.includes(alt.badge)) {
+      const l = gymLeader(alt.badge, data.leaders);
+      out.push(`vença ${l.name} (${l.badge})`);
+    }
+    if (alt.champion && !player.champion) out.push('torne-se Campeão da Liga');
+    return out.join(' e ');
+  };
+  const text = (PROGRESSION[sec] ?? []).map(one).filter(Boolean).join(' ou ');
+  return text && text[0].toUpperCase() + text.slice(1);
+}
+
+// líder do ginásio desta seção que dá pra desafiar agora (insígnia anterior, sem a dele)
+function gymChallenge(sec, player, leaders) {
+  const l = (leaders[sec] || []).find((x) => x.role === 'gym');
+  if (!l || player.badges.includes(l.order)) return null;
+  return l.order === 1 || player.badges.includes(l.order - 1) ? l : null;
+}
+
+const leagueOpen = (sec, player, leaders) =>
+  (leaders[sec] || []).some((l) => l.role === 'elite_four') && player.badges.length >= 8;
