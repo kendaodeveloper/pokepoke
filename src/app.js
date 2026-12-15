@@ -76,7 +76,8 @@ function showStep(name) {
 function playCry(src) {
   if (!sound.settings.sound) return;
   const audio = new Audio(src);
-  audio.volume = 0.5;
+  const vol = (sound.settings.soundVolume ?? SFX_VOLUME) * 0.5;
+  audio.volume = Math.max(0, Math.min(1, vol));
   audio.play().catch(() => {});
 }
 
