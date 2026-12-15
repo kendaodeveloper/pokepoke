@@ -16,6 +16,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
   let ball = null;   // bola escolhida no seletor
   let raf = null;
   let last = 0;
+  const log = [];    // últimos acontecimentos (o mais novo primeiro); dura a sessão toda
 
   const species = (mon) => data.pokemon[mon.species];
   const nameOf = (mon) => mon.nickname || species(mon).display_name;
@@ -45,9 +46,11 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     cds = {};
     ball = bestBall(player.bag);
     drawHeader();
-    if (trainers) toast(`${queue[0].trainer.name} quer batalhar!`);
-    // palco com o cenário: o selvagem na plataforma de cima, o do jogador na de baixo
+
+    // palco com o cenário: o selvagem na plataforma de cima, o do jogador na de baixo; ao
+    // lado, o log com os últimos acontecimentos
     $('battle-body').innerHTML = `
+      <div class="battle-main">
       <div class="stage" id="battle-stage">
         <div class="foe-info" id="battle-foe-info"></div>
         <ul class="queue" id="battle-queue"></ul>
@@ -60,8 +63,17 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
         <div class="me-card" id="battle-me"></div>
         <ul class="me-moves" id="battle-moves"></ul>
         <div class="me-foot" id="battle-foot"></div>
-      </div>`;
+      </div>
+      </div>
+      <aside class="battle-log" aria-label="Acontecimentos">
+        <span class="view-title">Log</span>
+        <ol id="battle-log" aria-live="polite"></ol>
+      </aside>`;
+    drawLog();
     playCry(species(queue[0].mon).cry);
+    if (trainers) note(`${queue[0].trainer.name} quer batalhar!`, 'trainer');
+    else note(`Batalha em ${data.kanto.sections[sec].name}.`);
+    announce();
     drawField(false);
     drawMe();
     drawFoot();
@@ -132,10 +144,12 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     const exp = Math.floor(expYield(species(foe.mon), foe.mon.level) * (foe.trainer ? TRAINER_EXP_MULT : 1));
     const before = tLevel();
     const news = [];
+    note(`${nameOf(me)} derrotou ${species(foe.mon).display_name}${foe.trainer ? ` de ${foe.trainer.name}` : ''} (+${exp} XP).`);
     for (const m of player.party) {
       if (!isAlive(m)) continue;
-      const { levels } = gainExp(m, m === me ? exp : Math.floor(exp * EXP_SHARE), data, before);
+      const { levels, learned } = gainExp(m, m === me ? exp : Math.floor(exp * EXP_SHARE), data, before);
       if (levels.length) news.push(`${nameOf(m)} subiu para o Nv. ${m.level}!`);
+      for (const n of learned) news.push(`${nameOf(m)} aprendeu ${data.moves[n].display_name}!`);
     }
     player.trainer_exp = Math.min(player.trainer_exp + exp, trainerMaxExp(data.growth));
     if (tLevel() > before) news.push(`Treinador subiu para o Nv. ${tLevel()}!`);
@@ -166,13 +180,14 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
       }
       queue.push(wild());
     }
-    if (news.length) toast(news.join(' '));
+    for (const n of news) note(n, 'good');
     save();
     if (!queue.length) {
       stop();
       return onVictory(trainers);
     }
     playCry(species(queue[0].mon).cry);
+    announce();
     drawHeader();
     drawField(true);
     drawMe();
@@ -180,7 +195,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
   }
 
   function faint(me) {
-    toast(`${nameOf(me)} desmaiou!`);
+    note(`${nameOf(me)} desmaiou!`, 'bad');
     save();
     if (!active()) {
       stop();
@@ -203,8 +218,8 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
       (toParty ? player.party : player.pc).push(caught);
       markCaught(player.dex, caught);
       playCry(sp.cry);
-      toast(`Capturou ${sp.display_name}!${toParty ? '' : ' Foi para o PC.'}`);
-    } else toast(`${sp.display_name} escapou e fugiu!`);
+      note(`Capturou ${sp.display_name}!${toParty ? '' : ' Foi para o PC.'}`, 'good');
+    } else note(`${sp.display_name} escapou e fugiu!`, 'bad');
     if (!(player.bag[ball] > 0)) ball = bestBall(player.bag);
     save();
     drawGrays(null);
@@ -223,6 +238,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     me.hp = Math.min(max, hpOf(me) + POTIONS[potion]);
     player.bag[potion]--;
     feedback('me', { heal: data.items[potion].display_name });
+    note(`Usou ${data.items[potion].display_name} em ${nameOf(me)}.`);
     save();
     drawFoot();
   }
@@ -233,6 +249,28 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
   // o Pokémon do jogador aparece de costas, como no jogo
   const backSprite = (mon) => (mon.shiny ? species(mon).images.shiny_back : species(mon).images.back);
   const pct = (a, b) => `${Math.max(0, Math.min(100, (a / b) * 100))}%`;
+
+  // --- log lateral ---
+
+  function note(text, kind = '') {
+    log.unshift({ text, kind, time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) });
+    log.length = Math.min(log.length, BATTLE_LOG_SIZE);
+    drawLog();
+  }
+
+  // quem entrou agora na frente da fila
+  function announce() {
+    const { mon, trainer } = queue[0];
+    const who = `${species(mon).display_name}${mon.shiny ? ' ✨' : ''} Nv. ${mon.level}`;
+    note(trainer ? `${trainer.name} enviou ${who}.` : `Um ${who} selvagem apareceu!`, mon.shiny || species(mon).legendary ? 'rare' : '');
+  }
+
+  function drawLog() {
+    const el = $('battle-log');
+    if (!el) return;
+    el.innerHTML = log.map((e) =>
+      `<li class="${e.kind ? `log-${e.kind}` : ''}"><time>${e.time}</time> ${e.text}</li>`).join('');
+  }
 
   // lugar e progresso da área (selvagens) ou o treinador da vez
   function drawHeader() {
