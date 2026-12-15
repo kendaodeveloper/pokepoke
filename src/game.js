@@ -30,7 +30,7 @@ const LEGENDARY_HOMES = {            // seção onde cada lendário aparece
 };
 const MEW_ID = 151;
 const LEGENDARY_LEVELS = { 144: 50, 145: 50, 146: 50, 150: 70, 151: 30 };
-const CATCH_RATE_MULT = 0.35;        // deixa a captura mais difícil (1 = fórmula do jogo; Master Ball sempre pega)
+const CATCH_RATE_MULT = 0.55;        // deixa a captura mais difícil (1 = fórmula do jogo; Master Ball sempre pega)
 const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'ultra-ball': 2, 'master-ball': Infinity };
 // prioridade padrão do jogador (arrastável na batalha); a Master Ball começa desligada
 const DEFAULT_POTION_PREFS = ['potion', 'super-potion', 'hyper-potion', 'max-potion'].map((item) => ({ item, on: true }));

@@ -631,7 +631,9 @@ img, .walker { image-rendering: pixelated; }
 /* linha fixa do Struggle: o espaço fica reservado mesmo quando não aparece */
 .me-moves li.struggle-row { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; height: 22px; padding: 0 6px; background: transparent; font: 7px var(--px); color: var(--accent); }
 .me-moves li.struggle-row .bar { grid-column: auto; }
-.me-moves li.struggle-row.idle { visibility: hidden; }
+/* fora de uso: aparece em cinza (só entra quando todos os golpes estão desligados) */
+.me-moves li.struggle-row.idle { color: var(--muted); opacity: .45; }
+.me-moves li.struggle-row.idle .bar { visibility: hidden; }
 .me-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .me-foot .btn { width: auto; padding: 6px 10px; font-size: 7px; }
 /* time na batalha: 6 cards (3 × 2) de largura fixa; clicar troca quem luta */

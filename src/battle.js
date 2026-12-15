@@ -388,7 +388,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
     };
     $('battle-moves').innerHTML = [0, 1, 2, 3].map((i) => row(me.moves[i], i)).join('') + `
-      <li class="struggle-row${struggling ? '' : ' idle'}" title="Todos os golpes desligados: perde ${Math.round(STRUGGLE_RECOIL * 100)}% dos PS a cada uso">
+      <li class="struggle-row${struggling ? '' : ' idle'}" title="${struggling ? 'Todos os golpes desligados' : 'Só é usado quando todos os golpes estão desligados'}: perde ${Math.round(STRUGGLE_RECOIL * 100)}% dos PS a cada uso">
         ${STRUGGLE.display_name} <span class="bar cd"><span data-cd="${STRUGGLE.name}"></span></span></li>`;
     drawTeam();
     drawTrainer();
