@@ -96,6 +96,7 @@ function setupBattle(data, { onLeave, onWipe }) {
       me.hp = Math.max(0, hpOf(me) - back.damage);
       feedback('me', back);
       if (me.hp === 0) return faint(me);
+      autoHeal(me);
     }
     drawBars();
   }
@@ -114,6 +115,11 @@ function setupBattle(data, { onLeave, onWipe }) {
     if (tLevel() > before) news.push(`Treinador subiu para o Nv. ${tLevel()}!`);
     grays.push({ mon: foe.mon });
     if (grays.length > MAX_GRAYS) news.push(`${nameOf(grays.shift().mon)} fugiu...`);
+    const treasure = rollTreasure(foe.mon.level);
+    if (treasure) {
+      player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
+      news.push(`Encontrou ${data.items[treasure].display_name}!`);
+    }
     if (news.length) toast(news.join(' '));
     queue.push(wild());
     playCry(species(queue[0].mon).cry);
@@ -157,15 +163,18 @@ function setupBattle(data, { onLeave, onWipe }) {
     drawBars();
   }
 
-  function potion() {
-    const me = active();
+  // HP abaixo de AUTO_HEAL_AT: usa a menor Potion que cobre o que falta (se a cura está ligada)
+  function autoHeal(me) {
+    if (!player.auto_heal) return;
     const max = myStats(me).hp;
-    if (!(player.bag.potion > 0) || hpOf(me) >= max) return;
-    me.hp = Math.min(max, hpOf(me) + POTION_HEAL);
-    player.bag.potion--;
+    if (hpOf(me) >= max * AUTO_HEAL_AT) return;
+    const potion = pickPotion(max - hpOf(me), player.bag);
+    if (!potion) return;
+    me.hp = Math.min(max, hpOf(me) + POTIONS[potion]);
+    player.bag[potion]--;
+    feedback('me', { heal: data.items[potion].display_name });
     save();
     drawFoot();
-    drawBars();
   }
 
   // --- tela: cada parte se redesenha só quando muda; as barras, a cada quadro ---
@@ -223,13 +232,17 @@ function setupBattle(data, { onLeave, onWipe }) {
     }).join('');
   }
 
-  // Potion e seletor de bola: só mudam com a mochila (redesenhar fecharia o <select> aberto)
+  // cura automática e seletor de bola: só mudam com a mochila (redesenhar fecharia o <select> aberto)
   function drawFoot() {
     const balls = Object.keys(BALL_BONUS).filter((b) => player.bag[b] > 0);
     const options = balls.map((b) =>
       `<option value="${b}"${b === ball ? ' selected' : ''}>${data.items[b].display_name} ×${player.bag[b]}</option>`).join('');
+    const potions = Object.keys(POTIONS).filter((p) => player.bag[p] > 0)
+      .map((p) => `${data.items[p].display_name} ×${player.bag[p]}`).join(' · ');
     $('battle-foot').innerHTML = `
-      <button type="button" class="btn btn-ghost" data-potion>Potion ×${player.bag.potion ?? 0}</button>
+      <button type="button" class="btn btn-ghost heal-toggle" data-heal aria-pressed="${Boolean(player.auto_heal)}"
+        title="Usa uma Potion quando o HP cai abaixo de ${Math.round(AUTO_HEAL_AT * 100)}%">Cura automática</button>
+      <span class="muted">${potions || 'Sem Potions'}</span>
       <span class="select ball-select">
         <label class="sr-only" for="battle-ball">Bola</label>
         <select id="battle-ball"${balls.length ? '' : ' disabled'}>${balls.length
@@ -251,13 +264,13 @@ function setupBattle(data, { onLeave, onWipe }) {
       const full = moveCooldown(data.moves[el.dataset.cd], spe);
       el.style.width = pct(full - (cd[el.dataset.cd] || 0), full);
     }
-    $('battle-foot').querySelector('[data-potion]').disabled = !(player.bag.potion > 0) || hpOf(me) >= max;
   }
 
   // número de dano ou aviso flutuando sobre quem apanhou
   function feedback(side, hit) {
     const words = [];
-    if (hit.miss) words.push('Errou!');
+    if (hit.heal) words.push(`+ ${hit.heal}`);
+    else if (hit.miss) words.push('Errou!');
     else if (hit.eff === 0) words.push('Não afetou...');
     else {
       words.push(`-${hit.damage}`);
@@ -266,7 +279,7 @@ function setupBattle(data, { onLeave, onWipe }) {
       if (hit.eff < 1) words.push('Não é muito eficaz...');
     }
     const el = document.createElement('span');
-    el.className = `float float-${side}`;
+    el.className = `float float-${side}${hit.heal ? ' float-heal' : ''}`;
     el.textContent = words.join(' ');
     $('battle-fx').appendChild(el);
     setTimeout(() => el.remove(), 900);
@@ -276,7 +289,11 @@ function setupBattle(data, { onLeave, onWipe }) {
   $('battle-body').addEventListener('click', (e) => {
     const c = e.target.closest('[data-catch]');
     if (c) return capture(c.dataset.catch);
-    if (e.target.closest('[data-potion]')) potion();
+    if (e.target.closest('[data-heal]')) {
+      player.auto_heal = !player.auto_heal;
+      save();
+      drawFoot();
+    }
   });
   $('battle-body').addEventListener('change', (e) => {
     if (e.target.id !== 'battle-ball') return;

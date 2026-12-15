@@ -26,7 +26,32 @@ const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'ultra-ball': 2, 'master
 const BALL_ORDER = ['ultra-ball', 'great-ball', 'poke-ball']; // bola padrão: a melhor, sem a Master
 const PARTY_SIZE = 6;
 const MAX_GRAYS = 3;
-const POTION_HEAL = 20;
+const POTIONS = {                    // HP curado por cada Potion (Infinity = enche)
+  potion: 20, 'super-potion': 50, 'hyper-potion': 200, 'max-potion': Infinity,
+};
+const AUTO_HEAL_AT = 0.3;            // cura automática quando o HP cai abaixo de 30%
+const TREASURE_CHANCE = 0.15;        // chance de um selvagem derrotado soltar um tesouro
+const TREASURES = [                  // sorteio por peso entre os liberados pelo nível do selvagem
+  { item: 'tiny-mushroom', weight: 40, min: 1 },
+  { item: 'pearl', weight: 30, min: 1 },
+  { item: 'stardust', weight: 20, min: 10 },
+  { item: 'big-mushroom', weight: 10, min: 20 },
+  { item: 'big-pearl', weight: 6, min: 30 },
+  { item: 'star-piece', weight: 4, min: 35 },
+  { item: 'nugget', weight: 2, min: 40 },
+];
+const SELL_RATE = 0.5;               // a loja paga metade do preço
+const SHOP_PRICES = { 'moon-stone': 2100, 'link-cable': 2100 }; // sem preço no items.json
+const STOCK_1 = ['poke-ball', 'potion'];
+const STOCK_2 = ['poke-ball', 'great-ball', 'potion', 'super-potion'];
+const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potion', 'hyper-potion'];
+const SHOPS = {                      // estoque de cada Poké Mart, na progressão do jogo
+  MAPSEC_VIRIDIAN_CITY: STOCK_1, MAPSEC_PEWTER_CITY: STOCK_1,
+  MAPSEC_CERULEAN_CITY: STOCK_2, MAPSEC_VERMILION_CITY: STOCK_2, MAPSEC_LAVENDER_TOWN: STOCK_2,
+  MAPSEC_FUCHSIA_CITY: STOCK_3, MAPSEC_SAFFRON_CITY: STOCK_3, MAPSEC_CINNABAR_ISLAND: STOCK_3,
+  MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable'],
+  MAPSEC_INDIGO_PLATEAU: ['great-ball', 'ultra-ball', 'super-potion', 'hyper-potion', 'max-potion'],
+};
 const CENTERS = [                    // seções que curam o time e viram ponto de retorno
   'MAPSEC_PALLET_TOWN', 'MAPSEC_VIRIDIAN_CITY', 'MAPSEC_PEWTER_CITY', 'MAPSEC_CERULEAN_CITY',
   'MAPSEC_LAVENDER_TOWN', 'MAPSEC_VERMILION_CITY', 'MAPSEC_CELADON_CITY', 'MAPSEC_FUCHSIA_CITY',
@@ -279,4 +304,25 @@ function evolve(mon, option, data, bag, trainerLv = 1) {
   mon.species = option.id;
   if (mon.hp != null) mon.hp = Math.round((mon.hp * statsOf(mon, data, trainerLv).hp) / before);
   if (option.item) bag[option.item]--;
+}
+
+// --- loja, tesouros e Potions ---
+
+const priceOf = (item) => SHOP_PRICES[item.name] ?? item.price;
+const sellPrice = (item) => Math.floor(priceOf(item) * SELL_RATE);
+// tesouros (categoria loot) ficam num bolso próprio da mochila: são o que dá pra vender
+const pocketOf = (item) => (item.category === 'loot' ? 'treasures' : item.pocket);
+
+// tesouro solto por um selvagem derrotado (ou null)
+function rollTreasure(level, rng = Math.random) {
+  if (rng() >= TREASURE_CHANCE) return null;
+  const open = TREASURES.filter((t) => level >= t.min);
+  let r = rng() * open.reduce((s, t) => s + t.weight, 0);
+  return (open.find((t) => (r -= t.weight) < 0) ?? open[open.length - 1]).item;
+}
+
+// a menor Potion que cobre o HP que falta; se nenhuma cobre, a mais forte que tiver
+function pickPotion(missing, bag) {
+  const have = Object.keys(POTIONS).filter((p) => bag[p] > 0).sort((a, b) => POTIONS[a] - POTIONS[b]);
+  return have.find((p) => POTIONS[p] >= missing) ?? have[have.length - 1] ?? null;
 }

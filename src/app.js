@@ -424,7 +424,7 @@ function setupStarter(data, onChosen) {
 
 // --- 3. mapa de Kanto -----------------------------------------------------------------
 
-function setupMap(trainers, data, onArrive) {
+function setupMap(trainers, data, onArrive, onShop) {
   const { kanto, encounters, leaders } = data;
   const [mapW, mapH] = kanto.size;
   const { cols, rows, cell, x: gx, y: gy } = kanto.grid;
@@ -559,6 +559,7 @@ function setupMap(trainers, data, onArrive) {
     $('area-visit').disabled = isHere;
     $('area-visit').textContent = isHere ? 'Você está aqui' : 'Visitar';
     $('area-fight').hidden = !wild;
+    $('area-shop').hidden = !(isHere && SHOPS[selected.sec]);
   }
   const go = (fight) => {
     if (!selected || !openCell) return;
@@ -571,6 +572,10 @@ function setupMap(trainers, data, onArrive) {
   };
   $('area-visit').addEventListener('click', () => go(false));
   $('area-fight').addEventListener('click', () => go(true));
+  $('area-shop').addEventListener('click', () => {
+    closeArea();
+    onShop();
+  });
   $('area-close').addEventListener('click', closeArea);
   // clique no mapa escurecido (fora do painel) só fecha o painel. Com o mapa inerte, esse
   // clique chega direto no map-area; os que vêm de dentro do mapa são o que abriu o painel.
@@ -684,12 +689,13 @@ const VIEW_SUBTITLES = {
   dex: 'Pokédex de Kanto.',
   bag: 'Mochila.',
   trainer: 'Cartão de treinador.',
+  shop: 'Poké Mart.',
   battle: 'Batalha! Os golpes são automáticos.',
 };
 const STARTING_BAG = { 'poke-ball': 5, potion: 1 };
 const STARTING_MONEY = 3000;
 const BADGE_COUNT = 8;
-const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', berry_pouch: 'Frutas' };
+const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', berry_pouch: 'Frutas', treasures: 'Tesouros' };
 const STAT_NAMES = { hp: 'HP', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidade' };
 
 // completa os dados de progresso de saves antigos (e de jogos novos)
@@ -709,13 +715,14 @@ function withProgress(player) {
   p.badges ??= [];
   p.trainer_exp ??= 0;
   p.center ??= 'MAPSEC_PALLET_TOWN';
+  p.auto_heal ??= true;
   return p;
 }
 
 const pad3 = (n) => String(n).padStart(3, '0');
 
 function setupMenu(trainers, data, onLeaveBattle) {
-  const views = ['map', 'team', 'dex', 'bag', 'trainer', 'battle'];
+  const views = ['map', 'team', 'dex', 'bag', 'trainer', 'battle', 'shop'];
   const buttons = [...document.querySelectorAll('[data-view]')];
   let current = 'map';
 
@@ -729,6 +736,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     if (name === 'dex') renderDex();
     if (name === 'bag') renderBag();
     if (name === 'trainer') renderTrainer();
+    if (name === 'shop') renderShop();
     if (quiet) return;
     if (name === 'team') {
       const lead = loadPlayer().party?.[0];
@@ -952,7 +960,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
       sound.sfx('click');
       renderBag();
     }));
-    const items = Object.entries(bag).filter(([name, qty]) => qty > 0 && data.items[name]?.pocket === pocket);
+    const items = Object.entries(bag).filter(([name, qty]) => qty > 0 && data.items[name] && pocketOf(data.items[name]) === pocket);
     $('bag-list').innerHTML = items.length
       ? items.map(([name, qty]) => {
         const it = data.items[name];
@@ -970,7 +978,8 @@ function setupMenu(trainers, data, onLeaveBattle) {
     $('bag-detail').innerHTML = it
       ? `${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
         <strong>${it.display_name}</strong><p>${it.description ?? ''}</p>
-        <p class="muted">${it.effect ?? ''}</p>${it.price ? `<p class="muted">Preço: ₽ ${it.price}</p>` : ''}`
+        <p class="muted">${it.effect ?? ''}</p>${pocketOf(it) === 'treasures'
+          ? `<p class="muted">Venda: ₽ ${sellPrice(it)}</p>` : priceOf(it) ? `<p class="muted">Preço: ₽ ${priceOf(it)}</p>` : ''}`
       : '<p class="muted">Escolha um item.</p>';
   }
 
@@ -999,6 +1008,85 @@ function setupMenu(trainers, data, onLeaveBattle) {
         <div class="card-pic">${portraitHtml(t, true)}</div>
       </div>
       <ul class="badges">${badges}</ul>`;
+  }
+
+  // --- Loja (Poké Mart da cidade onde o jogador está): comprar o estoque, vender tesouros ---
+  let shopTab = 'buy';
+  const shopQty = {}; // quantidade escolhida em cada linha
+  function renderShop() {
+    const player = withProgress(loadPlayer());
+    const sec = player.location || data.kanto.start;
+    const stock = SHOPS[sec] || [];
+    const owned = (name) => player.bag[name] ?? 0;
+    const rows = shopTab === 'buy'
+      ? stock.map((name) => ({ name, price: priceOf(data.items[name]), max: 99 }))
+      : Object.keys(player.bag).filter((n) => owned(n) > 0 && data.items[n] && pocketOf(data.items[n]) === 'treasures')
+        .map((name) => ({ name, price: sellPrice(data.items[name]), max: owned(name) }));
+    const sellAll = rows.reduce((s, r) => s + r.price * r.max, 0);
+    $('view-shop').innerHTML = `
+      <div class="view-bar"><span class="view-title">Poké Mart · ${data.kanto.sections[sec].name}</span>
+        <span class="view-title">₽ ${player.money.toLocaleString('pt-BR')}</span></div>
+      <div class="bag-pockets" role="tablist">
+        <button type="button" class="tab" role="tab" data-tab="buy" aria-selected="${shopTab === 'buy'}">Comprar</button>
+        <button type="button" class="tab" role="tab" data-tab="sell" aria-selected="${shopTab === 'sell'}">Vender</button>
+        ${shopTab === 'sell' && rows.length ? `<button type="button" class="btn btn-ghost shop-all" data-sell-all>Vender tudo · ₽ ${sellAll.toLocaleString('pt-BR')}</button>` : ''}
+      </div>
+      <ul class="shop-list">${rows.length ? rows.map(({ name, price, max }) => {
+        const it = data.items[name];
+        const qty = Math.min(shopQty[name] ?? 1, max);
+        const total = price * qty;
+        const can = shopTab === 'sell' || total <= player.money;
+        return `<li class="shop-row">
+          <img src="${it.image}" alt="" width="24" height="24">
+          <span class="shop-name">${it.display_name}<small class="muted">₽ ${price.toLocaleString('pt-BR')} · na mochila: ${owned(name)}</small></span>
+          <span class="stepper">
+            <button type="button" class="pager-btn" data-step="-1" data-item="${name}" aria-label="Menos"${qty <= 1 ? ' disabled' : ''}>−</button>
+            <span class="stepper-qty">${qty}</span>
+            <button type="button" class="pager-btn" data-step="1" data-item="${name}" aria-label="Mais"${qty >= max ? ' disabled' : ''}>+</button>
+          </span>
+          <button type="button" class="btn" data-deal="${name}" data-qty="${qty}"${can ? '' : ' disabled'}>
+            ${shopTab === 'buy' ? 'Comprar' : 'Vender'} · ₽ ${total.toLocaleString('pt-BR')}</button>
+        </li>`;
+      }).join('') : `<li class="muted">${shopTab === 'buy' ? 'Esta cidade não tem loja.' : 'Nenhum tesouro para vender.'}</li>`}</ul>`;
+    const view = $('view-shop');
+    view.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+      shopTab = b.dataset.tab;
+      sound.sfx('click');
+      renderShop();
+    }));
+    view.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
+      const { item } = b.dataset;
+      shopQty[item] = Math.max(1, (shopQty[item] ?? 1) + Number(b.dataset.step));
+      renderShop();
+    }));
+    view.querySelectorAll('[data-deal]').forEach((b) => b.addEventListener('click', () => deal(b.dataset.deal, Number(b.dataset.qty))));
+    view.querySelector('[data-sell-all]')?.addEventListener('click', () => {
+      for (const r of rows) deal(r.name, r.max, true);
+      toast(`Vendeu todos os tesouros por ₽ ${sellAll.toLocaleString('pt-BR')}.`);
+      renderShop();
+    });
+  }
+
+  // compra (aba Comprar) ou venda (aba Vender) de `qty` unidades
+  function deal(name, qty, quiet = false) {
+    const player = withProgress(loadPlayer());
+    const it = data.items[name];
+    if (shopTab === 'buy') {
+      const cost = priceOf(it) * qty;
+      if (cost > player.money) return;
+      player.money -= cost;
+      player.bag[name] = (player.bag[name] ?? 0) + qty;
+      toast(`Comprou ${qty}× ${it.display_name}.`);
+    } else {
+      qty = Math.min(qty, player.bag[name] ?? 0);
+      if (!qty) return;
+      player.bag[name] -= qty;
+      player.money += sellPrice(it) * qty;
+      if (!quiet) toast(`Vendeu ${qty}× ${it.display_name} por ₽ ${(sellPrice(it) * qty).toLocaleString('pt-BR')}.`);
+    }
+    savePlayer(player);
+    sound.sfx('click');
+    if (!quiet) renderShop();
   }
 
   return { showView };
@@ -1055,7 +1143,7 @@ async function main() {
     battle.start(sec);
     sound.setScene('battle', sec);
   };
-  const map = setupMap(trainers, data, arrive);
+  const map = setupMap(trainers, data, arrive, () => menu.showView('shop'));
   // sair da batalha (por qualquer botão do menu) para o laço e volta a música do lugar
   const menu = setupMenu(trainers, data, () => {
     battle.stop();
