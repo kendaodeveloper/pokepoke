@@ -560,6 +560,9 @@ img.type { width: 48px; height: 18px; }
 .me-moves li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 6px; padding: 6px; background: var(--tile); border-radius: 6px; }
 .me-moves .bar { grid-column: 1 / -1; }
 .me-moves .nodmg .mv-name { color: var(--muted); }
+.me-moves [data-move] { cursor: pointer; }
+.me-moves [data-move]:hover { background: var(--tile-on); }
+.me-moves [data-move]:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 .me-moves .off { opacity: .45; }
 .me-moves .off .bar { visibility: hidden; }
 .me-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }

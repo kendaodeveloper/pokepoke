@@ -213,6 +213,10 @@ const moveCooldown = (move, spe) => COOLDOWN_PER_PP / move.pp / (1 + spe / SPEED
 
 const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 
+// "Poder 40 · Prec. 95%" (precisão nula = nunca erra)
+const moveInfo = (mv) =>
+  `${isDamaging(mv) ? `Poder ${mv.power}` : 'Sem dano'} · Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}`;
+
 // golpe ligado (entra na sequência do jogador); sem o campo, os de dano vêm ligados
 const isMoveOn = (m, data) => m.on ?? isDamaging(data.moves[m.name]);
 // sequência de golpes do jogador: os ligados; nenhum ligado = Struggle

@@ -280,15 +280,18 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
       <span class="team-dots">${player.party.map((m) =>
         `<span class="dot${isAlive(m) ? '' : ' out'}${m === me ? ' on' : ''}" title="${nameOf(m)}"></span>`).join('')}</span>
       <span class="muted">Treinador Nv. ${tLevel()}</span>`;
-    // desligados aparecem apagados; todos desligados: só o Struggle
-    const list = activeMoves(me, data)[0].name === STRUGGLE.name ? [{ name: STRUGGLE.name }] : me.moves;
-    $('battle-moves').innerHTML = list.map((m) => {
+    // clicar num golpe liga/desliga; desligados aparecem apagados. Todos desligados: entra o
+    // Struggle no fim da lista
+    const struggling = activeMoves(me, data)[0].name === STRUGGLE.name;
+    const row = (m, i) => {
       const mv = data.moves[m.name];
-      const on = m.name === STRUGGLE.name || isMoveOn(m, data);
-      return `<li class="${isDamaging(mv) ? '' : 'nodmg'}${on ? '' : ' off'}" title="${on ? (isDamaging(mv) ? `Poder ${mv.power}` : 'Sem dano') : 'Desligado (ligue na tela Time)'}">
+      const on = i == null || isMoveOn(m, data);
+      return `<li class="${isDamaging(mv) ? '' : 'nodmg'}${on ? '' : ' off'}"${i == null ? '' : ` data-move="${i}" role="button" tabindex="0"`}
+        title="${moveInfo(mv)}${i == null ? '' : ` · clique para ${on ? 'desligar' : 'ligar'}`}" aria-pressed="${on}">
         ${mv.type ? typeIcons([mv.type]) : '<span></span>'}<span class="mv-name">${mv.display_name}</span>
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
-    }).join('');
+    };
+    $('battle-moves').innerHTML = me.moves.map(row).join('') + (struggling ? row({ name: STRUGGLE.name }) : '');
   }
 
   // cura automática e seletor de bola: só mudam com a mochila (redesenhar fecharia o <select> aberto)
@@ -383,14 +386,36 @@ function setupBattle(data, { onLeave, onWipe, onVictory }) {
     setTimeout(() => el.remove(), 900);
   }
 
+  // liga/desliga um golpe no meio da batalha; a sequência recomeça do primeiro ligado
+  function toggleMove(i) {
+    const me = active();
+    const m = me.moves[i];
+    if (!m) return;
+    m.on = !isMoveOn(m, data);
+    cds[me.uid] = {};
+    save();
+    sound.sfx('click');
+    drawMe();
+    drawBars();
+  }
+
   // o conteúdo é redesenhado, então os eventos ficam no contêiner
   $('battle-body').addEventListener('click', (e) => {
     const c = e.target.closest('[data-catch]');
     if (c) return capture(c.dataset.catch);
+    const mv = e.target.closest('[data-move]');
+    if (mv) return toggleMove(Number(mv.dataset.move));
     if (e.target.closest('[data-heal]')) {
       player.auto_heal = !player.auto_heal;
       save();
       drawFoot();
+    }
+  });
+  $('battle-body').addEventListener('keydown', (e) => {
+    const mv = e.target.closest('[data-move]');
+    if (mv && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      toggleMove(Number(mv.dataset.move));
     }
   });
   $('battle-body').addEventListener('change', (e) => {

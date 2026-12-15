@@ -558,8 +558,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     openCell = null;
   }
 
-  // botões da aba aberta: Visitar (só viaja) e Batalhar (viaja, se preciso, e luta).
-  // Batalhar só aparece com selvagens; no lugar onde o jogador já está, só ele aparece.
+  // botões da aba aberta, sempre visíveis (desabilitados quando não fazem sentido): Visitar
+  // (só viaja), Loja (viaja, se preciso, e abre o Poké Mart) e Batalhar (viaja e luta).
   // Bloqueada: mostra o que falta e desabilita tudo. Ginásio e Liga só no lugar onde está.
   function renderGo() {
     const p = withProgress(loadPlayer());
@@ -568,12 +568,12 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const open = isUnlocked(selected.sec, p);
     $('area-lock').hidden = open;
     $('area-lock').textContent = open ? '' : `🔒 ${lockReason(selected.sec, p, data)}.`;
-    $('area-visit').hidden = isHere && wild;
     $('area-visit').disabled = isHere || !open;
-    $('area-visit').textContent = isHere ? 'Você está aqui' : 'Visitar';
-    $('area-fight').hidden = !wild;
-    $('area-fight').disabled = !open;
-    $('area-shop').hidden = !(isHere && SHOPS[selected.sec]);
+    $('area-visit').title = isHere ? 'Você já está aqui' : '';
+    $('area-fight').disabled = !open || !wild;
+    $('area-fight').title = wild ? '' : 'Nenhum Pokémon selvagem aqui';
+    $('area-shop').disabled = !open || !SHOPS[selected.sec];
+    $('area-shop').title = SHOPS[selected.sec] ? '' : 'Sem Poké Mart aqui';
     $('area-gym').hidden = !(isHere && gymChallenge(selected.sec, p, leaders));
     $('area-league').hidden = !(isHere && leagueOpen(selected.sec, p, leaders));
   }
@@ -589,7 +589,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   $('area-visit').addEventListener('click', () => go(false));
   $('area-fight').addEventListener('click', () => go(true));
   $('area-shop').addEventListener('click', () => {
-    closeArea();
+    if ((loadPlayer().location || kanto.start) !== selected.sec) go(false);
+    else closeArea();
     onShop();
   });
   for (const kind of ['gym', 'league']) {
@@ -861,7 +862,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
       const mv = data.moves[m.name];
       const on = isMoveOn(m, data);
       return `<li class="${on ? '' : 'off'}">${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
-        <span class="mv-pp">${isDamaging(mv) ? `Poder ${mv.power}` : 'Sem dano'}</span>
+        <span class="mv-pp">${moveInfo(mv)}</span>
         <button type="button" class="mv-toggle" data-act="move" data-arg="${i}" aria-pressed="${on}"
           aria-label="${on ? 'Desligar' : 'Ligar'} ${mv.display_name}">${on ? 'ON' : 'OFF'}</button></li>`;
     }).join('');
