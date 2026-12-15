@@ -318,7 +318,6 @@ img.type { width: 48px; height: 18px; }
 .team-mon small { position: absolute; right: -2px; bottom: -2px; font: 8px/1 var(--px); color: var(--ink); background: var(--panel); border-radius: 3px; padding: 1px 2px; }
 .area-body h3 { font: 8px/1.5 var(--px); color: var(--muted); text-transform: uppercase; margin: 8px 0 6px; }
 .area-body h3:first-child { margin-top: 0; }
-.area-body h3.subarea { font-size: 9px; color: var(--ink); margin: 12px 0 6px; padding-top: 6px; border-top: 2px solid var(--line); }
 .mons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px; }
 .mon {
   display: grid;
@@ -350,6 +349,7 @@ img.type { width: 48px; height: 18px; }
 .ver-red { background: #c62828; }
 .ver-blue { background: #2f5fbf; }
 .ver-yellow { background: #d9a400; color: #1f2430; }
+.ver-area { background: var(--line); color: var(--panel); }
 .ver-rby { background: linear-gradient(90deg, #c62828 33%, #2f5fbf 33% 66%, #d9a400 66%); }
 
 /* --- 4. telas do menu (Time, Pokédex, Mochila, Treinador) -------------------------- */
@@ -505,46 +505,37 @@ img.type { width: 48px; height: 18px; }
 
 /* em telas menores fica no rodapé, sem cobrir nada; nas largas, fixo no canto (abaixo) */
 .audio { flex: none; display: flex; gap: 6px; align-self: flex-start; }
-.audio-row { display: flex; gap: 10px; align-items: flex-end; }
-.audio-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.audio-row { display: flex; gap: 6px; }
+/* barra de volume vertical que aparece acima do botão (hover/foco; em toque, sempre) */
+.audio-col { position: relative; }
 .vol-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 96px;
-  height: 6px;
-  transform: rotate(-90deg);
-  transform-origin: 50% 50%;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  z-index: 1;
+  width: 24px;
+  height: 88px;
+  margin: 0;
+  padding: 8px 0;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  translate: -50% 0;
   accent-color: var(--accent);
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--shadow);
   cursor: pointer;
-  margin: 45px 0;
-  background: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .12s, visibility .12s;
 }
-.vol-slider::-webkit-slider-runnable-track {
-  height: 6px;
-  background: var(--line);
-  border-radius: 3px;
-}
-.vol-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 12px;
-  height: 12px;
-  background: var(--accent);
-  border: 2px solid var(--line);
-  border-radius: 2px;
-  margin-top: -3px;
-}
-.vol-slider::-moz-range-track {
-  height: 6px;
-  background: var(--line);
-  border-radius: 3px;
-}
-.vol-slider::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  background: var(--accent);
-  border: 2px solid var(--line);
-  border-radius: 2px;
+.audio-col:hover .vol-slider,
+.audio-col:focus-within .vol-slider { opacity: 1; visibility: visible; }
+.vol-slider:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (hover: none) {
+  .audio-col { display: flex; flex-direction: column; align-items: center; }
+  .vol-slider { position: static; translate: none; opacity: 1; visibility: visible; margin-bottom: 6px; }
 }
 .audio-btn {
   position: relative;

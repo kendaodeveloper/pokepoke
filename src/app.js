@@ -76,8 +76,7 @@ function showStep(name) {
 function playCry(src) {
   if (!sound.settings.sound) return;
   const audio = new Audio(src);
-  const vol = (sound.settings.soundVolume ?? SFX_VOLUME) * 0.5;
-  audio.volume = Math.max(0, Math.min(1, vol));
+  audio.volume = sound.settings.soundLevel; // no meio da barra (0.5) é o volume original
   audio.play().catch(() => {});
 }
 
@@ -87,7 +86,8 @@ function playCry(src) {
 // já ao carregar; se o navegador bloquear, começa no primeiro clique/tecla.
 
 const sound = (() => {
-  let settings = { music: true, sound: true, musicVolume: MUSIC_VOLUME, soundVolume: SFX_VOLUME };
+  // níveis das barras de volume (0–1): no meio (0.5) ficam os volumes padrão, no topo o dobro
+  let settings = { music: true, sound: true, musicLevel: 0.5, soundLevel: 0.5 };
   try { settings = { ...settings, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) }; } catch {}
   const save = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch {} };
 
@@ -95,9 +95,6 @@ const sound = (() => {
   const ctx = Ctx ? new Ctx() : null;
   const gain = ctx?.createGain();
   gain?.connect(ctx.destination);
-  const sfxGain = ctx?.createGain();
-  sfxGain?.connect(ctx.destination);
-  if (sfxGain) sfxGain.gain.value = SFX_VOLUME;
 
   let music = { intro: null, sections: {}, tracks: {} };
   let wanted = null;   // id da faixa que deveria estar tocando
@@ -130,21 +127,22 @@ const sound = (() => {
 
   function apply() {
     if (!ctx) return;
-    gain.gain.value = settings.music ? settings.musicVolume : 0;
-    if (sfxGain) sfxGain.gain.value = settings.sound ? settings.soundVolume : 0;
+    // o contexto segue ativo com a música desligada: os efeitos sonoros usam o mesmo
+    gain.gain.value = settings.music ? settings.musicLevel * 2 * MUSIC_VOLUME : 0;
+    sfxGain.gain.value = settings.soundLevel * 2 * SFX_VOLUME;
     ctx.resume().catch(() => {});
     $('toggle-music').setAttribute('aria-pressed', String(settings.music));
     $('toggle-sound').setAttribute('aria-pressed', String(settings.sound));
-    const volMusic = $('vol-music');
-    const volSound = $('vol-sound');
-    if (volMusic) volMusic.value = String(Math.round((settings.musicVolume ?? MUSIC_VOLUME) * 100));
-    if (volSound) volSound.value = String(Math.round((settings.soundVolume ?? SFX_VOLUME) * 100));
+    $('vol-music').value = Math.round(settings.musicLevel * 100);
+    $('vol-sound').value = Math.round(settings.soundLevel * 100);
   }
 
   // desbloqueio: o navegador só libera o áudio depois de uma interação
   const unlock = () => { ctx?.resume().catch(() => {}); };
 
   // efeitos sintetizados no estilo Game Boy (onda quadrada / ruído): [freq Hz, duração s]
+  const sfxGain = ctx?.createGain();
+  sfxGain?.connect(ctx.destination);
   const SFX = {
     click: { wave: 'square', notes: [[1046, 0.035]] },
     map: { wave: 'square', notes: [[880, 0.045], [1318, 0.06]] },
@@ -158,6 +156,7 @@ const sound = (() => {
     const { wave, notes, noise } = SFX[name];
     let t = ctx.currentTime;
     if (noise) {
+      // "zíper" da mochila: ruído branco com filtro subindo
       const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * noise), ctx.sampleRate);
       const ch = buf.getChannelData(0);
       for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
@@ -199,26 +198,15 @@ const sound = (() => {
       music = data;
       $('toggle-music').addEventListener('click', () => { settings.music = !settings.music; save(); apply(); });
       $('toggle-sound').addEventListener('click', () => { settings.sound = !settings.sound; save(); apply(); });
-      const volMusic = $('vol-music');
-      const volSound = $('vol-sound');
-      if (volMusic) {
-        volMusic.value = String(Math.round((settings.musicVolume ?? MUSIC_VOLUME) * 100));
-        volMusic.addEventListener('input', (e) => {
-          settings.musicVolume = Number(e.target.value) / 100;
-          save();
-          if (ctx) {
-            gain.gain.value = settings.music ? settings.musicVolume : 0;
-          }
-        });
-      }
-      if (volSound) {
-        volSound.value = String(Math.round((settings.soundVolume ?? SFX_VOLUME) * 100));
-        volSound.addEventListener('input', (e) => {
-          settings.soundVolume = Number(e.target.value) / 100;
-          save();
-          if (ctx && sfxGain) sfxGain.gain.value = settings.sound ? settings.soundVolume : 0;
-        });
-      }
+      // mexer na barra também liga o canal, senão o ajuste não teria efeito audível
+      const slider = (id, on, level) => $(id).addEventListener('input', (e) => {
+        settings[level] = Number(e.target.value) / 100;
+        settings[on] = true;
+        save();
+        apply();
+      });
+      slider('vol-music', 'music', 'musicLevel');
+      slider('vol-sound', 'sound', 'soundLevel');
       apply();
     },
     // cena 'intro' (telas antes do mapa) ou a seção do mapa onde o jogador está
@@ -533,19 +521,8 @@ function setupMap(trainers, data) {
 
   // --- painel da área: abas com as áreas da célula (cidade, rota, caverna, andares) ---
 
-  function options(secs) {
-    const out = [];
-    for (const sec of secs) {
-      const { areas, special } = encounters[sec];
-      if (areas.length <= 1) {
-        out.push({ sec, first: true, label: secName(sec), area: areas[0], special, multi: false });
-        continue;
-      }
-      // agrega todos os andares/áreas em uma única visão (evita clicar item por item)
-      out.push({ sec, first: true, label: secName(sec), areas, special, multi: true });
-    }
-    return out;
-  }
+  // uma aba por seção; andares e zonas (Pokémon Tower, Safari Zone...) ficam na mesma lista
+  const options = (secs) => secs.map((sec) => ({ sec, label: secName(sec), ...encounters[sec] }));
 
   let openCell = null;
   let selected = null; // aba aberta no painel
@@ -612,22 +589,23 @@ function setupMap(trainers, data) {
     }).join('');
   };
   const levels = (min, max) => (min === max ? `Nv. ${min}` : `Nv. ${min}–${max}`);
-  // chance igual em todas as versões: "40%"; senão a faixa entre elas: "5–35%"
-  const chance = (c) => {
-    const vals = Object.values(c);
+  // chance igual em todas as versões (e áreas): "40%"; senão a faixa entre elas: "5–35%"
+  const chance = (cs) => {
+    const vals = cs.flatMap(Object.values);
     const lo = Math.min(...vals);
     const hi = Math.max(...vals);
     return lo === hi ? `${lo}%` : `${lo}–${hi}%`;
   };
   const chanceTitle = (c) =>
     Object.entries(c).map(([v, x]) => `${VERSION_TAGS[v]} ${x}%`).join(' · ');
-  const monHtml = (id, line1, line2, versions, hint) => {
+  const monHtml = (id, line1, line2, versions, hint, where = []) => {
     const p = data.pokemon[id];
     return `<li class="mon" title="${p.display_name}">
       <span class="picon" style="background-image:url(${p.images.icon})"></span>
       <span class="mon-name">${p.display_name}</span>
       <span class="mon-info"${hint ? ` title="${hint}"` : ''}><span class="nw">${line1}</span>${line2 ? ` · <span class="nw">${line2}</span>` : ''}</span>
-      ${versions ? `<span class="mon-vers">${versionTag(versions)}</span>` : ''}</li>`;
+      ${versions || where.length ? `<span class="mon-vers">${versions ? versionTag(versions) : ''}${
+        where.map((w) => `<span class="ver ver-area">${w}</span>`).join('')}</span>` : ''}</li>`;
   };
 
   const leaderHtml = (l) => {
@@ -647,41 +625,43 @@ function setupMap(trainers, data) {
       </span></li>`;
   };
 
-  function renderArea(opt) {
+  // junta as áreas de um lugar: cada Pokémon aparece uma vez por método, com a faixa de
+  // níveis e chances de todas elas e, se não estiver em todas, em quais áreas aparece
+  const mergeMons = (areas, key) => {
+    const byId = new Map();
+    for (const area of areas) {
+      for (const m of area.methods[key] || []) {
+        let e = byId.get(m.id);
+        if (!e) byId.set(m.id, e = { id: m.id, min: m.min, max: m.max, chances: [], where: [], versions: [] });
+        e.min = Math.min(e.min, m.min);
+        e.max = Math.max(e.max, m.max);
+        e.chances.push([area.name, m.chance]);
+        e.where.push(area.name);
+        e.versions = e.versions && m.versions ? [...new Set([...e.versions, ...m.versions])] : null;
+      }
+    }
+    return [...byId.values()];
+  };
+
+  function renderArea({ sec, areas, special }) {
     const groups = [];
-    const list = opt.first && leaders[opt.sec];
+    const list = leaders[sec];
     if (list) {
       const title = list[0].role === 'gym' ? 'Ginásio' : 'Pokémon League';
       groups.push(`<h3>${title}</h3><ul class="leaders">${list.map(leaderHtml).join('')}</ul>`);
     }
-    if (opt.multi) {
-      for (const area of opt.areas) {
-        const hasMons = Object.values(METHODS).some((_, i) => (area.methods[Object.keys(METHODS)[i]] || []).length);
-        const areaLabel = area.name || '';
-        if (areaLabel) groups.push(`<h3 class="subarea">${areaLabel}</h3>`);
-        for (const [key, label] of Object.entries(METHODS)) {
-          const mons = area.methods?.[key];
-          if (!mons?.length) continue;
-          groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) =>
-            monHtml(m.id, levels(m.min, m.max), chance(m.chance), m.versions, chanceTitle(m.chance))).join('')}</ul>`);
-        }
-      }
-      if (opt.special?.length) {
-        groups.push(`<h3>Especiais</h3><ul class="mons">${opt.special.map((s) =>
-          monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions)).join('')}</ul>`);
-      }
-    } else {
-      const area = opt.area;
-      for (const [key, label] of Object.entries(METHODS)) {
-        const mons = area?.methods?.[key];
-        if (!mons?.length) continue;
-        groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) =>
-          monHtml(m.id, levels(m.min, m.max), chance(m.chance), m.versions, chanceTitle(m.chance))).join('')}</ul>`);
-      }
-      if (opt.special?.length) {
-        groups.push(`<h3>Especiais</h3><ul class="mons">${opt.special.map((s) =>
-          monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions)).join('')}</ul>`);
-      }
+    const multi = areas.length > 1;
+    for (const [key, label] of Object.entries(METHODS)) {
+      const mons = mergeMons(areas, key);
+      if (!mons.length) continue;
+      groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) => monHtml(m.id, levels(m.min, m.max),
+        chance(m.chances.map(([, c]) => c)), m.versions,
+        m.chances.map(([area, c]) => (multi ? `${area}: ` : '') + chanceTitle(c)).join('\n'),
+        multi && m.where.length < areas.length ? m.where : [])).join('')}</ul>`);
+    }
+    if (special.length) {
+      groups.push(`<h3>Especiais</h3><ul class="mons">${special.map((s) =>
+        monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions)).join('')}</ul>`);
     }
     $('area-body').innerHTML = groups.join('') || '<p class="muted">Nenhum Pokémon por aqui.</p>';
   }
