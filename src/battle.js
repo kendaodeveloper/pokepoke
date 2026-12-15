@@ -177,11 +177,8 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       if (player.defeats[sec] === CLEAR_DEFEATS) big.push('Área concluída! Novos caminhos liberados.');
       grays.push({ mon: foe.mon });
       autoCatch();
-      // o cinza mais antigo (não capturado) sai para dar lugar ao novo
-      if (grays.length > MAX_GRAYS) {
-        const gone = grays.shift().mon;
-        parts.push(`${nameOf(gone)} Nv. ${gone.level} escapou`);
-      }
+      // o cinza mais antigo (não capturado) sai para dar lugar ao novo, sem ir para o registro
+      if (grays.length > MAX_GRAYS) grays.shift();
       const treasure = rollTreasure(foe.mon.level);
       if (treasure) {
         player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
@@ -448,8 +445,8 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
           title="Joga a 1ª bola habilitada nos derrotados">Captura automática</button>
         <ol class="prefs" aria-label="Bolas, em ordem de prioridade">${row('ball', player.ball_prefs)}</ol>
         <span class="seg catch-mode" role="group" aria-label="O que capturar">
-          <button type="button" class="tab" data-mode="all" aria-pressed="${catchMode === 'all'}">Todos</button>
           <button type="button" class="tab" data-mode="new" aria-pressed="${catchMode === 'new'}">Só novos</button>
+          <button type="button" class="tab" data-mode="all" aria-pressed="${catchMode === 'all'}">Todos</button>
         </span>
       </div>`;
   }

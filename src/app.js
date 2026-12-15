@@ -524,9 +524,23 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   }
 
   // células só com áreas bloqueadas ficam apagadas
+  // o escurecido é uma forma só (um path no SVG, nas coordenadas do mapa): um fundo por célula
+  // deixaria frestas (ou faixas mais escuras, se sobrepostas) pelo arredondamento das posições
+  const locks = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  locks.setAttribute('class', 'locks');
+  locks.setAttribute('viewBox', `0 0 ${mapW} ${mapH}`);
+  locks.setAttribute('preserveAspectRatio', 'none');
+  locks.setAttribute('aria-hidden', 'true');
+  box.before(locks);
   function drawLocks() {
     const p = withProgress(loadPlayer());
-    for (const btn of cells) btn.classList.toggle('locked', btn.dataset.secs.split(' ').every((s) => !isUnlocked(s, p)));
+    let d = '';
+    for (const btn of cells) {
+      const locked = btn.dataset.secs.split(' ').every((s) => !isUnlocked(s, p));
+      btn.classList.toggle('locked', locked);
+      if (locked) d += `M${gx + btn.dataset.cx * cell} ${gy + btn.dataset.cy * cell}h${cell}v${cell}h${-cell}z`;
+    }
+    locks.innerHTML = `<path d="${d}"/>`;
   }
 
   // líderes no mapa: o de ginásio da cidade ou, no Indigo Plateau, o campeão; um pouco à
