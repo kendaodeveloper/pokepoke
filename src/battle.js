@@ -69,7 +69,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
       </div>
       </div>
       <aside class="battle-log" aria-label="Acontecimentos">
-        <span class="view-title">Log</span>
+        <span class="view-title">Registro</span>
         <ol id="battle-log" aria-live="polite"></ol>
       </aside>`;
     drawLog();
@@ -344,7 +344,8 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
     $('battle-me-img').style.setProperty('--pad', sp.sprite_pad.back);
     $('battle-me-img').alt = nameOf(me);
     $('battle-me').innerHTML = `
-      <span class="fighter-name">${nameOf(me)}${me.shiny ? ' ✨' : ''}${canEvolve ? ' <span class="evo-tag">pode evoluir</span>' : ''}</span>
+      <span class="fighter-name">${nameOf(me)}${me.shiny ? ' ✨' : ''}</span>
+      ${canEvolve ? '<span class="evo-tag">pode evoluir</span>' : ''}
       <span class="muted">Nv. ${me.level} · <span id="me-hp-text"></span></span>
       <span class="bar hp"><span id="me-hp"></span></span>
       <span class="bar" title="Exp."><span style="width:${hi > lo ? pct(me.exp - lo, hi - lo) : '100%'}"></span></span>`;
@@ -360,8 +361,8 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
     };
     $('battle-moves').innerHTML = [0, 1, 2, 3].map((i) => row(me.moves[i], i)).join('') + `
-      <li class="struggle-row${struggling ? '' : ' idle'}" title="Todos os golpes desligados: perde ${Math.round(STRUGGLE_RECOIL * 100)}% do HP a cada uso">
-        Struggle <span class="bar cd"><span data-cd="${STRUGGLE.name}"></span></span></li>`;
+      <li class="struggle-row${struggling ? '' : ' idle'}" title="Todos os golpes desligados: perde ${Math.round(STRUGGLE_RECOIL * 100)}% dos PS a cada uso">
+        ${STRUGGLE.display_name} <span class="bar cd"><span data-cd="${STRUGGLE.name}"></span></span></li>`;
     drawTeam();
     drawTrainer();
   }
@@ -398,8 +399,8 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
       .map((p) => `${data.items[p].display_name} ×${player.bag[p]}`).join(' · ');
     $('battle-foot').innerHTML = `
       <button type="button" class="btn btn-ghost heal-toggle" data-heal aria-pressed="${Boolean(player.auto_heal)}"
-        title="Usa uma Potion quando o HP cai abaixo de ${Math.round(AUTO_HEAL_AT * 100)}%">Cura automática</button>
-      <span class="muted">${potions || 'Sem Potions'}</span>
+        title="Usa uma Poção quando os PS caem abaixo de ${Math.round(AUTO_HEAL_AT * 100)}%">Cura automática</button>
+      <span class="muted">${potions || 'Sem Poções'}</span>
       <span class="select ball-select">
         <label class="sr-only" for="battle-ball">Bola</label>
         <select id="battle-ball"${balls.length ? '' : ' disabled'}>${balls.length
@@ -414,7 +415,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
     const max = myStats(me).hp;
     $('foe-hp').style.width = pct(foe.hp, foe.stats.hp);
     $('me-hp').style.width = pct(hpOf(me), max);
-    $('me-hp-text').textContent = `HP ${hpOf(me)}/${max}`;
+    $('me-hp-text').textContent = `PS ${hpOf(me)}/${max}`;
     const card = $('battle-team').querySelector(`[data-hp="${me.uid}"]`);
     if (card) card.style.width = pct(hpOf(me), max);
     // só o golpe da vez enche a barra; os outros esperam vazios
@@ -459,7 +460,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
     el.className = `burst${type ? ` t-${type}` : ''}`;
     el.style.left = `${img.offsetLeft + img.offsetWidth / 2}px`;
     el.style.top = `${img.offsetTop + img.offsetHeight / 2}px`;
-    el.innerHTML = `<span class="burst-ring"></span>${type ? `<img src="assets/types/${type}.png" alt="" width="32" height="12">` : ''}`;
+    el.innerHTML = `<span class="burst-ring"></span>${type ? typeBadge(type) : ''}`;
     img.parentElement.appendChild(el);
     setTimeout(() => el.remove(), 600);
   }

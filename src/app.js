@@ -8,7 +8,7 @@ const STARTER_LEVEL = 5;
 const GROUP_LABELS = {
   protagonist: 'Protagonistas',
   rival: 'Rival e professor',
-  elite_four: 'Elite Four',
+  elite_four: 'Elite dos Quatro',
   leader: 'Líderes de ginásio',
   class: 'Classes de treinador',
   story: 'Personagens',
@@ -25,13 +25,13 @@ const METHODS = {
   old_rod: 'Vara Velha',
   good_rod: 'Vara Boa',
   super_rod: 'Super Vara',
-  rock_smash: 'Rock Smash',
+  rock_smash: 'Quebra-Pedra',
 };
 const SPECIAL_METHODS = { gift: 'Presente', 'npc-trade': 'Troca', static: 'Encontro fixo', pokeflute: 'Poké Flute', event: 'Evento' };
 // etiquetas de versão (Red/Blue/Yellow); sem etiqueta quando aparece nas três
 const VERSION_GROUPS = [{ tag: 'RBY', cls: 'rby', versions: ['red', 'blue', 'yellow'] }];
 const VERSION_TAGS = { red: 'R', blue: 'B', yellow: 'Y' };
-const LEADER_ROLES = { gym: 'Líder de ginásio', elite_four: 'Elite Four', champion: 'Campeão' };
+const LEADER_ROLES = { gym: 'Líder de ginásio', elite_four: 'Elite dos Quatro', champion: 'Campeão' };
 // o rival escolhe o inicial com vantagem sobre o do jogador (Pikachu: fica com o Squirtle)
 const RIVAL_STARTER = { 1: 4, 4: 7, 7: 1, 25: 7 };
 const OW_SCALE = 0.5; // sprites no mapa em meia escala
@@ -281,8 +281,11 @@ function trainerChipHtml(player, trainers, data) {
       <span class="muted">${exp.toLocaleString('pt-BR')} XP</span></span>`;
 }
 
-const typeIcons = (types) =>
-  types.map((t) => `<img class="type" src="assets/types/${t}.png" alt="${t}" title="${t}" width="32" height="12">`).join('');
+// nome de cada tipo em português (vem do pt_br.json ao carregar)
+let TYPE_LABELS = {};
+// etiqueta colorida do tipo, com o nome em português (as imagens do jogo têm o texto em inglês)
+const typeBadge = (t) => `<span class="type-badge t-${t}">${TYPE_LABELS[t] ?? t}</span>`;
+const typeIcons = (types) => types.map(typeBadge).join('');
 
 // --- 1. treinador ---------------------------------------------------------------------
 
@@ -589,7 +592,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-fight').disabled = !open || !wild;
     $('area-fight').title = wild ? '' : 'Nenhum Pokémon selvagem aqui';
     $('area-shop').disabled = !open || !SHOPS[selected.sec];
-    $('area-shop').title = SHOPS[selected.sec] ? '' : 'Sem Poké Mart aqui';
+    $('area-shop').title = SHOPS[selected.sec] ? '' : 'Sem loja aqui';
     $('area-gym').hidden = !(isHere && gymChallenge(selected.sec, p, leaders));
     $('area-league').hidden = !(isHere && leagueOpen(selected.sec, p, leaders));
   }
@@ -730,14 +733,14 @@ const VIEW_SUBTITLES = {
   dex: 'Pokédex de Kanto.',
   bag: 'Mochila.',
   trainer: 'Cartão de treinador.',
-  shop: 'Poké Mart.',
+  shop: 'Loja.',
   battle: 'Batalha! Os golpes são automáticos.',
 };
 const STARTING_BAG = { 'poke-ball': 5, potion: 1 };
 const STARTING_MONEY = 3000;
 const BADGE_COUNT = 8;
 const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', berry_pouch: 'Frutas', treasures: 'Tesouros' };
-const STAT_NAMES = { hp: 'HP', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidade' };
+const STAT_NAMES = { hp: 'PS', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidade' };
 
 // completa os dados de progresso de saves antigos (e de jogos novos)
 function withProgress(player) {
@@ -878,10 +881,11 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const moves = mon.moves.map((m, i) => {
       const mv = data.moves[m.name];
       const on = isMoveOn(m, data);
-      return `<li class="${on ? '' : 'off'}">${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
-        <span class="mv-pp">${moveInfo(mv)}</span>
+      // nome em cima, poder e precisão embaixo (os nomes em português são mais longos)
+      return `<li class="${on ? '' : 'off'}">${typeIcons([mv.type])}
+        <span class="mv-text"><span class="mv-name">${mv.display_name}</span><span class="mv-pp">${moveInfo(mv)}</span></span>
         <button type="button" class="mv-toggle" data-act="move" data-arg="${i}" aria-pressed="${on}"
-          aria-label="${on ? 'Desligar' : 'Ligar'} ${mv.display_name}">${on ? 'ON' : 'OFF'}</button></li>`;
+          aria-label="${on ? 'Desligar' : 'Ligar'} ${mv.display_name}">${on ? 'Lig.' : 'Desl.'}</button></li>`;
     }).join('');
     const allOff = !mon.moves.some((m) => isMoveOn(m, data));
     return `<div class="summary">
@@ -900,7 +904,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
         <div class="sum-side">
           <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong> <span class="muted">${ability?.description ?? ''}</span></p>
           <ul class="moves">${moves}</ul>
-          ${allOff ? `<p class="muted">Todos desligados: usa Struggle (perde ${Math.round(STRUGGLE_RECOIL * 100)}% do HP a cada uso).</p>` : ''}
+          ${allOff ? `<p class="muted">Todos desligados: usa ${STRUGGLE.display_name} (perde ${Math.round(STRUGGLE_RECOIL * 100)}% dos PS a cada uso).</p>` : ''}
         </div>
       </div>
       <div class="sum-actions">
@@ -975,7 +979,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const toggle = hasShiny
       ? `<div class="seg" role="group" aria-label="Versão">
           <button type="button" class="tab" data-shiny="0" aria-pressed="${!shiny}">Normal</button>
-          <button type="button" class="tab" data-shiny="1" aria-pressed="${shiny}">Shiny</button></div>`
+          <button type="button" class="tab" data-shiny="1" aria-pressed="${shiny}">Brilhante</button></div>`
       : '';
     box.innerHTML = `<button type="button" class="pager-btn dex-close" aria-label="Fechar">✕</button>
       <img class="dex-sprite" src="${shiny ? p.images.shiny : p.images.front}" alt="${p.display_name}${shiny ? ' (shiny)' : ''}" width="64" height="64">
@@ -983,7 +987,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
       <span class="dex-no">Nº ${pad3(p.id)}</span>
       <strong class="dex-name">${p.display_name}</strong>
       <span class="types">${typeIcons(p.types)}</span>
-      <span class="muted">${p.genus} · ${p.height_m} m · ${p.weight_kg} kg</span>
+      <span class="muted">${p.genus} · ${p.height_m.toLocaleString('pt-BR')} m · ${p.weight_kg.toLocaleString('pt-BR')} kg</span>
       <p class="dex-entry">${p.dex_entry ?? ''}</p>
       <p class="muted"><strong>Onde encontrar:</strong> ${where.length ? where.join(', ') : 'evolução'}</p>`;
     box.querySelector('.dex-close').addEventListener('click', () => $('view-dex').classList.remove('has-detail'));
@@ -1061,7 +1065,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
         <div class="card-pic">${portraitHtml(t, true)}</div>
       </div>
       <ul class="badges">${badges}</ul>
-      ${player.champion ? `<div class="hof"><span class="view-title">Hall of Fame</span>
+      ${player.champion ? `<div class="hof"><span class="view-title">Hall da Fama</span>
         ${player.hall_of_fame.slice(-3).reverse().map((h) => `<p class="hof-row">
           <span class="muted">${new Date(h.date).toLocaleDateString('pt-BR')}</span>
           <span class="hof-team">${h.team.map((m) => `<span class="picon" title="${data.pokemon[m.species].display_name} Nv. ${m.level}"
@@ -1082,7 +1086,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
         .map((name) => ({ name, price: sellPrice(data.items[name]), max: owned(name) }));
     const sellAll = rows.reduce((s, r) => s + r.price * r.max, 0);
     $('view-shop').innerHTML = `
-      <div class="view-bar"><span class="view-title">Poké Mart · ${data.kanto.sections[sec].name}</span>
+      <div class="view-bar"><span class="view-title">Loja · ${data.kanto.sections[sec].name}</span>
         <span class="view-title">₽ ${player.money.toLocaleString('pt-BR')}</span></div>
       <div class="bag-pockets" role="tablist">
         <button type="button" class="tab" role="tab" data-tab="buy" aria-selected="${shopTab === 'buy'}">Comprar</button>
@@ -1152,8 +1156,25 @@ function setupMenu(trainers, data, onLeaveBattle) {
 
 // --- início ----------------------------------------------------------------------------
 
+// traduções pt-BR (src/data/pt_br.json) por cima dos dados, que os scripts geram em inglês
+function applyPtBr(pt, { pokemon, moves, items, abilities, natures, kanto, leaders, trainers, types }) {
+  const put = (list, key, tr) => list.forEach((x) => Object.assign(x, tr?.[x[key]]));
+  put(moves, 'name', pt.moves);
+  put(items, 'name', pt.items);
+  put(abilities, 'name', pt.abilities);
+  put(pokemon, 'id', pt.species);
+  natures.forEach((n) => { n.display_name = pt.natures?.[n.name] ?? n.display_name; });
+  for (const [sec, name] of Object.entries(pt.sections ?? {})) if (kanto.sections[sec]) kanto.sections[sec].name = name;
+  trainers.forEach((t) => { t.name = pt.trainers?.[t.id] ?? t.name; });
+  for (const l of Object.values(leaders).flat()) {
+    l.name = pt.trainers?.[l.trainer] ?? l.name;
+    if (l.badge) l.badge = pt.badges?.[l.badge] ?? l.badge;
+  }
+  TYPE_LABELS = { ...Object.fromEntries(types.map((t) => [t.name, t.display_name])), ...pt.types };
+}
+
 async function main() {
-  const [trainers, pokemon, moves, natures, growth, kanto, encounters, leaders, music, abilities, items, types] = await Promise.all([
+  const [trainers, pokemon, moves, natures, growth, kanto, encounters, leaders, music, abilities, items, types, ptBr] = await Promise.all([
     getJson('data/trainers.json'),
     getJson('data/pokemon.json'),
     getJson('data/moves.json'),
@@ -1166,7 +1187,9 @@ async function main() {
     getJson('data/abilities.json'),
     getJson('data/items.json'),
     getJson('data/types.json'),
+    getJson('data/pt_br.json'),
   ]);
+  applyPtBr(ptBr, { pokemon, moves, items, abilities, natures, kanto, leaders, trainers, types });
   sound.init(music);
   const data = {
     pokemon: Object.fromEntries(pokemon.map((p) => [p.id, p])),
@@ -1194,7 +1217,7 @@ async function main() {
     savePlayer(p);
     if (!fight || !wildTable(sec, encounters).length) return sound.setScene('map', sec);
     if (!p.party.some(isAlive)) {
-      toast('Seu time precisa de um Pokémon Center.');
+      toast('Seu time precisa de um Centro Pokémon.');
       return sound.setScene('map', sec);
     }
     menu.showView('battle', true);
@@ -1204,7 +1227,7 @@ async function main() {
   // ginásio da cidade ou Liga (Elite 4 + Campeão, em sequência): os times dos treinadores
   const challenge = (sec, kind) => {
     const p = withProgress(loadPlayer());
-    if (!p.party.some(isAlive)) return toast('Seu time precisa de um Pokémon Center.');
+    if (!p.party.some(isAlive)) return toast('Seu time precisa de um Centro Pokémon.');
     const starter = p.starter ?? p.party[0]?.species;
     const list = kind === 'gym'
       ? [gymChallenge(sec, p, leaders)]
@@ -1229,7 +1252,7 @@ async function main() {
       healParty(p.party);
       savePlayer({ ...p, location: p.center, cell: null });
       const place = kanto.sections[p.center].name;
-      toast(`${lostTo ? `Você perdeu para ${lostTo}…` : 'Seu time desmaiou…'} voltando ${p.center === 'MAPSEC_PALLET_TOWN' ? 'para casa' : `para o Pokémon Center de ${place}`}.`);
+      toast(`${lostTo ? `Você perdeu para ${lostTo}…` : 'Seu time desmaiou…'} voltando ${p.center === 'MAPSEC_PALLET_TOWN' ? 'para casa' : `para o Centro Pokémon de ${place}`}.`);
       menu.showView('map', true);
       map.show();
     },

@@ -20,7 +20,7 @@ const HEAL_ON_DEFEAT = 0.15;         // quem derrota um selvagem recupera 15% do
 const STRUGGLE_RECOIL = 0.25;        // Struggle tira 25% do HP máximo de quem usa
 // usado quando todos os golpes estão desligados; sem tipo (nem STAB nem efetividade)
 const STRUGGLE = {
-  name: 'struggle', display_name: 'Struggle', type: null, damage_class: 'physical',
+  name: 'struggle', display_name: 'Debater-se', type: null, damage_class: 'physical',
   power: 50, accuracy: null, pp: 20, // pp só define o tempo de carga (40 ÷ 20 = 2 s)
 };
 const TRADE_EVO_ITEM = 'link-cable'; // substitui a evolução por troca
@@ -382,12 +382,14 @@ const BG_CAVES = ['MAPSEC_MT_MOON', 'MAPSEC_ROCK_TUNNEL', 'MAPSEC_DIGLETTS_CAVE'
 const BG_BUILDINGS = ['MAPSEC_POKEMON_TOWER', 'MAPSEC_POKEMON_MANSION', 'MAPSEC_POWER_PLANT'];
 const BG_LONGGRASS = ['MAPSEC_VIRIDIAN_FOREST', 'MAPSEC_KANTO_SAFARI_ZONE'];
 const BG_SEA = ['MAPSEC_ROUTE_19', 'MAPSEC_ROUTE_20', 'MAPSEC_ROUTE_21'];
-const BG_TRAINERS = { Lorelei: 'lorelei', Bruno: 'bruno', Agatha: 'agatha', Lance: 'lance' };
+const BG_TRAINERS = { // pelo id (o nome pode vir traduzido)
+  elite_four_lorelei: 'lorelei', elite_four_bruno: 'bruno', elite_four_agatha: 'agatha', elite_four_lance: 'lance',
+};
 
 // cenário: do treinador (ginásio, Elite 4, Campeão) ou do tipo de lugar
 function battleBg(sec, kind, trainer) {
   let name = 'grass';
-  if (trainer) name = trainer.role === 'gym' ? 'gym' : trainer.role === 'champion' ? 'champion' : BG_TRAINERS[trainer.name] ?? 'gym';
+  if (trainer) name = trainer.role === 'gym' ? 'gym' : trainer.role === 'champion' ? 'champion' : BG_TRAINERS[trainer.trainer] ?? 'gym';
   else if (BG_CAVES.includes(sec)) name = 'cave';
   else if (BG_BUILDINGS.includes(sec)) name = 'building';
   else if (BG_LONGGRASS.includes(sec)) name = 'longgrass';

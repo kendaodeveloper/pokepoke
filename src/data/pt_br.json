@@ -1,0 +1,3050 @@
+{
+ "moves": {
+  "pound": {
+   "display_name": "Pancada",
+   "description": "Ataque físico desferido com uma cauda longa, uma pata dianteira etc.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "karate-chop": {
+   "display_name": "Golpe de Caratê",
+   "description": "Golpeia o oponente com um corte afiado. Tem alta taxa de acerto crítico.",
+   "effect": "Tem maior chance de acerto crítico."
+  },
+  "double-slap": {
+   "display_name": "Tapa Duplo",
+   "description": "Estapeia o oponente várias vezes, de um lado para o outro, de duas a cinco vezes.",
+   "effect": "Acerta de 2 a 5 vezes em um turno."
+  },
+  "comet-punch": {
+   "display_name": "Soco Cometa",
+   "description": "Atinge o oponente com uma rajada de socos, de duas a cinco vezes.",
+   "effect": "Acerta de 2 a 5 vezes em um turno."
+  },
+  "mega-punch": {
+   "display_name": "Megassoco",
+   "description": "Acerta o oponente com um soco de força muscular avassaladora.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "pay-day": {
+   "display_name": "Dia de Pagamento",
+   "description": "Lança várias moedas no oponente. Ganha-se dinheiro após a batalha.",
+   "effect": "Espalha no chão dinheiro equivalente a cinco vezes o nível do usuário."
+  },
+  "fire-punch": {
+   "display_name": "Soco de Fogo",
+   "description": "Soca o oponente com um punho em chamas. Pode causar queimadura.",
+   "effect": "Pode causar queimadura no alvo."
+  },
+  "ice-punch": {
+   "display_name": "Soco de Gelo",
+   "description": "Soca o oponente com um punho gélido. Pode congelá-lo.",
+   "effect": "Pode congelar o alvo."
+  },
+  "thunder-punch": {
+   "display_name": "Soco Trovoada",
+   "description": "Soca o oponente com um punho eletrizado. Pode paralisá-lo.",
+   "effect": "Pode paralisar o alvo."
+  },
+  "scratch": {
+   "display_name": "Arranhão",
+   "description": "Garras duras, pontudas e afiadas rasgam o oponente.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "vice-grip": {
+   "display_name": "Agarramento",
+   "description": "Pinças enormes e impressionantes agarram e apertam o oponente.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "guillotine": {
+   "display_name": "Guilhotina",
+   "description": "Um ataque cruel com pinças. Se acertar, o oponente desmaia.",
+   "effect": "Nocauteia o alvo com um só golpe."
+  },
+  "razor-wind": {
+   "display_name": "Navalha de Vento",
+   "description": "Lâminas de vento atingem o oponente no 2º turno. Tem alta taxa de acerto crítico.",
+   "effect": "Precisa de um turno de carga antes de atacar."
+  },
+  "swords-dance": {
+   "display_name": "Dança das Espadas",
+   "description": "Uma dança frenética de luta. Aumenta muito o Ataque.",
+   "effect": "Aumenta o Ataque do usuário em dois estágios."
+  },
+  "cut": {
+   "display_name": "Corte",
+   "description": "Um ataque básico. Pode ser usado para cortar árvores finas e mato.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "gust": {
+   "display_name": "Lufada de Vento",
+   "description": "Atinge o oponente com uma rajada de vento levantada pelas asas.",
+   "effect": "Causa dano normal e pode atingir Pokémon no ar."
+  },
+  "wing-attack": {
+   "display_name": "Ataque de Asa",
+   "description": "Atinge o oponente com asas grandes e imponentes bem abertas.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "whirlwind": {
+   "display_name": "Remoinho",
+   "description": "Força o oponente a ser trocado por um aliado. Na natureza, a batalha termina.",
+   "effect": "Encerra batalhas selvagens na hora. Força treinadores a trocar de Pokémon."
+  },
+  "fly": {
+   "display_name": "Voar",
+   "description": "Golpe de 2 turnos que acerta no 2º turno. Use para voar a qualquer cidade conhecida.",
+   "effect": "O usuário voa alto, desviando de todos os ataques, e acerta no turno seguinte."
+  },
+  "bind": {
+   "display_name": "Amarrar",
+   "description": "Um corpo longo ou tentáculos prendem o oponente por dois a cinco turnos.",
+   "effect": "Impede o alvo de fugir e causa dano por 2 a 5 turnos."
+  },
+  "slam": {
+   "display_name": "Pancada Forte",
+   "description": "Atinge o oponente com uma cauda longa, vinhas etc.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "vine-whip": {
+   "display_name": "Chicote de Vinha",
+   "description": "Atinge o oponente com vinhas finas como chicotes.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "stomp": {
+   "display_name": "Pisotear",
+   "description": "Pisoteia o oponente com um pé enorme. Pode fazê-lo recuar.",
+   "effect": "Pode fazer o alvo recuar."
+  },
+  "double-kick": {
+   "display_name": "Chute Duplo",
+   "description": "Usa as duas pernas para chutar o oponente rapidamente duas vezes em um turno.",
+   "effect": "Acerta duas vezes em um turno."
+  },
+  "mega-kick": {
+   "display_name": "Megachute",
+   "description": "Ataca o oponente com um chute de força muscular avassaladora.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "jump-kick": {
+   "display_name": "Chute Saltitante",
+   "description": "O usuário salta alto e chuta. Se errar, o usuário se fere.",
+   "effect": "Se errar, o usuário sofre de recuo metade do dano que teria causado."
+  },
+  "rolling-kick": {
+   "display_name": "Chute Rolante",
+   "description": "Um chute rápido girando o corpo. Pode fazer o oponente recuar.",
+   "effect": "Pode fazer o alvo recuar."
+  },
+  "sand-attack": {
+   "display_name": "Ataque de Areia",
+   "description": "Joga muita areia no rosto do oponente, reduzindo sua Precisão.",
+   "effect": "Diminui a Precisão do alvo em um estágio."
+  },
+  "headbutt": {
+   "display_name": "Cabeçada",
+   "description": "O usuário projeta a cabeça e investe. Pode fazer o oponente recuar.",
+   "effect": "Pode fazer o alvo recuar."
+  },
+  "horn-attack": {
+   "display_name": "Ataque de Chifre",
+   "description": "Golpeia o oponente com um chifre pontiagudo para causar dano.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "fury-attack": {
+   "display_name": "Ataque de Fúria",
+   "description": "Golpeia o oponente com chifre ou bico de duas a cinco vezes.",
+   "effect": "Acerta de 2 a 5 vezes em um turno."
+  },
+  "horn-drill": {
+   "display_name": "Chifre Broca",
+   "description": "O chifre gira como uma broca para investir. Se acertar, o oponente desmaia.",
+   "effect": "Nocauteia o alvo com um só golpe."
+  },
+  "tackle": {
+   "display_name": "Investida",
+   "description": "Ataque físico em que o usuário avança com o corpo todo contra o oponente.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "body-slam": {
+   "display_name": "Pancada Corporal",
+   "description": "O usuário joga o corpo inteiro sobre o oponente. Pode paralisá-lo.",
+   "effect": "Pode paralisar o alvo."
+  },
+  "wrap": {
+   "display_name": "Embrulho",
+   "description": "Um corpo longo ou vinhas envolvem o oponente por dois a cinco turnos.",
+   "effect": "Impede o alvo de fugir e causa dano por 2 a 5 turnos."
+  },
+  "take-down": {
+   "display_name": "Desmantelar",
+   "description": "Uma investida imprudente com o corpo todo que também fere um pouco o usuário.",
+   "effect": "O usuário sofre de recuo 1/4 do dano causado."
+  },
+  "thrash": {
+   "display_name": "Debulhar",
+   "description": "O usuário se enfurece por dois a três turnos e depois fica confuso.",
+   "effect": "Ataca todo turno por 2 a 3 turnos e depois confunde o usuário."
+  },
+  "double-edge": {
+   "display_name": "Fio Duplo",
+   "description": "Uma investida imprudente e arriscada que também fere um pouco o usuário.",
+   "effect": "O usuário sofre de recuo 1/3 do dano causado."
+  },
+  "tail-whip": {
+   "display_name": "Chicote de Cauda",
+   "description": "O usuário balança a cauda de forma fofa, reduzindo a Defesa do oponente.",
+   "effect": "Diminui a Defesa do alvo em um estágio."
+  },
+  "poison-sting": {
+   "display_name": "Ferrão Venenoso",
+   "description": "Perfura o oponente com um ferrão tóxico. Pode envenená-lo.",
+   "effect": "Pode envenenar o alvo."
+  },
+  "twineedle": {
+   "display_name": "Agulha Dupla",
+   "description": "Perfura o oponente duas vezes com ferrões nas patas. Pode envenená-lo.",
+   "effect": "Acerta duas vezes no mesmo turno. Pode envenenar o alvo."
+  },
+  "pin-missile": {
+   "display_name": "Míssil de Alfinete",
+   "description": "Dispara alfinetes afiados no oponente, acertando de duas a cinco vezes.",
+   "effect": "Acerta de 2 a 5 vezes em um turno."
+  },
+  "leer": {
+   "display_name": "Olhar Malicioso",
+   "description": "Lança um olhar intimidador que reduz a Defesa do oponente.",
+   "effect": "Diminui a Defesa do alvo em um estágio."
+  },
+  "bite": {
+   "display_name": "Mordida",
+   "description": "O usuário morde com presas ferozes. Pode fazer o oponente recuar.",
+   "effect": "Pode fazer o alvo recuar."
+  },
+  "growl": {
+   "display_name": "Rosnado",
+   "description": "O usuário rosna de forma fofa, reduzindo o Ataque do oponente.",
+   "effect": "Diminui o Ataque do alvo em um estágio."
+  },
+  "roar": {
+   "display_name": "Rugido",
+   "description": "Força o oponente a ser trocado por um aliado. Na natureza, a batalha termina.",
+   "effect": "Encerra batalhas selvagens na hora. Força treinadores a trocar de Pokémon."
+  },
+  "sing": {
+   "display_name": "Cantar",
+   "description": "Uma canção suave e calmante faz o oponente cair em sono profundo.",
+   "effect": "Faz o alvo dormir."
+  },
+  "supersonic": {
+   "display_name": "Supersônico",
+   "description": "O usuário emite ondas sonoras estranhas. Pode confundir o oponente.",
+   "effect": "Confunde o alvo."
+  },
+  "sonic-boom": {
+   "display_name": "Bomba Sônica",
+   "description": "Atinge o oponente com uma onda de choque que sempre causa 20 PS de dano.",
+   "effect": "Causa 20 pontos de dano."
+  },
+  "disable": {
+   "display_name": "Desativar",
+   "description": "Por alguns turnos, impede o oponente de usar o último golpe usado.",
+   "effect": "Desativa o último golpe usado pelo alvo por 1 a 8 turnos."
+  },
+  "acid": {
+   "display_name": "Ácido",
+   "description": "Borrifa no oponente um ácido corrosivo que pode reduzir sua Defesa.",
+   "effect": "Pode diminuir a Defesa Especial do alvo em um estágio."
+  },
+  "ember": {
+   "display_name": "Brasa",
+   "description": "Ataca o oponente com pequenas chamas. Pode causar queimadura.",
+   "effect": "Pode causar queimadura no alvo."
+  },
+  "flamethrower": {
+   "display_name": "Lança-chamas",
+   "description": "Queima o oponente com chamas intensas. Pode causar queimadura.",
+   "effect": "Pode causar queimadura no alvo."
+  },
+  "mist": {
+   "display_name": "Névoa",
+   "description": "Uma névoa protege a equipe contra reduções de atributos.",
+   "effect": "Protege os atributos do usuário contra alterações por golpes inimigos."
+  },
+  "water-gun": {
+   "display_name": "Jato d'Água",
+   "description": "Atinge o oponente com muita água expelida com força pela boca.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "hydro-pump": {
+   "display_name": "Hidro Bomba",
+   "description": "Dispara um grande volume de água sob alta pressão no oponente.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "surf": {
+   "display_name": "Surfar",
+   "description": "Uma onda gigante quebra sobre o oponente. Também serve para atravessar a água.",
+   "effect": "Causa dano normal e pode atingir quem estiver usando Mergulho."
+  },
+  "ice-beam": {
+   "display_name": "Raio Congelante",
+   "description": "Atinge o oponente com um raio gélido. Pode congelá-lo.",
+   "effect": "Pode congelar o alvo."
+  },
+  "blizzard": {
+   "display_name": "Nevasca",
+   "description": "Atinge o oponente com uma nevasca. Pode congelá-lo.",
+   "effect": "Pode congelar o alvo."
+  },
+  "psybeam": {
+   "display_name": "Feixe Psíquico",
+   "description": "Dispara um raio peculiar no oponente. Pode deixá-lo confuso.",
+   "effect": "Pode confundir o alvo."
+  },
+  "bubble-beam": {
+   "display_name": "Jato de Bolhas",
+   "description": "Um jato de bolhas atinge o oponente. Pode reduzir sua Velocidade.",
+   "effect": "Pode diminuir a Velocidade do alvo em um estágio."
+  },
+  "aurora-beam": {
+   "display_name": "Raio Aurora",
+   "description": "Um raio colorido como arco-íris. Pode reduzir o Ataque do oponente.",
+   "effect": "Pode diminuir o Ataque do alvo em um estágio."
+  },
+  "hyper-beam": {
+   "display_name": "Hiper-raio",
+   "description": "Ataque devastador que obriga o usuário a descansar no turno seguinte.",
+   "effect": "O usuário perde o próximo turno para recarregar."
+  },
+  "peck": {
+   "display_name": "Bicada",
+   "description": "Golpeia o oponente com um bico ou chifre pontiagudo.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "drill-peck": {
+   "display_name": "Bico Broca",
+   "description": "Ataque em espiral com o bico afiado girando como uma broca.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "submission": {
+   "display_name": "Submissão",
+   "description": "Um arremesso imprudente com o corpo todo que também fere um pouco o usuário.",
+   "effect": "O usuário sofre de recuo 1/4 do dano causado."
+  },
+  "low-kick": {
+   "display_name": "Rasteira",
+   "description": "Um chute baixo que causa mais dano em oponentes mais pesados.",
+   "effect": "Causa mais dano em alvos mais pesados, até um poder máximo de 120."
+  },
+  "counter": {
+   "display_name": "Contra-atacar",
+   "description": "Golpe de retaliação que devolve qualquer ataque físico com o dobro do dano.",
+   "effect": "Causa o dobro do dano recebido do último ataque físico sofrido."
+  },
+  "seismic-toss": {
+   "display_name": "Movimento Sísmico",
+   "description": "Um arremesso movido pela gravidade que causa dano igual ao nível do usuário.",
+   "effect": "Causa dano igual ao nível do usuário."
+  },
+  "strength": {
+   "display_name": "Força",
+   "description": "Golpeia o oponente com força máxima. Também serve para mover pedregulhos.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "absorb": {
+   "display_name": "Absorver",
+   "description": "Ataque que absorve metade do dano causado para recuperar PS.",
+   "effect": "Drena metade do dano causado para curar o usuário."
+  },
+  "mega-drain": {
+   "display_name": "Megadreno",
+   "description": "Ataque forte que drena metade do dano causado para recuperar PS.",
+   "effect": "Drena metade do dano causado para curar o usuário."
+  },
+  "leech-seed": {
+   "display_name": "Semente Sanguessuga",
+   "description": "Planta uma semente no oponente que rouba PS para o usuário a cada turno.",
+   "effect": "Planta sementes no alvo, roubando PS dele a cada turno."
+  },
+  "growth": {
+   "display_name": "Crescimento",
+   "description": "Força o corpo do usuário a crescer, aumentando o Ataque Especial.",
+   "effect": "Aumenta o Ataque e o Ataque Especial do usuário em um estágio."
+  },
+  "razor-leaf": {
+   "display_name": "Folha Navalha",
+   "description": "Atinge o oponente com uma folha cortante. Tem alta taxa de acerto crítico.",
+   "effect": "Tem maior chance de acerto crítico."
+  },
+  "solar-beam": {
+   "display_name": "Raio Solar",
+   "description": "Golpe de 2 turnos que dispara a energia absorvida no oponente no 2º turno.",
+   "effect": "Precisa de um turno de carga antes de atacar."
+  },
+  "poison-powder": {
+   "display_name": "Pó Venenoso",
+   "description": "Espalha uma nuvem de pó tóxico. Pode envenenar o oponente.",
+   "effect": "Envenena o alvo."
+  },
+  "stun-spore": {
+   "display_name": "Esporo Atordoante",
+   "description": "Espalha um pó paralisante. Pode paralisar o oponente.",
+   "effect": "Paralisa o alvo."
+  },
+  "sleep-powder": {
+   "display_name": "Pó do Sono",
+   "description": "Espalha uma grande quantidade de pó sonífero ao redor do oponente.",
+   "effect": "Faz o alvo dormir."
+  },
+  "petal-dance": {
+   "display_name": "Dança das Pétalas",
+   "description": "O usuário ataca com pétalas por dois a três turnos e depois fica confuso.",
+   "effect": "Ataca todo turno por 2 a 3 turnos e depois confunde o usuário."
+  },
+  "string-shot": {
+   "display_name": "Disparo de Seda",
+   "description": "Prende o oponente com fios disparados pela boca, reduzindo sua Velocidade.",
+   "effect": "Diminui a Velocidade do alvo em dois estágios."
+  },
+  "dragon-rage": {
+   "display_name": "Fúria do Dragão",
+   "description": "Atinge o oponente com uma onda de choque que sempre causa 40 PS de dano.",
+   "effect": "Causa 40 pontos de dano."
+  },
+  "fire-spin": {
+   "display_name": "Giro de Fogo",
+   "description": "Prende o oponente em uma espiral de fogo intensa por dois a cinco turnos.",
+   "effect": "Impede o alvo de fugir e causa dano por 2 a 5 turnos."
+  },
+  "thunder-shock": {
+   "display_name": "Choque do Trovão",
+   "description": "Ataque de choque elétrico que pode paralisar o oponente.",
+   "effect": "Pode paralisar o alvo."
+  },
+  "thunderbolt": {
+   "display_name": "Relâmpago",
+   "description": "Um forte ataque elétrico que pode paralisar o oponente.",
+   "effect": "Pode paralisar o alvo."
+  },
+  "thunder-wave": {
+   "display_name": "Onda de Trovão",
+   "description": "Um choque elétrico fraco que, se acertar, sempre causa paralisia.",
+   "effect": "Paralisa o alvo."
+  },
+  "thunder": {
+   "display_name": "Trovão",
+   "description": "Um ataque brutal de raio que pode paralisar o oponente.",
+   "effect": "Pode paralisar o alvo."
+  },
+  "rock-throw": {
+   "display_name": "Lançamento de Rocha",
+   "description": "Ataca o oponente com uma chuva de pedrinhas fáceis de arremessar.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "earthquake": {
+   "display_name": "Terremoto",
+   "description": "Um terremoto que atinge todos os Pokémon na batalha, exceto o usuário.",
+   "effect": "Causa dano normal e pode atingir quem estiver usando Cavar."
+  },
+  "fissure": {
+   "display_name": "Fissura",
+   "description": "Derruba o oponente em uma fenda. Se acertar, o oponente desmaia.",
+   "effect": "Nocauteia o alvo com um só golpe."
+  },
+  "dig": {
+   "display_name": "Cavar",
+   "description": "Ataque que acerta no 2º turno. Também serve para sair de cavernas.",
+   "effect": "O usuário cava no subsolo, desviando de todos os ataques, e acerta no turno seguinte."
+  },
+  "toxic": {
+   "display_name": "Tóxico",
+   "description": "Envenena gravemente o oponente. O dano do veneno piora a cada turno.",
+   "effect": "Envenena gravemente o alvo, causando mais dano a cada turno."
+  },
+  "confusion": {
+   "display_name": "Confusão",
+   "description": "Um fraco ataque telecinético que pode deixar o oponente confuso.",
+   "effect": "Pode confundir o alvo."
+  },
+  "psychic": {
+   "display_name": "Psíquico",
+   "description": "Um forte ataque telecinético. Pode reduzir a Defesa Especial do oponente.",
+   "effect": "Pode diminuir a Defesa Especial do alvo em um estágio."
+  },
+  "hypnosis": {
+   "display_name": "Hipnose",
+   "description": "Usa sugestão hipnótica para fazer o oponente cair em sono profundo.",
+   "effect": "Faz o alvo dormir."
+  },
+  "meditate": {
+   "display_name": "Meditar",
+   "description": "O usuário medita para despertar seu poder e aumentar o Ataque.",
+   "effect": "Aumenta o Ataque do usuário em um estágio."
+  },
+  "agility": {
+   "display_name": "Agilidade",
+   "description": "O usuário relaxa e deixa o corpo leve para aumentar muito a Velocidade.",
+   "effect": "Aumenta a Velocidade do usuário em dois estágios."
+  },
+  "quick-attack": {
+   "display_name": "Ataque Rápido",
+   "description": "Um ataque tão rápido que é quase invisível e sempre acerta primeiro.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "rage": {
+   "display_name": "Fúria",
+   "description": "Ataque que fica mais forte cada vez que o usuário é atingido na batalha.",
+   "effect": "Se o usuário for atingido após usar este golpe, seu Ataque aumenta em um estágio."
+  },
+  "teleport": {
+   "display_name": "Teletransporte",
+   "description": "Use para fugir de qualquer Pokémon selvagem. Também leva ao último Centro Pokémon.",
+   "effect": "Encerra batalhas selvagens na hora. Fora isso, não tem efeito."
+  },
+  "night-shade": {
+   "display_name": "Sombra Noturna",
+   "description": "Ataque com uma miragem que causa dano igual ao nível do usuário.",
+   "effect": "Causa dano igual ao nível do usuário."
+  },
+  "mimic": {
+   "display_name": "Imitação",
+   "description": "O usuário copia o último golpe usado pelo oponente até o fim da batalha.",
+   "effect": "Copia o último golpe usado pelo alvo."
+  },
+  "screech": {
+   "display_name": "Guincho",
+   "description": "Emite um guincho ensurdecedor que reduz muito a Defesa do oponente.",
+   "effect": "Diminui a Defesa do alvo em dois estágios."
+  },
+  "double-team": {
+   "display_name": "Equipe Dupla",
+   "description": "O usuário cria cópias ilusórias de si mesmo para aumentar sua Evasão.",
+   "effect": "Aumenta a Evasão do usuário em um estágio."
+  },
+  "recover": {
+   "display_name": "Recuperação",
+   "description": "Golpe de autocura que restaura até metade dos PS máximos do usuário.",
+   "effect": "Cura o usuário em metade dos PS máximos."
+  },
+  "harden": {
+   "display_name": "Endurecer",
+   "description": "O usuário enrijece todos os músculos do corpo para aumentar a Defesa.",
+   "effect": "Aumenta a Defesa do usuário em um estágio."
+  },
+  "minimize": {
+   "display_name": "Minimizar",
+   "description": "O usuário comprime todas as células do corpo para aumentar sua Evasão.",
+   "effect": "Aumenta a Evasão do usuário em dois estágios."
+  },
+  "smokescreen": {
+   "display_name": "Cortina de Fumaça",
+   "description": "Uma nuvem de fumaça ou tinta reduz a Precisão do oponente.",
+   "effect": "Diminui a Precisão do alvo em um estágio."
+  },
+  "confuse-ray": {
+   "display_name": "Raio Confuso",
+   "description": "Expõe o oponente a um raio sinistro que causa confusão.",
+   "effect": "Confunde o alvo."
+  },
+  "withdraw": {
+   "display_name": "Recolher",
+   "description": "O usuário se recolhe na carapaça dura, aumentando a Defesa.",
+   "effect": "Aumenta a Defesa do usuário em um estágio."
+  },
+  "defense-curl": {
+   "display_name": "Enrolar para Defender",
+   "description": "O usuário se enrola para esconder seus pontos fracos e aumentar a Defesa.",
+   "effect": "Aumenta a Defesa do usuário em um estágio."
+  },
+  "barrier": {
+   "display_name": "Barreira",
+   "description": "O usuário cria uma parede resistente que aumenta muito a Defesa.",
+   "effect": "Aumenta a Defesa do usuário em dois estágios."
+  },
+  "light-screen": {
+   "display_name": "Tela de Luz",
+   "description": "Uma parede de luz reduz o dano de ataques especiais por cinco turnos.",
+   "effect": "Reduz em 50% o dano de ataques especiais por cinco turnos."
+  },
+  "haze": {
+   "display_name": "Neblina",
+   "description": "Anula todas as alterações de atributos de todos os Pokémon na batalha.",
+   "effect": "Redefine os atributos, a Precisão e a Evasão de todos os Pokémon."
+  },
+  "reflect": {
+   "display_name": "Refletir",
+   "description": "Uma parede de luz reduz o dano de ataques físicos por cinco turnos.",
+   "effect": "Reduz pela metade o dano de ataques físicos."
+  },
+  "focus-energy": {
+   "display_name": "Energia Focalizada",
+   "description": "O usuário respira fundo e se concentra para aumentar a taxa de acerto crítico.",
+   "effect": "Aumenta a chance de acerto crítico do usuário."
+  },
+  "metronome": {
+   "display_name": "Metrônomo",
+   "description": "Balança um dedo e estimula o cérebro a usar um golpe qualquer ao acaso.",
+   "effect": "Escolhe e usa aleatoriamente qualquer golpe do jogo."
+  },
+  "mirror-move": {
+   "display_name": "Golpe Espelho",
+   "description": "O usuário responde ao último golpe do oponente com o mesmo golpe.",
+   "effect": "Usa o último golpe usado pelo alvo."
+  },
+  "self-destruct": {
+   "display_name": "Autodestruir",
+   "description": "O usuário explode para causar dano grave, desmaiando também.",
+   "effect": "O usuário desmaia."
+  },
+  "egg-bomb": {
+   "display_name": "Bomba de Ovo",
+   "description": "Arremessa um ovo grande com muita força no oponente para causar dano.",
+   "effect": "Causa dano normal, sem efeito adicional."
+  },
+  "lick": {
+   "display_name": "Lambida",
+   "description": "Lambe o oponente com uma língua comprida. Pode paralisá-lo.",
+   "effect": "Pode paralisar o alvo."
+  },
+  "smog": {
+   "display_name": "Poluição",
+   "description": "Ataca o oponente com gases tóxicos. Pode envenená-lo.",
+   "effect": "Pode envenenar o alvo."
+  },
+  "sludge": {
+   "display_name": "Lama",
+   "description": "Arremessa lama tóxica no oponente. Pode envenená-lo.",
+   "effect": "Pode envenenar o alvo."
+  },
+  "bone-club": {
+   "display_name": "Osso Porrete",
+   "description": "Golpeia o oponente com um osso. Pode fazê-lo recuar.",
+   "effect": "Pode fazer o alvo recuar."
+  },
+  "fire-blast": {
+   "display_name": "Rajada de Fogo",
+   "description": "Atinge o oponente com uma chama intensa. Pode causar queimadura.",
+   "effect": "Pode causar queimadura no alvo."
+  },
+  "waterfall": {
+   "display_name": "Cachoeira",
+   "description": "Uma investida poderosa. Também serve para subir cachoeiras.",
+   "effect": "Pode fazer o alvo recuar."
+  },
+  "clamp": {
+   "display_name": "Grampo",
+   "description": "O usuário prende e aperta o oponente com sua concha por dois a cinco turnos.",
+   "effect": "Impede o alvo de fugir e causa dano por 2 a 5 turnos."
+  },
+  "swift": {
+   "display_name": "Meteoro",
+   "description": "Dispara raios em forma de estrela que nunca erram em todos os oponentes.",
+   "effect": "Nunca erra."
+  },
+  "skull-bash": {
+   "display_name": "Quebra-crânio",
+   "description": "O usuário aumenta a Defesa no 1º turno e ataca no 2º turno.",
+   "effect": "Aumenta a Defesa do usuário em um estágio. O usuário carrega por um turno antes de atacar."
+  },
+  "spike-cannon": {
+   "display_name": "Canhão de Espinhos",
+   "description": "Dispara espinhos afiados no oponente, acertando de duas a cinco vezes.",
+   "effect": "Acerta de 2 a 5 vezes em um turno."
+  },
+  "constrict": {
+   "display_name": "Constrição",
+   "description": "Ataca o oponente com tentáculos ou vinhas longas. Pode reduzir a Velocidade.",
+   "effect": "Pode diminuir a Velocidade do alvo em um estágio."
+  },
+  "amnesia": {
+   "display_name": "Amnésia",
+   "description": "Esquece de algo e aumenta muito a Defesa Especial.",
+   "effect": "Aumenta a Defesa Especial do usuário em dois estágios."
+  },
+  "kinesis": {
+   "display_name": "Cinese",
+   "description": "O usuário distrai o oponente entortando uma colher. Pode reduzir a Precisão.",
+   "effect": "Diminui a Precisão do alvo em um estágio."
+  },
+  "soft-boiled": {
+   "display_name": "Ovo Cozido",
+   "description": "Cura até metade dos PS máximos do usuário. Pode ser usado para curar um aliado.",
+   "effect": "Cura o usuário em metade dos PS máximos."
+  },
+  "high-jump-kick": {
+   "display_name": "Chute Alto",
+   "description": "Uma forte joelhada com salto. Se errar, o usuário se fere.",
+   "effect": "Se errar, o usuário sofre de recuo metade do dano que teria causado."
+  },
+  "glare": {
+   "display_name": "Olhar Penetrante",
+   "description": "O usuário intimida o oponente com o desenho em sua barriga, causando paralisia.",
+   "effect": "Paralisa o alvo."
+  },
+  "dream-eater": {
+   "display_name": "Comedor de Sonhos",
+   "description": "Absorve metade do dano causado a um oponente adormecido para recuperar PS.",
+   "effect": "Só funciona em Pokémon dormindo. Drena metade do dano causado para curar o usuário."
+  },
+  "poison-gas": {
+   "display_name": "Gás Venenoso",
+   "description": "Borrifa no oponente uma nuvem de gás tóxico que pode envenená-lo.",
+   "effect": "Envenena o alvo."
+  },
+  "barrage": {
+   "display_name": "Barragem",
+   "description": "Arremessa objetos redondos no oponente, acertando de duas a cinco vezes.",
+   "effect": "Acerta de 2 a 5 vezes em um turno."
+  },
+  "leech-life": {
+   "display_name": "Suga-vida",
+   "description": "Ataque que absorve metade do dano causado para recuperar PS.",
+   "effect": "Drena metade do dano causado para curar o usuário."
+  },
+  "lovely-kiss": {
+   "display_name": "Beijo Encantador",
+   "description": "Com uma cara assustadora, o usuário força um beijo no oponente que o faz dormir.",
+   "effect": "Faz o alvo dormir."
+  },
+  "sky-attack": {
+   "display_name": "Ataque do Céu",
+   "description": "Golpe que ataca no 2º turno, com alta taxa de acerto crítico. Pode fazer o oponente recuar.",
+   "effect": "O usuário carrega por um turno antes de atacar. Pode fazer o alvo recuar."
+  },
+  "transform": {
+   "display_name": "Transformação",
+   "description": "O usuário se transforma em uma cópia do oponente, inclusive com os mesmos golpes.",
+   "effect": "O usuário se torna uma cópia do alvo até sair da batalha."
+  },
+  "bubble": {
+   "display_name": "Bolha",
+   "description": "Um jato de bolhas atinge o oponente. Pode reduzir sua Velocidade.",
+   "effect": "Pode diminuir a Velocidade do alvo em um estágio."
+  },
+  "dizzy-punch": {
+   "display_name": "Soco Tonto",
+   "description": "Atinge o oponente com um soco rítmico que pode deixá-lo confuso.",
+   "effect": "Pode confundir o alvo."
+  },
+  "spore": {
+   "display_name": "Esporo",
+   "description": "O usuário espalha nuvens de esporos finos que induzem o sono.",
+   "effect": "Faz o alvo dormir."
+  },
+  "flash": {
+   "display_name": "Flash",
+   "description": "Um clarão que reduz a Precisão do oponente. Também ilumina cavernas.",
+   "effect": "Diminui a Precisão do alvo em um estágio."
+  },
+  "psywave": {
+   "display_name": "Onda Psíquica",
+   "description": "Ataca o oponente com uma estranha onda de energia de intensidade variável.",
+   "effect": "Causa dano entre 50% e 150% do nível do usuário."
+  },
+  "splash": {
+   "display_name": "Esguicho",
+   "description": "O usuário apenas se debate e espirra água, sem efeito algum.",
+   "effect": "Não faz nada."
+  },
+  "acid-armor": {
+   "display_name": "Armadura Ácida",
+   "description": "O usuário altera suas células para se liquefazer e aumentar muito a Defesa.",
+   "effect": "Aumenta a Defesa do usuário em dois estágios."
+  },
+  "crabhammer": {
+   "display_name": "Martelo Caranguejo",
+   "description": "Martela o oponente com uma pinça grande. Tem alta taxa de acerto crítico.",
+   "effect": "Tem maior chance de acerto crítico."
+  },
+  "explosion": {
+   "display_name": "Explosão",
+   "description": "O usuário explode para causar dano terrível, desmaiando também.",
+   "effect": "O usuário desmaia."
+  },
+  "fury-swipes": {
+   "display_name": "Golpes Furiosos",
+   "description": "Rasga o oponente com garras ou foices afiadas de duas a cinco vezes.",
+   "effect": "Acerta de 2 a 5 vezes em um turno."
+  },
+  "bonemerang": {
+   "display_name": "Ossomerangue",
+   "description": "O usuário arremessa um osso que acerta o oponente na ida e de novo na volta.",
+   "effect": "Acerta duas vezes em um turno."
+  },
+  "rest": {
+   "display_name": "Descansar",
+   "description": "O usuário dorme por dois turnos para recuperar todos os PS e curar problemas de status.",
+   "effect": "O usuário dorme por dois turnos e se cura completamente."
+  },
+  "rock-slide": {
+   "display_name": "Deslize de Pedras",
+   "description": "Arremessa pedregulhos enormes no oponente. Pode fazê-lo recuar.",
+   "effect": "Pode fazer o alvo recuar."
+  },
+  "hyper-fang": {
+   "display_name": "Hiperpresa",
+   "description": "Ataca o oponente com presas afiadas. Pode fazê-lo recuar.",
+   "effect": "Pode fazer o alvo recuar."
+  },
+  "sharpen": {
+   "display_name": "Afiar",
+   "description": "O usuário reduz seus polígonos para afiar as arestas e aumentar o Ataque.",
+   "effect": "Aumenta o Ataque do usuário em um estágio."
+  },
+  "conversion": {
+   "display_name": "Conversão",
+   "description": "O usuário muda seu tipo para o de um de seus golpes.",
+   "effect": "O tipo do usuário muda aleatoriamente para o de um de seus golpes."
+  },
+  "tri-attack": {
+   "display_name": "Ataque Triplo",
+   "description": "Ataque simultâneo de 3 raios que pode paralisar, queimar ou congelar o oponente.",
+   "effect": "Pode queimar, congelar ou paralisar o alvo."
+  },
+  "super-fang": {
+   "display_name": "Superpresa",
+   "description": "O usuário ataca com presas afiadas e corta pela metade os PS do oponente.",
+   "effect": "Causa dano igual à metade dos PS do alvo."
+  },
+  "slash": {
+   "display_name": "Talho",
+   "description": "O oponente é cortado com garras ou algo similar. Tem alta chance de acerto crítico.",
+   "effect": "Tem chance maior de acerto crítico."
+  },
+  "substitute": {
+   "display_name": "Substituto",
+   "description": "O usuário cria um chamariz usando um quarto do seu PS total.",
+   "effect": "Transfere 1/4 do PS máximo do usuário para um boneco, que o protege de dano e mudanças de status até ser destruído."
+  },
+  "thief": {
+   "display_name": "Ladrão",
+   "description": "Um ataque que pode tomar o item do oponente se o usuário não estiver segurando um.",
+   "effect": "Toma o item do alvo."
+  },
+  "mind-reader": {
+   "display_name": "Leitura Mental",
+   "description": "O usuário prevê a ação do oponente para garantir que seu próximo ataque acerte.",
+   "effect": "Garante que o próximo golpe do usuário acerte o alvo."
+  },
+  "nightmare": {
+   "display_name": "Pesadelo",
+   "description": "Um oponente adormecido tem um pesadelo que causa dano a cada turno.",
+   "effect": "O alvo perde 1/4 do PS máximo a cada turno enquanto estiver dormindo."
+  },
+  "flame-wheel": {
+   "display_name": "Roda de Fogo",
+   "description": "O usuário avança envolto em chamas contra o oponente. Pode causar queimadura.",
+   "effect": "Tem chance de queimar o alvo. Permite que Pokémon congelados se descongelem."
+  },
+  "snore": {
+   "display_name": "Ronco",
+   "description": "Um ataque que só pode ser usado durante o sono. Pode fazer o alvo recuar.",
+   "effect": "Tem chance de fazer o alvo recuar. Só funciona se o usuário estiver dormindo."
+  },
+  "curse": {
+   "display_name": "Maldição",
+   "description": "Um golpe que funciona de forma diferente para o tipo Fantasma e para os demais tipos.",
+   "effect": "Fantasmas pagam metade do PS máximo para ferir o alvo a cada turno. Os demais diminuem a Velocidade, mas aumentam Ataque e Defesa."
+  },
+  "flail": {
+   "display_name": "Esperneio",
+   "description": "Um ataque desesperado que fica mais forte quanto menos PS o usuário tiver.",
+   "effect": "Causa mais dano quanto menos PS restar ao usuário, com poder máximo de 200."
+  },
+  "conversion-2": {
+   "display_name": "Conversão 2",
+   "description": "O usuário muda de tipo para resistir ao último ataque que recebeu.",
+   "effect": "Muda o tipo do usuário para um tipo aleatório que resista ou seja imune ao último golpe usado contra ele."
+  },
+  "reversal": {
+   "display_name": "Reversão",
+   "description": "Um ataque com tudo que fica mais forte quanto menos PS o usuário tiver.",
+   "effect": "Causa mais dano quanto menos PS restar ao usuário, com poder máximo de 200."
+  },
+  "spite": {
+   "display_name": "Despeito",
+   "description": "Um golpe que corta de 2 a 5 PP do último golpe usado pelo oponente.",
+   "effect": "Reduz em 4 os PP do último golpe usado pelo alvo."
+  },
+  "powder-snow": {
+   "display_name": "Neve em Pó",
+   "description": "Atinge o oponente com uma rajada de neve. Pode causar congelamento.",
+   "effect": "Tem chance de congelar o alvo."
+  },
+  "protect": {
+   "display_name": "Proteção",
+   "description": "Permite que o usuário evite todos os ataques. Pode falhar se usado em sequência.",
+   "effect": "Impede que qualquer golpe atinja o usuário neste turno."
+  },
+  "mach-punch": {
+   "display_name": "Soco Mach",
+   "description": "Um soco desferido em velocidade estonteante. Sempre ataca primeiro.",
+   "effect": "Causa dano normal sem efeito adicional."
+  },
+  "scary-face": {
+   "display_name": "Cara Assustadora",
+   "description": "Assusta o oponente com uma cara medonha, reduzindo muito sua Velocidade.",
+   "effect": "Reduz a Velocidade do alvo em dois estágios."
+  },
+  "feint-attack": {
+   "display_name": "Ataque Dissimulado",
+   "description": "O usuário se aproxima do oponente de forma inofensiva e então ataca sem errar.",
+   "effect": "Nunca erra."
+  },
+  "belly-drum": {
+   "display_name": "Tambor de Barriga",
+   "description": "O usuário maximiza seu Ataque ao custo de metade do PS total.",
+   "effect": "O usuário paga metade do PS máximo para elevar o Ataque ao máximo."
+  },
+  "sludge-bomb": {
+   "display_name": "Bomba de Lodo",
+   "description": "Lodo imundo é arremessado no oponente. Pode causar envenenamento.",
+   "effect": "Tem chance de envenenar o alvo."
+  },
+  "mud-slap": {
+   "display_name": "Tapa de Lama",
+   "description": "Lama é atirada no rosto do oponente para causar dano e reduzir sua Precisão.",
+   "effect": "Tem chance de reduzir a Precisão do alvo em um estágio."
+  },
+  "octazooka": {
+   "display_name": "Octazooka",
+   "description": "Tinta é disparada no rosto ou nos olhos do oponente para causar dano e reduzir a Precisão.",
+   "effect": "Tem chance de reduzir a Precisão do alvo em um estágio."
+  },
+  "spikes": {
+   "display_name": "Espinhos",
+   "description": "Uma armadilha de espinhos é espalhada ao redor da equipe oponente para ferir quem entrar.",
+   "effect": "Espalha Espinhos, ferindo os Pokémon oponentes que entrarem em campo."
+  },
+  "zap-cannon": {
+   "display_name": "Canhão Zap",
+   "description": "Uma rajada elétrica disparada como um canhão causa dano e paralisia.",
+   "effect": "Tem chance de paralisar o alvo."
+  },
+  "foresight": {
+   "display_name": "Previsão",
+   "description": "Anula completamente os esforços do oponente para aumentar sua Evasão.",
+   "effect": "Zera a Evasão do alvo e permite que ele seja atingido por golpes dos tipos Normal e Lutador, mesmo sendo Fantasma."
+  },
+  "destiny-bond": {
+   "display_name": "Laço do Destino",
+   "description": "Se o usuário desmaiar, o oponente que deu o golpe final também desmaia.",
+   "effect": "Se o usuário desmaiar neste turno, o alvo também desmaiará automaticamente."
+  },
+  "perish-song": {
+   "display_name": "Canção Mortal",
+   "description": "Todo Pokémon que ouvir esta canção desmaia em três turnos, a menos que seja trocado.",
+   "effect": "O usuário e o alvo desmaiam após três turnos."
+  },
+  "icy-wind": {
+   "display_name": "Vento Congelante",
+   "description": "Um vento gélido é usado para atacar. Também reduz a Velocidade.",
+   "effect": "Tem chance de reduzir a Velocidade do alvo em um estágio."
+  },
+  "detect": {
+   "display_name": "Detectar",
+   "description": "Permite que o usuário evite todos os ataques. Pode falhar se usado em sequência.",
+   "effect": "Impede que qualquer golpe atinja o usuário neste turno."
+  },
+  "bone-rush": {
+   "display_name": "Ataque de Ossos",
+   "description": "O usuário golpeia o oponente com um osso de duas a cinco vezes.",
+   "effect": "Acerta de 2 a 5 vezes em um turno."
+  },
+  "lock-on": {
+   "display_name": "Mira Travada",
+   "description": "O usuário trava a mira no oponente, garantindo que o próximo golpe acerte.",
+   "effect": "Garante que o próximo golpe do usuário acerte o alvo."
+  },
+  "outrage": {
+   "display_name": "Ultraje",
+   "description": "O usuário se debate por dois ou três turnos e depois fica confuso.",
+   "effect": "Ataca todo turno por 2 a 3 turnos e depois deixa o usuário em confusão."
+  },
+  "sandstorm": {
+   "display_name": "Tempestade de Areia",
+   "description": "Uma tempestade de areia de 5 turnos que fere todos os tipos, exceto Pedra, Terrestre e Aço.",
+   "effect": "Muda o clima para tempestade de areia por cinco turnos."
+  },
+  "giga-drain": {
+   "display_name": "Gigadreno",
+   "description": "Um ataque severo que absorve metade do dano causado para restaurar PS.",
+   "effect": "Drena metade do dano causado para curar o usuário."
+  },
+  "endure": {
+   "display_name": "Resistir",
+   "description": "O usuário resiste a qualquer golpe ficando com 1 PS. Pode falhar se usado em sequência.",
+   "effect": "Impede que o PS do usuário caia abaixo de 1 neste turno."
+  },
+  "charm": {
+   "display_name": "Encantar",
+   "description": "O oponente é encantado pelo charme do usuário, reduzindo muito seu Ataque.",
+   "effect": "Reduz o Ataque do alvo em dois estágios."
+  },
+  "rollout": {
+   "display_name": "Rolagem",
+   "description": "Um ataque rolante de 5 turnos que fica mais forte a cada acerto.",
+   "effect": "O poder dobra a cada turno em que o golpe é usado em sequência, reiniciando após cinco turnos."
+  },
+  "false-swipe": {
+   "display_name": "Golpe Falso",
+   "description": "Um ataque contido que sempre deixa o oponente com pelo menos 1 PS.",
+   "effect": "Não pode reduzir o PS do alvo abaixo de 1."
+  },
+  "swagger": {
+   "display_name": "Bravata",
+   "description": "Um golpe que deixa o oponente em confusão, mas também aumenta muito seu Ataque.",
+   "effect": "Aumenta o Ataque do alvo em dois estágios e o deixa em confusão."
+  },
+  "spark": {
+   "display_name": "Faísca",
+   "description": "Uma investida carregada de eletricidade que também pode paralisar o oponente.",
+   "effect": "Tem chance de paralisar o alvo."
+  },
+  "fury-cutter": {
+   "display_name": "Cortador de Fúria",
+   "description": "Um ataque que fica mais forte a cada acerto consecutivo.",
+   "effect": "O poder dobra a cada turno em que o golpe é usado em sequência, atingindo o máximo após cinco turnos."
+  },
+  "steel-wing": {
+   "display_name": "Asa de Aço",
+   "description": "O oponente é atingido por asas de aço. Pode aumentar a Defesa do usuário.",
+   "effect": "Tem chance de aumentar a Defesa do usuário em um estágio."
+  },
+  "mean-look": {
+   "display_name": "Olhar Malvado",
+   "description": "O oponente é encarado com um olhar malvado que o impede de fugir.",
+   "effect": "Impede que o alvo saia da batalha."
+  },
+  "attract": {
+   "display_name": "Atração",
+   "description": "Se for do gênero oposto, o oponente fica apaixonado e dificilmente ataca.",
+   "effect": "O alvo se apaixona se for do gênero oposto e tem 50% de chance de se recusar a atacar o usuário."
+  },
+  "sleep-talk": {
+   "display_name": "Sonilóquio",
+   "description": "Enquanto dorme, o usuário usa aleatoriamente um dos golpes que conhece.",
+   "effect": "Usa aleatoriamente um dos outros três golpes do usuário. Só funciona se o usuário estiver dormindo."
+  },
+  "heal-bell": {
+   "display_name": "Sino de Cura",
+   "description": "Um sino calmante toca para curar os problemas de status de todos os aliados.",
+   "effect": "Cura toda a equipe de problemas de status graves."
+  },
+  "return": {
+   "display_name": "Retorno",
+   "description": "Este ataque fica mais forte quanto mais o usuário gosta do seu Treinador.",
+   "effect": "O poder aumenta com a felicidade, até o máximo de 102."
+  },
+  "present": {
+   "display_name": "Presente",
+   "description": "O oponente recebe um presente armadilhado. Às vezes, porém, ele restaura PS.",
+   "effect": "Causa dano aleatório com poder de 40 a 120 ou cura 1/4 do PS máximo do alvo."
+  },
+  "frustration": {
+   "display_name": "Frustração",
+   "description": "Este ataque fica mais forte quanto menos o usuário gosta do seu Treinador.",
+   "effect": "O poder aumenta conforme a felicidade diminui, até o máximo de 102."
+  },
+  "safeguard": {
+   "display_name": "Salvaguarda",
+   "description": "Protege a equipe do usuário de todos os problemas de status por cinco turnos.",
+   "effect": "Protege o lado do usuário de problemas de status graves e de confusão por cinco turnos."
+  },
+  "pain-split": {
+   "display_name": "Divisão de Dor",
+   "description": "O usuário soma seu PS ao do oponente e divide o total igualmente.",
+   "effect": "Define o PS do usuário e do alvo como a média de seus PS atuais."
+  },
+  "magnitude": {
+   "display_name": "Magnitude",
+   "description": "Um ataque que sacode o solo contra todos os Pokémon de pé. Seu poder varia.",
+   "effect": "O poder varia aleatoriamente de 10 a 150."
+  },
+  "dynamic-punch": {
+   "display_name": "Soco Dinâmico",
+   "description": "O oponente recebe um soco com toda a força do usuário. Se acertar, causa confusão.",
+   "effect": "Tem chance de deixar o alvo em confusão."
+  },
+  "megahorn": {
+   "display_name": "Megachifre",
+   "description": "Uma investida brutal desferida com um chifre resistente e impressionante.",
+   "effect": "Causa dano normal sem efeito adicional."
+  },
+  "dragon-breath": {
+   "display_name": "Sopro do Dragão",
+   "description": "O oponente é atingido por um sopro incrível que também pode paralisar.",
+   "effect": "Tem chance de paralisar o alvo."
+  },
+  "baton-pass": {
+   "display_name": "Passar o Bastão",
+   "description": "O usuário é trocado e passa suas mudanças de atributos para o substituto.",
+   "effect": "Permite que o Treinador troque o usuário e passe seus efeitos para o substituto."
+  },
+  "encore": {
+   "display_name": "Bis",
+   "description": "Faz o oponente repetir o último golpe usado por dois a seis turnos.",
+   "effect": "Força o alvo a repetir o último golpe usado a cada turno por 2 a 6 turnos."
+  },
+  "pursuit": {
+   "display_name": "Perseguição",
+   "description": "Um ataque especialmente eficaz contra um oponente que está sendo trocado.",
+   "effect": "Tem o dobro de poder contra Pokémon que tentam sair e consegue atingi-los."
+  },
+  "rapid-spin": {
+   "display_name": "Giro Rápido",
+   "description": "Um ataque que liberta o usuário de Amarrar, Embrulhar, Semente Sanguessuga e Espinhos.",
+   "effect": "Liberta o usuário de golpes de prender, remove Semente Sanguessuga e afasta os Espinhos."
+  },
+  "sweet-scent": {
+   "display_name": "Aroma Doce",
+   "description": "Seduz o oponente para reduzir sua Evasão. Também atrai Pokémon selvagens.",
+   "effect": "Reduz a Evasão do alvo em um estágio."
+  },
+  "iron-tail": {
+   "display_name": "Cauda de Ferro",
+   "description": "Um ataque com uma cauda dura como aço. Pode reduzir a Defesa do oponente.",
+   "effect": "Tem chance de reduzir a Defesa do alvo em um estágio."
+  },
+  "metal-claw": {
+   "display_name": "Garra de Metal",
+   "description": "O oponente é atacado com garras de aço. Pode aumentar o Ataque do usuário.",
+   "effect": "Tem chance de aumentar o Ataque do usuário em um estágio."
+  },
+  "vital-throw": {
+   "display_name": "Arremesso Vital",
+   "description": "O usuário ataca depois do oponente. Em troca, nunca erra.",
+   "effect": "Nunca erra."
+  },
+  "synthesis": {
+   "display_name": "Síntese",
+   "description": "Restaura o PS do usuário. A quantidade recuperada varia com o clima.",
+   "effect": "Cura metade do PS máximo do usuário. Afetado pelo clima."
+  },
+  "moonlight": {
+   "display_name": "Luz da Lua",
+   "description": "Restaura o PS do usuário. A quantidade recuperada varia com o clima.",
+   "effect": "Cura metade do PS máximo do usuário. Afetado pelo clima."
+  },
+  "hidden-power": {
+   "display_name": "Poder Oculto",
+   "description": "Um ataque cujo tipo e intensidade variam de acordo com o usuário.",
+   "effect": "Poder e tipo dependem dos IVs do usuário. O poder pode variar de 30 a 70."
+  },
+  "cross-chop": {
+   "display_name": "Golpe Cruzado",
+   "description": "O oponente é atingido por golpes duplos. Tem alta chance de acerto crítico.",
+   "effect": "Tem chance maior de acerto crítico."
+  },
+  "twister": {
+   "display_name": "Tornado",
+   "description": "Um tornado violento ataca o oponente. Pode fazê-lo recuar.",
+   "effect": "Tem chance de fazer o alvo recuar."
+  },
+  "rain-dance": {
+   "display_name": "Dança da Chuva",
+   "description": "Uma chuva forte cai por cinco turnos, fortalecendo golpes do tipo Água.",
+   "effect": "Muda o clima para chuva por cinco turnos."
+  },
+  "sunny-day": {
+   "display_name": "Dia Ensolarado",
+   "description": "O sol arde por cinco turnos, fortalecendo golpes do tipo Fogo.",
+   "effect": "Muda o clima para ensolarado por cinco turnos."
+  },
+  "crunch": {
+   "display_name": "Triturar",
+   "description": "O oponente é triturado por presas afiadas. Pode reduzir sua Defesa Especial.",
+   "effect": "Tem chance de reduzir a Defesa do alvo em um estágio."
+  },
+  "mirror-coat": {
+   "display_name": "Manto Espelhado",
+   "description": "Um golpe de retaliação que devolve em dobro o ataque especial do oponente.",
+   "effect": "Causa o dobro do dano que o usuário recebeu do último golpe especial."
+  },
+  "psych-up": {
+   "display_name": "Psicoajuste",
+   "description": "O usuário se hipnotiza para copiar as mudanças de atributos do oponente.",
+   "effect": "Descarta as mudanças de atributos do usuário e copia as do alvo."
+  },
+  "extreme-speed": {
+   "display_name": "Velocidade Extrema",
+   "description": "Uma investida estonteantemente rápida que sempre age antes de qualquer outra.",
+   "effect": "Causa dano normal sem efeito adicional."
+  },
+  "ancient-power": {
+   "display_name": "Poder Ancestral",
+   "description": "Um poder ancestral é usado para atacar. Pode aumentar todos os atributos do usuário.",
+   "effect": "Tem chance de aumentar todos os atributos do usuário em um estágio."
+  },
+  "shadow-ball": {
+   "display_name": "Bola Sombria",
+   "description": "Uma bola sombria é arremessada no oponente. Pode reduzir sua Defesa Especial.",
+   "effect": "Tem chance de reduzir a Defesa Especial do alvo em um estágio."
+  },
+  "future-sight": {
+   "display_name": "Visão do Futuro",
+   "description": "Dois turnos após o uso deste golpe, o oponente sofre um ataque psíquico.",
+   "effect": "Atinge o alvo dois turnos depois."
+  },
+  "rock-smash": {
+   "display_name": "Esmagamento de Pedra",
+   "description": "Um ataque que pode reduzir a Defesa. Também pode quebrar rochas rachadas.",
+   "effect": "Tem chance de reduzir a Defesa do alvo em um estágio."
+  },
+  "beat-up": {
+   "display_name": "Surra",
+   "description": "Todos os Pokémon da equipe se juntam ao ataque. Quanto mais aliados, mais dano.",
+   "effect": "Acerta uma vez para cada Pokémon consciente do Treinador."
+  },
+  "fake-out": {
+   "display_name": "Golpe Surpresa",
+   "description": "Um ataque que acerta primeiro e faz o alvo recuar. Só pode ser usado no 1º turno.",
+   "effect": "Só pode ser usado como primeiro golpe após o usuário entrar em batalha. Faz o alvo recuar."
+  },
+  "uproar": {
+   "display_name": "Alvoroço",
+   "description": "O usuário ataca em alvoroço, impedindo o sono por dois a cinco turnos.",
+   "effect": "O usuário é forçado a usar este golpe por vários turnos. Nesse período, nenhum Pokémon pode adormecer."
+  },
+  "stockpile": {
+   "display_name": "Estocar",
+   "description": "O usuário acumula energia para usar depois. Pode ser usado três vezes.",
+   "effect": "Armazena energia até três vezes para uso com Cuspir e Engolir."
+  },
+  "spit-up": {
+   "display_name": "Cuspir",
+   "description": "A energia acumulada com Estocar é liberada de uma só vez para atacar.",
+   "effect": "O poder é 100 vezes a quantidade de energia estocada."
+  },
+  "swallow": {
+   "display_name": "Engolir",
+   "description": "A energia acumulada com Estocar é absorvida para restaurar PS.",
+   "effect": "Recupera 1/4 do PS após um Estocar, 1/2 do PS após dois ou todo o PS após três."
+  },
+  "heat-wave": {
+   "display_name": "Onda de Calor",
+   "description": "O usuário exala um sopro escaldante para atacar. Pode causar queimadura.",
+   "effect": "Tem chance de queimar o alvo."
+  },
+  "hail": {
+   "display_name": "Granizo",
+   "description": "Uma chuva de granizo de cinco turnos fere todos os Pokémon, exceto os do tipo Gelo.",
+   "effect": "Muda o clima para granizo por cinco turnos."
+  },
+  "torment": {
+   "display_name": "Tormento",
+   "description": "Enfurece o oponente, impedindo-o de usar o mesmo golpe em sequência.",
+   "effect": "Impede que o alvo use o mesmo golpe duas vezes seguidas."
+  },
+  "flatter": {
+   "display_name": "Bajulação",
+   "description": "Usa bajulação para deixar o oponente em confusão, mas aumenta seu Ataque Especial.",
+   "effect": "Aumenta o Ataque Especial do alvo em um estágio e o deixa em confusão."
+  },
+  "will-o-wisp": {
+   "display_name": "Fogo-fátuo",
+   "description": "Uma chama sinistra branco-azulada é disparada no oponente para causar queimadura.",
+   "effect": "Queima o alvo."
+  },
+  "memento": {
+   "display_name": "Memento",
+   "description": "O usuário desmaia, mas reduz muito o Ataque e o Ataque Especial do oponente.",
+   "effect": "Reduz o Ataque e o Ataque Especial do alvo em dois estágios. O usuário desmaia."
+  },
+  "facade": {
+   "display_name": "Fachada",
+   "description": "Um ataque que fica mais forte se o usuário estiver com queimadura, envenenamento ou paralisia.",
+   "effect": "O poder dobra se o usuário estiver queimado, paralisado ou envenenado."
+  },
+  "focus-punch": {
+   "display_name": "Soco Focado",
+   "description": "Um ataque executado por último. O usuário recua se for atingido antes.",
+   "effect": "Se o usuário sofrer dano antes de atacar, o ataque é cancelado."
+  },
+  "smelling-salts": {
+   "display_name": "Sais Aromáticos",
+   "description": "Dobra a eficácia contra um oponente com paralisia, mas também cura a paralisia.",
+   "effect": "Se o alvo estiver paralisado, causa o dobro de dano e cura a paralisia."
+  },
+  "follow-me": {
+   "display_name": "Siga-me",
+   "description": "O usuário chama a atenção para si, fazendo os oponentes atacarem só ele.",
+   "effect": "Redireciona para o usuário os efeitos de alvo único neste turno."
+  },
+  "nature-power": {
+   "display_name": "Poder da Natureza",
+   "description": "Um ataque que muda de tipo de acordo com o local onde o usuário está.",
+   "effect": "Usa um golpe que depende do terreno."
+  },
+  "charge": {
+   "display_name": "Carga",
+   "description": "O usuário acumula energia para fortalecer o próximo golpe do tipo Elétrico.",
+   "effect": "Aumenta a Defesa Especial do usuário em um estágio. Os golpes Elétricos do usuário têm o dobro de poder no próximo turno."
+  },
+  "taunt": {
+   "display_name": "Provocação",
+   "description": "O oponente é provocado até ficar furioso e só poder usar golpes de ataque.",
+   "effect": "Por alguns turnos, o alvo só pode usar golpes que causam dano."
+  },
+  "helping-hand": {
+   "display_name": "Mão Amiga",
+   "description": "Um golpe que aumenta o poder do ataque de um aliado em batalha.",
+   "effect": "O próximo golpe do aliado causa 50% a mais de dano."
+  },
+  "trick": {
+   "display_name": "Truque",
+   "description": "Um golpe que engana o oponente para trocar de item com o usuário.",
+   "effect": "O usuário e o alvo trocam de item."
+  },
+  "role-play": {
+   "display_name": "Imitação",
+   "description": "O usuário imita completamente o oponente e copia sua habilidade.",
+   "effect": "Copia a habilidade do alvo."
+  },
+  "wish": {
+   "display_name": "Desejo",
+   "description": "Um golpe de autocura que restaura metade do PS total no próximo turno.",
+   "effect": "O usuário recupera metade do PS máximo no fim do próximo turno."
+  },
+  "assist": {
+   "display_name": "Auxílio",
+   "description": "O usuário escolhe e usa aleatoriamente um golpe de um Pokémon aliado.",
+   "effect": "Escolhe e usa aleatoriamente um golpe de outro Pokémon do Treinador."
+  },
+  "ingrain": {
+   "display_name": "Enraizar",
+   "description": "O usuário cria raízes que restauram PS a cada turno. Não pode ser trocado.",
+   "effect": "Impede que o usuário saia da batalha. O usuário recupera 1/16 do PS máximo a cada turno."
+  },
+  "superpower": {
+   "display_name": "Superpoder",
+   "description": "Um ataque poderoso, mas que também reduz o Ataque e a Defesa do usuário.",
+   "effect": "Reduz o Ataque e a Defesa do usuário em um estágio após causar dano."
+  },
+  "recycle": {
+   "display_name": "Reciclar",
+   "description": "Um golpe que recicla um item usado para usá-lo mais uma vez.",
+   "effect": "O usuário recupera o último item que consumiu."
+  },
+  "revenge": {
+   "display_name": "Vingança",
+   "description": "Um ataque que ganha intensidade se o alvo tiver ferido o usuário.",
+   "effect": "Causa o dobro de dano se o usuário sofrer dano antes de atacar neste turno."
+  },
+  "brick-break": {
+   "display_name": "Quebra-telha",
+   "description": "Um ataque que também quebra barreiras como Tela de Luz e Reflexo.",
+   "effect": "Destrói Reflexo e Tela de Luz."
+  },
+  "yawn": {
+   "display_name": "Bocejo",
+   "description": "Um enorme bocejo faz o oponente adormecer no próximo turno.",
+   "effect": "O alvo adormece no fim do próximo turno."
+  },
+  "knock-off": {
+   "display_name": "Derrubar",
+   "description": "Derruba o item do oponente para impedir seu uso durante a batalha.",
+   "effect": "O alvo deixa cair o item que segura."
+  },
+  "endeavor": {
+   "display_name": "Empenho",
+   "description": "Ganha poder quanto menos PS o usuário tiver em comparação ao oponente.",
+   "effect": "Reduz o PS do alvo para igualar ao do usuário."
+  },
+  "skill-swap": {
+   "display_name": "Troca de Habilidade",
+   "description": "O usuário usa seu poder psíquico para trocar de habilidade com o oponente.",
+   "effect": "O usuário e o alvo trocam de habilidade."
+  },
+  "imprison": {
+   "display_name": "Aprisionar",
+   "description": "Impede que os oponentes usem qualquer golpe que o usuário também conheça.",
+   "effect": "Impede que o alvo use golpes que o usuário também conhece."
+  },
+  "refresh": {
+   "display_name": "Renovar",
+   "description": "Um golpe de autocura que livra o usuário de envenenamento, queimadura ou paralisia.",
+   "effect": "Livra o usuário de queimadura, paralisia ou envenenamento."
+  },
+  "grudge": {
+   "display_name": "Rancor",
+   "description": "Se o usuário desmaiar, este golpe zera os PP do golpe que o derrotou.",
+   "effect": "Se o usuário desmaiar neste turno, os PP do golpe que o derrotou caem para 0."
+  },
+  "snatch": {
+   "display_name": "Roubo",
+   "description": "Rouba os efeitos de golpes de cura ou de alteração de status do oponente.",
+   "effect": "Rouba o golpe do alvo, se ele for direcionado a si mesmo."
+  },
+  "secret-power": {
+   "display_name": "Poder Secreto",
+   "description": "Um ataque que pode ter um efeito adicional que varia com o terreno.",
+   "effect": "Tem chance de causar um efeito de status que depende do terreno."
+  },
+  "dive": {
+   "display_name": "Mergulho",
+   "description": "O usuário mergulha no primeiro turno e ataca no turno seguinte.",
+   "effect": "O usuário mergulha, esquivando de todos os ataques, e acerta no próximo turno."
+  },
+  "camouflage": {
+   "display_name": "Camuflagem",
+   "description": "Altera o tipo do usuário de acordo com o terreno do local.",
+   "effect": "O tipo do usuário muda para combinar com o terreno."
+  },
+  "feather-dance": {
+   "display_name": "Dança das Penas",
+   "description": "O oponente é coberto por uma massa de penas que reduz muito seu Ataque.",
+   "effect": "Reduz o Ataque do alvo em dois estágios."
+  },
+  "mud-sport": {
+   "display_name": "Esporte de Lama",
+   "description": "Enfraquece ataques do tipo Elétrico enquanto o usuário estiver em batalha.",
+   "effect": "Reduz pela metade todo dano do tipo Elétrico."
+  },
+  "ice-ball": {
+   "display_name": "Bola de Gelo",
+   "description": "Um ataque rolante de 5 turnos que fica mais forte a cada rolagem.",
+   "effect": "O poder dobra a cada turno em que o golpe é usado em sequência, reiniciando após cinco turnos."
+  },
+  "hyper-voice": {
+   "display_name": "Hipervoz",
+   "description": "O usuário solta um grito terrivelmente alto, com poder para causar dano.",
+   "effect": "Causa dano normal sem efeito adicional."
+  },
+  "poison-fang": {
+   "display_name": "Presa Venenosa",
+   "description": "O oponente é mordido por presas tóxicas. Pode causar envenenamento grave.",
+   "effect": "Tem chance de envenenar gravemente o alvo."
+  },
+  "crush-claw": {
+   "display_name": "Garra Esmagadora",
+   "description": "O oponente é atacado com garras afiadas. Pode reduzir sua Defesa.",
+   "effect": "Tem chance de reduzir a Defesa do alvo em um estágio."
+  },
+  "blast-burn": {
+   "display_name": "Queimadura Explosiva",
+   "description": "O oponente é atingido por uma enorme explosão. O usuário não pode agir no próximo turno.",
+   "effect": "O usuário perde o próximo turno para se recarregar."
+  },
+  "hydro-cannon": {
+   "display_name": "Hidro Canhão",
+   "description": "O oponente é atingido por um canhão de água. O usuário não pode agir no próximo turno.",
+   "effect": "O usuário perde o próximo turno para se recarregar."
+  },
+  "meteor-mash": {
+   "display_name": "Soco Meteoro",
+   "description": "O oponente recebe um soco duro e rápido. Pode aumentar o Ataque do usuário.",
+   "effect": "Tem chance de aumentar o Ataque do usuário em um estágio."
+  },
+  "astonish": {
+   "display_name": "Assombro",
+   "description": "Um ataque com um grito assustador. Pode fazer o oponente recuar.",
+   "effect": "Tem chance de fazer o alvo recuar."
+  },
+  "aromatherapy": {
+   "display_name": "Aromaterapia",
+   "description": "Um aroma calmante é liberado para curar os problemas de status da equipe do usuário.",
+   "effect": "Cura toda a equipe de problemas de status graves."
+  },
+  "fake-tears": {
+   "display_name": "Lágrimas Falsas",
+   "description": "O usuário finge chorar para reduzir muito a Defesa Especial do oponente.",
+   "effect": "Reduz a Defesa Especial do alvo em dois estágios."
+  },
+  "air-cutter": {
+   "display_name": "Cortador de Ar",
+   "description": "O oponente é atingido por um vento afiado como navalha. Tem alta chance de acerto crítico.",
+   "effect": "Tem chance maior de acerto crítico."
+  },
+  "overheat": {
+   "display_name": "Superaquecimento",
+   "description": "Um ataque intenso que também reduz muito o Ataque Especial do usuário.",
+   "effect": "Reduz o Ataque Especial do usuário em dois estágios após causar dano."
+  },
+  "odor-sleuth": {
+   "display_name": "Faro",
+   "description": "Anula completamente os esforços do oponente para aumentar sua Evasão.",
+   "effect": "Zera a Evasão do alvo e permite que ele seja atingido por golpes dos tipos Normal e Lutador, mesmo sendo Fantasma."
+  },
+  "rock-tomb": {
+   "display_name": "Tumba de Rochas",
+   "description": "Rochas são arremessadas no oponente. Se acertar, reduz sua Velocidade.",
+   "effect": "Tem chance de reduzir a Velocidade do alvo em um estágio."
+  },
+  "silver-wind": {
+   "display_name": "Vento Prateado",
+   "description": "O oponente é atacado com um pó prateado. Pode aumentar todos os atributos do usuário.",
+   "effect": "Tem chance de aumentar todos os atributos do usuário em um estágio."
+  },
+  "metal-sound": {
+   "display_name": "Som Metálico",
+   "description": "Um terrível guincho metálico reduz muito a Defesa Especial do oponente.",
+   "effect": "Reduz a Defesa Especial do alvo em dois estágios."
+  },
+  "grass-whistle": {
+   "display_name": "Assobio de Grama",
+   "description": "Uma melodia agradável faz o oponente cair em sono profundo.",
+   "effect": "Faz o alvo dormir."
+  },
+  "tickle": {
+   "display_name": "Cócegas",
+   "description": "O oponente é forçado a rir, reduzindo seu Ataque e sua Defesa.",
+   "effect": "Reduz o Ataque e a Defesa do alvo em um estágio."
+  },
+  "cosmic-power": {
+   "display_name": "Poder Cósmico",
+   "description": "O usuário absorve um poder místico para aumentar sua Defesa e Defesa Especial.",
+   "effect": "Aumenta a Defesa e a Defesa Especial do usuário em um estágio."
+  },
+  "signal-beam": {
+   "display_name": "Feixe Sinalizador",
+   "description": "O oponente é atingido por um feixe cintilante que pode causar confusão.",
+   "effect": "Tem chance de deixar o alvo em confusão."
+  },
+  "shadow-punch": {
+   "display_name": "Soco Sombrio",
+   "description": "O usuário desfere um soco vindo das sombras. Não pode ser evitado.",
+   "effect": "Nunca erra."
+  },
+  "sky-uppercut": {
+   "display_name": "Gancho Celeste",
+   "description": "O usuário ataca com um gancho desferido com força em direção ao céu.",
+   "effect": "Causa dano normal e pode atingir quem estiver usando Salto ou Voar."
+  },
+  "sand-tomb": {
+   "display_name": "Tumba de Areia",
+   "description": "O oponente fica preso em uma tempestade de areia dolorosa por dois a cinco turnos.",
+   "effect": "Impede que o alvo fuja e causa dano por 2 a 5 turnos."
+  },
+  "sheer-cold": {
+   "display_name": "Frio Absoluto",
+   "description": "O oponente é atacado com um frio extremo que o faz desmaiar se acertar.",
+   "effect": "Nocauteia com um único golpe."
+  },
+  "bullet-seed": {
+   "display_name": "Semente Projétil",
+   "description": "O usuário dispara sementes no oponente. De duas a cinco sementes são disparadas.",
+   "effect": "Acerta de 2 a 5 vezes em um turno."
+  },
+  "aerial-ace": {
+   "display_name": "Ás Aéreo",
+   "description": "Um ataque extremamente rápido contra um alvo. Não pode ser evitado.",
+   "effect": "Nunca erra."
+  },
+  "icicle-spear": {
+   "display_name": "Lança de Gelo",
+   "description": "Pingentes de gelo afiados são disparados no oponente. Acerta de duas a cinco vezes.",
+   "effect": "Acerta de 2 a 5 vezes em um turno."
+  },
+  "block": {
+   "display_name": "Bloqueio",
+   "description": "O usuário bloqueia o caminho do oponente com os braços abertos para impedir a fuga.",
+   "effect": "Impede que o alvo saia da batalha."
+  },
+  "howl": {
+   "display_name": "Uivo",
+   "description": "O usuário uiva para elevar seu ânimo e aumentar o Ataque.",
+   "effect": "Aumenta o Ataque do usuário em um estágio."
+  },
+  "dragon-claw": {
+   "display_name": "Garra de Dragão",
+   "description": "Garras enormes e afiadas agarram e cortam o oponente com rapidez e grande poder.",
+   "effect": "Causa dano normal sem efeito adicional."
+  },
+  "frenzy-plant": {
+   "display_name": "Planta Mortal",
+   "description": "O oponente é atingido por um galho enorme. O usuário não pode agir no próximo turno.",
+   "effect": "O usuário perde o próximo turno para se recarregar."
+  },
+  "bulk-up": {
+   "display_name": "Encorpar",
+   "description": "O usuário enrijece o corpo para aumentar o Ataque e a Defesa.",
+   "effect": "Aumenta o Ataque e a Defesa do usuário em um estágio."
+  },
+  "bounce": {
+   "display_name": "Salto",
+   "description": "O usuário quica sobre o oponente no 2º turno. Pode causar paralisia.",
+   "effect": "O usuário salta bem alto, esquivando de todos os ataques, e acerta no próximo turno."
+  },
+  "mud-shot": {
+   "display_name": "Tiro de Lama",
+   "description": "O usuário ataca arremessando lama. Também reduz a Velocidade do oponente.",
+   "effect": "Tem chance de reduzir a Velocidade do alvo em um estágio."
+  },
+  "covet": {
+   "display_name": "Cobiça",
+   "description": "Um ataque executado com fofura que também rouba o item do oponente.",
+   "effect": "Toma o item do alvo."
+  },
+  "magical-leaf": {
+   "display_name": "Folha Mágica",
+   "description": "O oponente é atacado com uma folha estranha que não pode ser evitada.",
+   "effect": "Nunca erra."
+  },
+  "water-sport": {
+   "display_name": "Esporte Aquático",
+   "description": "Enfraquece ataques do tipo Fogo enquanto o usuário estiver em batalha.",
+   "effect": "Reduz pela metade todo dano do tipo Fogo."
+  },
+  "calm-mind": {
+   "display_name": "Mente Calma",
+   "description": "O usuário concentra a mente para aumentar o Ataque Especial e a Defesa Especial.",
+   "effect": "Aumenta o Ataque Especial e a Defesa Especial do usuário em um estágio."
+  },
+  "dragon-dance": {
+   "display_name": "Dança do Dragão",
+   "description": "Uma dança mística e poderosa que aumenta o Ataque e a Velocidade do usuário.",
+   "effect": "Aumenta o Ataque e a Velocidade do usuário em um estágio."
+  },
+  "rock-blast": {
+   "display_name": "Rajada de Rochas",
+   "description": "O usuário arremessa de duas a cinco rochas duras no oponente.",
+   "effect": "Acerta de 2 a 5 vezes em um turno."
+  },
+  "shock-wave": {
+   "display_name": "Onda de Choque",
+   "description": "Uma rápida descarga elétrica atinge o oponente. Não pode ser evitada.",
+   "effect": "Nunca erra."
+  },
+  "water-pulse": {
+   "display_name": "Pulso d'Água",
+   "description": "Um ataque com uma rajada pulsante de água. Pode deixar o oponente em confusão.",
+   "effect": "Tem chance de deixar o alvo em confusão."
+  }
+ },
+ "items": {
+  "master-ball": {
+   "display_name": "Bola Mestra",
+   "description": "A melhor Bola, com desempenho máximo. Captura qualquer Pokémon selvagem sem falhar.",
+   "effect": "Captura um Pokémon selvagem sempre."
+  },
+  "ultra-ball": {
+   "display_name": "Ultra Bola",
+   "description": "Uma Bola de altíssima qualidade, com taxa de captura de Pokémon maior que a da Grande Bola.",
+   "effect": "Tenta capturar um Pokémon selvagem. Taxa de sucesso 2×."
+  },
+  "great-ball": {
+   "display_name": "Grande Bola",
+   "description": "Uma Bola de boa qualidade, com taxa de captura de Pokémon maior que a da Poké Bola comum.",
+   "effect": "Tenta capturar um Pokémon selvagem. Taxa de sucesso 1,5×."
+  },
+  "poke-ball": {
+   "display_name": "Poké Bola",
+   "description": "Uma Bola lançada para capturar Pokémon selvagens. Tem formato de cápsula.",
+   "effect": "Tenta capturar um Pokémon selvagem."
+  },
+  "safari-ball": {
+   "display_name": "Bola Safári",
+   "description": "Uma Bola especial usada apenas na Zona Safári. Tem estampa de camuflagem.",
+   "effect": "Tenta capturar um Pokémon selvagem no Grande Pântano ou na Zona Safári. Taxa de sucesso 1,5×."
+  },
+  "net-ball": {
+   "display_name": "Bola Rede",
+   "description": "Uma Bola diferente, especialmente eficaz em Pokémon dos tipos Água e Inseto.",
+   "effect": "Tenta capturar um Pokémon selvagem. Taxa de sucesso 3× para Pokémon dos tipos Água e Inseto."
+  },
+  "dive-ball": {
+   "display_name": "Bola Mergulho",
+   "description": "Uma Bola diferente, especialmente eficaz em Pokémon das profundezas do mar.",
+   "effect": "Tenta capturar um Pokémon selvagem. Taxa de sucesso 3,5× debaixo d'água, pescando ou surfando."
+  },
+  "nest-ball": {
+   "display_name": "Bola Ninho",
+   "description": "Uma Bola diferente, especialmente eficaz em Pokémon mais fracos.",
+   "effect": "Tenta capturar um Pokémon selvagem. Taxa de sucesso 3,9× para Pokémon de nível 1, caindo gradualmente até 1× no nível 30."
+  },
+  "repeat-ball": {
+   "display_name": "Bola Repetição",
+   "description": "Uma Bola diferente, especialmente eficaz em Pokémon já capturados antes.",
+   "effect": "Tenta capturar um Pokémon selvagem. Taxa de sucesso 3× para Pokémon já capturados."
+  },
+  "timer-ball": {
+   "display_name": "Bola Tempo",
+   "description": "Uma Bola diferente, que fica cada vez melhor quanto mais turnos a batalha durar.",
+   "effect": "Tenta capturar um Pokémon selvagem. A taxa de sucesso aumenta 0,1× (Gen V: 0,3×) a cada turno, até o máximo de 4×."
+  },
+  "luxury-ball": {
+   "display_name": "Bola Luxo",
+   "description": "Uma Bola confortável que faz o Pokémon selvagem capturado ficar amigável rapidamente.",
+   "effect": "Tenta capturar um Pokémon selvagem. O Pokémon capturado começa com 200 de felicidade."
+  },
+  "premier-ball": {
+   "display_name": "Bola Premier",
+   "description": "Uma Bola rara, feita especialmente para comemorar algum evento.",
+   "effect": "Tenta capturar um Pokémon selvagem."
+  },
+  "potion": {
+   "display_name": "Poção",
+   "description": "Um remédio em spray para ferimentos. Restaura 20 PS de um Pokémon.",
+   "effect": "Restaura 20 PS."
+  },
+  "antidote": {
+   "display_name": "Antídoto",
+   "description": "Um remédio em spray. Cura um Pokémon do envenenamento.",
+   "effect": "Cura envenenamento."
+  },
+  "burn-heal": {
+   "display_name": "Cura Queimadura",
+   "description": "Um remédio em spray. Cura a queimadura de um Pokémon.",
+   "effect": "Cura queimadura."
+  },
+  "ice-heal": {
+   "display_name": "Cura Congelamento",
+   "description": "Um remédio em spray. Descongela um Pokémon congelado.",
+   "effect": "Cura congelamento."
+  },
+  "awakening": {
+   "display_name": "Despertar",
+   "description": "Um remédio em spray. Acorda um Pokémon adormecido.",
+   "effect": "Cura o sono."
+  },
+  "paralyze-heal": {
+   "display_name": "Cura Paralisia",
+   "description": "Um remédio em spray. Cura um Pokémon da paralisia.",
+   "effect": "Cura paralisia."
+  },
+  "full-restore": {
+   "display_name": "Restauração Total",
+   "description": "Um remédio que restaura todos os PS e cura qualquer problema de status de um Pokémon.",
+   "effect": "Restaura todos os PS e cura qualquer problema de status e confusão."
+  },
+  "max-potion": {
+   "display_name": "Poção Máxima",
+   "description": "Um remédio em spray para ferimentos. Restaura todos os PS de um Pokémon.",
+   "effect": "Restaura todos os PS."
+  },
+  "hyper-potion": {
+   "display_name": "Hiper Poção",
+   "description": "Um remédio em spray para ferimentos. Restaura 200 PS de um Pokémon.",
+   "effect": "Restaura 200 PS."
+  },
+  "super-potion": {
+   "display_name": "Super Poção",
+   "description": "Um remédio em spray para ferimentos. Restaura 50 PS de um Pokémon.",
+   "effect": "Restaura 50 PS."
+  },
+  "full-heal": {
+   "display_name": "Cura Total",
+   "description": "Um remédio em spray. Cura todos os problemas de status de um Pokémon.",
+   "effect": "Cura qualquer problema de status e confusão."
+  },
+  "revive": {
+   "display_name": "Reviver",
+   "description": "Um remédio que reanima um Pokémon desmaiado, restaurando metade dos PS máximos.",
+   "effect": "Reanima com metade dos PS."
+  },
+  "max-revive": {
+   "display_name": "Reviver Máximo",
+   "description": "Um remédio que reanima um Pokémon desmaiado, restaurando todos os PS.",
+   "effect": "Reanima com todos os PS."
+  },
+  "fresh-water": {
+   "display_name": "Água Fresca",
+   "description": "Água com alto teor de minerais. Restaura 50 PS de um Pokémon.",
+   "effect": "Restaura 50 PS."
+  },
+  "soda-pop": {
+   "display_name": "Refrigerante",
+   "description": "Uma bebida gaseificada. Restaura 60 PS de um Pokémon.",
+   "effect": "Restaura 60 PS."
+  },
+  "lemonade": {
+   "display_name": "Limonada",
+   "description": "Uma bebida bem docinha. Restaura 80 PS de um Pokémon.",
+   "effect": "Restaura 80 PS."
+  },
+  "moomoo-milk": {
+   "display_name": "Leite Moomoo",
+   "description": "Leite altamente nutritivo. Restaura 100 PS de um Pokémon.",
+   "effect": "Restaura 100 PS."
+  },
+  "energy-powder": {
+   "display_name": "Pó Energético",
+   "description": "Um pó medicinal muito amargo. Restaura 50 PS de um Pokémon.",
+   "effect": "Restaura 50 PS, mas diminui a felicidade."
+  },
+  "energy-root": {
+   "display_name": "Raiz Energética",
+   "description": "Uma raiz muito amarga. Restaura 200 PS de um Pokémon.",
+   "effect": "Restaura 200 PS, mas diminui a felicidade."
+  },
+  "heal-powder": {
+   "display_name": "Pó Curativo",
+   "description": "Um pó medicinal muito amargo. Cura todos os problemas de status de um Pokémon.",
+   "effect": "Cura qualquer problema de status, mas diminui a felicidade."
+  },
+  "revival-herb": {
+   "display_name": "Erva Revitalizante",
+   "description": "Uma erva medicinal muito amarga. Reanima um Pokémon desmaiado, restaurando todos os PS.",
+   "effect": "Reanima com todos os PS, mas diminui a felicidade."
+  },
+  "ether": {
+   "display_name": "Éter",
+   "description": "Restaura 10 PP de um golpe escolhido de um Pokémon.",
+   "effect": "Restaura 10 PP de um golpe."
+  },
+  "max-ether": {
+   "display_name": "Éter Máximo",
+   "description": "Restaura totalmente os PP de um golpe escolhido de um Pokémon.",
+   "effect": "Restaura todos os PP de um golpe."
+  },
+  "elixir": {
+   "display_name": "Elixir",
+   "description": "Restaura 10 PP de cada golpe de um Pokémon.",
+   "effect": "Restaura 10 PP de cada golpe."
+  },
+  "max-elixir": {
+   "display_name": "Elixir Máximo",
+   "description": "Restaura totalmente os PP de todos os golpes de um Pokémon.",
+   "effect": "Restaura todos os PP de cada golpe."
+  },
+  "lava-cookie": {
+   "display_name": "Biscoito de Lava",
+   "description": "Especialidade local da Cidade Lavaridge. Cura todos os problemas de status de um Pokémon.",
+   "effect": "Cura qualquer problema de status e confusão."
+  },
+  "berry-juice": {
+   "display_name": "Suco de Fruta",
+   "description": "Um suco 100% puro. Restaura 20 PS de um Pokémon.",
+   "effect": "Restaura 20 PS."
+  },
+  "sacred-ash": {
+   "display_name": "Cinza Sagrada",
+   "description": "Reanima todos os Pokémon desmaiados, restaurando todos os PS.",
+   "effect": "Reanima todos os Pokémon desmaiados com todos os PS."
+  },
+  "moon-stone": {
+   "display_name": "Pedra da Lua",
+   "description": "Uma pedra peculiar que faz certas espécies de Pokémon evoluírem. É preta como o céu noturno.",
+   "effect": "Evolui Clefairy em Clefable, Jigglypuff em Wigglytuff, Munna em Musharna, Nidorina em Nidoqueen, Nidorino em Nidoking ou Skitty em Delcatty."
+  },
+  "fire-stone": {
+   "display_name": "Pedra de Fogo",
+   "description": "Uma pedra peculiar que faz certas espécies de Pokémon evoluírem. Tem cor laranja.",
+   "effect": "Evolui Eevee em Flareon, Growlithe em Arcanine, Pansear em Simisear ou Vulpix em Ninetales."
+  },
+  "thunder-stone": {
+   "display_name": "Pedra Trovão",
+   "description": "Uma pedra peculiar que faz certas espécies de Pokémon evoluírem. Tem um desenho de raio.",
+   "effect": "Evolui Eelektrik em Eelektross, Eevee em Jolteon ou Pikachu em Raichu."
+  },
+  "water-stone": {
+   "display_name": "Pedra d'Água",
+   "description": "Uma pedra peculiar que faz certas espécies de Pokémon evoluírem. É de um azul-claro transparente.",
+   "effect": "Evolui Eevee em Vaporeon, Lombre em Ludicolo, Panpour em Simipour, Poliwhirl em Poliwrath, Shellder em Cloyster ou Staryu em Starmie."
+  },
+  "leaf-stone": {
+   "display_name": "Pedra Folha",
+   "description": "Uma pedra peculiar que faz certas espécies de Pokémon evoluírem. Tem um desenho de folha.",
+   "effect": "Evolui Exeggcute em Exeggutor, Gloom em Vileplume, Nuzleaf em Shiftry, Pansage em Simisage ou Weepinbell em Victreebel."
+  },
+  "tiny-mushroom": {
+   "display_name": "Cogumelo Pequeno",
+   "description": "Um cogumelo pequeno e raro. É bem popular entre certas pessoas.",
+   "effect": "Fire Red e Leaf Green: troque dois por golpes de nível já esquecidos. Venda por 250 Pokédólares, ou para a Empregada Faminta por 500 Pokédólares."
+  },
+  "big-mushroom": {
+   "display_name": "Cogumelo Grande",
+   "description": "Um cogumelo grande e raro. É muito popular entre certas pessoas.",
+   "effect": "Fire Red e Leaf Green: troque por golpes de nível já esquecidos. Venda por 2500 Pokédólares, ou para a Empregada Faminta por 5000 Pokédólares."
+  },
+  "pearl": {
+   "display_name": "Pérola",
+   "description": "Uma pérola relativamente pequena, com um belo brilho prateado. Pode ser vendida por pouco.",
+   "effect": "Venda por 700 Pokédólares, ou para o Colecionador de Minérios por 1400 Pokédólares."
+  },
+  "big-pearl": {
+   "display_name": "Pérola Grande",
+   "description": "Uma pérola bem grande, com um belo brilho prateado. Pode ser vendida por um preço alto.",
+   "effect": "Venda por 3750 Pokédólares, ou para o Colecionador de Minérios por 7500 Pokédólares."
+  },
+  "stardust": {
+   "display_name": "Poeira Estelar",
+   "description": "Uma bela areia vermelha, solta e sedosa. Pode ser vendida por um preço alto.",
+   "effect": "Venda por 1000 Pokédólares, ou para o Colecionador de Minérios por 2000 Pokédólares."
+  },
+  "star-piece": {
+   "display_name": "Pedaço de Estrela",
+   "description": "Um fragmento de uma bela gema com brilho vermelho. Pode ser vendido por um preço alto.",
+   "effect": "Platinum: troque por um Fragmento de cada cor. Black e White: troque por um PP Up. Venda por 4900 Pokédólares, ou para o Colecionador de Minérios por 9800 Pokédólares."
+  },
+  "nugget": {
+   "display_name": "Pepita",
+   "description": "Uma pepita de ouro puro com um brilho intenso. Pode ser vendida por um preço alto.",
+   "effect": "Venda por 5000 Pokédólares, ou para o Colecionador de Minérios por 10000 Pokédólares."
+  },
+  "chesto-berry": {
+   "display_name": "Fruta Chesto",
+   "description": "Quando segurada por um Pokémon, é usada em batalha para acordá-lo.",
+   "effect": "Segurada: consumida quando adormecido para curar o sono."
+  },
+  "rawst-berry": {
+   "display_name": "Fruta Rawst",
+   "description": "Quando segurada por um Pokémon, é usada em batalha para curar queimaduras.",
+   "effect": "Segurada: consumida quando queimado para curar a queimadura."
+  },
+  "aspear-berry": {
+   "display_name": "Fruta Aspear",
+   "description": "Quando segurada por um Pokémon, é usada em batalha para descongelá-lo.",
+   "effect": "Segurada: consumida quando congelado para curar o congelamento."
+  },
+  "oran-berry": {
+   "display_name": "Fruta Oran",
+   "description": "Quando segurada por um Pokémon, é usada em batalha para restaurar 10 PS.",
+   "effect": "Segurada: consumida com 1/2 dos PS máximos para recuperar 10 PS."
+  },
+  "sitrus-berry": {
+   "display_name": "Fruta Sitrus",
+   "description": "Quando segurada por um Pokémon, é usada em batalha para restaurar 30 PS.",
+   "effect": "Segurada: consumida com 1/2 dos PS máximos para recuperar 1/4 dos PS máximos."
+  },
+  "silver-powder": {
+   "display_name": "Pó Prateado",
+   "description": "Item para um Pokémon segurar. Um pó prateado brilhante que aumenta o poder dos golpes do tipo Inseto.",
+   "effect": "Segurado: golpes do tipo Inseto do portador causam 20% mais dano."
+  },
+  "focus-band": {
+   "display_name": "Faixa do Foco",
+   "description": "Item para um Pokémon segurar. O portador pode resistir a um ataque, ficando com apenas 1 PS.",
+   "effect": "Segurado: o portador tem 10% de chance de sobreviver a ataques ou a dano autoinfligido com 1 PS."
+  },
+  "lucky-egg": {
+   "display_name": "Ovo da Sorte",
+   "description": "Item para um Pokémon segurar. Um ovo cheio de felicidade que rende pontos de EXP extras em batalha.",
+   "effect": "Segurado: aumenta em 50% a EXP ganha em batalha."
+  },
+  "soft-sand": {
+   "display_name": "Areia Macia",
+   "description": "Item para um Pokémon segurar. Uma areia solta e sedosa que aumenta o poder dos golpes do tipo Terrestre.",
+   "effect": "Segurado: golpes do tipo Terrestre do portador causam 20% mais dano."
+  },
+  "hard-stone": {
+   "display_name": "Pedra Dura",
+   "description": "Item para um Pokémon segurar. Uma pedra inquebrável que aumenta o poder dos golpes do tipo Pedra.",
+   "effect": "Segurado: golpes do tipo Pedra do portador causam 20% mais dano."
+  },
+  "magnet": {
+   "display_name": "Ímã",
+   "description": "Item para um Pokémon segurar. Um ímã poderoso que aumenta o poder dos golpes do tipo Elétrico.",
+   "effect": "Segurado: golpes do tipo Elétrico do portador causam 20% mais dano."
+  },
+  "sharp-beak": {
+   "display_name": "Bico Afiado",
+   "description": "Item para um Pokémon segurar. Um bico longo e afiado que aumenta o poder dos golpes do tipo Voador.",
+   "effect": "Segurado: golpes do tipo Voador do portador causam 20% mais dano."
+  },
+  "poison-barb": {
+   "display_name": "Farpa Venenosa",
+   "description": "Item para um Pokémon segurar. Uma pequena farpa venenosa que aumenta o poder dos golpes do tipo Venenoso.",
+   "effect": "Segurado: golpes do tipo Venenoso do portador causam 20% mais dano."
+  },
+  "never-melt-ice": {
+   "display_name": "Gelo Eterno",
+   "description": "Item para um Pokémon segurar. Um pedaço de gelo que repele o calor e fortalece golpes do tipo Gelo.",
+   "effect": "Segurado: golpes do tipo Gelo do portador causam 20% mais dano."
+  },
+  "spell-tag": {
+   "display_name": "Etiqueta Enfeitiçada",
+   "description": "Item para um Pokémon segurar. Uma etiqueta sinistra e assustadora que fortalece golpes do tipo Fantasma.",
+   "effect": "Segurado: golpes do tipo Fantasma do portador causam 20% mais dano."
+  },
+  "twisted-spoon": {
+   "display_name": "Colher Torta",
+   "description": "Item para um Pokémon segurar. Uma colher imbuída de poder telecinético que fortalece golpes do tipo Psíquico.",
+   "effect": "Segurado: golpes do tipo Psíquico do portador causam 20% mais dano."
+  },
+  "dragon-fang": {
+   "display_name": "Presa de Dragão",
+   "description": "Item para um Pokémon segurar. Uma presa dura e afiada que aumenta o poder dos golpes do tipo Dragão.",
+   "effect": "Segurado: golpes do tipo Dragão do portador causam 20% mais dano."
+  },
+  "metal-powder": {
+   "display_name": "Pó Metálico",
+   "description": "Um pó fino e duro para Ditto segurar. Aumenta a Defesa de Ditto.",
+   "effect": "Aumenta a Defesa e a Defesa Especial de Ditto em 50%. O bônus é perdido após se transformar."
+  },
+  "thick-club": {
+   "display_name": "Osso Grosso",
+   "description": "Um osso duro de algum tipo para Cubone ou Marowak segurar. Aumenta o Ataque.",
+   "effect": "Dobra o Ataque de Cubone ou Marowak."
+  },
+  "stick": {
+   "display_name": "Alho-poró",
+   "description": "Um talo de alho-poró para Farfetch’d segurar. Aumenta a chance de acerto crítico de Farfetch’d.",
+   "effect": "Aumenta em dois estágios a chance de acerto crítico de Farfetch’d."
+  },
+  "link-cable": {
+   "display_name": "Cabo de Conexão",
+   "description": "Um cabo de conexão. Certos Pokémon evoluem quando ligados a ele.",
+   "effect": "Faz evoluir os Pokémon que só evoluem por troca."
+  }
+ },
+ "abilities": {
+  "arena-trap": {
+   "display_name": "Armadilha de Areia",
+   "description": "Impede a fuga.",
+   "effect": "Impede que os oponentes fujam ou sejam trocados. Não afeta Pokémon do tipo Voador nem Pokémon no ar."
+  },
+  "battle-armor": {
+   "display_name": "Armadura de Batalha",
+   "description": "Bloqueia acertos críticos.",
+   "effect": "Protege contra acertos críticos."
+  },
+  "blaze": {
+   "display_name": "Chama",
+   "description": "Fortalece golpes de Fogo em apuros.",
+   "effect": "Fortalece golpes do tipo Fogo, causando 1,5× de dano com 1/3 dos PS máximos ou menos."
+  },
+  "chlorophyll": {
+   "display_name": "Clorofila",
+   "description": "Aumenta a Velocidade sob sol forte.",
+   "effect": "Dobra a Velocidade sob sol forte."
+  },
+  "clear-body": {
+   "display_name": "Corpo Puro",
+   "description": "Impede a redução de atributos.",
+   "effect": "Impede que outros Pokémon reduzam seus atributos."
+  },
+  "cloud-nine": {
+   "display_name": "Nuvem Nove",
+   "description": "Anula os efeitos do clima.",
+   "effect": "Anula todos os efeitos do clima, mas não impede o clima em si."
+  },
+  "compound-eyes": {
+   "display_name": "Olhos Compostos",
+   "description": "Aumenta a precisão.",
+   "effect": "Aumenta a precisão dos golpes para 1,3×."
+  },
+  "cute-charm": {
+   "display_name": "Charme Fofo",
+   "description": "Causa paixão ao contato.",
+   "effect": "Tem 30% de chance de deixar apaixonado o Pokémon que o atacar com contato."
+  },
+  "damp": {
+   "display_name": "Umidade",
+   "description": "Impede a autodestruição.",
+   "effect": "Impede que Autodestruição, Explosão e Rescaldo funcionem enquanto o Pokémon estiver em batalha."
+  },
+  "early-bird": {
+   "display_name": "Madrugador",
+   "description": "Acorda rapidamente.",
+   "effect": "Faz o sono passar duas vezes mais rápido."
+  },
+  "effect-spore": {
+   "display_name": "Esporos",
+   "description": "Solta esporos ao contato.",
+   "effect": "Tem 30% de chance de causar paralisia, envenenamento ou sono no Pokémon que o atacar com contato."
+  },
+  "flame-body": {
+   "display_name": "Corpo de Chamas",
+   "description": "Queima o oponente ao contato.",
+   "effect": "Tem 30% de chance de queimar o Pokémon que o atacar com contato."
+  },
+  "flash-fire": {
+   "display_name": "Fogo Instantâneo",
+   "description": "Fica mais forte se atingido por fogo.",
+   "effect": "Protege contra golpes do tipo Fogo. Após bloquear um, os golpes de Fogo do próprio Pokémon causam 1,5× de dano até ele sair da batalha."
+  },
+  "guts": {
+   "display_name": "Coragem",
+   "description": "Aumenta o Ataque quando afetado.",
+   "effect": "Aumenta o Ataque para 1,5× quando sofre um problema de status."
+  },
+  "hyper-cutter": {
+   "display_name": "Hipercortador",
+   "description": "Impede a redução do Ataque.",
+   "effect": "Impede que outros Pokémon reduzam seu Ataque."
+  },
+  "illuminate": {
+   "display_name": "Iluminação",
+   "description": "Aumenta a taxa de encontros.",
+   "effect": "Dobra a taxa de encontros com Pokémon selvagens."
+  },
+  "immunity": {
+   "display_name": "Imunidade",
+   "description": "Impede o envenenamento.",
+   "effect": "Impede o envenenamento."
+  },
+  "inner-focus": {
+   "display_name": "Foco Interno",
+   "description": "Impede o recuo.",
+   "effect": "Impede o recuo."
+  },
+  "insomnia": {
+   "display_name": "Insônia",
+   "description": "Impede o sono.",
+   "effect": "Impede o sono."
+  },
+  "intimidate": {
+   "display_name": "Intimidação",
+   "description": "Reduz o Ataque do oponente.",
+   "effect": "Reduz o Ataque dos oponentes em um estágio ao entrar na batalha."
+  },
+  "keen-eye": {
+   "display_name": "Olhar Aguçado",
+   "description": "Impede a perda de precisão.",
+   "effect": "Impede que a precisão seja reduzida."
+  },
+  "levitate": {
+   "display_name": "Levitação",
+   "description": "Imune a ataques Terrestres.",
+   "effect": "Evita golpes do tipo Terrestre."
+  },
+  "lightning-rod": {
+   "display_name": "Para-raios",
+   "description": "Atrai golpes elétricos.",
+   "effect": "Redireciona para este Pokémon, quando possível, golpes Elétricos de alvo único. Absorve golpes Elétricos, aumentando o Ataque Especial em um estágio."
+  },
+  "limber": {
+   "display_name": "Flexibilidade",
+   "description": "Impede a paralisia.",
+   "effect": "Impede a paralisia."
+  },
+  "liquid-ooze": {
+   "display_name": "Lodo Líquido",
+   "description": "Drenar causa ferimentos.",
+   "effect": "Causa aos oponentes que usam golpes de drenagem o mesmo dano que eles recuperariam."
+  },
+  "magnet-pull": {
+   "display_name": "Atração Magnética",
+   "description": "Prende Pokémon do tipo Aço.",
+   "effect": "Impede que oponentes do tipo Aço fujam ou sejam trocados."
+  },
+  "natural-cure": {
+   "display_name": "Cura Natural",
+   "description": "Cura-se ao sair da batalha.",
+   "effect": "Cura qualquer problema de status ao ser trocado."
+  },
+  "oblivious": {
+   "display_name": "Indiferença",
+   "description": "Impede a paixão.",
+   "effect": "Impede a paixão e protege contra Sedução."
+  },
+  "overgrow": {
+   "display_name": "Supercrescimento",
+   "description": "Fortalece golpes de Planta em apuros.",
+   "effect": "Fortalece golpes do tipo Planta, causando 1,5× de dano com 1/3 dos PS máximos ou menos."
+  },
+  "own-tempo": {
+   "display_name": "Ritmo Próprio",
+   "description": "Impede a confusão.",
+   "effect": "Impede a confusão."
+  },
+  "pickup": {
+   "display_name": "Coleta",
+   "description": "Pode recolher itens.",
+   "effect": "Recolhe itens segurados usados ou arremessados por outros Pokémon. Também pode encontrar um item após a batalha."
+  },
+  "poison-point": {
+   "display_name": "Ponto Venenoso",
+   "description": "Envenena o oponente ao contato.",
+   "effect": "Tem 30% de chance de envenenar o Pokémon que o atacar com contato."
+  },
+  "pressure": {
+   "display_name": "Pressão",
+   "description": "Aumenta o gasto de PP do oponente.",
+   "effect": "Aumenta em um o custo de PP dos golpes que tiverem este Pokémon como alvo."
+  },
+  "rock-head": {
+   "display_name": "Cabeça de Pedra",
+   "description": "Impede dano de recuo.",
+   "effect": "Protege contra dano de recuo."
+  },
+  "run-away": {
+   "display_name": "Fuga",
+   "description": "Facilita a fuga.",
+   "effect": "Garante a fuga de batalhas contra Pokémon selvagens."
+  },
+  "sand-veil": {
+   "display_name": "Véu de Areia",
+   "description": "Aumenta a evasão em tempestade de areia.",
+   "effect": "Aumenta a evasão para 1,25× durante tempestade de areia. Protege contra o dano da tempestade de areia."
+  },
+  "serene-grace": {
+   "display_name": "Graça Serena",
+   "description": "Favorece efeitos adicionais.",
+   "effect": "Dobra a chance de os efeitos adicionais dos golpes ocorrerem."
+  },
+  "shed-skin": {
+   "display_name": "Troca de Pele",
+   "description": "Cura o corpo trocando de pele.",
+   "effect": "Tem 33% de chance de curar qualquer problema de status ao fim de cada turno."
+  },
+  "shell-armor": {
+   "display_name": "Armadura de Concha",
+   "description": "Bloqueia acertos críticos.",
+   "effect": "Protege contra acertos críticos."
+  },
+  "shield-dust": {
+   "display_name": "Pó Protetor",
+   "description": "Impede efeitos adicionais.",
+   "effect": "Protege contra os efeitos adicionais dos golpes recebidos."
+  },
+  "soundproof": {
+   "display_name": "À Prova de Som",
+   "description": "Evita golpes sonoros.",
+   "effect": "Protege contra golpes baseados em som."
+  },
+  "static": {
+   "display_name": "Estática",
+   "description": "Paralisa ao contato.",
+   "effect": "Tem 30% de chance de paralisar o Pokémon que o atacar com contato."
+  },
+  "stench": {
+   "display_name": "Mau Cheiro",
+   "description": "Ajuda a afastar Pokémon selvagens.",
+   "effect": "Tem 10% de chance de fazer o Pokémon alvo recuar a cada acerto."
+  },
+  "sticky-hold": {
+   "display_name": "Aderência",
+   "description": "Impede o roubo de itens.",
+   "effect": "Impede que outros Pokémon removam o item segurado."
+  },
+  "sturdy": {
+   "display_name": "Robustez",
+   "description": "Anula ataques de nocaute em um golpe.",
+   "effect": "Impede ser nocauteado com os PS cheios, ficando com 1 PS. Protege contra golpes de nocaute instantâneo independentemente dos PS."
+  },
+  "swarm": {
+   "display_name": "Enxame",
+   "description": "Fortalece golpes de Inseto em apuros.",
+   "effect": "Fortalece golpes do tipo Inseto, causando 1,5× de dano com 1/3 dos PS máximos ou menos."
+  },
+  "swift-swim": {
+   "display_name": "Nado Rápido",
+   "description": "Aumenta a Velocidade na chuva.",
+   "effect": "Dobra a Velocidade durante a chuva."
+  },
+  "synchronize": {
+   "display_name": "Sincronia",
+   "description": "Repassa problemas de status.",
+   "effect": "Copia queimaduras, paralisia e envenenamento recebidos para o Pokémon que os causou."
+  },
+  "thick-fat": {
+   "display_name": "Gordura Espessa",
+   "description": "Proteção contra calor e frio.",
+   "effect": "Reduz pela metade o dano de golpes dos tipos Fogo e Gelo."
+  },
+  "torrent": {
+   "display_name": "Torrente",
+   "description": "Fortalece golpes de Água em apuros.",
+   "effect": "Fortalece golpes do tipo Água, causando 1,5× de dano com 1/3 dos PS máximos ou menos."
+  },
+  "trace": {
+   "display_name": "Rastro",
+   "description": "Copia a habilidade especial.",
+   "effect": "Copia a habilidade de um oponente ao entrar na batalha."
+  },
+  "vital-spirit": {
+   "display_name": "Espírito Vital",
+   "description": "Impede o sono.",
+   "effect": "Impede o sono."
+  },
+  "volt-absorb": {
+   "display_name": "Absorção Elétrica",
+   "description": "Transforma eletricidade em PS.",
+   "effect": "Absorve golpes do tipo Elétrico, recuperando 1/4 dos PS máximos."
+  },
+  "water-absorb": {
+   "display_name": "Absorção de Água",
+   "description": "Transforma água em PS.",
+   "effect": "Absorve golpes do tipo Água, recuperando 1/4 dos PS máximos."
+  },
+  "water-veil": {
+   "display_name": "Véu de Água",
+   "description": "Impede queimaduras.",
+   "effect": "Impede queimaduras."
+  }
+ },
+ "natures": {
+  "adamant": "Firme",
+  "bashful": "Acanhada",
+  "bold": "Ousada",
+  "brave": "Corajosa",
+  "calm": "Calma",
+  "careful": "Cuidadosa",
+  "docile": "Dócil",
+  "gentle": "Gentil",
+  "hardy": "Resistente",
+  "hasty": "Apressada",
+  "impish": "Travessa",
+  "jolly": "Alegre",
+  "lax": "Relaxada",
+  "lonely": "Solitária",
+  "mild": "Branda",
+  "modest": "Modesta",
+  "naive": "Ingênua",
+  "naughty": "Levada",
+  "quiet": "Quieta",
+  "quirky": "Peculiar",
+  "rash": "Imprudente",
+  "relaxed": "Tranquila",
+  "sassy": "Atrevida",
+  "serious": "Séria",
+  "timid": "Tímida"
+ },
+ "species": {
+  "1": {
+   "genus": "Pokémon Semente",
+   "dex_entry": "Desde o dia em que este Pokémon nasce, há uma semente de planta em suas costas. A semente cresce lentamente."
+  },
+  "2": {
+   "genus": "Pokémon Semente",
+   "dex_entry": "Há um bulbo de planta em suas costas. Dizem que, ao absorver nutrientes, o bulbo desabrocha em uma grande flor."
+  },
+  "3": {
+   "genus": "Pokémon Semente",
+   "dex_entry": "Um aroma encantador emana de sua flor. A fragrância acalma aqueles que estão em batalha."
+  },
+  "4": {
+   "genus": "Pokémon Lagarto",
+   "dex_entry": "Desde o nascimento, uma chama arde na ponta de sua cauda. Sua vida chegaria ao fim se a chama se apagasse."
+  },
+  "5": {
+   "genus": "Pokémon Chama",
+   "dex_entry": "Ele chicoteia com a cauda para derrubar o inimigo. Depois, dilacera o oponente caído com suas garras afiadas."
+  },
+  "6": {
+   "genus": "Pokémon Chama",
+   "dex_entry": "Suas asas podem levar este Pokémon a uma altitude de quase 1.400 metros. Ele cospe fogo em temperaturas altíssimas."
+  },
+  "7": {
+   "genus": "Pokémon Tartaruguinha",
+   "dex_entry": "Quando recolhe o longo pescoço para dentro do casco, ele esguicha água com força vigorosa."
+  },
+  "8": {
+   "genus": "Pokémon Tartaruga",
+   "dex_entry": "Este Pokémon é muito popular como animal de estimação. Sua cauda coberta de pelos é um símbolo de longevidade."
+  },
+  "9": {
+   "genus": "Pokémon Marisco",
+   "dex_entry": "Ele esmaga o inimigo sob seu corpo pesado até fazê-lo desmaiar. Em apuros, recolhe-se dentro do casco."
+  },
+  "10": {
+   "genus": "Pokémon Minhoca",
+   "dex_entry": "É coberto por uma pele verde. Ao crescer, troca de pele, envolve-se em seda e se torna um casulo."
+  },
+  "11": {
+   "genus": "Pokémon Casulo",
+   "dex_entry": "Embora esteja envolto em uma casca resistente, o corpo lá dentro é mole. Não aguenta um ataque violento."
+  },
+  "12": {
+   "genus": "Pokémon Borboleta",
+   "dex_entry": "As asas são protegidas por um pó que repele a chuva. Por isso, este Pokémon consegue voar mesmo debaixo de chuva."
+  },
+  "13": {
+   "genus": "Pokémon Inseto Peludo",
+   "dex_entry": "É encontrado com frequência em florestas e campos. Tem um ferrão afiado e venenoso de cerca de 5 cm no topo da cabeça."
+  },
+  "14": {
+   "genus": "Pokémon Casulo",
+   "dex_entry": "Este Pokémon está em um estágio temporário enquanto forma seu corpo. Quase não consegue se mover sozinho."
+  },
+  "15": {
+   "genus": "Pokémon Abelha Venenosa",
+   "dex_entry": "Pode aparecer em enxames. Voa em velocidade violenta, sempre ferroando com o ferrão venenoso na traseira."
+  },
+  "16": {
+   "genus": "Pokémon Passarinho",
+   "dex_entry": "Não gosta de lutar. Esconde-se no capim alto e em lugares assim, procurando alimentos como pequenos insetos."
+  },
+  "17": {
+   "genus": "Pokémon Pássaro",
+   "dex_entry": "As garras de seus pés são bem desenvolvidas. Consegue levar presas como um Exeggcute até seu ninho a mais de 100 km de distância."
+  },
+  "18": {
+   "genus": "Pokémon Pássaro",
+   "dex_entry": "Abre amplamente suas asas deslumbrantes para intimidar os inimigos. Cruza os céus a uma velocidade de Mach 2."
+  },
+  "19": {
+   "genus": "Pokémon Rato",
+   "dex_entry": "Suas presas são longas e muito afiadas. Como crescem sem parar, ele rói coisas duras para desgastá-las."
+  },
+  "20": {
+   "genus": "Pokémon Rato",
+   "dex_entry": "Cada uma de suas patas traseiras tem três dedos. Eles são palmados, o que permite que atravesse rios a nado."
+  },
+  "21": {
+   "genus": "Pokémon Passarinho",
+   "dex_entry": "Voa agitado de um lado para o outro. Mesmo sendo frágil, pode ser um adversário difícil ao usar Golpe Espelho."
+  },
+  "22": {
+   "genus": "Pokémon Bico",
+   "dex_entry": "Suas asas enormes e magníficas o mantêm suspenso no céu. Consegue voar um dia inteiro sem pousar."
+  },
+  "23": {
+   "genus": "Pokémon Cobra",
+   "dex_entry": "É muito comum em campos e lugares assim. Coloca a língua para dentro e para fora para sentir o perigo ao redor."
+  },
+  "24": {
+   "genus": "Pokémon Naja",
+   "dex_entry": "O desenho em sua barriga parece um rosto assustador. Inimigos fracos fogem só de ver o desenho."
+  },
+  "25": {
+   "genus": "Pokémon Rato",
+   "dex_entry": "Tem pequenas bolsas elétricas nas duas bochechas. Se ameaçado, libera cargas elétricas dessas bolsas."
+  },
+  "26": {
+   "genus": "Pokémon Rato",
+   "dex_entry": "Suas cargas elétricas podem chegar a 100.000 volts. Um contato descuidado pode fazer até um elefante-indiano desmaiar."
+  },
+  "27": {
+   "genus": "Pokémon Rato",
+   "dex_entry": "Cava tocas e vive no subsolo. Se ameaçado, enrola-se como uma bola para se proteger."
+  },
+  "28": {
+   "genus": "Pokémon Rato",
+   "dex_entry": "É hábil em atacar com os espinhos das costas e suas garras afiadas enquanto corre de um lado para o outro."
+  },
+  "29": {
+   "genus": "Pokémon Alfinete Venenoso",
+   "dex_entry": "Embora seja pequeno, deve ser tratado com cautela por causa de seus ferrões extremamente venenosos. A fêmea tem chifres menores."
+  },
+  "30": {
+   "genus": "Pokémon Alfinete Venenoso",
+   "dex_entry": "A fêmea tem temperamento gentil. Emite gritos ultrassônicos capazes de confundir os inimigos."
+  },
+  "31": {
+   "genus": "Pokémon Broca",
+   "dex_entry": "O corpo é coberto por escamas rígidas como agulhas. Quando fica agitado, as agulhas se eriçam para fora."
+  },
+  "32": {
+   "genus": "Pokémon Alfinete Venenoso",
+   "dex_entry": "Bate suas grandes orelhas como asas quando escuta sons distantes. Projeta ferrões venenosos quando fica irritado."
+  },
+  "33": {
+   "genus": "Pokémon Alfinete Venenoso",
+   "dex_entry": "Irrita-se com facilidade. Balançando loucamente seu chifre bem desenvolvido, consegue perfurar até diamante."
+  },
+  "34": {
+   "genus": "Pokémon Broca",
+   "dex_entry": "É reconhecido por sua pele dura como pedra e seu chifre alongado. Cuidado com o chifre, pois ele contém veneno."
+  },
+  "35": {
+   "genus": "Pokémon Fada",
+   "dex_entry": "Sua aparência adorável faz dele um animal de estimação popular. Porém, é raro e difícil de encontrar."
+  },
+  "36": {
+   "genus": "Pokémon Fada",
+   "dex_entry": "Tem uma audição aguçada. Consegue ouvir com facilidade um alfinete caindo a quase 1 km de distância."
+  },
+  "37": {
+   "genus": "Pokémon Raposa",
+   "dex_entry": "Quando jovem, tem seis caudas deslumbrantes. Ao crescer, várias novas caudas brotam."
+  },
+  "38": {
+   "genus": "Pokémon Raposa",
+   "dex_entry": "Tem nove caudas longas e uma pelagem que brilha como ouro. Dizem que vive por 1.000 anos."
+  },
+  "39": {
+   "genus": "Pokémon Balão",
+   "dex_entry": "Cativa os inimigos com seus olhos enormes e redondos e depois os faz adormecer cantando uma melodia suave."
+  },
+  "40": {
+   "genus": "Pokémon Balão",
+   "dex_entry": "Sua pelagem é extremamente fina, densa e macia. O pelo agradabilíssimo transmite uma imagem de luxo."
+  },
+  "41": {
+   "genus": "Pokémon Morcego",
+   "dex_entry": "Não tem olhos. Em vez disso, usa seus gritos ultrassônicos como ecolocalização para voar na escuridão."
+  },
+  "42": {
+   "genus": "Pokémon Morcego",
+   "dex_entry": "Crava na presa suas presas afiadas como agulhas e suga mais de 300 ml de sangue de uma só vez."
+  },
+  "43": {
+   "genus": "Pokémon Erva Daninha",
+   "dex_entry": "Seu nome científico é “Oddium Wanderus”. Dizem que, à noite, caminha quase 300 metros com suas duas raízes."
+  },
+  "44": {
+   "genus": "Pokémon Erva Daninha",
+   "dex_entry": "Seus pistilos exalam um odor incrivelmente fétido. O fedor horrível pode causar desmaios a uma distância de 2 km."
+  },
+  "45": {
+   "genus": "Pokémon Flor",
+   "dex_entry": "Suas pétalas são as maiores do mundo. Espalha maliciosamente das pétalas um pólen que causa alergia."
+  },
+  "46": {
+   "genus": "Pokémon Cogumelo",
+   "dex_entry": "Das costas do inseto crescem cogumelos chamados tochukaso. Os cogumelos crescem junto com o inseto hospedeiro."
+  },
+  "47": {
+   "genus": "Pokémon Cogumelo",
+   "dex_entry": "Espalha esporos venenosos do chapéu do cogumelo. Na China, os esporos são usados como medicamento fitoterápico."
+  },
+  "48": {
+   "genus": "Pokémon Inseto",
+   "dex_entry": "Seus olhos funcionam como radar, permitindo que fique ativo na escuridão. Os olhos também disparam raios poderosos."
+  },
+  "49": {
+   "genus": "Pokémon Mariposa Venenosa",
+   "dex_entry": "As asas são cobertas por escamas semelhantes a pó. Cada vez que bate as asas, libera um pó altamente tóxico."
+  },
+  "50": {
+   "genus": "Pokémon Toupeira",
+   "dex_entry": "Escava o solo em pouca profundidade. Deixa um rastro de terra elevada por onde passa, o que facilita encontrá-lo."
+  },
+  "51": {
+   "genus": "Pokémon Toupeira",
+   "dex_entry": "Em batalha, cava pelo solo e ataca o inimigo desprevenido por uma direção inesperada."
+  },
+  "52": {
+   "genus": "Pokémon Gato Arranhador",
+   "dex_entry": "Durante o dia, tudo o que faz é dormir. À noite, patrulha seu território com os olhos brilhando."
+  },
+  "53": {
+   "genus": "Pokémon Gato Elegante",
+   "dex_entry": "Tem temperamento cruel. Cuidado se ele erguer a cauda bem reta. É sinal de que está prestes a dar o bote e morder."
+  },
+  "54": {
+   "genus": "Pokémon Pato",
+   "dex_entry": "Sofre constantemente de dor de cabeça. Quando a dor se intensifica, começa a usar poderes misteriosos."
+  },
+  "55": {
+   "genus": "Pokémon Pato",
+   "dex_entry": "As patas dianteiras são palmadas, o que faz dele um nadador habilidoso. Pode ser visto nadando com elegância em lagos e lugares assim."
+  },
+  "56": {
+   "genus": "Pokémon Macaco-Porco",
+   "dex_entry": "Leve e ágil, tem temperamento feroz. Quando fica irritado, entra em um frenesi incontrolável."
+  },
+  "57": {
+   "genus": "Pokémon Macaco-Porco",
+   "dex_entry": "Está sempre absurdamente furioso. Se começar uma perseguição, seguirá o alvo com tenacidade, não importa a distância."
+  },
+  "58": {
+   "genus": "Pokémon Filhote",
+   "dex_entry": "Muito amigável e fiel às pessoas. Tenta repelir inimigos latindo e mordendo."
+  },
+  "59": {
+   "genus": "Pokémon Lendário",
+   "dex_entry": "Um Pokémon descrito em lendas chinesas. Dizem que corre a uma velocidade inacreditável."
+  },
+  "60": {
+   "genus": "Pokémon Girino",
+   "dex_entry": "Sua pele preta e escorregadia é fina e úmida. Parte de seus órgãos internos pode ser vista através da pele como um padrão em espiral."
+  },
+  "61": {
+   "genus": "Pokémon Girino",
+   "dex_entry": "Suas duas pernas são bem desenvolvidas. Embora consiga viver em terra, prefere viver na água."
+  },
+  "62": {
+   "genus": "Pokémon Girino",
+   "dex_entry": "Nadador habilidoso, domina o crawl, o nado borboleta e muito mais. É mais rápido que os melhores nadadores humanos."
+  },
+  "63": {
+   "genus": "Pokémon Psi",
+   "dex_entry": "Dorme 18 horas por dia. Usa diversos poderes extrassensoriais mesmo enquanto dorme."
+  },
+  "64": {
+   "genus": "Pokémon Psi",
+   "dex_entry": "Aconteceu certa manhã: um garoto com poderes extrassensoriais acordou na cama transformado em Kadabra."
+  },
+  "65": {
+   "genus": "Pokémon Psi",
+   "dex_entry": "Não gosta muito de ataques físicos. Em vez disso, usa livremente poderes extrassensoriais para derrotar os inimigos."
+  },
+  "66": {
+   "genus": "Pokémon Superpoder",
+   "dex_entry": "Seu corpo inteiro é feito de músculos. Mesmo tendo o tamanho de uma criança humana, consegue arremessar 100 adultos."
+  },
+  "67": {
+   "genus": "Pokémon Superpoder",
+   "dex_entry": "Seu corpo formidável nunca se cansa. Ajuda as pessoas fazendo trabalhos como transportar cargas pesadas."
+  },
+  "68": {
+   "genus": "Pokémon Superpoder",
+   "dex_entry": "Seus quatro braços robustos conseguem disparar uma rajada de 1.000 socos em apenas dois segundos."
+  },
+  "69": {
+   "genus": "Pokémon Flor",
+   "dex_entry": "Seu botão parece um rosto humano. Por causa do botão, há rumores de que seja um tipo da lendária planta mandrágora."
+  },
+  "70": {
+   "genus": "Pokémon Papa-Moscas",
+   "dex_entry": "As partes em forma de folha funcionam como lâminas para cortar os inimigos. Cospe um fluido que dissolve tudo."
+  },
+  "71": {
+   "genus": "Pokémon Papa-Moscas",
+   "dex_entry": "Atrai presas para a boca com um aroma semelhante ao mel. A presa indefesa é derretida por um fluido dissolvente."
+  },
+  "72": {
+   "genus": "Pokémon Água-Viva",
+   "dex_entry": "Seus olhos são transparentes como cristais. Deles, dispara raios de luz misteriosos."
+  },
+  "73": {
+   "genus": "Pokémon Água-Viva",
+   "dex_entry": "Tem 80 tentáculos que se movem livremente. Eles podem ferroar, causando envenenamento e uma dor aguda e lancinante."
+  },
+  "74": {
+   "genus": "Pokémon Pedra",
+   "dex_entry": "Seu formato redondo facilita pegá-lo. Algumas pessoas já os usaram para arremessar umas nas outras em uma guerra de bolas de neve."
+  },
+  "75": {
+   "genus": "Pokémon Pedra",
+   "dex_entry": "Cuidado ao caminhar por trilhas nas montanhas. Graveler pode vir rolando pelo caminho sem diminuir a velocidade."
+  },
+  "76": {
+   "genus": "Pokémon Megatonelada",
+   "dex_entry": "É envolto por uma casca dura e áspera como lajes de pedra. Troca de pele uma vez por ano para crescer."
+  },
+  "77": {
+   "genus": "Pokémon Cavalo de Fogo",
+   "dex_entry": "Seu corpo é leve, e suas pernas são incrivelmente poderosas. Consegue saltar o monte Uluru em um único pulo."
+  },
+  "78": {
+   "genus": "Pokémon Cavalo de Fogo",
+   "dex_entry": "Consegue galopar a uma velocidade máxima de 240 km/h. Em chamas, corre tão rápido quanto um trem-bala."
+  },
+  "79": {
+   "genus": "Pokémon Pateta",
+   "dex_entry": "Está sempre perdido em pensamentos, mas ninguém sabe em que está pensando. É bom em pescar com a cauda."
+  },
+  "80": {
+   "genus": "Pokémon Caranguejo-Ermitão",
+   "dex_entry": "Quando um Slowpoke foi caçar no mar, sua cauda foi mordida por um Shellder. Isso o fez evoluir para Slowbro."
+  },
+  "81": {
+   "genus": "Pokémon Ímã",
+   "dex_entry": "Move-se sempre flutuando. Dispara Onda Trovão e outros golpes pelas unidades em suas laterais."
+  },
+  "82": {
+   "genus": "Pokémon Ímã",
+   "dex_entry": "Um aglomerado formado por vários Magnemite ligados. Emite poderosas ondas magnéticas de alta voltagem."
+  },
+  "83": {
+   "genus": "Pokémon Pato Selvagem",
+   "dex_entry": "Anda sempre com um talo de planta preso no bico. O talo é usado para construir seu ninho."
+  },
+  "84": {
+   "genus": "Pokémon Pássaro Gêmeo",
+   "dex_entry": "Um Pokémon de duas cabeças descoberto como uma mutação repentina. Corre a uma velocidade de mais de 100 km/h."
+  },
+  "85": {
+   "genus": "Pokémon Pássaro Triplo",
+   "dex_entry": "Uma espécie estranha, raramente encontrada. As três cabeças representam, respectivamente, alegria, tristeza e raiva."
+  },
+  "86": {
+   "genus": "Pokémon Leão-Marinho",
+   "dex_entry": "Coberto por pelos azul-claros, seu couro é grosso e resistente. Fica ativo em frio intenso de 40 graus negativos."
+  },
+  "87": {
+   "genus": "Pokémon Leão-Marinho",
+   "dex_entry": "Seu corpo é coberto por uma pelagem branquíssima. Quanto mais frio o clima, mais ativo ele fica."
+  },
+  "88": {
+   "genus": "Pokémon Lodo",
+   "dex_entry": "Lodo exposto aos raios X da lua se transformou em Grimer. Adora se alimentar de coisas imundas."
+  },
+  "89": {
+   "genus": "Pokémon Lodo",
+   "dex_entry": "Normalmente é impossível de detectar, pois se camufla no chão. Tocá-lo pode causar um envenenamento terrível."
+  },
+  "90": {
+   "genus": "Pokémon Bivalve",
+   "dex_entry": "É envolto por uma concha mais dura que diamante. Por dentro, porém, é surpreendentemente mole."
+  },
+  "91": {
+   "genus": "Pokémon Bivalve",
+   "dex_entry": "Sua concha é extremamente dura. Não pode ser despedaçada nem com uma bomba. A concha só se abre quando ele ataca."
+  },
+  "92": {
+   "genus": "Pokémon Gás",
+   "dex_entry": "Um ser que existe como um gás rarefeito. Consegue derrubar um elefante-indiano envolvendo a presa em dois segundos."
+  },
+  "93": {
+   "genus": "Pokémon Gás",
+   "dex_entry": "Se você sentir que está sendo observado no escuro quando não há ninguém por perto, é porque Haunter está lá."
+  },
+  "94": {
+   "genus": "Pokémon Sombra",
+   "dex_entry": "Dizem que surge da escuridão para roubar a vida de quem se perde nas montanhas."
+  },
+  "95": {
+   "genus": "Pokémon Cobra de Pedra",
+   "dex_entry": "Costuma viver no subsolo. Procura comida enquanto perfura o solo a 80 km/h."
+  },
+  "96": {
+   "genus": "Pokémon Hipnose",
+   "dex_entry": "Descendente do lendário animal baku, que dizem comer sonhos. É habilidoso em hipnotismo."
+  },
+  "97": {
+   "genus": "Pokémon Hipnose",
+   "dex_entry": "Carrega um objeto semelhante a um pêndulo. Certa vez, houve um incidente em que levou embora uma criança que havia hipnotizado."
+  },
+  "98": {
+   "genus": "Pokémon Caranguejo de Rio",
+   "dex_entry": "Pode ser encontrado perto do mar. As grandes pinças crescem de novo se forem arrancadas."
+  },
+  "99": {
+   "genus": "Pokémon Pinça",
+   "dex_entry": "Sua pinça grande e dura tem a força de 10.000 cavalos. Porém, por ser tão grande, é difícil de mover."
+  },
+  "100": {
+   "genus": "Pokémon Bola",
+   "dex_entry": "Uma forma de vida de identidade desconhecida. Dizem que usa Guincho ou de repente usa Autodestruição."
+  },
+  "101": {
+   "genus": "Pokémon Bola",
+   "dex_entry": "Explode em resposta até mesmo a estímulos mínimos. É temido pelo apelido de “A Bola-Bomba”."
+  },
+  "102": {
+   "genus": "Pokémon Ovo",
+   "dex_entry": "Embora pareça um tipo de ovo, descobriu-se que é uma forma de vida mais parecida com sementes de planta."
+  },
+  "103": {
+   "genus": "Pokémon Coco",
+   "dex_entry": "É chamado de “A Floresta Tropical Ambulante”. Cada um dos cocos tem um rosto e vontade própria."
+  },
+  "104": {
+   "genus": "Pokémon Solitário",
+   "dex_entry": "Usa o crânio de sua mãe morta na cabeça. Dizem que, quando se sente sozinho, chora alto."
+  },
+  "105": {
+   "genus": "Pokémon Guardião de Ossos",
+   "dex_entry": "É pequeno e originalmente era muito fraco. Seu temperamento se tornou feroz quando começou a usar ossos."
+  },
+  "106": {
+   "genus": "Pokémon Chutador",
+   "dex_entry": "As pernas se contraem e se esticam livremente. As pernas elásticas permitem que acerte um inimigo distante com um chute ascendente."
+  },
+  "107": {
+   "genus": "Pokémon Socador",
+   "dex_entry": "O espírito de um boxeador profissional se infundiu neste Pokémon. Desfere socos mais rápidos que um trem-bala."
+  },
+  "108": {
+   "genus": "Pokémon Lambedor",
+   "dex_entry": "Sua língua tem o dobro do comprimento do corpo. Pode ser movida como um braço para pegar comida e atacar."
+  },
+  "109": {
+   "genus": "Pokémon Gás Venenoso",
+   "dex_entry": "Seu corpo fino, parecido com um balão, é inflado por gases terrivelmente tóxicos. Fede quando está por perto."
+  },
+  "110": {
+   "genus": "Pokémon Gás Venenoso",
+   "dex_entry": "Muito raramente, uma mutação repentina pode fazer com que dois pequenos Koffing gêmeos se unam, formando um Weezing."
+  },
+  "111": {
+   "genus": "Pokémon Espinhos",
+   "dex_entry": "Forte, mas não muito esperto, este Pokémon consegue destruir até um arranha-céu com suas Investidas."
+  },
+  "112": {
+   "genus": "Pokémon Broca",
+   "dex_entry": "Começa a andar sobre as patas traseiras após a evolução. Consegue abrir buracos em rochedos com seu chifre."
+  },
+  "113": {
+   "genus": "Pokémon Ovo",
+   "dex_entry": "Bota vários ovos por dia. Os ovos aparentemente são ricos em nutrientes e extremamente deliciosos."
+  },
+  "114": {
+   "genus": "Pokémon Cipó",
+   "dex_entry": "Cipós azuis escondem a identidade deste Pokémon em uma massa emaranhada. Ele enrosca tudo o que se aproxima."
+  },
+  "115": {
+   "genus": "Pokémon Pais",
+   "dex_entry": "A fêmea cria seu filhote em uma bolsa na barriga. É habilidosa em atacar com Soco Cometa."
+  },
+  "116": {
+   "genus": "Pokémon Dragão",
+   "dex_entry": "Mantém o equilíbrio usando a cauda, enrolada como uma mola. Pode esguichar tinta pela boca."
+  },
+  "117": {
+   "genus": "Pokémon Dragão",
+   "dex_entry": "Seu corpo é eriçado de espinhos afiados. Tentar tocá-lo sem cuidado pode causar desmaios por causa dos espinhos."
+  },
+  "118": {
+   "genus": "Pokémon Peixe-Dourado",
+   "dex_entry": "Suas nadadeiras dorsal e peitorais são bem desenvolvidas como músculos. Consegue nadar a uma velocidade de cinco nós."
+  },
+  "119": {
+   "genus": "Pokémon Peixe-Dourado",
+   "dex_entry": "O chifre em sua cabeça é afiado como uma broca. Perfura um rochedo para fazer seu ninho."
+  },
+  "120": {
+   "genus": "Pokémon Forma de Estrela",
+   "dex_entry": "Aparece em grande número no litoral. À noite, seu núcleo central pisca com uma luz vermelha."
+  },
+  "121": {
+   "genus": "Pokémon Misterioso",
+   "dex_entry": "Este Pokémon tem um corpo geométrico. Por causa do corpo, os moradores locais suspeitam que seja uma criatura alienígena."
+  },
+  "122": {
+   "genus": "Pokémon Barreira",
+   "dex_entry": "É hábil em enganar as pessoas. Dizem que consegue criar paredes do nada com mímica."
+  },
+  "123": {
+   "genus": "Pokémon Louva-a-Deus",
+   "dex_entry": "Rasga e retalha a presa com suas foices cruelmente afiadas. Raramente abre as asas para voar."
+  },
+  "124": {
+   "genus": "Pokémon Forma Humana",
+   "dex_entry": "Fala usando uma linguagem que soa humana. Pesquisas estão em andamento para descobrir o que está sendo dito."
+  },
+  "125": {
+   "genus": "Pokémon Elétrico",
+   "dex_entry": "Adora se alimentar de eletricidade forte. De vez em quando, aparece perto de grandes usinas elétricas e lugares assim."
+  },
+  "126": {
+   "genus": "Pokémon Cospe-Fogo",
+   "dex_entry": "Encontrado perto da boca de vulcões. A temperatura corporal deste cuspidor de fogo chega a quase 1.200 °C."
+  },
+  "127": {
+   "genus": "Pokémon Besouro-Veado",
+   "dex_entry": "Seus dois longos chifres em pinça são poderosos. Quando agarram um inimigo, não o soltam até despedaçá-lo."
+  },
+  "128": {
+   "genus": "Pokémon Touro Selvagem",
+   "dex_entry": "Quando está prestes a usar Investida, chicoteia o próprio corpo repetidamente com suas três longas caudas."
+  },
+  "129": {
+   "genus": "Pokémon Peixe",
+   "dex_entry": "É praticamente inútil, tanto em força quanto em velocidade. É o Pokémon mais fraco e patético do mundo."
+  },
+  "130": {
+   "genus": "Pokémon Atroz",
+   "dex_entry": "Tem natureza extremamente agressiva. O Hiper-Raio que dispara pela boca incinera completamente todos os alvos."
+  },
+  "131": {
+   "genus": "Pokémon Transporte",
+   "dex_entry": "Sua alta inteligência permite que entenda a fala humana. Gosta de transportar pessoas nas costas."
+  },
+  "132": {
+   "genus": "Pokémon Transformação",
+   "dex_entry": "Consegue recombinar livremente sua estrutura celular para se transformar em outras formas de vida."
+  },
+  "133": {
+   "genus": "Pokémon Evolução",
+   "dex_entry": "Um Pokémon extremamente raro que pode evoluir de várias maneiras diferentes, dependendo dos estímulos."
+  },
+  "134": {
+   "genus": "Pokémon Jato de Bolhas",
+   "dex_entry": "A estrutura celular de seu corpo é semelhante à composição molecular da água. Consegue se dissolver na água e ficar invisível."
+  },
+  "135": {
+   "genus": "Pokémon Relâmpago",
+   "dex_entry": "Se ficar irritado ou assustado, os pelos de todo o corpo se eriçam como agulhas afiadas que perfuram os inimigos."
+  },
+  "136": {
+   "genus": "Pokémon Chama",
+   "dex_entry": "Tem uma bolsa de chamas dentro do corpo. Depois de inspirar profundamente, solta chamas de quase 1.700 °C."
+  },
+  "137": {
+   "genus": "Pokémon Virtual",
+   "dex_entry": "Usando as tecnologias mais avançadas, cientistas finalmente conseguiram criar o primeiro Pokémon artificial."
+  },
+  "138": {
+   "genus": "Pokémon Espiral",
+   "dex_entry": "Um Pokémon pré-histórico que vivia no mar primordial. Nada girando seus 10 tentáculos."
+  },
+  "139": {
+   "genus": "Pokémon Espiral",
+   "dex_entry": "Seus tentáculos são muito desenvolvidos, como se fossem mãos e pés. Assim que prende a presa, ele a morde."
+  },
+  "140": {
+   "genus": "Pokémon Marisco",
+   "dex_entry": "Este Pokémon foi regenerado a partir do fóssil de uma criatura antiga. Protege-se com uma casca dura."
+  },
+  "141": {
+   "genus": "Pokémon Marisco",
+   "dex_entry": "Nada livremente pela água. Captura presas com seus braços em forma de foice e suga os fluidos da vítima."
+  },
+  "142": {
+   "genus": "Pokémon Fóssil",
+   "dex_entry": "Foi regenerado a partir do material genético de um dinossauro encontrado em âmbar. Voa soltando gritos agudos."
+  },
+  "143": {
+   "genus": "Pokémon Dorminhoco",
+   "dex_entry": "Não fica satisfeito a menos que coma mais de 400 kg de comida por dia. Quando termina de comer, cai no sono imediatamente."
+  },
+  "144": {
+   "genus": "Pokémon Congelante",
+   "dex_entry": "Um dos Pokémon pássaros lendários. Com sua longa cauda esvoaçando atrás de si, sua forma em voo é magnífica."
+  },
+  "145": {
+   "genus": "Pokémon Elétrico",
+   "dex_entry": "Um dos Pokémon pássaros lendários. Enquanto voa, produz sons de estalos e crepitações."
+  },
+  "146": {
+   "genus": "Pokémon Chama",
+   "dex_entry": "Um dos Pokémon pássaros lendários. Quem o vê fica deslumbrado com suas asas alaranjadas que parecem estar em chamas."
+  },
+  "147": {
+   "genus": "Pokémon Dragão",
+   "dex_entry": "Mesmo os jovens podem ultrapassar 2 metros de comprimento. Cresce trocando de pele repetidamente."
+  },
+  "148": {
+   "genus": "Pokémon Dragão",
+   "dex_entry": "Dizem que vive em mares e lagos. Embora não tenha asas, já foi visto voando ocasionalmente."
+  },
+  "149": {
+   "genus": "Pokémon Dragão",
+   "dex_entry": "Consegue voar apesar de seu físico grande e robusto. Dá a volta ao mundo em apenas 16 horas."
+  },
+  "150": {
+   "genus": "Pokémon Genético",
+   "dex_entry": "Um Pokémon cujo código genético foi recombinado repetidamente para pesquisa. Como resultado, tornou-se cruel."
+  },
+  "151": {
+   "genus": "Pokémon Nova Espécie",
+   "dex_entry": "Um Pokémon da América do Sul que se pensava estar extinto. É muito inteligente e aprende qualquer golpe."
+  }
+ },
+ "sections": {
+  "MAPSEC_CELADON_CITY": "Cidade de Celadon",
+  "MAPSEC_CERULEAN_CAVE": "Caverna Cerulean",
+  "MAPSEC_CERULEAN_CITY": "Cidade de Cerulean",
+  "MAPSEC_CINNABAR_ISLAND": "Ilha Cinnabar",
+  "MAPSEC_DIGLETTS_CAVE": "Caverna do Diglett",
+  "MAPSEC_FUCHSIA_CITY": "Cidade de Fuchsia",
+  "MAPSEC_INDIGO_PLATEAU": "Planalto Índigo",
+  "MAPSEC_KANTO_SAFARI_ZONE": "Zona Safári",
+  "MAPSEC_KANTO_VICTORY_ROAD": "Estrada Vitória",
+  "MAPSEC_LAVENDER_TOWN": "Cidade de Lavender",
+  "MAPSEC_MT_MOON": "Monte Moon",
+  "MAPSEC_PALLET_TOWN": "Cidade de Pallet",
+  "MAPSEC_PEWTER_CITY": "Cidade de Pewter",
+  "MAPSEC_POKEMON_MANSION": "Mansão Pokémon",
+  "MAPSEC_POKEMON_TOWER": "Torre Pokémon",
+  "MAPSEC_POWER_PLANT": "Usina Elétrica",
+  "MAPSEC_ROCK_TUNNEL": "Túnel de Pedra",
+  "MAPSEC_ROUTE_1": "Rota 1",
+  "MAPSEC_ROUTE_10": "Rota 10",
+  "MAPSEC_ROUTE_11": "Rota 11",
+  "MAPSEC_ROUTE_12": "Rota 12",
+  "MAPSEC_ROUTE_13": "Rota 13",
+  "MAPSEC_ROUTE_14": "Rota 14",
+  "MAPSEC_ROUTE_15": "Rota 15",
+  "MAPSEC_ROUTE_16": "Rota 16",
+  "MAPSEC_ROUTE_17": "Rota 17",
+  "MAPSEC_ROUTE_18": "Rota 18",
+  "MAPSEC_ROUTE_19": "Rota 19",
+  "MAPSEC_ROUTE_2": "Rota 2",
+  "MAPSEC_ROUTE_20": "Rota 20",
+  "MAPSEC_ROUTE_21": "Rota 21",
+  "MAPSEC_ROUTE_22": "Rota 22",
+  "MAPSEC_ROUTE_23": "Rota 23",
+  "MAPSEC_ROUTE_24": "Rota 24",
+  "MAPSEC_ROUTE_25": "Rota 25",
+  "MAPSEC_ROUTE_3": "Rota 3",
+  "MAPSEC_ROUTE_4": "Rota 4",
+  "MAPSEC_ROUTE_5": "Rota 5",
+  "MAPSEC_ROUTE_6": "Rota 6",
+  "MAPSEC_ROUTE_7": "Rota 7",
+  "MAPSEC_ROUTE_8": "Rota 8",
+  "MAPSEC_ROUTE_9": "Rota 9",
+  "MAPSEC_SAFFRON_CITY": "Cidade de Saffron",
+  "MAPSEC_SEAFOAM_ISLANDS": "Ilhas Seafoam",
+  "MAPSEC_VERMILION_CITY": "Cidade de Vermilion",
+  "MAPSEC_VIRIDIAN_CITY": "Cidade de Viridian",
+  "MAPSEC_VIRIDIAN_FOREST": "Floresta de Viridian"
+ },
+ "trainers": {
+  "leaf": "Leaf",
+  "red": "Red",
+  "rival_late": "Blue",
+  "professor_oak": "Prof. Carvalho",
+  "elite_four_agatha": "Agatha",
+  "elite_four_bruno": "Bruno",
+  "elite_four_lance": "Lance",
+  "elite_four_lorelei": "Lorelei",
+  "leader_blaine": "Blaine",
+  "leader_brock": "Brock",
+  "leader_erika": "Erika",
+  "leader_giovanni": "Giovanni",
+  "leader_koga": "Koga",
+  "leader_lt_surge": "Ten. Surge",
+  "leader_misty": "Misty",
+  "leader_sabrina": "Sabrina",
+  "beauty": "Beldade",
+  "biker": "Motoqueiro",
+  "black_belt": "Faixa Preta",
+  "bug_catcher": "Caçador de Insetos",
+  "camper": "Campista",
+  "channeler": "Médium",
+  "cool_trainer_f": "Treinadora Experiente ♀",
+  "cool_trainer_m": "Treinador Experiente ♂",
+  "crush_girl": "Lutadora",
+  "fisherman": "Pescador",
+  "gentleman": "Cavalheiro",
+  "hiker": "Alpinista",
+  "lass": "Garota",
+  "picnicker": "Piqueniqueira",
+  "pokemaniac": "Pokémaníaco",
+  "rich_boy": "Garoto Rico",
+  "rocker": "Roqueiro",
+  "rocket_grunt_f": "Recruta Rocket ♀",
+  "rocket_grunt_m": "Recruta Rocket ♂",
+  "sailor": "Marinheiro",
+  "scientist": "Cientista",
+  "swimmer_f": "Nadadora ♀",
+  "swimmer_m": "Nadador ♂",
+  "tuber_f": "Boia ♀",
+  "tuber_m": "Boia ♂",
+  "youngster": "Jovem",
+  "bill": "Bill",
+  "celio": "Celio",
+  "daisy": "Daisy",
+  "mom": "Mãe",
+  "mr_fuji": "Sr. Fuji",
+  "balding_man": "Homem Careca",
+  "boy": "Menino",
+  "cable_club_receptionist": "Recepcionista do Cable Club",
+  "cameraman": "Cinegrafista",
+  "captain": "Capitão",
+  "chef": "Chef",
+  "clerk": "Atendente",
+  "fat_man": "Homem Gordo",
+  "gba_kid": "Garoto do GBA",
+  "gym_guy": "Cara do Ginásio",
+  "little_boy": "Garotinho",
+  "little_girl": "Garotinha",
+  "mg_deliveryman": "Entregador MG",
+  "man": "Homem",
+  "nurse": "Enfermeira",
+  "old_man_1": "Velho 1",
+  "old_man_2": "Velho 2",
+  "old_man_lying_down": "Velho Deitado",
+  "old_woman": "Velha",
+  "policeman": "Policial",
+  "sitting_boy": "Menino Sentado",
+  "teachy_tv_host": "Apresentador da Teachy TV",
+  "trainer_tower_dude": "Cara da Torre de Treinadores",
+  "union_room_receptionist": "Recepcionista da Union Room",
+  "unused_male_receptionist": "Recepcionista (não usado)",
+  "unused_man": "Homem (não usado)",
+  "unused_woman": "Mulher (não usada)",
+  "woman_1": "Mulher 1",
+  "woman_2": "Mulher 2",
+  "woman_3": "Mulher 3",
+  "worker_f": "Operária ♀",
+  "worker_m": "Operário ♂"
+ },
+ "badges": {
+  "Boulder Badge": "Insígnia da Rocha",
+  "Cascade Badge": "Insígnia da Cascata",
+  "Earth Badge": "Insígnia da Terra",
+  "Marsh Badge": "Insígnia do Pântano",
+  "Rainbow Badge": "Insígnia do Arco-Íris",
+  "Soul Badge": "Insígnia da Alma",
+  "Thunder Badge": "Insígnia do Trovão",
+  "Volcano Badge": "Insígnia do Vulcão"
+ },
+ "types": {
+  "normal": "Normal",
+  "fighting": "Lutador",
+  "flying": "Voador",
+  "poison": "Venenoso",
+  "ground": "Terrestre",
+  "rock": "Pedra",
+  "bug": "Inseto",
+  "ghost": "Fantasma",
+  "steel": "Aço",
+  "fire": "Fogo",
+  "water": "Água",
+  "grass": "Planta",
+  "electric": "Elétrico",
+  "psychic": "Psíquico",
+  "ice": "Gelo",
+  "dragon": "Dragão",
+  "dark": "Sombrio"
+ }
+}
