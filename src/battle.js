@@ -151,7 +151,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
     const exp = Math.floor(expYield(species(foe.mon), foe.mon.level) * (foe.trainer ? TRAINER_EXP_MULT : 1));
     const before = tLevel();
     const news = [];
-    note(`${nameOf(me)} derrotou ${species(foe.mon).display_name}${foe.trainer ? ` de ${foe.trainer.name}` : ''} (+${exp} XP).`);
+    note(`${nameOf(me)} derrotou ${species(foe.mon).display_name} Nv. ${foe.mon.level}${foe.trainer ? ` de ${foe.trainer.name}` : ''} (+${exp} XP).`);
     for (const m of player.party) {
       if (!isAlive(m)) continue;
       const { levels, learned } = gainExp(m, m === me ? exp : Math.floor(exp * EXP_SHARE), data, before);
@@ -176,7 +176,11 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
       player.defeats[sec] = defeatsIn(sec, player) + 1;
       if (player.defeats[sec] === CLEAR_DEFEATS) news.push('Área concluída! Novos caminhos liberados.');
       grays.push({ mon: foe.mon });
-      if (grays.length > MAX_GRAYS) news.push(`${nameOf(grays.shift().mon)} escapou...`);
+      // o cinza mais antigo (não capturado) sai para dar lugar ao novo
+      if (grays.length > MAX_GRAYS) {
+        const gone = grays.shift().mon;
+        news.push(`${nameOf(gone)} Nv. ${gone.level} escapou sem ser capturado.`);
+      }
       const treasure = rollTreasure(foe.mon.level);
       if (treasure) {
         player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
@@ -220,6 +224,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
     if (i < 0 || !(player.bag[ball] > 0)) return;
     const { mon } = grays[i];
     grays.splice(i, 1);
+    const usedBall = ball;
     player.bag[ball]--;
     const sp = species(mon);
     if (Math.random() < catchChance(sp, ball, statsOf(mon, data).hp)) {
@@ -229,7 +234,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
       markCaught(player.dex, caught);
       playCry(sp.cry);
       note(`Capturou ${sp.display_name}!${toParty ? '' : ' Foi para o PC.'}`, 'good');
-    } else note(`${sp.display_name} escapou!`, 'bad');
+    } else note(`${sp.display_name} Nv. ${mon.level} escapou da ${data.items[usedBall].display_name}!`, 'bad');
     if (!(player.bag[ball] > 0)) ball = bestBall(player.bag);
     save();
     drawGrays(null);
@@ -381,16 +386,7 @@ function setupBattle(data, { onLeave, onWipe, onVictory, trainers: people }) {
 
   // treinador no cabeçalho: retrato, nível e XP até o próximo nível
   function drawTrainer() {
-    const t = people.find((x) => x.id === player.trainer) || people[0];
-    const table = data.growth[PLAYER_GROWTH];
-    const lv = tLevel();
-    const lo = table[lv - 1];
-    const hi = table[Math.min(lv, table.length - 1)];
-    $('battle-trainer').innerHTML = `
-      ${t.front ? `<img src="${t.front}" alt="" width="28" height="28">` : ''}
-      <span class="bt-info"><span>Treinador Nv. ${lv}</span>
-        <span class="bar" title="${player.trainer_exp.toLocaleString('pt-BR')} XP"><span style="width:${hi > lo ? pct(player.trainer_exp - lo, hi - lo) : '100%'}"></span></span>
-        <span class="muted">${player.trainer_exp.toLocaleString('pt-BR')} XP</span></span>`;
+    $('battle-trainer').innerHTML = trainerChipHtml(player, people, data);
   }
 
   // cura automática e seletor de bola: só mudam com a mochila (redesenhar fecharia o <select> aberto)

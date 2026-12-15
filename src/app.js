@@ -266,6 +266,21 @@ function portraitHtml(t, big = false) {
   return `<span class="unknown" ${big ? `role="img" aria-label="${t.name} (sem retrato)"` : 'aria-hidden="true"'}>?</span>`;
 }
 
+// treinador: retrato, nível e XP até o próximo nível (cabeçalho do mapa e da batalha)
+function trainerChipHtml(player, trainers, data) {
+  const t = trainers.find((x) => x.id === player.trainer) || trainers.find((x) => x.id === DEFAULT_TRAINER);
+  const table = data.growth[PLAYER_GROWTH];
+  const exp = player.trainer_exp ?? 0;
+  const lv = trainerLevel(exp, data.growth);
+  const lo = table[lv - 1];
+  const hi = table[Math.min(lv, table.length - 1)];
+  const fill = hi > lo ? Math.min(100, ((exp - lo) / (hi - lo)) * 100) : 100;
+  return `${t.front ? `<img src="${t.front}" alt="" width="28" height="28">` : ''}
+    <span class="tc-info"><span>Treinador Nv. ${lv}</span>
+      <span class="bar" title="${exp.toLocaleString('pt-BR')} XP"><span style="width:${fill}%"></span></span>
+      <span class="muted">${exp.toLocaleString('pt-BR')} XP</span></span>`;
+}
+
 const typeIcons = (types) =>
   types.map((t) => `<img class="type" src="assets/types/${t}.png" alt="${t}" title="${t}" width="32" height="12">`).join('');
 
@@ -500,6 +515,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const player = loadPlayer();
     placeSprite($('player'), trainerById(player.trainer).overworld, playerCell(player));
     $('map-here').textContent = here();
+    $('map-trainer').innerHTML = trainerChipHtml(withProgress(player), trainers, data);
     drawLocks();
   }
 
@@ -696,6 +712,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   }
 
   return {
+    refresh: placePlayer, // posição, cadeados e treinador (nível/XP) atualizados
     show: () => {
       closeArea();
       placePlayer();
@@ -1200,6 +1217,7 @@ async function main() {
   // sair da batalha (por qualquer botão do menu) para o laço e volta a música do lugar
   const menu = setupMenu(trainers, data, () => {
     battle.stop();
+    map.refresh();
     sound.setScene('map', here());
   });
   battle = setupBattle(data, {
