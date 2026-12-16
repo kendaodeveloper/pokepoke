@@ -29,6 +29,24 @@ const LEGENDARY_HOMES = {            // seção onde cada lendário aparece
   146: 'MAPSEC_KANTO_VICTORY_ROAD', 150: 'MAPSEC_CERULEAN_CAVE',
 };
 const MEW_ID = 151;
+// presentes e trocas do jogo: ganhos ao chegar no lugar pela 1ª vez. Os iniciais não
+// escolhidos vêm como no Yellow; Hitmonlee e Hitmonchan, e os três fósseis, todos (no jogo, um só)
+const GIFTS = [
+  { sec: 'MAPSEC_ROUTE_2', id: 122, level: 8 },          // Mr. Mime (troca)
+  { sec: 'MAPSEC_CERULEAN_CITY', id: 1, level: 10 },
+  { sec: 'MAPSEC_CERULEAN_CITY', id: 124, level: 23 },   // Jynx (troca)
+  { sec: 'MAPSEC_ROUTE_24', id: 4, level: 10 },
+  { sec: 'MAPSEC_VERMILION_CITY', id: 7, level: 10 },
+  { sec: 'MAPSEC_CELADON_CITY', id: 133, level: 25 },    // Eevee
+  { sec: 'MAPSEC_CELADON_CITY', id: 137, level: 18 },    // Porygon (Game Corner)
+  { sec: 'MAPSEC_ROUTE_12', id: 143, level: 30 },        // Snorlax (Poké Flute)
+  { sec: 'MAPSEC_SAFFRON_CITY', id: 131, level: 15 },    // Lapras (Silph Co.)
+  { sec: 'MAPSEC_SAFFRON_CITY', id: 106, level: 30 },    // Hitmonlee (Dojo)
+  { sec: 'MAPSEC_SAFFRON_CITY', id: 107, level: 30 },    // Hitmonchan (Dojo)
+  { sec: 'MAPSEC_CINNABAR_ISLAND', id: 138, level: 30 }, // fósseis, revividos no laboratório
+  { sec: 'MAPSEC_CINNABAR_ISLAND', id: 140, level: 30 },
+  { sec: 'MAPSEC_CINNABAR_ISLAND', id: 142, level: 30 },
+];
 const LEGENDARY_LEVELS = { 144: 50, 145: 50, 146: 50, 150: 70, 151: 30 };
 const CATCH_RATE_MULT = 0.55;        // deixa a captura mais difícil (1 = fórmula do jogo; Master Ball sempre pega)
 const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'ultra-ball': 2, 'master-ball': Infinity };
@@ -334,6 +352,10 @@ function catchChance(species, ball, maxHp) {
 const firstUsable = (prefs, bag) => prefs.find((p) => p.on && bag[p.item] > 0)?.item ?? null;
 // "novo" para a captura automática: espécie fora da Pokédex ou shiny que ainda não tem
 const isNewCatch = (mon, dex) => !dex.caught.includes(mon.species) || (mon.shiny && !dex.shiny.includes(mon.species));
+
+// presentes da seção que o jogador ainda não ganhou (o inicial dele não vem de novo)
+const giftsAt = (sec, player) =>
+  GIFTS.filter((g) => g.sec === sec && g.id !== player.starter && !player.gifts.includes(g.id));
 
 function markCaught(dex, mon) {
   if (!dex.caught.includes(mon.species)) dex.caught.push(mon.species);

@@ -851,6 +851,7 @@ function withProgress(player) {
   p.trainer_no ??= randInt(65536);
   p.badges ??= [];
   p.trainer_exp ??= 0;
+  p.gifts ??= []; // espécies já ganhas de presente (GIFTS)
   p.center ??= 'MAPSEC_PALLET_TOWN';
   // automáticos da batalha e a prioridade de Poções/bolas (saves antigos tinham só auto_heal)
   p.auto ??= { heal: p.auto_heal ?? true, catch: false, catchMode: 'new' };
@@ -1417,6 +1418,19 @@ async function main() {
     if (moved && CENTERS.includes(sec)) {
       healParty(p.party);
       p.center = sec;
+    }
+    // presentes do lugar (1ª chegada): para o time ou, cheio, para o PC
+    const got = giftsAt(sec, p).map((g) => {
+      const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString() };
+      const toParty = p.party.length < PARTY_SIZE;
+      (toParty ? p.party : p.pc).push(mon);
+      markCaught(p.dex, mon);
+      p.gifts.push(g.id);
+      return `${data.pokemon[g.id].display_name}${mon.shiny ? ' ✨' : ''}${toParty ? '' : ' (PC)'}`;
+    });
+    if (got.length) {
+      playCry(CAUGHT_SOUND);
+      toast(`Ganhou de presente: ${got.join(', ')}!`);
     }
     savePlayer(p);
     if (!fight || !wildTable(sec, encounters, p.bag).length) return sound.setScene('map', sec);
