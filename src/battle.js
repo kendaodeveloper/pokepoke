@@ -609,12 +609,14 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         return `<button type="button" class="evo-tag" data-evolve="${m.uid}" data-arg="${k}" title="${tip}" aria-label="${tip}">
           ${it?.image ? `<img src="${it.image}" alt="" width="12" height="12">` : ''}${opts.length === 1 ? 'evoluir' : ''}</button>`;
       }).join('');
-      const tip = `${nameOf(m)} Nv. ${m.level}${isAlive(m) ? (on ? ' (lutando)' : ' · clique para trocar') : ' (desmaiado)'}`;
-      return `<li class="team-slot"><button type="button" class="team-card${on ? ' on' : ''}${isAlive(m) ? '' : ' out'}" data-swap="${m.uid}"
+      // card compacto (6 numa linha): nome e PS vão na dica; no li também, porque o botão
+      // desabilitado (quem luta, desmaiado) não mostra dica em alguns navegadores
+      const tip = `${nameOf(m)}${m.shiny ? ' ✨' : ''} Nv. ${m.level} · PS ${hpOf(m)}/${max}${isAlive(m) ? (on ? ' (lutando)' : ' · clique para trocar') : ' (desmaiado)'}`;
+      return `<li class="team-slot" title="${tip}"><button type="button" class="team-card${on ? ' on' : ''}${isAlive(m) ? '' : ' out'}" data-swap="${m.uid}"
         title="${tip}" aria-label="${tip}"${on || !isAlive(m) ? ' disabled' : ''}>
         <span class="picon" style="background-image:url(${sp.images.icon})"></span>
         <span class="tc-name">${nameOf(m)}${m.shiny ? ' ✨' : ''}</span>
-        <span class="tc-lv">Nv. ${m.level} · <span data-hp-text="${m.uid}">${hpOf(m)}/${max}</span>${statusBadge(m)}</span>
+        <span class="tc-lv">Nv. ${m.level}<span class="tc-hp"> · <span data-hp-text="${m.uid}">${hpOf(m)}/${max}</span></span>${statusBadge(m)}</span>
         <span class="bar hp"><span data-hp="${m.uid}" style="width:${pct(hpOf(m), max)}"></span></span>
         ${xpBar(monCapped(m, data, levelCap(sec, trainers)), hi > lo ? pct(m.exp - lo, hi - lo) : '100%', 'Exp.', ' xp')}
       </button>${evos ? `<span class="evo-tags">${evos}</span>` : ''}</li>`;
