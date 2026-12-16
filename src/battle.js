@@ -677,13 +677,11 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     const sw = e.target.closest('[data-swap]');
     if (sw) return switchTo(sw.dataset.swap);
   });
-  // efeito de clique na linha do golpe e na faixa da cura/captura automática: afunda e pisca.
+  // efeito de clique na linha do golpe e na faixa da cura/captura automática: afunda de leve.
   // Vai por animate() porque o patchHtml apagaria uma classe posta no elemento
   function pressFx(el) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const on = getComputedStyle(el).getPropertyValue('--tile-on').trim();
-    el.animate([{ scale: 1 }, { scale: .96, backgroundColor: on, offset: .3 }, { scale: 1 }],
-      { duration: 220, easing: 'ease-out' });
+    el.animate([{ scale: 1 }, { scale: .985, offset: .4 }, { scale: 1 }], { duration: 140, easing: 'ease-out' });
   }
 
   // checkbox de cada golpe (sequência), da cura/captura automática e de cada Poção/bola
