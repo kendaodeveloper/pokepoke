@@ -1241,11 +1241,13 @@ function setupMenu(trainers, data, onLeaveBattle) {
       </div>
       <ul class="shop-list">${rows.length ? rows.map(({ name, price, max }) => {
         const it = data.items[name];
-        const qty = Math.min(shopQty[name] ?? 1, max);
-        const total = price * qty;
         // Máx. (e limite do +): comprando, o que o dinheiro paga só deste item (até 99, mínimo 1);
-        // vendendo, tudo o que tem
+        // vendendo, tudo o que tem. Se o dinheiro baixou (comprou noutra linha), a quantidade
+        // escolhida desce até o novo Máx.
         const top = shopTab === 'buy' ? Math.max(1, Math.min(max, Math.floor(player.money / price))) : max;
+        const qty = Math.min(shopQty[name] ?? 1, top);
+        if (shopTab === 'buy' && shopQty[name] > top) shopQty[name] = top;
+        const total = price * qty;
         const can = shopTab === 'sell' || total <= player.money;
         return `<li class="shop-row">
           <img src="${it.image}" alt="" width="24" height="24">
