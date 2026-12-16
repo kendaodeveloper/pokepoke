@@ -753,7 +753,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const need = missing.map((t) => `um ${name(t.give)}`).join(', ').replace(/, ([^,]*)$/, ' ou $1');
     if (missing.length === pending.length) {
       sound.sfx('click');
-      return toast(`Troca não feita: leve ${need} no time.`);
+      return toast(`Troca não feita: tenha ${need} no time.`);
     }
     const p = withProgress(loadPlayer());
     const done = [];
