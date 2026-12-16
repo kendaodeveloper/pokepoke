@@ -130,7 +130,9 @@ const PROGRESSION = {
 };
 // nível máximo que o time alcança ganhando XP contra selvagens em cada seção; sobe ao longo
 // de cada trecho até o Pokémon mais forte do próximo líder. Contra treinadores, o limite é o
-// nível do mais forte deles. Fora da tabela (Cerulean Cave), sem limite
+// nível do mais forte deles. Os dois ganham LEVEL_CAP_BONUS de folga. Fora da tabela
+// (Cerulean Cave), sem limite
+const LEVEL_CAP_BONUS = 5;
 const LEVEL_CAPS = {
   MAPSEC_PALLET_TOWN: 7, MAPSEC_ROUTE_1: 7, MAPSEC_VIRIDIAN_CITY: 8, MAPSEC_ROUTE_2: 9,
   MAPSEC_ROUTE_22: 10, MAPSEC_VIRIDIAN_FOREST: 12, MAPSEC_PEWTER_CITY: 14,
@@ -371,9 +373,11 @@ function learnMove(mon, name, data) {
   return true;
 }
 
-// limite de nível de uma batalha: o mais forte dos treinadores, ou o da seção
-const levelCap = (sec, trainers) =>
-  trainers ? Math.max(...trainers.flatMap((t) => t.team.map((m) => m.level))) : LEVEL_CAPS[sec] ?? MAX_LEVEL;
+// limite de nível de uma batalha: o mais forte dos treinadores, ou o da seção (com a folga)
+function levelCap(sec, trainers) {
+  const base = trainers ? Math.max(...trainers.flatMap((t) => t.team.map((m) => m.level))) : LEVEL_CAPS[sec];
+  return base ? Math.min(base + LEVEL_CAP_BONUS, MAX_LEVEL) : MAX_LEVEL;
+}
 
 // soma XP e sobe nível a nível (HP atual sobe junto com o máximo; aprende os golpes de cada nível).
 // No `cap`, a XP para logo antes do próximo nível; quem já está acima dele não ganha nada

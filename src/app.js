@@ -794,8 +794,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
         monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions)).join('')}</ul>`);
     }
     // limite de nível dos selvagens daqui (só onde dá pra batalhar com eles)
-    const cap = LEVEL_CAPS[sec];
-    if (cap && wildTable(sec, encounters).length) {
+    const cap = levelCap(sec);
+    if (cap < MAX_LEVEL && wildTable(sec, encounters).length) {
       groups.unshift(`<p class="area-cap">Nível máximo do time aqui: ${cap}</p>`);
     }
     $('area-body').innerHTML = groups.join('') || '<p class="muted">Nenhum Pokémon por aqui.</p>';
