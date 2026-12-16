@@ -555,7 +555,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const p = withProgress(loadPlayer());
     let d = '';
     for (const btn of cells) {
-      const locked = btn.dataset.secs.split(' ').every((s) => !isUnlocked(s, p));
+      const locked = btn.dataset.secs.split(' ').every((s) => !isUnlocked(s, p, data.growth));
       btn.classList.toggle('locked', locked);
       if (locked) d += `M${gx + btn.dataset.cx * cell} ${gy + btn.dataset.cy * cell}h${cell}v${cell}h${-cell}z`;
     }
@@ -629,7 +629,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const p = withProgress(loadPlayer());
     const isHere = (p.location || kanto.start) === selected.sec;
     const wild = wildTable(selected.sec, encounters).length > 0;
-    const open = isUnlocked(selected.sec, p);
+    const open = isUnlocked(selected.sec, p, data.growth);
     $('area-lock').hidden = open;
     $('area-lock').textContent = open ? '' : `🔒 ${lockReason(selected.sec, p, data)}.`;
     $('area-visit').disabled = isHere || !open;
@@ -650,9 +650,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     btn.dataset.kind = league ? 'league' : 'gym';
     btn.textContent = league ? 'Liga' : 'Ginásio';
     if (league) {
-      const ready = leagueOpen(selected.sec, p, leaders);
+      const ready = leagueOpen(selected.sec, p, leaders, data.growth);
       btn.disabled = !open || !ready;
-      btn.title = ready ? 'Desafiar a Elite dos Quatro' : `Precisa das 8 insígnias (${p.badges.length}/8)`;
+      btn.title = ready ? 'Desafiar a Elite dos Quatro'
+        : `Precisa do Treinador Nv. ${LEAGUE_LEVEL} (você está no Nv. ${trainerLevel(p.trainer_exp, data.growth)}) e das 8 insígnias (${p.badges.length}/8)`;
     } else if (gym) {
       const ready = gymChallenge(selected.sec, p, leaders);
       btn.disabled = !open || !ready;
@@ -851,7 +852,6 @@ function withProgress(player) {
   delete p.auto_heal;
   p.potion_prefs ??= DEFAULT_POTION_PREFS.map((x) => ({ ...x }));
   p.ball_prefs ??= DEFAULT_BALL_PREFS.map((x) => ({ ...x }));
-  p.defeats ??= {};
   p.champion ??= false;
   p.hall_of_fame ??= [];
   return p;

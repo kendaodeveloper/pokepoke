@@ -180,7 +180,13 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       good ||= levels.length > 0;
     }
     player.trainer_exp = Math.min(player.trainer_exp + exp, trainerMaxExp(data.growth));
-    if (tLevel() > before) parts.push(`Treinador Nv. ${tLevel()}`);
+    if (tLevel() > before) {
+      parts.push(`Treinador Nv. ${tLevel()}`);
+      // cidades que esse nível liberou
+      for (const [town, lv] of Object.entries(TOWN_LEVELS)) {
+        if (lv > before && lv <= tLevel() && isUnlocked(town, player, data.growth)) big.push(`${data.kanto.sections[town].name} liberada!`);
+      }
+    }
     if (foe.trainer) {
       // último Pokémon do treinador: prêmio (e insígnia, se for líder de ginásio)
       if (queue[0]?.trainer !== foe.trainer) {
@@ -194,8 +200,6 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     } else {
       // recupera um pouco a cada selvagem derrotado (contra treinadores, não)
       if (isAlive(me)) heal(me, Math.ceil(myStats(me).hp * HEAL_ON_DEFEAT));
-      player.defeats[sec] = defeatsIn(sec, player) + 1;
-      if (player.defeats[sec] === CLEAR_DEFEATS) big.push('Área concluída! Novos caminhos liberados.');
       grays.push({ mon: foe.mon });
       autoCatch();
       // o cinza mais antigo (não capturado) sai para dar lugar ao novo, sem ir para o registro
@@ -345,11 +349,10 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
   // lugar e progresso da área (selvagens) ou o treinador da vez
   function drawHeader() {
     const place = data.kanto.sections[sec].name;
-    const n = defeatsIn(sec, player);
     const cap = levelCap(sec, trainers);
     $('battle-place').textContent = (trainers
       ? `${place} · ${queue[0].trainer.name}`
-      : `${place} · ${n >= CLEAR_DEFEATS ? 'concluída' : `${n}/${CLEAR_DEFEATS}`}`) +
+      : place) +
       (cap < MAX_LEVEL ? ` · Nv. máx. ${cap}` : '');
   }
 
