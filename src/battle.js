@@ -117,14 +117,14 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       </aside>`;
     drawLog();
     playMonCry(queue[0].mon, species(queue[0].mon));
-    if (trainers) note(`${queue[0].trainer.name} quer batalhar!`, 'trainer');
+    if (trainers) note(`${queue[0].trainer.name} quer batalhar`, 'trainer');
     else note(`Batalha em ${data.kanto.sections[sec].name}`);
     // quem já passou do nível de evoluir (capturado ou ganho acima dele) evolui agora
     let evolved = false;
     for (const m of player.party) {
       const from = logName(m);
       for (const id of autoEvolve(m, data, tLevel())) {
-        note(`${from} evoluiu para ${data.pokemon[id].display_name}${shine(m)}!`, 'good');
+        note(`${from} evoluiu para ${data.pokemon[id].display_name}${shine(m)}`, 'good');
         markCaught(player.dex, m);
         evolved = true;
       }
@@ -190,7 +190,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const other = side === 'me' ? 'foe' : 'me';
     const who = (b) => (b.isMe ? logName(b.mon) : logSpecies(b.mon));
     const pre = beforeMove(att, data);
-    if (pre.cured) statusNote(att, `${who(att)} ${STATUS[pre.cured].cure}.`);
+    if (pre.cured) statusNote(att, `${who(att)} ${STATUS[pre.cured].cure}`);
     if (pre.unconfused) feedback(side, { text: 'Não está mais confuso' });
     if (pre.text) feedback(side, { text: pre.text });
     if (pre.selfHit) {
@@ -208,8 +208,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       }
       const fx = applyEffects(att, def, name, hit, data, att.stats.hp, { att: hpGet(att), def: hpGet(def) });
       if (fx.failed) feedback(other, { text: 'Falhou!' });
-      if (fx.status) statusNote(def, `${who(def)} ${STATUS[fx.status].got}!`);
-      if (fx.rest) statusNote(att, `${who(att)} dormiu e recuperou os PS.`);
+      if (fx.status) statusNote(def, `${who(def)} ${STATUS[fx.status].got}`);
+      if (fx.rest) statusNote(att, `${who(att)} dormiu e recuperou os PS`);
       if (fx.confused) feedback(other, { text: 'Confuso!' });
       if (fx.trapped) feedback(other, { text: 'Preso!' });
       if (fx.seeded) feedback(other, { text: 'Semeado!' });
@@ -239,7 +239,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // status que entrou ou saiu: linha no registro e redesenho de quem mostra o selo
   function statusNote(b, text) {
-    note(text, b.isMe ? (b.mon.status ? 'bad' : 'good') : '');
+    note(text); // status (pegou ou curou): sem cor
     if (b.isMe) {
       save();
       drawMe();
@@ -292,7 +292,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       // chegou no nível de evoluir: evolui na hora
       const from = logName(m);
       for (const id of levels.length ? autoEvolve(m, data, before) : []) {
-        big.push(`${from} evoluiu para ${data.pokemon[id].display_name}${shine(m)}!`);
+        big.push(`${from} evoluiu para ${data.pokemon[id].display_name}${shine(m)}`);
         markCaught(player.dex, m);
       }
       good ||= levels.length > 0;
@@ -302,7 +302,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       parts.push(`Treinador Nv. ${tLevel()}`);
       // cidades que esse nível liberou
       for (const [town, lv] of Object.entries(TOWN_LEVELS)) {
-        if (lv > before && lv <= tLevel() && isUnlocked(town, player, data.growth)) big.push(`${data.kanto.sections[town].name} liberada!`);
+        if (lv > before && lv <= tLevel() && isUnlocked(town, player, data.growth)) big.push(`${data.kanto.sections[town].name} liberada`);
       }
     }
     if (foe.trainer) {
@@ -313,7 +313,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         player.money += prize;
         if (t.role === 'gym' && !player.badges.includes(t.order)) player.badges.push(t.order);
         playCry(CAUGHT_SOUND); // a mesma fanfarra da captura: líder, cada um da Elite 4 e o Campeão
-        big.push(`Venceu ${t.name}!${t.role === 'gym' ? ` ${t.badge}.` : ''} ₽ ${prize.toLocaleString('pt-BR')}`);
+        big.push(`Venceu ${t.name}${t.role === 'gym' ? ` · ${t.badge}` : ''} · ₽ ${prize.toLocaleString('pt-BR')}`);
       }
     } else {
       // recupera um pouco a cada selvagem derrotado (contra treinadores, não)
@@ -331,8 +331,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       const treasure = rollTreasure(foe.mon.level);
       if (treasure) {
         player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
-        parts.push(`+${data.items[treasure].display_name}`);
-        good = true;
+        parts.push(`+${data.items[treasure].display_name}`); // item: aparece, mas não pinta a linha
       }
       queue.push(wild());
     }
@@ -340,7 +339,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     for (const n of big) note(n, 'good');
     // o golpe que derrubou o adversário também pode ter derrubado quem usou (recuo do Struggle)
     if (!isAlive(me)) {
-      note(`${logName(me)} desmaiou!`, 'bad');
+      note(`${logName(me)} desmaiou`, 'bad');
       autoRevive(me);
     }
     save();
@@ -362,7 +361,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   }
 
   function faint(me) {
-    note(`${logName(me)} desmaiou!`, 'bad');
+    note(`${logName(me)} desmaiou`, 'bad');
     autoRevive(me);
     save();
     if (!active()) {
@@ -433,7 +432,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (!item) return false;
     player.bag[item]--;
     me.hp = Math.max(1, Math.floor(myStats(me).hp * REVIVES[item]));
-    note(`${data.items[item].display_name} em ${logName(me)}: voltou com ${me.hp} PS`, 'good');
+    note(`${data.items[item].display_name} em ${logName(me)}: voltou com ${me.hp} PS`);
     feedback('me', { heal: me.hp });
     drawMe();
     drawFoot();
@@ -482,7 +481,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // --- log lateral ---
 
-  // `text`: um acontecimento ou uma lista deles (cada um vira uma linha "· …")
+  // `text`: um acontecimento ou uma lista deles (cada um vira uma linha "· …"). Sem pontuação no
+  // fim: é uma lista. Cor: verde (good) para o que é bom de verdade (nível, evolução, captura,
+  // vitória); itens (tesouro, Poção, Revive) e status só aparecem, sem pintar a linha
   function note(text, kind = '') {
     log.unshift({ lines: [].concat(text), kind, time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) });
     log.length = Math.min(log.length, BATTLE_LOG_SIZE);
@@ -496,7 +497,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const who = `${logSpecies(mon)} Nv. ${mon.level}`;
     const rare = mon.shiny || species(mon).legendary;
     if (trainer) note(`${trainer.name} enviou ${who}`, 'trainer');
-    else if (rare) note(`${who} apareceu!`, 'rare');
+    else if (rare) note(`${who} apareceu`, 'rare');
   }
 
   // `fresh`: acabou de chegar uma linha (ela entra em cima com destaque)
@@ -650,7 +651,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     evolve(m, opt, data, player.bag, tLevel());
     markCaught(player.dex, m);
     playCry(species(m).cry);
-    note(`${from} evoluiu para ${logSpecies(m)}!`, 'good');
+    note(`${from} evoluiu para ${logSpecies(m)}`, 'good');
     save();
     drawMe();
     drawBars();
