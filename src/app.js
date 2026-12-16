@@ -602,13 +602,18 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-pick').hidden = opts.length < 2;
     pick.replaceChildren(...opts.map((o, i) => new Option(o.label, i)));
     pick.onchange = () => show(Number(pick.value));
+    // abrir (ou trocar de área no select) já viaja para lá, se estiver liberada
     const show = (i) => {
       pick.value = i;
       selected = opts[i];
+      travel();
       renderArea(selected);
       renderGo();
     };
-    show(0);
+    // começa onde o jogador está; senão na 1ª área liberada
+    const p = withProgress(loadPlayer());
+    const at = opts.findIndex((o) => o.sec === (p.location || kanto.start));
+    show(at >= 0 ? at : Math.max(0, opts.findIndex((o) => isUnlocked(o.sec, p, data.growth))));
     $('area').hidden = false;
     fitFoot();
   }
@@ -634,13 +639,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     openCell = null;
   }
 
-  // botões da aba aberta, sempre visíveis (desabilitados quando não fazem sentido): Visitar
-  // (só viaja) e Batalhar (viaja e luta). Só onde existem: Curar (Centro Pokémon ou, em
-  // Pallet, a mãe: viaja, se preciso, e cura o time), Loja (viaja, se preciso, e abre o
-  // Poké Mart), Presente (enquanto houver; viaja, se preciso, e entrega), Troca (enquanto
-  // houver; viaja, se preciso, e troca o que estiver no time) e Ginásio (na
-  // Indigo Plateau vira Liga; viaja, se preciso, e desafia).
-  // Bloqueada: mostra o que falta e desabilita tudo
+  // botões da aba aberta (o jogador já está nela: abrir viaja). Batalhar sempre visível
+  // (desabilitado sem selvagens). Só onde existem: Curar (Centro Pokémon ou, em Pallet, a
+  // mãe), Loja (abre o Poké Mart), Presente e Troca (enquanto houver) e Ginásio (na Indigo
+  // Plateau vira Liga). Bloqueada: mostra o que falta e desabilita tudo
   function renderGo() {
     const p = withProgress(loadPlayer());
     const isHere = (p.location || kanto.start) === selected.sec;
@@ -650,8 +652,6 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const open = isUnlocked(selected.sec, p, data.growth);
     $('area-lock').hidden = open;
     $('area-lock').textContent = open ? '' : `🔒 ${lockReason(selected.sec, p, data)}.`;
-    $('area-visit').disabled = isHere || !open;
-    $('area-visit').title = isHere ? 'Você já está aqui' : '';
     $('area-fight').disabled = !open || !wild;
     $('area-fight').title = wild ? '' : needsRod ? 'Aqui só dá pra pescar: compre uma vara' : 'Nenhum Pokémon selvagem aqui';
     $('area-heal').hidden = !CENTERS.includes(selected.sec);
@@ -689,39 +689,36 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     }
     fitFoot();
   }
-  const go = (fight) => {
-    if (!selected || !openCell) return;
-    const cellXY = [Number(openCell.dataset.cx), Number(openCell.dataset.cy)];
-    const moved = (loadPlayer().location || kanto.start) !== selected.sec;
-    savePlayer({ ...loadPlayer(), location: selected.sec, cell: moved ? cellXY : loadPlayer().cell });
-    closeArea();
+  // viaja para a área aberta, se estiver liberada e o jogador não estiver nela (chegar num
+  // lugar com centro já cura: onArrive)
+  function travel() {
+    const sec = selected.sec;
+    const p = withProgress(loadPlayer());
+    if ((p.location || kanto.start) === sec || !isUnlocked(sec, p, data.growth)) return;
+    savePlayer({ ...p, location: sec, cell: [Number(openCell.dataset.cx), Number(openCell.dataset.cy)] });
     placePlayer();
-    onArrive(selected.sec, { fight, moved });
-  };
-  $('area-visit').addEventListener('click', () => go(false));
-  $('area-fight').addEventListener('click', () => go(true));
-  // chegar num lugar com centro já cura (onArrive); estando nele, cura aqui mesmo
+    onArrive(sec, { fight: false, moved: true });
+  }
+  $('area-fight').addEventListener('click', () => {
+    closeArea();
+    onArrive(selected.sec, { fight: true, moved: false });
+  });
   $('area-heal').addEventListener('click', () => {
-    if ((loadPlayer().location || kanto.start) !== selected.sec) go(false);
-    else {
-      const p = withProgress(loadPlayer());
-      healParty(p.party);
-      p.center = selected.sec;
-      savePlayer(p);
-      closeArea();
-    }
+    const p = withProgress(loadPlayer());
+    healParty(p.party);
+    p.center = selected.sec;
+    savePlayer(p);
+    closeArea();
     sound.sfx('click');
     toast('Seu time foi curado!');
   });
   $('area-shop').addEventListener('click', () => {
-    if ((loadPlayer().location || kanto.start) !== selected.sec) go(false);
-    else closeArea();
+    closeArea();
     onShop();
   });
-  // presentes do lugar (viaja, se preciso): para o time ou, cheio, para o PC
+  // presentes do lugar: para o time ou, cheio, para o PC
   $('area-gift').addEventListener('click', () => {
     const sec = selected.sec;
-    if ((loadPlayer().location || kanto.start) !== sec) go(false);
     const p = withProgress(loadPlayer());
     const got = giftsAt(sec, p).map((g) => {
       const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString() };
@@ -738,7 +735,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     renderGo(); // sem presentes, o botão some
   });
   // trocas do lugar: o 1º do time da espécie pedida sai e o recebido entra no mesmo lugar,
-  // com o mesmo nível. Só viaja (se preciso) quando alguma troca dá certo; senão só avisa
+  // com o mesmo nível; sem nenhum dos pedidos no time, só avisa
   $('area-trade').addEventListener('click', () => {
     const sec = selected.sec;
     const name = (id) => data.pokemon[id].display_name;
@@ -751,7 +748,6 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       sound.sfx('click');
       return toast(`Troca não feita: leve ${need} no time.`);
     }
-    if ((loadPlayer().location || kanto.start) !== sec) go(false);
     const p = withProgress(loadPlayer());
     const done = [];
     for (const t of pending) {
@@ -770,10 +766,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     renderGo(); // sem trocas pendentes, o botão some
   });
   $('area-gym').addEventListener('click', () => {
-    const sec = selected.sec;
-    if ((loadPlayer().location || kanto.start) !== sec) go(false); // viaja antes, como a Loja
-    else closeArea();
-    onChallenge(sec, $('area-gym').dataset.kind);
+    closeArea();
+    onChallenge(selected.sec, $('area-gym').dataset.kind);
   });
   $('area-close').addEventListener('click', closeArea);
   // clique no mapa escurecido (fora do painel) só fecha o painel. Com o mapa inerte, esse
@@ -1454,6 +1448,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const offer = (SHOP_MONS[player.location || data.kanto.start] || []).find((m) => m.id === id);
     if (!offer || offer.price * qty > player.money) return;
     player.money -= offer.price * qty;
+    const first = !player.dex.caught.includes(id); // 1ª vez com a espécie: fanfarra
     let toPc = 0;
     for (let i = 0; i < qty; i++) {
       const mon = { ...createPokemon(data.pokemon[id], offer.level, data), met_at: new Date().toISOString() };
@@ -1462,7 +1457,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
       markCaught(player.dex, mon);
     }
     savePlayer(player);
-    playCry(data.pokemon[id].cry);
+    playCry(first ? CAUGHT_SOUND : data.pokemon[id].cry);
     toast(`Comprou ${qty}× ${data.pokemon[id].display_name}${toPc ? ` (${toPc} no PC)` : ''}.`);
     renderShop();
   }

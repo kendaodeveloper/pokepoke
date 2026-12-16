@@ -95,7 +95,6 @@ img, .walker { image-rendering: pixelated; }
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 .btn-ghost { background: var(--panel); color: var(--ink); }
 /* botões do painel do lugar: uma cor para cada ação */
-.btn.btn-visit { background: #2f5fbf; color: #fff; }
 .btn.btn-shop { background: #c76a14; color: #fff; }
 .btn.btn-heal { background: #2e9d5b; color: #fff; }
 .btn.btn-gym { background: #8a4fbf; color: #fff; }
@@ -325,7 +324,7 @@ img, .walker { image-rendering: pixelated; }
 .area-head .pager-btn { width: 30px; height: 30px; font-size: 12px; flex: none; }
 .area-select { flex: none; max-width: 360px; }
 .area-body { min-height: 0; overflow: auto; }
-/* todos os botões numa linha só (até 7 numa cidade): com texto quando cabe; senão, .compact
+/* todos os botões numa linha só (até 6 numa cidade): com texto quando cabe; senão, .compact
    (fitFoot no app.js) deixa só os ícones, dividindo a largura igual */
 .area-foot { flex: none; display: flex; justify-content: flex-end; gap: 6px; }
 .area-foot .btn { flex: none; padding: 10px 8px; font-size: 8px; white-space: nowrap; }
