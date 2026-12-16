@@ -147,6 +147,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       }
       if (foe.hp === 0) return defeat(me);
       if (me.hp === 0) return faint(me);
+      autoHeal(me); // o recuo do Struggle também pode deixar o HP baixo
     }
     const back = turn(foe, mine, dt);
     if (back) {
@@ -201,9 +202,13 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       // recupera um pouco a cada selvagem derrotado (contra treinadores, não)
       if (isAlive(me)) heal(me, Math.ceil(myStats(me).hp * HEAL_ON_DEFEAT));
       grays.push({ mon: foe.mon });
+      // sai um cinza para dar lugar ao novo, sem ir para o registro: o mais antigo que a
+      // captura automática não vai pegar (se todos estão na fila dela, o mais antigo)
+      if (grays.length > MAX_GRAYS) {
+        const i = grays.findIndex((g) => !wantsCatch(g.mon));
+        leaving = grays.splice(Math.max(i, 0), 1)[0];
+      }
       autoCatch();
-      // o cinza mais antigo (não capturado) sai para dar lugar ao novo, sem ir para o registro
-      if (grays.length > MAX_GRAYS) leaving = grays.shift();
       const treasure = rollTreasure(foe.mon.level);
       if (treasure) {
         player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
@@ -255,8 +260,10 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     catching = true;
     setTimeout(() => {
       catching = false;
-      if (!raf || !grays.includes(next) || !wantsCatch(next.mon) || !firstUsable(player.ball_prefs, player.bag)) return;
-      capture(next.mon.uid);
+      if (!raf || !firstUsable(player.ball_prefs, player.bag)) return;
+      // o escolhido pode ter saído da lista (capturado à mão ou empurrado por um novo):
+      // nesse caso segue para o próximo pendente em vez de parar até a próxima derrota
+      if (grays.includes(next) && wantsCatch(next.mon)) capture(next.mon.uid);
       autoCatch(); // o próximo pendente, se houver
     }, 450);
   }
