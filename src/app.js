@@ -819,8 +819,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   const leaderHtml = (l) => {
     const t = trainerById(l.trainer);
     const player = withProgress(loadPlayer());
-    const starter = player.party[0]?.species;
-    const team = l.team || l.teams[RIVAL_STARTER[starter] || 7];
+    const team = l.team || l.teams[RIVAL_STARTER[player.starter] || 7];
     // concluído: líder com a insígnia dele no bolso; Elite 4 e Campeão, depois de vencer a Liga
     const done = l.role === 'gym' ? player.badges.includes(l.order) : player.champion;
     return `<li class="leader-card${done ? ' is-done' : ''}">
@@ -922,7 +921,7 @@ const BADGE_COUNT = 8;
 const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', key_items: 'Itens-chave', treasures: 'Tesouros' };
 const STAT_NAMES = { hp: 'PS', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidade' };
 
-// completa os dados de progresso de saves antigos (e de jogos novos)
+// completa os dados de progresso de um jogo novo (valores iniciais)
 function withProgress(player) {
   const p = { ...player };
   p.party ??= [];
@@ -941,10 +940,9 @@ function withProgress(player) {
   p.gifts ??= []; // espécies já ganhas de presente (GIFTS)
   p.trades ??= []; // trocas já feitas (TRADES)
   p.center ??= 'MAPSEC_PALLET_TOWN';
-  // automáticos da batalha e a prioridade de Poções/bolas (saves antigos tinham só auto_heal)
-  p.auto ??= { heal: p.auto_heal ?? true, catch: true, catchMode: 'new' };
-  p.auto.healAt ??= AUTO_HEAL_AT; // fração do PS abaixo da qual a cura automática usa Poção
-  delete p.auto_heal;
+  // automáticos da batalha (healAt: fração do PS abaixo da qual a cura usa Poção) e a
+  // prioridade de Poções/bolas
+  p.auto ??= { heal: true, catch: true, catchMode: 'new', healAt: AUTO_HEAL_AT };
   p.potion_prefs ??= DEFAULT_POTION_PREFS.map((x) => ({ ...x }));
   p.ball_prefs ??= DEFAULT_BALL_PREFS.map((x) => ({ ...x }));
   p.champion ??= false;
@@ -1637,7 +1635,7 @@ async function main() {
   const challenge = (sec, kind) => {
     const p = withProgress(loadPlayer());
     if (!p.party.some(isAlive)) return toast('Seu time precisa de um Centro Pokémon.');
-    const starter = p.starter ?? p.party[0]?.species;
+    const { starter } = p;
     const list = kind === 'gym'
       ? [gymChallenge(sec, p, leaders)]
       : leaders[sec].filter((l) => l.role !== 'gym').sort((a, b) => a.order - b.order);

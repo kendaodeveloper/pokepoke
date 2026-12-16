@@ -540,7 +540,7 @@ img, .walker { image-rendering: pixelated; }
 .dex-tile[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
 .dex-tile .picon { animation: none; }
 .locked .picon { filter: brightness(0) opacity(.45); }
-.dex-detail { min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; background: var(--tile); border-radius: 8px; text-align: center; }
+.dex-detail { min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 6px; padding: 10px; background: var(--tile); border-radius: 8px; text-align: center; }
 .dex-detail .types { justify-content: center; }
 .dex-sprite { width: 128px; height: 128px; }
 .dex-name { font: 16px/1.5 var(--px); }
@@ -1081,7 +1081,8 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
   /* no celular o detalhe do Pokédex abre por cima da grade */
   .dex-detail { display: none; position: absolute; inset: 0; z-index: 2; background: var(--panel); border: 3px solid var(--line); }
   .view-dex.has-detail .dex-detail, #view-dex.has-detail .dex-detail { display: flex; }
-  .dex-close { display: grid; place-items: center; }
+  /* fica no canto (o conteúdo é centralizado na altura) */
+  .dex-close { display: grid; place-items: center; position: absolute; top: 8px; right: 8px; }
   .bag-body { grid-template-rows: 1fr auto; }
   .card-body { grid-template-columns: 1fr; justify-items: center; }
   .card-pic { width: 112px; height: 112px; }

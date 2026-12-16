@@ -380,9 +380,8 @@ const isNewCatch = (mon, dex) => !dex.caught.includes(mon.species) || (mon.shiny
 const giftsAt = (sec, player) =>
   GIFTS.filter((g) => g.sec === sec && g.id !== player.starter && !player.gifts.includes(g.id));
 
-// trocas da seção ainda não feitas (saves antigos ganharam Mr. Mime e Jynx de presente)
-const tradesAt = (sec, player) =>
-  TRADES.filter((t) => t.sec === sec && !player.trades.includes(t.id) && !player.gifts.includes(t.get));
+// trocas da seção ainda não feitas
+const tradesAt = (sec, player) => TRADES.filter((t) => t.sec === sec && !player.trades.includes(t.id));
 
 function markCaught(dex, mon) {
   if (!dex.caught.includes(mon.species)) dex.caught.push(mon.species);

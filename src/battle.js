@@ -109,7 +109,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     playMonCry(queue[0].mon, species(queue[0].mon));
     if (trainers) note(`${queue[0].trainer.name} quer batalhar!`, 'trainer');
     else note(`Batalha em ${data.kanto.sections[sec].name}`);
-    // quem já passou do nível de evoluir (saves antigos, capturados acima dele) evolui agora
+    // quem já passou do nível de evoluir (capturado ou ganho acima dele) evolui agora
     let evolved = false;
     for (const m of player.party) {
       const from = nameOf(m);

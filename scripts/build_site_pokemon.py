@@ -81,6 +81,25 @@ def en(entries, key, vg=None):
             return text(e[key])
 
 
+def gen3_abilities(pid):
+    """Habilidades (não ocultas) da espécie em FRLG. O PokeAPI lista as atuais; `past_abilities`
+    diz o que valia até cada geração (Pidgey ganhou Tangled Feet na 4ª, Gengar trocou Levitate
+    por Cursed Body na 7ª). Desfaz as mudanças da mais nova para a mais velha, até a 3ª."""
+    raw = load(os.path.join(API, "pokemon", f"{pid}.json"))
+    slots = {a["slot"]: a["ability"]["name"] for a in raw["abilities"] if not a["is_hidden"]}
+    for past in sorted(raw.get("past_abilities", []), key=lambda x: -GENERATIONS.index(x["generation"]["name"])):
+        if GENERATIONS.index(past["generation"]["name"]) < GENERATIONS.index("generation-iii"):
+            continue
+        for a in past["abilities"]:
+            if a["is_hidden"]:
+                continue
+            if a["ability"]:
+                slots[a["slot"]] = a["ability"]["name"]
+            else:
+                slots.pop(a["slot"], None)
+    return [slots[k] for k in sorted(slots)]
+
+
 def build_type_icons():
     _, _, rows = read_png(TYPE_ICON_SHEET)
     bg = rows[0][127]  # canto vazio da folha = cor de fundo
@@ -162,7 +181,7 @@ def main():
         ls = p["learnset_frlg"]
         drops = held_items(p["id"])
         used_items |= {d["item"] for d in drops}
-        abilities = [a["name"] for a in p["abilities"] if not a["hidden"]]
+        abilities = gen3_abilities(p["id"])
         used_abilities |= set(abilities)
         learnset = {
             "level": [[m["level"], m["move"]] for m in ls["level-up"]],
