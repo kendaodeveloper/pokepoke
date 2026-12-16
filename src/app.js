@@ -1007,7 +1007,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
         <div class="team-lists">
           <ul class="slots">${slots}</ul>
           <span class="view-title">PC (${player.pc.length})</span>
-          <ul class="slots pc" data-drop="pc">${pc || '<li class="muted">Vazio. Arraste um Pokémon do time para cá.</li>'}</ul>
+          <ul class="slots pc" data-drop="pc">${pc || '<li class="muted">Vazio.</li>'}</ul>
         </div>
         ${mon ? summaryHtml(mon, player) : ''}
       </div>`;
