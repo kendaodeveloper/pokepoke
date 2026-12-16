@@ -539,6 +539,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('map-here').textContent = here();
     $('map-trainer').innerHTML = trainerChipHtml(withProgress(player), trainers, data);
     drawLocks();
+    drawLeaders();
   }
 
   // células só com áreas bloqueadas ficam apagadas
@@ -563,13 +564,22 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
 
   // líderes no mapa: o de ginásio da cidade ou, no Indigo Plateau, o campeão; um pouco à
   // direita, para o jogador não cobrir quando estiver na mesma cidade
-  for (const [sec, list] of Object.entries(leaders)) {
+  const leaderEls = Object.entries(leaders).map(([sec, list]) => {
     const l = list.find((e) => e.role === 'gym') || list.find((e) => e.role === 'champion');
     const el = document.createElement('div');
     el.className = 'leader';
-    el.title = `${LEADER_ROLES[l.role]}: ${l.name}`;
     $('map').insertBefore(el, $('player'));
     placeSprite(el, trainerById(l.trainer).overworld, kanto.sections[sec].cell, cell / 2);
+    return { el, l };
+  });
+  // vencidos ficam em cinza: líder com a insígnia dele; o campeão, depois de vencer a Liga
+  function drawLeaders() {
+    const p = withProgress(loadPlayer());
+    for (const { el, l } of leaderEls) {
+      const done = l.role === 'gym' ? p.badges.includes(l.order) : p.champion;
+      el.classList.toggle('is-done', done);
+      el.title = `${LEADER_ROLES[l.role]}: ${l.name}${done ? ' (concluído)' : ''}`;
+    }
   }
 
   // --- painel da área: abas com as áreas da célula (cidade, rota, caverna, andares) ---
@@ -611,8 +621,9 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   }
 
   // botões da aba aberta, sempre visíveis (desabilitados quando não fazem sentido): Visitar
-  // (só viaja), Loja (viaja, se preciso, e abre o Poké Mart) e Batalhar (viaja e luta).
-  // Bloqueada: mostra o que falta e desabilita tudo. Ginásio e Liga só no lugar onde está.
+  // (só viaja) e Batalhar (viaja e luta). Só onde existem: Loja (viaja, se preciso, e abre o
+  // Poké Mart) e Ginásio (na Indigo Plateau vira Liga; viaja, se preciso, e desafia).
+  // Bloqueada: mostra o que falta e desabilita tudo
   function renderGo() {
     const p = withProgress(loadPlayer());
     const isHere = (p.location || kanto.start) === selected.sec;
@@ -624,10 +635,25 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-visit').title = isHere ? 'Você já está aqui' : '';
     $('area-fight').disabled = !open || !wild;
     $('area-fight').title = wild ? '' : 'Nenhum Pokémon selvagem aqui';
-    $('area-shop').disabled = !open || !SHOPS[selected.sec];
-    $('area-shop').title = SHOPS[selected.sec] ? '' : 'Sem loja aqui';
-    $('area-gym').hidden = !(isHere && gymChallenge(selected.sec, p, leaders));
-    $('area-league').hidden = !(isHere && leagueOpen(selected.sec, p, leaders));
+    $('area-shop').hidden = !SHOPS[selected.sec];
+    $('area-shop').disabled = !open;
+    const list = leaders[selected.sec] || [];
+    const gym = list.find((l) => l.role === 'gym');
+    const league = list.some((l) => l.role === 'elite_four');
+    const btn = $('area-gym');
+    btn.hidden = !gym && !league;
+    btn.dataset.kind = league ? 'league' : 'gym';
+    btn.textContent = league ? 'Liga' : 'Ginásio';
+    if (league) {
+      const ready = leagueOpen(selected.sec, p, leaders);
+      btn.disabled = !open || !ready;
+      btn.title = ready ? 'Desafiar a Elite dos Quatro' : `Precisa das 8 insígnias (${p.badges.length}/8)`;
+    } else if (gym) {
+      const ready = gymChallenge(selected.sec, p, leaders);
+      btn.disabled = !open || !ready;
+      btn.title = p.badges.includes(gym.order) ? `Você já tem a ${gym.badge}`
+        : ready ? `Desafiar ${gym.name}` : `Vença antes ${gymLeader(gym.order - 1, leaders).name}`;
+    }
   }
   const go = (fight) => {
     if (!selected || !openCell) return;
@@ -645,13 +671,12 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     else closeArea();
     onShop();
   });
-  for (const kind of ['gym', 'league']) {
-    $(`area-${kind}`).addEventListener('click', () => {
-      const sec = selected.sec;
-      closeArea();
-      onChallenge(sec, kind);
-    });
-  }
+  $('area-gym').addEventListener('click', () => {
+    const sec = selected.sec;
+    if ((loadPlayer().location || kanto.start) !== sec) go(false); // viaja antes, como a Loja
+    else closeArea();
+    onChallenge(sec, $('area-gym').dataset.kind);
+  });
   $('area-close').addEventListener('click', closeArea);
   // clique no mapa escurecido (fora do painel) só fecha o painel. Com o mapa inerte, esse
   // clique chega direto no map-area; os que vêm de dentro do mapa são o que abriu o painel.
@@ -693,9 +718,12 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
 
   const leaderHtml = (l) => {
     const t = trainerById(l.trainer);
-    const starter = loadPlayer().party?.[0]?.species;
+    const player = withProgress(loadPlayer());
+    const starter = player.party[0]?.species;
     const team = l.team || l.teams[RIVAL_STARTER[starter] || 7];
-    return `<li class="leader-card">
+    // concluído: líder com a insígnia dele no bolso; Elite 4 e Campeão, depois de vencer a Liga
+    const done = l.role === 'gym' ? player.badges.includes(l.order) : player.champion;
+    return `<li class="leader-card${done ? ' is-done' : ''}">
       <span class="leader-pic">${portraitHtml(t)}</span>
       <span class="leader-info">
         <span class="leader-name">${l.name}${l.type ? typeIcons([l.type]) : ''}</span>
@@ -705,7 +733,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
           return `<span class="team-mon" title="${p.display_name} Nv. ${m.level}">
             <span class="picon" style="background-image:url(${p.images.icon})"></span><small>${m.level}</small></span>`;
         }).join('')}</span>
-      </span></li>`;
+      </span>${done ? '<span class="leader-done" role="img" aria-label="Concluído" title="Concluído">✓</span>' : ''}</li>`;
   };
 
   // junta as áreas de um lugar: cada Pokémon aparece uma vez por método, com a faixa de
@@ -1418,6 +1446,8 @@ async function main() {
         savePlayer(p);
         toast('Parabéns! Você é o novo Campeão da Liga Pokémon!');
       }
+      const gym = beaten.find((t) => t.role === 'gym');
+      if (gym) toast(`Você venceu ${gym.name} e ganhou a ${gym.badge}!`);
       menu.showView('map', true);
       map.show();
     },
