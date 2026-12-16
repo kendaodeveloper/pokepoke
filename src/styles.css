@@ -405,14 +405,43 @@ img, .walker { image-rendering: pixelated; }
 .bar > span { display: block; height: 100%; background: #3a9ad9; }
 
 /* Time */
-.team-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 200px 1fr; grid-template-rows: minmax(0, 1fr); gap: 12px; }
+.team-body {
+  flex: 1; min-height: 0; display: grid; gap: 8px 12px;
+  grid-template-columns: 200px minmax(150px, 200px) minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "party head head"
+    "party st-t mv-t"
+    "party st mv"
+    "others others others"
+    "pc pc pc";
+}
 .slots { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 52px; gap: 6px; align-content: start; min-height: 0; }
-/* o time fica parado; só a lista do PC rola (facilita arrastar de um para o outro) */
-.team-lists { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
-.team-lists > * { flex: none; }
-.team-lists > .slots.pc { flex: 1 1 auto; min-height: 44px; overflow-y: auto; padding: 3px; margin: -3px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.slots.pc { grid-auto-rows: 44px; }
-.slots.pc > li.muted { grid-column: 1 / -1; }
+.t-party { grid-area: party; }
+.t-head { grid-area: head; }
+.t-stats-title { grid-area: st-t; align-self: end; }
+.t-moves-title { grid-area: mv-t; align-self: end; }
+.t-stats { grid-area: st; }
+.t-moves { grid-area: mv; align-self: start; }
+.t-others { grid-area: others; }
+.t-pc { grid-area: pc; }
+/* faixas embaixo (outros golpes e PC): colunas lado a lado, passadas pelas setas */
+.strip { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.strip-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.strip .pager-btn { width: 28px; height: 28px; font-size: 12px; line-height: 1; padding: 0; }
+.strip > ul {
+  grid-auto-flow: column; gap: 6px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  scroll-padding: 3px; scrollbar-width: none; padding: 3px; margin: -3px;
+  /* colunas inteiras: --cols (do JS) por página */
+  grid-auto-columns: calc((100% - (var(--cols, 1) - 1) * 6px) / var(--cols, 1));
+}
+.strip > ul::-webkit-scrollbar { display: none; }
+.strip > ul > li { scroll-snap-align: start; }
+.strip > ul > li.muted { align-self: center; }
+/* outros golpes: colunas de 2 */
+.t-others .moves-alt { grid-template-rows: repeat(2, minmax(34px, auto)); }
+/* PC: quantas linhas couberem (--rows, calculado pelo JS), preenchendo o resto da tela */
+.t-pc .slots.pc { flex: 1; min-height: 50px; grid-template-rows: repeat(var(--rows, 1), minmax(44px, 1fr)); grid-auto-rows: 44px; }
 .slots.pc.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; border-radius: 8px; }
 .slot.fainted { opacity: .5; }
 /* botão de ícone "mandar para o PC" à direita de cada slot do time */
@@ -458,7 +487,6 @@ img, .walker { image-rendering: pixelated; }
 .slot-empty { background: transparent; border: 2px dashed var(--tile); border-radius: 8px; }
 .slot-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .slot-lv { font: 8px var(--px); color: var(--muted); }
-.summary { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 12px; }
 .sum-head { display: flex; gap: 12px; align-items: center; }
 .sum-sprite { width: 128px; height: 128px; flex: none; background: radial-gradient(circle at 50% 70%, var(--tile-on), var(--tile) 70%); border-radius: 8px; }
 .sum-id { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
@@ -466,14 +494,11 @@ img, .walker { image-rendering: pixelated; }
 .sum-id .types { justify-content: flex-start; }
 .g-f { color: #e0567a; }
 .g-m { color: #3a7bd5; }
-.sum-cols { flex: 1; display: grid; grid-template-columns: minmax(150px, 200px) 1fr; grid-template-rows: minmax(0, 1fr); gap: 12px; min-height: 0; }
 .stats { border-collapse: collapse; width: 100%; font-size: 13px; align-self: start; }
 .stats th { text-align: left; font-weight: 400; color: var(--muted); padding: 3px 0; }
 .stats td { text-align: right; font-weight: 700; }
 .stats tr.up th, .stats tr.up td { color: #d1401f; }
 .stats tr.down th, .stats tr.down td { color: #3a7bd5; }
-.sum-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
-.sum-side > * { flex: none; }
 /* habilidade embaixo da barra de exp: nome · descrição na mesma linha */
 .sum-ability { margin: 0; font-size: 13px; }
 .moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -800,7 +825,6 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .moves li.off { opacity: .55; }
 .moves .mv-row[draggable="true"]:hover { background: var(--tile-on); }
 .moves .mv-row.empty { min-height: 34px; }
-.sum-side > .moves-alt { flex: 1 1 auto; min-height: 40px; overflow-y: auto; align-content: start; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 
 /* --- loja -------------------------------------------------------------------------- */
 
@@ -810,6 +834,8 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .shop-list { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; align-content: start; }
 .shop-row { display: grid; grid-template-columns: 24px 1fr auto auto; align-items: center; gap: 10px; padding: 8px 10px; background: var(--tile); border-radius: 8px; }
 .shop-row img { image-rendering: pixelated; }
+/* tesouro que não tem (aba Vender): fica na lista, apagado */
+.shop-row.none { opacity: .45; filter: grayscale(1); }
 /* ícone de Pokémon (32px) na coluna de 24px dos itens */
 .shop-row .picon { grid-row: auto; margin: -4px; }
 .shop-name { display: grid; gap: 2px; font-weight: 600; min-width: 0; }
@@ -1028,7 +1054,13 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
   .map-panel { padding: 6px; }
   .area { width: calc(100% - 12px); }
   .view { padding: 8px; }
-  .team-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  /* no celular tudo empilha e a tela do Time rola por inteiro */
+  .team-body {
+    overflow-y: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: max-content;
+    grid-template-areas: "party" "head" "st-t" "st" "mv-t" "mv" "others" "pc";
+  }
+  .strip > ul.slots { grid-template-columns: none; }
+  .t-pc .slots.pc { flex: none; height: 100px; }
   /* minmax(0, …): sem isso o slot com o botão do PC alarga a coluna e o time vaza da tela */
   .slots { grid-auto-rows: 44px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .slot, .slot-li:has(.slot-pc) .slot { grid-template-columns: 1fr; justify-items: center; padding: 2px; }
@@ -1037,12 +1069,7 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
   /* botão do PC vira um selo no canto do slot */
   .slot-pc { top: 2px; right: 2px; translate: none; width: 18px; height: 18px; border-width: 1px; border-radius: 4px; }
   .slot-pc svg { width: 10px; height: 10px; }
-  /* o resumo rola por inteiro (antes cortava os atributos e os golpes) */
-  .summary { overflow-y: auto; }
-  .summary > * { flex: none; }
   .sum-sprite { width: 96px; height: 96px; }
-  .sum-cols { grid-template-columns: 1fr; grid-template-rows: auto auto; }
-  .team-lists > .slots.pc { max-height: 100px; }
   .stats { font-size: 12px; }
   .dex-body, .bag-body { grid-template-columns: 1fr; }
   /* no celular o detalhe do Pokédex abre por cima da grade */

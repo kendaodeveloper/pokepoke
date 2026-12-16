@@ -954,6 +954,8 @@ function withProgress(player) {
 
 // ícone do PC (monitor) do botão de mandar para o PC
 const PC_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v9H2zM4 4v5h8V4zM6 12h4v1h2v1H4v-1h2z"/></svg>';
+// ícone de soltar (seta saindo da caixa) do botão de liberar um Pokémon do PC
+const RELEASE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h7v2H4v8h5v2H2zM10 4l4 4-4 4V9H6V7h4z"/></svg>';
 
 const pad3 = (n) => String(n).padStart(3, '0');
 
@@ -977,7 +979,8 @@ function setupMenu(trainers, data, onLeaveBattle) {
   }
   for (const b of buttons) b.addEventListener('click', () => showView(b.dataset.view));
 
-  // --- Time: lista do grupo e do PC à esquerda, resumo do selecionado à direita ---
+  // --- Time: em cima, o time, os atributos e os golpes lado a lado (com o resumo do selecionado
+  // sobre os dois últimos); embaixo, a faixa dos outros golpes e o PC ocupando o resto ---
   let teamSel = { where: 'party', i: 0 };
   function renderTeam() {
     const player = withProgress(loadPlayer());
@@ -987,11 +990,13 @@ function setupMenu(trainers, data, onLeaveBattle) {
       const p = data.pokemon[mon.species];
       const on = teamSel.where === where && teamSel.i === i;
       // todos podem ser arrastados: no time muda a ordem (o 1º é quem luta primeiro); entre o
-      // time e o PC, troca de lugar. No time, um botão de ícone também manda direto para o PC
+      // time e o PC, troca de lugar. No time, um botão de ícone também manda direto para o PC; no
+      // PC, o botão libera o Pokémon (some de vez)
       const toPc = where === 'party'
         ? `<button type="button" class="slot-pc" data-act="to-pc" data-arg="${i}" title="Mandar para o PC"
             aria-label="Mandar ${mon.nickname || p.display_name} para o PC"${player.party.length > 1 ? '' : ' disabled'}>${PC_ICON}</button>`
-        : '';
+        : `<button type="button" class="slot-pc" data-act="release" data-arg="${i}" title="Liberar"
+            aria-label="Liberar ${mon.nickname || p.display_name}">${RELEASE_ICON}</button>`;
       return `<li class="slot-li"><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}" draggable="true" title="Arraste para mudar a ordem ou trocar com o ${where === 'party' ? 'PC' : 'time'}">
         <span class="picon" style="background-image:url(${p.images.icon})"></span>
         <span class="slot-name">${mon.nickname || p.display_name}${mon.shiny ? ' ✨' : ''}</span>
@@ -1001,15 +1006,29 @@ function setupMenu(trainers, data, onLeaveBattle) {
       player.party[i] ? slot(player.party[i], 'party', i) : '<li class="slot slot-empty" data-drop="party" aria-hidden="true"></li>').join('');
     const pc = player.pc.map((m, i) => slot(m, 'pc', i)).join('');
     const mon = lists[teamSel.where][teamSel.i];
+    const sum = summaryParts(mon, player);
+    // faixa com rolagem lateral pelas setas (desligadas quando não há o que passar)
+    const strip = (cls, title, list) => `<div class="strip ${cls}">
+        <div class="strip-bar"><span class="view-title">${title}</span><span class="pager">
+          <button type="button" class="pager-btn" data-scroll="-1" aria-label="Anteriores">‹</button>
+          <button type="button" class="pager-btn" data-scroll="1" aria-label="Próximos">›</button></span></div>
+        ${list}</div>`;
+    // o redesenho troca as listas: guarda onde cada faixa estava (a dos golpes volta ao
+    // começo quando muda o Pokémon)
+    const was = (sel) => $('view-team').querySelector(sel)?.scrollLeft ?? 0;
+    const keep = { pc: was('.t-pc .slots'), others: mon.uid === teamUid ? was('.t-others .moves') : 0 };
+    teamUid = mon.uid;
     $('view-team').innerHTML = `
       <div class="view-bar"><span class="view-title">Time</span><span class="view-title">${player.party.length}/${PARTY_SIZE}</span></div>
       <div class="team-body">
-        <div class="team-lists">
-          <ul class="slots">${slots}</ul>
-          <span class="view-title">PC (${player.pc.length})</span>
-          <ul class="slots pc" data-drop="pc">${pc || '<li class="muted">Vazio.</li>'}</ul>
-        </div>
-        ${mon ? summaryHtml(mon, player) : ''}
+        <ul class="slots t-party">${slots}</ul>
+        ${sum.head}
+        <span class="view-title t-stats-title">Status</span>
+        <span class="view-title t-moves-title">Movimentos</span>
+        ${sum.stats}
+        ${sum.moves}
+        ${strip('t-others', 'Outros movimentos · arraste para um dos movimentos', sum.others)}
+        ${strip('t-pc', `PC (${player.pc.length})`, `<ul class="slots pc" data-drop="pc">${pc || '<li class="muted">Vazio.</li>'}</ul>`)}
       </div>`;
     $('view-team').querySelectorAll('.slot[data-i]').forEach((b) => b.addEventListener('click', () => {
       teamSel = { where: b.dataset.where, i: Number(b.dataset.i) };
@@ -1018,6 +1037,45 @@ function setupMenu(trainers, data, onLeaveBattle) {
       renderTeam();
     }));
     $('view-team').querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => teamAction(b.dataset.act, b.dataset.arg)));
+    $('view-team').querySelectorAll('[data-scroll]').forEach((b) => b.addEventListener('click', () => scrollStrip(b)));
+    layoutStrips();
+    for (const [key, sel] of [['pc', '.t-pc .slots'], ['others', '.t-others .moves']]) {
+      const ul = $('view-team').querySelector(sel);
+      ul.addEventListener('scroll', () => syncStrip(ul));
+      ul.scrollLeft = keep[key];
+      syncStrip(ul);
+    }
+  }
+  let teamUid = null;
+
+  // nas faixas cabem só colunas inteiras (--cols, cada uma com pelo menos a largura mínima); o PC
+  // empilha quantas linhas couberem na altura que sobra
+  const PC_ROW = 44;
+  const STRIP_GAP = 6;
+  const STRIP_PAD = 3; // espaço para o contorno de "soltar aqui" não ser cortado
+  const STRIP_MIN = { 't-others': 240, 't-pc': 150 };
+  const fit = (size, min) => Math.max(1, Math.floor((size - 2 * STRIP_PAD + STRIP_GAP) / (min + STRIP_GAP)));
+  function layoutStrips() {
+    for (const [cls, min] of Object.entries(STRIP_MIN)) {
+      const ul = $('view-team').querySelector(`.${cls} > ul`);
+      if (!ul) return;
+      ul.style.setProperty('--cols', fit(ul.clientWidth, min));
+      if (cls === 't-pc') ul.style.setProperty('--rows', fit(ul.clientHeight, PC_ROW));
+      syncStrip(ul);
+    }
+  }
+  new ResizeObserver(layoutStrips).observe($('view-team'));
+
+  const stripOf = (btn) => btn.closest('.strip').querySelector(':scope > ul');
+  function syncStrip(ul) {
+    const [prev, next] = ul.closest('.strip').querySelectorAll('[data-scroll]');
+    prev.disabled = ul.scrollLeft <= 1;
+    next.disabled = ul.scrollLeft + ul.clientWidth >= ul.scrollWidth - 1;
+  }
+  // passa uma "página" (a largura visível); as colunas encaixam pelo scroll-snap
+  function scrollStrip(btn) {
+    const ul = stripOf(btn);
+    ul.scrollBy({ left: Number(btn.dataset.scroll) * ul.clientWidth, behavior: 'smooth' });
   }
 
   // arrastar e soltar: Pokémon (ordem do time, time ⇄ PC) e golpes (trocar e reordenar). O
@@ -1049,7 +1107,13 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const t = el.closest('.slot[data-i], [data-drop]');
     return t?.dataset.drop === 'pc' && !t.querySelector('.slot') ? null : t;
   };
+  let stripAt = 0;
   teamView.addEventListener('dragover', (e) => {
+    const arrow = drag && e.target.closest('[data-scroll]');
+    if (arrow && !arrow.disabled && Date.now() - stripAt > 500) {
+      stripAt = Date.now();
+      scrollStrip(arrow);
+    }
     const t = dropTarget(e.target);
     if (!t) return;
     e.preventDefault();
@@ -1117,9 +1181,25 @@ function setupMenu(trainers, data, onLeaveBattle) {
     renderTeam();
   }
 
-  // ações fora da batalha por botão: mandar para o PC, evoluir (o resto é arrastar e soltar)
+  // ações fora da batalha por botão: mandar para o PC, liberar, evoluir (o resto é arrastar e soltar)
   function teamAction(act, arg) {
     const player = withProgress(loadPlayer());
+    if (act === 'release') { // `arg`: posição no PC; libera sem ganhar nada
+      const i = Number(arg);
+      const mon = player.pc[i];
+      if (!mon) return;
+      const name = mon.nickname || data.pokemon[mon.species].display_name;
+      if (!confirm(`Liberar ${name} (Nv. ${mon.level})? Não dá para desfazer.`)) return;
+      const selUid = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i]?.uid;
+      player.pc.splice(i, 1);
+      // a seleção acompanha quem estava selecionado (ou volta para o 1º do time)
+      const at = player.pc.findIndex((m) => m.uid === selUid);
+      if (teamSel.where === 'pc') teamSel = at >= 0 ? { where: 'pc', i: at } : { where: 'party', i: 0 };
+      savePlayer(player);
+      sound.sfx('click');
+      toast(`Você liberou ${name}.`);
+      return renderTeam();
+    }
     if (act === 'to-pc') { // `arg`: posição no time (botão de ícone do slot)
       const i = Number(arg);
       const mon = player.party[i];
@@ -1151,7 +1231,8 @@ function setupMenu(trainers, data, onLeaveBattle) {
     renderTeam();
   }
 
-  function summaryHtml(mon, player) {
+  // pedaços do resumo do selecionado, cada um numa área da grade do Time
+  function summaryParts(mon, player) {
     const p = data.pokemon[mon.species];
     const nature = data.natures.find((n) => n.name === mon.nature);
     const ability = data.abilities[mon.ability];
@@ -1178,9 +1259,9 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const others = learnableMoves(p, mon.level, data).filter((n) => !known.has(n));
     // evoluções disponíveis agora: botões ao lado do nome, no topo do resumo
     const evos = evolutionOptions(mon, p, player.bag);
-    const otherMoves = others.map((n) => moveLi(data.moves[n], `data-move="${n}" draggable="true" title="Arraste para um golpe acima"`)).join('');
-    return `<div class="summary">
-      <div class="sum-head">
+    const otherMoves = others.map((n) => moveLi(data.moves[n], `data-move="${n}" draggable="true" title="Arraste para um dos movimentos"`)).join('');
+    return {
+      head: `<div class="sum-head t-head">
         <img class="sum-sprite" src="${mon.shiny ? p.images.shiny : p.images.front}" alt="" width="64" height="64">
         <div class="sum-id">
           <span class="dex-no">Nº ${pad3(p.id)}${mon.shiny ? ' · ✨' : ''}</span>
@@ -1192,15 +1273,11 @@ function setupMenu(trainers, data, onLeaveBattle) {
         </div>
         ${evos.length ? `<div class="sum-evolve">${evos.map((o, k) =>
           `<button type="button" class="btn" data-act="evolve" data-arg="${k}">Evoluir para ${data.pokemon[o.id].display_name}${o.item ? ` (${data.items[o.item]?.display_name ?? o.item})` : ''}</button>`).join('')}</div>` : ''}
-      </div>
-      <div class="sum-cols">
-        <table class="stats"><tbody>${statRows}</tbody></table>
-        <div class="sum-side">
-          <ul class="moves">${moves}</ul>
-          ${others.length ? `<span class="view-title">Outros golpes · arraste para um golpe acima</span>
-            <ul class="moves moves-alt">${otherMoves}</ul>` : ''}
-        </div>
-      </div></div>`;
+      </div>`,
+      stats: `<table class="stats t-stats"><tbody>${statRows}</tbody></table>`,
+      moves: `<ul class="moves t-moves">${moves}</ul>`,
+      others: `<ul class="moves moves-alt">${otherMoves || '<li class="muted">Nenhum outro movimento.</li>'}</ul>`,
+    };
   }
 
   // --- Pokédex: grade com rolagem + detalhe ---
@@ -1371,7 +1448,10 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const rows = shopTab === 'buy'
       ? [...stock.map((name) => ({ name, price: priceOf(data.items[name]), max: isKeyItem(data.items[name]) ? 1 : 99 })),
         ...(SHOP_MONS[sec] || []).map((m) => ({ name: `mon-${m.id}`, price: m.price, max: 99, mon: m }))]
-      : Object.keys(player.bag).filter((n) => owned(n) > 0 && data.items[n] && pocketOf(data.items[n]) === 'treasures')
+      // vender: sempre os tesouros que os selvagens soltam (os que não tem ficam apagados), mais
+      // qualquer outro tesouro que esteja na mochila
+      : [...new Set([...TREASURES.map((t) => t.item),
+        ...Object.keys(player.bag).filter((n) => owned(n) > 0 && data.items[n] && pocketOf(data.items[n]) === 'treasures')])]
         .map((name) => ({ name, price: sellPrice(data.items[name]), max: owned(name) }));
     const sellAll = rows.reduce((s, r) => s + r.price * r.max, 0);
     $('view-shop').innerHTML = `
@@ -1380,7 +1460,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
       <div class="bag-pockets" role="tablist">
         <button type="button" class="tab" role="tab" data-tab="buy" aria-selected="${shopTab === 'buy'}">Comprar</button>
         <button type="button" class="tab" role="tab" data-tab="sell" aria-selected="${shopTab === 'sell'}">Vender</button>
-        ${shopTab === 'sell' ? `<button type="button" class="btn btn-ghost shop-all" data-sell-all${rows.length ? '' : ' disabled'}>Vender tudo · ₽ ${sellAll.toLocaleString('pt-BR')}</button>` : ''}
+        ${shopTab === 'sell' ? `<button type="button" class="btn btn-ghost shop-all" data-sell-all${sellAll ? '' : ' disabled'}>Vender tudo · ₽ ${sellAll.toLocaleString('pt-BR')}</button>` : ''}
       </div>
       <ul class="shop-list">${rows.length ? rows.map(({ name, price, max, mon }) => {
         const it = mon ? null : data.items[name];
@@ -1393,8 +1473,9 @@ function setupMenu(trainers, data, onLeaveBattle) {
         if (shopTab === 'buy' && shopQty[name] > top) shopQty[name] = top;
         const total = price * qty;
         const had = shopTab === 'buy' && !mon && isKeyItem(it) && owned(name) > 0; // item-chave: só um
-        const can = shopTab === 'sell' || (total <= player.money && !had);
-        return `<li class="shop-row">
+        const none = shopTab === 'sell' && !max; // tesouro que não tem: aparece apagado
+        const can = shopTab === 'sell' ? !none : total <= player.money && !had;
+        return `<li class="shop-row${none ? ' none' : ''}">
           ${mon ? `<span class="picon" style="background-image:url(${sp.images.icon})"></span>` : `<img src="${it.image}" alt="" width="24" height="24">`}
           <span class="shop-name">${mon ? `${sp.display_name} Nv. ${mon.level}` : it.display_name}<small class="muted">₽ ${price.toLocaleString('pt-BR')} · ${mon
             ? `no time e PC: ${monsOwned(mon.id)}` : `na mochila: ${owned(name)}`}</small></span>
