@@ -56,14 +56,17 @@ const TREASURES = [                  // sorteio por peso entre os liberados pelo
   { item: 'nugget', weight: 2, min: 40 },
 ];
 const SELL_RATE = 0.5;               // a loja paga metade do preço
-const SHOP_PRICES = { 'moon-stone': 2100, 'link-cable': 2100 }; // sem preço no items.json
+const SHOP_PRICES = {                // sem preço no items.json
+  'moon-stone': 2100, 'link-cable': 2100, 'old-rod': 1000, 'good-rod': 5000, 'super-rod': 15000,
+};
 const STOCK_1 = ['poke-ball', 'potion'];
 const STOCK_2 = ['poke-ball', 'great-ball', 'potion', 'super-potion'];
 const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potion', 'hyper-potion'];
 const SHOPS = {                      // estoque de cada Poké Mart, na progressão do jogo
   MAPSEC_VIRIDIAN_CITY: STOCK_1, MAPSEC_PEWTER_CITY: STOCK_1,
-  MAPSEC_CERULEAN_CITY: STOCK_2, MAPSEC_VERMILION_CITY: STOCK_2, MAPSEC_LAVENDER_TOWN: STOCK_2,
-  MAPSEC_FUCHSIA_CITY: STOCK_3, MAPSEC_SAFFRON_CITY: STOCK_3, MAPSEC_CINNABAR_ISLAND: STOCK_3,
+  MAPSEC_CERULEAN_CITY: STOCK_2, MAPSEC_VERMILION_CITY: [...STOCK_2, 'old-rod'], MAPSEC_LAVENDER_TOWN: STOCK_2,
+  MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod'],
+  MAPSEC_CINNABAR_ISLAND: STOCK_3,
   MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable'],
   MAPSEC_INDIGO_PLATEAU: ['great-ball', 'ultra-ball', 'super-potion', 'hyper-potion', 'max-potion'],
 };
@@ -273,12 +276,18 @@ function attack(att, def, name, data, rng = Math.random) {
 
 // --- selvagens ---
 
+const RODS = { old_rod: 'old-rod', good_rod: 'good-rod', super_rod: 'super-rod' }; // método → vara
+// o método não é de pesca, ou é e a mochila tem a vara dele
+const hasRodFor = (method, bag) => !RODS[method] || (bag[RODS[method]] ?? 0) > 0;
+
 // todas as áreas e métodos da seção; peso = média da chance nas três versões. O array
-// `special` (presentes, trocas, encontros fixos) fica de fora: lendários vêm de LEGENDARY_HOMES
-function wildTable(sec, encounters) {
+// `special` (presentes, trocas, encontros fixos) fica de fora: lendários vêm de LEGENDARY_HOMES.
+// Com `bag`, os métodos de pesca só entram se a mochila tiver a vara deles
+function wildTable(sec, encounters, bag = null) {
   const rows = [];
   for (const area of encounters[sec]?.areas ?? []) {
-    for (const mons of Object.values(area.methods)) {
+    for (const [method, mons] of Object.entries(area.methods)) {
+      if (bag && !hasRodFor(method, bag)) continue;
       for (const m of mons) {
         const weight = VERSIONS.reduce((s, v) => s + (m.chance[v] ?? 0), 0) / VERSIONS.length;
         if (weight > 0) rows.push({ id: m.id, min: m.min, max: m.max, weight });
@@ -288,10 +297,11 @@ function wildTable(sec, encounters) {
   return rows;
 }
 
+// `bag`: sem a vara, nada da pesca dela (ver wildTable)
 // `maxLevel`: nível do Pokémon mais forte do time. Só vêm entradas que começam até ele, no
 // máximo nesse nível; se nenhuma couber, a de menor nível, no mínimo dela. Lendários: fora disso
-function rollWild(sec, data, rng = Math.random, maxLevel = Infinity) {
-  const all = wildTable(sec, data.encounters);
+function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null) {
+  const all = wildTable(sec, data.encounters, bag);
   if (!all.length) return null;
   const lowest = Math.min(...all.map((x) => x.min));
   const fits = all.filter((x) => x.min <= maxLevel);
@@ -453,6 +463,8 @@ function battleBg(sec, kind, trainer) {
 
 const priceOf = (item) => SHOP_PRICES[item.name] ?? item.price;
 const sellPrice = (item) => Math.floor(priceOf(item) * SELL_RATE);
+// item-chave (as varas): compra única, nunca se gasta
+const isKeyItem = (item) => item.pocket === 'key_items';
 // tesouros (categoria loot) ficam num bolso próprio da mochila: são o que dá pra vender
 const pocketOf = (item) => (item.category === 'loot' ? 'treasures' : item.pocket);
 

@@ -628,14 +628,16 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   function renderGo() {
     const p = withProgress(loadPlayer());
     const isHere = (p.location || kanto.start) === selected.sec;
-    const wild = wildTable(selected.sec, encounters).length > 0;
+    const wild = wildTable(selected.sec, encounters, p.bag).length > 0;
+    // só tem selvagem pescando, e falta a vara
+    const needsRod = !wild && wildTable(selected.sec, encounters).length > 0;
     const open = isUnlocked(selected.sec, p, data.growth);
     $('area-lock').hidden = open;
     $('area-lock').textContent = open ? '' : `🔒 ${lockReason(selected.sec, p, data)}.`;
     $('area-visit').disabled = isHere || !open;
     $('area-visit').title = isHere ? 'Você já está aqui' : '';
     $('area-fight').disabled = !open || !wild;
-    $('area-fight').title = wild ? '' : 'Nenhum Pokémon selvagem aqui';
+    $('area-fight').title = wild ? '' : needsRod ? 'Aqui só dá pra pescar: compre uma vara' : 'Nenhum Pokémon selvagem aqui';
     $('area-heal').hidden = !CENTERS.includes(selected.sec);
     const hurt = p.party.some((m) => m.hp != null);
     $('area-heal').disabled = !open || (isHere && !hurt);
@@ -774,7 +776,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   };
 
   function renderArea({ sec, areas, special }) {
-    caughtIds = new Set(withProgress(loadPlayer()).dex.caught);
+    const { dex, bag } = withProgress(loadPlayer());
+    caughtIds = new Set(dex.caught);
     const groups = [];
     const list = leaders[sec];
     if (list) {
@@ -785,7 +788,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     for (const [key, label] of Object.entries(METHODS)) {
       const mons = mergeMons(areas, key);
       if (!mons.length) continue;
-      groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) => monHtml(m.id, levels(m.min, m.max),
+      const rod = hasRodFor(key, bag) ? '' : ` <small class="muted">· precisa da ${data.items[RODS[key]].display_name}</small>`;
+      groups.push(`<h3>${label}${rod}</h3><ul class="mons">${mons.map((m) => monHtml(m.id, levels(m.min, m.max),
         chance(m.chances.map(([, c]) => c)), m.versions,
         m.chances.map(([area, c]) => (multi ? `${area}: ` : '') + chanceTitle(c)).join('\n'),
         multi && m.where.length < areas.length ? m.where : [])).join('')}</ul>`);
@@ -827,7 +831,7 @@ const VIEW_SUBTITLES = {
 const STARTING_BAG = { 'poke-ball': 25, potion: 5 };
 const STARTING_MONEY = 3000;
 const BADGE_COUNT = 8;
-const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', berry_pouch: 'Frutas', treasures: 'Tesouros' };
+const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', berry_pouch: 'Frutas', key_items: 'Itens-chave', treasures: 'Tesouros' };
 const STAT_NAMES = { hp: 'PS', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidade' };
 
 // completa os dados de progresso de saves antigos (e de jogos novos)
@@ -1267,7 +1271,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const stock = SHOPS[sec] || [];
     const owned = (name) => player.bag[name] ?? 0;
     const rows = shopTab === 'buy'
-      ? stock.map((name) => ({ name, price: priceOf(data.items[name]), max: 99 }))
+      ? stock.map((name) => ({ name, price: priceOf(data.items[name]), max: isKeyItem(data.items[name]) ? 1 : 99 }))
       : Object.keys(player.bag).filter((n) => owned(n) > 0 && data.items[n] && pocketOf(data.items[n]) === 'treasures')
         .map((name) => ({ name, price: sellPrice(data.items[name]), max: owned(name) }));
     const sellAll = rows.reduce((s, r) => s + r.price * r.max, 0);
@@ -1288,7 +1292,8 @@ function setupMenu(trainers, data, onLeaveBattle) {
         const qty = Math.min(shopQty[name] ?? 1, top);
         if (shopTab === 'buy' && shopQty[name] > top) shopQty[name] = top;
         const total = price * qty;
-        const can = shopTab === 'sell' || total <= player.money;
+        const had = shopTab === 'buy' && isKeyItem(it) && owned(name) > 0; // item-chave: só um
+        const can = shopTab === 'sell' || (total <= player.money && !had);
         return `<li class="shop-row">
           <img src="${it.image}" alt="" width="24" height="24">
           <span class="shop-name">${it.display_name}<small class="muted">₽ ${price.toLocaleString('pt-BR')} · na mochila: ${owned(name)}</small></span>
@@ -1300,7 +1305,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
               aria-label="Quantidade máxima (${top})"${qty === top ? ' disabled' : ''}>Máx.</button>
           </span>
           <button type="button" class="btn" data-deal="${name}" data-qty="${qty}"${can ? '' : ' disabled'}>
-            ${shopTab === 'buy' ? 'Comprar' : 'Vender'} · ₽ ${total.toLocaleString('pt-BR')}</button>
+            ${had ? 'Já tem' : `${shopTab === 'buy' ? 'Comprar' : 'Vender'} · ₽ ${total.toLocaleString('pt-BR')}`}</button>
         </li>`;
       }).join('') : `<li class="muted">${shopTab === 'buy' ? 'Esta cidade não tem loja.' : 'Nenhum tesouro para vender.'}</li>`}</ul>`;
     const view = $('view-shop');
@@ -1331,6 +1336,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const player = withProgress(loadPlayer());
     const it = data.items[name];
     if (shopTab === 'buy') {
+      if (isKeyItem(it) && player.bag[name] > 0) return;
       const cost = priceOf(it) * qty;
       if (cost > player.money) return;
       player.money -= cost;
@@ -1412,7 +1418,7 @@ async function main() {
       p.center = sec;
     }
     savePlayer(p);
-    if (!fight || !wildTable(sec, encounters).length) return sound.setScene('map', sec);
+    if (!fight || !wildTable(sec, encounters, p.bag).length) return sound.setScene('map', sec);
     if (!p.party.some(isAlive)) {
       toast('Seu time precisa de um Centro Pokémon.');
       return sound.setScene('map', sec);

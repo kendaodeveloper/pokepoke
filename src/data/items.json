@@ -792,6 +792,39 @@
   "image": "assets/items/stick.png"
  },
  {
+  "id": 422,
+  "name": "old-rod",
+  "display_name": "Old Rod",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "gameplay",
+  "effect": "Used to catch Pokémon in bodies of water.",
+  "description": "An old and beat-up fishing rod. Use it by any body of water to fish for wild POKéMON.",
+  "image": "assets/items/old-rod.png"
+ },
+ {
+  "id": 423,
+  "name": "good-rod",
+  "display_name": "Good Rod",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "gameplay",
+  "effect": "Used to catch Pokémon in bodies of water.",
+  "description": "A new, good-quality fishing rod. Use it by any body of water to fish for wild POKéMON.",
+  "image": "assets/items/good-rod.png"
+ },
+ {
+  "id": 424,
+  "name": "super-rod",
+  "display_name": "Super Rod",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "gameplay",
+  "effect": "Used to catch Pokémon in bodies of water.",
+  "description": "An awesome, high-tech fishing rod. Use it by any body of water to fish for wild POKéMON.",
+  "image": "assets/items/super-rod.png"
+ },
+ {
   "id": 237,
   "name": "link-cable",
   "display_name": "Link Cable",

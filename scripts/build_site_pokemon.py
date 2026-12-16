@@ -32,6 +32,7 @@ GENERATIONS = ["generation-i", "generation-ii", "generation-iii", "generation-iv
                "generation-vi", "generation-vii", "generation-viii", "generation-ix"]
 EVO_ITEMS = {"fire-stone", "water-stone", "thunder-stone", "leaf-stone", "moon-stone"}
 ITEM_CATEGORIES = {"healing", "status-cures", "revival", "pp-recovery"}
+RODS = {"old-rod", "good-rod", "super-rod"}  # vendidas nas lojas; liberam a pesca
 STAT_KEYS = {"hp": "hp", "attack": "atk", "defense": "def",
              "special-attack": "spa", "special-defense": "spd", "speed": "spe"}
 
@@ -212,7 +213,7 @@ def main():
     } for m in sorted((all_moves[n] for n in used_moves), key=lambda m: m["id"])]
 
     for i in all_items.values():
-        if i["pocket"] == "POCKET_POKE_BALLS" or i["category"] in ITEM_CATEGORIES:
+        if i["pocket"] == "POCKET_POKE_BALLS" or i["category"] in ITEM_CATEGORIES or i["name"] in RODS:
             used_items.add(i["name"])
     items = []
     for i in sorted((all_items[n] for n in used_items), key=lambda i: i["id"]):
