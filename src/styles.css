@@ -294,7 +294,7 @@ img, .walker { image-rendering: pixelated; }
 .cells { inset: 0; }
 .cell { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; }
 /* contorno de cada área do mapa (o JS marca os lados que fazem divisa com outra área) */
-.cells { --edge: 1.5px; --area-edge: rgba(20, 23, 31, .6); }
+.cells { --edge: 1.5px; --area-edge: rgba(255, 255, 255, .45); } /* contorno das áreas: branco translúcido */
 .cell.is-hover, .cell:focus-visible { background: rgba(255, 255, 255, .45); outline: none; }
 .cell.is-open { background: rgba(227, 53, 13, .55); }
 /* áreas bloqueadas: escurecidas por uma forma só, por baixo das células */
