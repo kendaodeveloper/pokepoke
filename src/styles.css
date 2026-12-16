@@ -8,6 +8,7 @@
   --accent-ink: #ffffff;
   --tile: #eef2f7;
   --tile-on: #ffe9a8;
+  --well: #dde3ec;      /* fundo rebaixado (faixas e status da tela de time), mais escuro que os cards */
   --shadow: #c9c3b0;
   --px: 'Press Start 2P', ui-monospace, monospace;
   --gap: 12px;
@@ -21,6 +22,7 @@
     --line: #8b93a7;
     --tile: #262c39;
     --tile-on: #5a4a18;
+    --well: #151922;
     --shadow: #0b0d12;
   }
 }
@@ -32,6 +34,7 @@
   --line: #8b93a7;
   --tile: #262c39;
   --tile-on: #5a4a18;
+  --well: #151922;
   --shadow: #0b0d12;
 }
 
@@ -424,7 +427,11 @@ img, .walker { image-rendering: pixelated; }
 .t-head { grid-area: head; }
 .t-stats-title { grid-area: st-t; align-self: end; }
 .t-moves-title { grid-area: mv-t; align-self: end; }
-.t-stats { grid-area: st; }
+.t-stats { grid-area: st; background: var(--well); border-radius: 8px; border-collapse: separate; border-spacing: 0; }
+.stats.t-stats tr:first-child > * { padding-top: 8px; }
+.stats.t-stats tr:last-child > * { padding-bottom: 8px; }
+.stats.t-stats th { padding-left: 10px; }
+.stats.t-stats td { padding-right: 10px; }
 .t-moves { grid-area: mv; align-self: start; }
 .t-others { grid-area: others; }
 .t-pc { grid-area: pc; }
@@ -434,7 +441,8 @@ img, .walker { image-rendering: pixelated; }
 .strip .pager-btn { width: 28px; height: 28px; font-size: 12px; line-height: 1; padding: 0; }
 .strip > ul {
   grid-auto-flow: column; gap: 6px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
-  scroll-padding: 3px; scrollbar-width: none; padding: 3px; margin: -3px;
+  scroll-padding: 6px; scrollbar-width: none; padding: 6px; border-radius: 8px;
+  background: var(--well); /* fundo rebaixado: os cards se destacam */
   /* colunas inteiras: --cols (do JS) por página */
   grid-auto-columns: calc((100% - (var(--cols, 1) - 1) * 6px) / var(--cols, 1));
 }
@@ -1045,7 +1053,8 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
    fica com a largura toda */
 @media (min-width: 900px) {
   .step-map .side {
-    position: absolute; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right));
+    /* centrado na altura do título + subtítulo (56px) com os botões (38px): (56 − 38) / 2 = 9px */
+    position: absolute; top: calc(max(16px, env(safe-area-inset-top)) + 9px); right: max(16px, env(safe-area-inset-right));
     flex-direction: row; gap: 8px;
   }
   .step-map .side-btn { padding: 10px 12px; }

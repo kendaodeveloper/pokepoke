@@ -13,7 +13,7 @@ const PLAYER_STAT_BONUS = 0.01;      // +1% nos atributos do time por nível do 
 const PLAYER_MAX_LEVEL = 100;
 const PLAYER_GROWTH = 'medium';      // curva de XP do treinador (a medium-fast dos jogos)
 const EXP_SHARE = 0.5;               // fração da XP para o resto do time não desmaiado
-const COOLDOWN_PER_PP = 40;          // recarga do golpe em s = COOLDOWN_PER_PP / pp
+const COOLDOWN_PER_PP = 48;          // recarga do golpe em s = COOLDOWN_PER_PP / pp (o multiplicador geral do tempo dos golpes)
 const SPEED_COOLDOWN = 200;          // recarga ÷ (1 + spe / SPEED_COOLDOWN)
 const WILD_COOLDOWN_MULT = 1.5;      // selvagens atacam mais devagar (líderes e Elite 4, não)
 const HEAL_ON_DEFEAT = 0.05;         // quem derrota um selvagem recupera 5% do HP máximo
@@ -21,7 +21,7 @@ const STRUGGLE_RECOIL = 0.25;        // Struggle tira 25% do HP máximo de quem 
 // usado quando todos os golpes estão desligados; sem tipo (nem STAB nem efetividade)
 const STRUGGLE = {
   name: 'struggle', display_name: 'Debater-se', type: null, damage_class: 'physical',
-  power: 50, accuracy: null, pp: 20, // pp só define o tempo de carga (40 ÷ 20 = 2 s)
+  power: 50, accuracy: null, pp: 20, // pp só define o tempo de carga (48 ÷ 20 = 2,4 s)
 };
 const TRADE_EVO_ITEM = 'link-cable'; // substitui a evolução por troca
 const LEGENDARY_HOMES = {            // seção onde cada lendário aparece

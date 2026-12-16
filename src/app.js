@@ -1100,7 +1100,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   // empilha quantas linhas couberem na altura que sobra
   const PC_ROW = 44;
   const STRIP_GAP = 6;
-  const STRIP_PAD = 3; // espaço para o contorno de "soltar aqui" não ser cortado
+  const STRIP_PAD = 6; // margem interna do fundo da faixa (também deixa o contorno de "soltar aqui" inteiro)
   const STRIP_MIN = { 't-others': 240, 't-pc': 150 };
   const fit = (size, min) => Math.max(1, Math.floor((size - 2 * STRIP_PAD + STRIP_GAP) / (min + STRIP_GAP)));
   function layoutStrips() {
