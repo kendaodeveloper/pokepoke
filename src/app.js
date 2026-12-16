@@ -27,7 +27,7 @@ const METHODS = {
   super_rod: 'Super Vara',
   rock_smash: 'Quebra-Pedra',
 };
-const SPECIAL_METHODS = { gift: 'Presente', 'npc-trade': 'Troca', static: 'Encontro fixo', pokeflute: 'Selvagem raro', rare: 'Selvagem raro', event: 'Evento' };
+const SPECIAL_METHODS = { gift: 'Presente', shop: 'Loja', 'npc-trade': 'Troca', static: 'Encontro fixo', pokeflute: 'Selvagem raro', rare: 'Selvagem raro', event: 'Evento' };
 // etiquetas de versão (Red/Blue/Yellow); sem etiqueta quando aparece nas três
 const VERSION_GROUPS = [{ tag: 'RBY', cls: 'rby', versions: ['red', 'blue', 'yellow'] }];
 const VERSION_TAGS = { red: 'R', blue: 'B', yellow: 'Y' };
@@ -822,8 +822,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     // selvagens raros daqui que os dados do jogo não listam (ver RARE_WILDS)
     const rares = RARE_WILDS.filter((r) => r.secs.includes(sec) && !special.some((s) => s.id === r.id))
       .map((r) => ({ id: r.id, method: 'rare', level: r.level, versions: null }));
+    // os vendidos no Poké Mart (SHOP_MONS) aparecem como "Loja", não como o presente do jogo
+    const sold = (s) => (SHOP_MONS[sec]?.some((m) => m.id === s.id) ? { ...s, method: 'shop' } : s);
     if (special.length || rares.length) {
-      groups.push(`<h3>Especiais</h3><ul class="mons">${[...special, ...rares].map((s) =>
+      groups.push(`<h3>Especiais</h3><ul class="mons">${[...special.map(sold), ...rares].map((s) =>
         monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions)).join('')}</ul>`);
     }
     // limite de nível dos selvagens daqui (só onde dá pra batalhar com eles)
@@ -1299,8 +1301,11 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const sec = player.location || data.kanto.start;
     const stock = SHOPS[sec] || [];
     const owned = (name) => player.bag[name] ?? 0;
+    // Pokémon à venda (SHOP_MONS) entram como linhas `mon-<id>`, depois dos itens
+    const monsOwned = (id) => [...player.party, ...player.pc].filter((m) => m.species === id).length;
     const rows = shopTab === 'buy'
-      ? stock.map((name) => ({ name, price: priceOf(data.items[name]), max: isKeyItem(data.items[name]) ? 1 : 99 }))
+      ? [...stock.map((name) => ({ name, price: priceOf(data.items[name]), max: isKeyItem(data.items[name]) ? 1 : 99 })),
+        ...(SHOP_MONS[sec] || []).map((m) => ({ name: `mon-${m.id}`, price: m.price, max: 99, mon: m }))]
       : Object.keys(player.bag).filter((n) => owned(n) > 0 && data.items[n] && pocketOf(data.items[n]) === 'treasures')
         .map((name) => ({ name, price: sellPrice(data.items[name]), max: owned(name) }));
     const sellAll = rows.reduce((s, r) => s + r.price * r.max, 0);
@@ -1312,8 +1317,9 @@ function setupMenu(trainers, data, onLeaveBattle) {
         <button type="button" class="tab" role="tab" data-tab="sell" aria-selected="${shopTab === 'sell'}">Vender</button>
         ${shopTab === 'sell' && rows.length ? `<button type="button" class="btn btn-ghost shop-all" data-sell-all>Vender tudo · ₽ ${sellAll.toLocaleString('pt-BR')}</button>` : ''}
       </div>
-      <ul class="shop-list">${rows.length ? rows.map(({ name, price, max }) => {
-        const it = data.items[name];
+      <ul class="shop-list">${rows.length ? rows.map(({ name, price, max, mon }) => {
+        const it = mon ? null : data.items[name];
+        const sp = mon && data.pokemon[mon.id];
         // Máx. (e limite do +): comprando, o que o dinheiro paga só deste item (até 99, mínimo 1);
         // vendendo, tudo o que tem. Se o dinheiro baixou (comprou noutra linha), a quantidade
         // escolhida desce até o novo Máx.
@@ -1321,11 +1327,12 @@ function setupMenu(trainers, data, onLeaveBattle) {
         const qty = Math.min(shopQty[name] ?? 1, top);
         if (shopTab === 'buy' && shopQty[name] > top) shopQty[name] = top;
         const total = price * qty;
-        const had = shopTab === 'buy' && isKeyItem(it) && owned(name) > 0; // item-chave: só um
+        const had = shopTab === 'buy' && !mon && isKeyItem(it) && owned(name) > 0; // item-chave: só um
         const can = shopTab === 'sell' || (total <= player.money && !had);
         return `<li class="shop-row">
-          <img src="${it.image}" alt="" width="24" height="24">
-          <span class="shop-name">${it.display_name}<small class="muted">₽ ${price.toLocaleString('pt-BR')} · na mochila: ${owned(name)}</small></span>
+          ${mon ? `<span class="picon" style="background-image:url(${sp.images.icon})"></span>` : `<img src="${it.image}" alt="" width="24" height="24">`}
+          <span class="shop-name">${mon ? `${sp.display_name} Nv. ${mon.level}` : it.display_name}<small class="muted">₽ ${price.toLocaleString('pt-BR')} · ${mon
+            ? `no time e PC: ${monsOwned(mon.id)}` : `na mochila: ${owned(name)}`}</small></span>
           <span class="stepper">
             <button type="button" class="pager-btn" data-step="-1" data-item="${name}" aria-label="Menos"${qty <= 1 ? ' disabled' : ''}>−</button>
             <span class="stepper-qty">${qty}</span>
@@ -1363,6 +1370,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
   // compra (aba Comprar) ou venda (aba Vender) de `qty` unidades
   function deal(name, qty, quiet = false) {
     const player = withProgress(loadPlayer());
+    if (name.startsWith('mon-')) return buyMon(player, Number(name.slice(4)), qty);
     const it = data.items[name];
     if (shopTab === 'buy') {
       if (isKeyItem(it) && player.bag[name] > 0) return;
@@ -1381,6 +1389,24 @@ function setupMenu(trainers, data, onLeaveBattle) {
     savePlayer(player);
     sound.sfx('click');
     if (!quiet) renderShop();
+  }
+
+  // Pokémon comprado: vai para o time ou, cheio, para o PC (como os presentes)
+  function buyMon(player, id, qty) {
+    const offer = (SHOP_MONS[player.location || data.kanto.start] || []).find((m) => m.id === id);
+    if (!offer || offer.price * qty > player.money) return;
+    player.money -= offer.price * qty;
+    let toPc = 0;
+    for (let i = 0; i < qty; i++) {
+      const mon = { ...createPokemon(data.pokemon[id], offer.level, data), met_at: new Date().toISOString() };
+      if (player.party.length < PARTY_SIZE) player.party.push(mon);
+      else { player.pc.push(mon); toPc++; }
+      markCaught(player.dex, mon);
+    }
+    savePlayer(player);
+    playCry(data.pokemon[id].cry);
+    toast(`Comprou ${qty}× ${data.pokemon[id].display_name}${toPc ? ` (${toPc} no PC)` : ''}.`);
+    renderShop();
   }
 
   return { showView };

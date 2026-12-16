@@ -795,6 +795,8 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .shop-list { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; align-content: start; }
 .shop-row { display: grid; grid-template-columns: 24px 1fr auto auto; align-items: center; gap: 10px; padding: 8px 10px; background: var(--tile); border-radius: 8px; }
 .shop-row img { image-rendering: pixelated; }
+/* ícone de Pokémon (32px) na coluna de 24px dos itens */
+.shop-row .picon { grid-row: auto; margin: -4px; }
 .shop-name { display: grid; gap: 2px; font-weight: 600; min-width: 0; }
 .shop-name small { font-weight: 400; font-size: 11px; }
 .stepper { display: flex; align-items: center; gap: 6px; }

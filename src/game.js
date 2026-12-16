@@ -38,7 +38,6 @@ const GIFTS = [
   { sec: 'MAPSEC_ROUTE_24', id: 4, level: 10 },
   { sec: 'MAPSEC_VERMILION_CITY', id: 7, level: 10 },
   { sec: 'MAPSEC_CELADON_CITY', id: 133, level: 25 },    // Eevee
-  { sec: 'MAPSEC_CELADON_CITY', id: 137, level: 18 },    // Porygon (Game Corner)
   { sec: 'MAPSEC_SAFFRON_CITY', id: 131, level: 15 },    // Lapras (Silph Co.)
   { sec: 'MAPSEC_SAFFRON_CITY', id: 106, level: 30 },    // Hitmonlee (Dojo)
   { sec: 'MAPSEC_SAFFRON_CITY', id: 107, level: 30 },    // Hitmonchan (Dojo)
@@ -92,6 +91,10 @@ const SHOPS = {                      // estoque de cada Poké Mart, na progress�
   MAPSEC_CINNABAR_ISLAND: STOCK_3,
   MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable'],
   MAPSEC_INDIGO_PLATEAU: ['great-ball', 'ultra-ball', 'super-potion', 'hyper-potion', 'max-potion'],
+};
+// Pokémon à venda no Poké Mart (no lugar do prêmio do Game Corner); dá pra comprar vários
+const SHOP_MONS = {
+  MAPSEC_CELADON_CITY: [{ id: 137, level: 18, price: 9999 }], // Porygon (9.999 fichas no jogo)
 };
 const CENTERS = [                    // seções que curam o time e viram ponto de retorno
   'MAPSEC_PALLET_TOWN', 'MAPSEC_VIRIDIAN_CITY', 'MAPSEC_PEWTER_CITY', 'MAPSEC_CERULEAN_CITY',
