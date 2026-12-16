@@ -772,12 +772,7 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .moves .mv-text { flex: 1; min-width: 0; display: grid; }
 .moves .mv-text .mv-pp { font-size: 7px; }
 .moves li.off { opacity: .55; }
-.moves .mv-row[data-act] { cursor: pointer; }
-.moves .mv-row[data-act]:hover { background: var(--tile-on); }
-.moves .mv-row[aria-pressed="true"] { background: var(--tile-on); box-shadow: inset 0 0 0 2px var(--accent); }
-.moves .mv-row[aria-disabled="true"] { cursor: default; opacity: .55; }
-.moves .mv-row[aria-disabled="true"]:hover { background: var(--tile); }
-.moves .mv-row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.moves .mv-row[draggable="true"]:hover { background: var(--tile-on); }
 .moves .mv-row.empty { min-height: 34px; }
 .sum-side > .moves-alt { flex: 1 1 auto; min-height: 40px; overflow-y: auto; align-content: start; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 
