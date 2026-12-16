@@ -452,10 +452,10 @@ img, .walker { image-rendering: pixelated; }
 .strip > ul > li { scroll-snap-align: start; }
 /* faixa vazia: o aviso fica no centro da área (a dos golpes mantém a altura de 2 linhas) */
 .strip > ul:has(> li.muted) { display: flex; align-items: center; justify-content: center; }
-.t-others .moves-alt:has(> li.muted) { min-height: 94px; }
 .strip > ul > li.muted { background: transparent; }
 /* outros golpes: colunas de 2 */
-.t-others .moves-alt { grid-template-rows: repeat(2, minmax(44px, auto)); }
+/* altura fixa (2 golpes + espaço + margem interna), vazia ou não: não pula ao mover um golpe */
+.t-others .moves-alt { flex: none; height: calc(2 * 50px + 6px + 2 * 6px); grid-template-rows: repeat(2, minmax(0, 1fr)); }
 .moves-alt.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; border-radius: 8px; }
 /* PC: quantas linhas couberem (--rows, calculado pelo JS), preenchendo o resto da tela */
 .t-pc .slots.pc { flex: 1; min-height: 50px; grid-template-rows: repeat(var(--rows, 1), minmax(44px, 1fr)); grid-auto-rows: 44px; }
