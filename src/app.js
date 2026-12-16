@@ -1028,7 +1028,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
         ${sum.stats}
         ${sum.moves}
         ${strip('t-others', 'Outros movimentos · arraste para um dos movimentos', sum.others)}
-        ${strip('t-pc', `Outros Pokémon (${player.pc.length}) · arraste para a equipe`, `<ul class="slots pc" data-drop="pc">${pc || '<li class="muted">Vazio.</li>'}</ul>`)}
+        ${strip('t-pc', `Outros Pokémons (${player.pc.length}) · arraste para a equipe`, `<ul class="slots pc" data-drop="pc">${pc || '<li class="muted">Vazio.</li>'}</ul>`)}
       </div>`;
     $('view-team').querySelectorAll('.slot[data-i]').forEach((b) => b.addEventListener('click', () => {
       teamSel = { where: b.dataset.where, i: Number(b.dataset.i) };
@@ -1137,7 +1137,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
 
   // solta o Pokémon `from` em `to` (i null = fim da lista). Na mesma lista, muda de posição; entre
   // o time e o PC, troca com quem estava lá (ou só vai, se soltou no vazio). O time nunca passa de
-  // PARTY_SIZE nem fica vazio; quem vai para o PC é curado. A seleção acompanha quem estava nela
+  // PARTY_SIZE nem fica vazio; quem vai para o PC continua com os PS que tinha. A seleção acompanha quem estava nela
   function dropMon(from, to) {
     const player = withProgress(loadPlayer());
     const lists = { party: player.party, pc: player.pc };
@@ -1158,7 +1158,6 @@ function setupMenu(trainers, data, onLeaveBattle) {
       src.splice(from.i, 1);
       dst.push(mon);
     }
-    player.pc.forEach((m) => delete m.hp); // o PC cura, como no jogo
     const at = player.party.findIndex((m) => m.uid === selUid);
     teamSel = at >= 0 ? { where: 'party', i: at } : { where: 'pc', i: Math.max(0, player.pc.findIndex((m) => m.uid === selUid)) };
     savePlayer(player);
@@ -1215,7 +1214,6 @@ function setupMenu(trainers, data, onLeaveBattle) {
       if (!mon || player.party.length < 2) return;
       const selUid = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i]?.uid;
       player.party.splice(i, 1);
-      delete mon.hp; // o PC cura, como no jogo
       player.pc.push(mon);
       // a seleção acompanha quem estava selecionado (ou vai para o que foi ao PC)
       const at = player.party.findIndex((m) => m.uid === selUid);
@@ -1285,7 +1283,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
       </div>`,
       stats: `<table class="stats t-stats"><tbody>${statRows}</tbody></table>`,
       moves: `<ul class="moves t-moves">${moves}</ul>`,
-      others: `<ul class="moves moves-alt">${otherMoves || '<li class="muted">Nenhum outro movimento.</li>'}</ul>`,
+      others: `<ul class="moves moves-alt">${otherMoves || '<li class="muted">Vazio.</li>'}</ul>`,
     };
   }
 
@@ -1620,14 +1618,11 @@ async function main() {
 
   let battle = null;
   const here = () => loadPlayer().location || kanto.start;
-  // chegou num lugar (moved) com Pokémon Center: cura e vira o ponto de volta. Batalhar só
-  // começa com selvagens e alguém de pé
+  // chegou num lugar (moved) com Pokémon Center: vira o ponto de volta (curar é no botão
+  // Curar). Batalhar só começa com selvagens e alguém de pé
   const arrive = (sec, { fight, moved }) => {
     const p = withProgress(loadPlayer());
-    if (moved && CENTERS.includes(sec)) {
-      healParty(p.party);
-      p.center = sec;
-    }
+    if (moved && CENTERS.includes(sec)) p.center = sec;
     savePlayer(p);
     if (!fight || !wildTable(sec, encounters, p.bag).length) return sound.setScene('map', sec);
     if (!p.party.some(isAlive)) {
