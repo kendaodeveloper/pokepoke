@@ -406,6 +406,7 @@ img, .walker { image-rendering: pixelated; }
 .team-lists > * { flex: none; }
 .team-lists > .slots.pc { flex: 1 1 auto; min-height: 44px; overflow-y: auto; padding: 3px; margin: -3px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .slots.pc { grid-auto-rows: 44px; }
+.slots.pc > li.muted { grid-column: 1 / -1; }
 .slots.pc.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; border-radius: 8px; }
 .slot.fainted { opacity: .5; }
 /* botão de ícone "mandar para o PC" à direita de cada slot do time */
@@ -899,9 +900,26 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
   border: 2px solid var(--line);
   border-radius: 2px;
 }
+/* em toque não há hover: a barra fica sempre à mostra, deitada ao lado do botão, para o
+   rodapé ocupar uma linha só (em pé ela comia quase 1/4 da altura do celular) */
 @media (hover: none) {
-  .audio-col { display: flex; flex-direction: column; align-items: center; }
-  .vol-pop { position: static; translate: none; opacity: 1; visibility: visible; margin-bottom: 6px; }
+  /* em tela bem estreita as barras encolhem (até 24px) para o "Resetar jogo" caber */
+  .audio, .audio-row, .audio-col { min-width: 0; flex-shrink: 1; }
+  .audio-row { gap: 10px; }
+  .audio-col { display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; }
+  .audio-btn { flex: none; }
+  .vol-pop { position: static; translate: none; opacity: 1; visibility: visible; padding: 0; background: none; border: 0; box-shadow: none; width: 56px; flex: 0 1 auto; min-width: 24px; }
+  .vol-pop::after { content: none; }
+  .vol-slider { writing-mode: horizontal-tb; direction: ltr; width: 100%; height: 24px; }
+  .vol-slider::-webkit-slider-runnable-track {
+    width: auto; height: 6px;
+    background: linear-gradient(to right, var(--accent) calc(6px + (100% - 12px) * var(--v, .5)), var(--line) 0);
+  }
+  .vol-slider::-moz-range-track {
+    width: auto; height: 6px;
+    background: linear-gradient(to right, var(--accent) calc(6px + (100% - 12px) * var(--v, .5)), var(--line) 0);
+  }
+  .vol-slider::-webkit-slider-thumb { margin-left: 0; margin-top: -3px; }
 }
 .audio-btn {
   position: relative;
@@ -955,8 +973,10 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 @media (max-width: 720px) {
   .me { grid-template-columns: 1fr; }
   .battle-body { grid-template-columns: 1fr; grid-auto-rows: auto; overflow-y: auto; }
-  .battle-main { overflow: visible; }
-  .battle-log { max-height: 160px; padding-left: 0; border-left: 0; }
+  /* min-height: auto — com 0 (herdado do desktop) as linhas da grade encolhem abaixo do
+     conteúdo e o log fica por cima dos golpes */
+  .battle-main { overflow: visible; min-height: auto; }
+  .battle-log { min-height: auto; max-height: 160px; padding-left: 0; border-left: 0; }
   :root { --gap: 10px; }
   .app { padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
   .title h1 { font-size: 16px; margin-bottom: 4px; }
@@ -992,12 +1012,20 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
   .area { width: calc(100% - 12px); }
   .view { padding: 8px; }
   .team-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
-  .slots { grid-auto-rows: 44px; grid-template-columns: repeat(6, 1fr); }
-  .slot { grid-template-columns: 1fr; justify-items: center; padding: 2px; }
+  /* minmax(0, …): sem isso o slot com o botão do PC alarga a coluna e o time vaza da tela */
+  .slots { grid-auto-rows: 44px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .slot, .slot-li:has(.slot-pc) .slot { grid-template-columns: 1fr; justify-items: center; padding: 2px; }
+  .slot-li:has(.slot-pc) .slot .picon { grid-row: auto; }
   .slot-name, .slot-lv { display: none; }
+  /* botão do PC vira um selo no canto do slot */
+  .slot-pc { top: 2px; right: 2px; translate: none; width: 18px; height: 18px; border-width: 1px; border-radius: 4px; }
+  .slot-pc svg { width: 10px; height: 10px; }
+  /* o resumo rola por inteiro (antes cortava os atributos e os golpes) */
+  .summary { overflow-y: auto; }
+  .summary > * { flex: none; }
   .sum-sprite { width: 96px; height: 96px; }
-  .sum-cols { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
-  .team-lists > .slots.pc { max-height: 96px; }
+  .sum-cols { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  .team-lists > .slots.pc { max-height: 100px; }
   .stats { font-size: 12px; }
   .dex-body, .bag-body { grid-template-columns: 1fr; }
   /* no celular o detalhe do Pokédex abre por cima da grade */

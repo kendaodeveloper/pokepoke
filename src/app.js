@@ -859,7 +859,7 @@ const VIEW_SUBTITLES = {
 const STARTING_BAG = { 'poke-ball': 25, potion: 5 };
 const STARTING_MONEY = 3000;
 const BADGE_COUNT = 8;
-const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', berry_pouch: 'Frutas', key_items: 'Itens-chave', treasures: 'Tesouros' };
+const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', key_items: 'Itens-chave', treasures: 'Tesouros' };
 const STAT_NAMES = { hp: 'PS', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidade' };
 
 // completa os dados de progresso de saves antigos (e de jogos novos)
