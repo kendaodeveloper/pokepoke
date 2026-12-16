@@ -1243,7 +1243,8 @@ function setupMenu(trainers, data, onLeaveBattle) {
         const it = data.items[name];
         const qty = Math.min(shopQty[name] ?? 1, max);
         const total = price * qty;
-        // Máx.: comprando, o que o dinheiro paga (até 99, mínimo 1); vendendo, tudo o que tem
+        // Máx. (e limite do +): comprando, o que o dinheiro paga só deste item (até 99, mínimo 1);
+        // vendendo, tudo o que tem
         const top = shopTab === 'buy' ? Math.max(1, Math.min(max, Math.floor(player.money / price))) : max;
         const can = shopTab === 'sell' || total <= player.money;
         return `<li class="shop-row">
@@ -1252,7 +1253,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
           <span class="stepper">
             <button type="button" class="pager-btn" data-step="-1" data-item="${name}" aria-label="Menos"${qty <= 1 ? ' disabled' : ''}>−</button>
             <span class="stepper-qty">${qty}</span>
-            <button type="button" class="pager-btn" data-step="1" data-item="${name}" aria-label="Mais"${qty >= max ? ' disabled' : ''}>+</button>
+            <button type="button" class="pager-btn" data-step="1" data-item="${name}" aria-label="Mais"${qty >= top ? ' disabled' : ''}>+</button>
             <button type="button" class="pager-btn stepper-max" data-qty-max="${top}" data-item="${name}"
               aria-label="Quantidade máxima (${top})"${qty === top ? ' disabled' : ''}>Máx.</button>
           </span>
