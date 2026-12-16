@@ -644,6 +644,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-heal').title = isHere && !hurt ? 'Seu time já está curado' : 'Cura todo o time';
     $('area-shop').hidden = !SHOPS[selected.sec];
     $('area-shop').disabled = !open;
+    const gifts = giftsAt(selected.sec, p);
+    $('area-gift').hidden = !gifts.length;
+    $('area-gift').disabled = !open;
+    $('area-gift').title = gifts.map((g) => `${data.pokemon[g.id].display_name} Nv. ${g.level}`).join(', ');
     const list = leaders[selected.sec] || [];
     const gym = list.find((l) => l.role === 'gym');
     const league = list.some((l) => l.role === 'elite_four');
@@ -691,6 +695,25 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     if ((loadPlayer().location || kanto.start) !== selected.sec) go(false);
     else closeArea();
     onShop();
+  });
+  // presentes do lugar (viaja, se preciso): para o time ou, cheio, para o PC
+  $('area-gift').addEventListener('click', () => {
+    const sec = selected.sec;
+    if ((loadPlayer().location || kanto.start) !== sec) go(false);
+    const p = withProgress(loadPlayer());
+    const got = giftsAt(sec, p).map((g) => {
+      const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString() };
+      const toParty = p.party.length < PARTY_SIZE;
+      (toParty ? p.party : p.pc).push(mon);
+      markCaught(p.dex, mon);
+      p.gifts.push(g.id);
+      return `${data.pokemon[g.id].display_name} Nv. ${g.level}${mon.shiny ? ' ✨' : ''}${toParty ? '' : ' (PC)'}`;
+    });
+    if (!got.length) return;
+    savePlayer(p);
+    playCry(CAUGHT_SOUND);
+    toast(`Ganhou: ${got.join(', ')}!`);
+    renderGo(); // sem presentes, o botão some
   });
   $('area-gym').addEventListener('click', () => {
     const sec = selected.sec;
@@ -1418,19 +1441,6 @@ async function main() {
     if (moved && CENTERS.includes(sec)) {
       healParty(p.party);
       p.center = sec;
-    }
-    // presentes do lugar (1ª chegada): para o time ou, cheio, para o PC
-    const got = giftsAt(sec, p).map((g) => {
-      const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString() };
-      const toParty = p.party.length < PARTY_SIZE;
-      (toParty ? p.party : p.pc).push(mon);
-      markCaught(p.dex, mon);
-      p.gifts.push(g.id);
-      return `${data.pokemon[g.id].display_name}${mon.shiny ? ' ✨' : ''}${toParty ? '' : ' (PC)'}`;
-    });
-    if (got.length) {
-      playCry(CAUGHT_SOUND);
-      toast(`Ganhou de presente: ${got.join(', ')}!`);
     }
     savePlayer(p);
     if (!fight || !wildTable(sec, encounters, p.bag).length) return sound.setScene('map', sec);
