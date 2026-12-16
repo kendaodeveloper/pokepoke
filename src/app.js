@@ -1028,7 +1028,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
         ${sum.stats}
         ${sum.moves}
         ${strip('t-others', 'Outros movimentos · arraste para um dos movimentos', sum.others)}
-        ${strip('t-pc', `PC (${player.pc.length})`, `<ul class="slots pc" data-drop="pc">${pc || '<li class="muted">Vazio.</li>'}</ul>`)}
+        ${strip('t-pc', `Outros Pokémon (${player.pc.length}) · arraste para a equipe`, `<ul class="slots pc" data-drop="pc">${pc || '<li class="muted">Vazio.</li>'}</ul>`)}
       </div>`;
     $('view-team').querySelectorAll('.slot[data-i]').forEach((b) => b.addEventListener('click', () => {
       teamSel = { where: b.dataset.where, i: Number(b.dataset.i) };
@@ -1099,13 +1099,18 @@ function setupMenu(trainers, data, onLeaveBattle) {
     drag = null;
   });
   // alvo de cada tipo: Pokémon caem num slot (ou na lista do PC / slot vazio do time);
-  // golpes caem num dos 4 de batalha. O PC vazio não aceita Pokémon arrastado (o botão do
-  // PC no slot do time ainda manda)
+  // golpes caem num dos 4 de batalha. Solto no espaço livre do PC (mesmo vazio), o do time só
+  // vai se não for o último da equipe
   const dropTarget = (el) => {
-    if (drag?.kind === 'move') return el.closest('.mv-row[data-slot]');
+    if (drag?.kind === 'move') {
+      // um dos 4 solto nos outros golpes sai da batalha (menos o último que sobrou)
+      const out = drag.slot != null && teamView.querySelectorAll('.t-moves .mv-row[data-slot]:not(.empty)').length > 1;
+      return el.closest('.mv-row[data-slot]') || (out && el.closest('.moves-alt')) || null;
+    }
     if (drag?.kind !== 'mon') return null;
     const t = el.closest('.slot[data-i], [data-drop]');
-    return t?.dataset.drop === 'pc' && !t.querySelector('.slot') ? null : t;
+    const last = drag.where === 'party' && teamView.querySelectorAll('.t-party .slot[data-i]').length < 2;
+    return t?.dataset.drop === 'pc' && last ? null : t;
   };
   let stripAt = 0;
   teamView.addEventListener('dragover', (e) => {
@@ -1127,7 +1132,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     e.preventDefault();
     if (drag.kind === 'mon') {
       dropMon(drag, t.dataset.i != null ? { where: t.dataset.where, i: Number(t.dataset.i) } : { where: t.dataset.drop, i: null });
-    } else dropMove(drag, Number(t.dataset.slot));
+    } else dropMove(drag, t.dataset.slot != null ? Number(t.dataset.slot) : null);
   });
 
   // solta o Pokémon `from` em `to` (i null = fim da lista). Na mesma lista, muda de posição; entre
@@ -1162,12 +1167,16 @@ function setupMenu(trainers, data, onLeaveBattle) {
   }
 
   // golpes do selecionado: um dos 4 solto em outro troca a ordem; um dos outros solto num dos
-  // 4 entra no lugar dele (ou no fim, se o espaço estava vazio)
+  // 4 entra no lugar dele (ou no fim, se o espaço estava vazio); um dos 4 solto nos outros
+  // (slot null) sai da batalha, se não for o último
   function dropMove(from, slot) {
     const player = withProgress(loadPlayer());
     const mon = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i];
     if (!mon) return;
-    if (from.slot != null) {
+    if (slot == null) {
+      if (from.slot == null || mon.moves.length < 2) return renderTeam();
+      mon.moves.splice(from.slot, 1);
+    } else if (from.slot != null) {
       if (from.slot === slot || !mon.moves[slot]) return renderTeam();
       [mon.moves[from.slot], mon.moves[slot]] = [mon.moves[slot], mon.moves[from.slot]];
     } else {
