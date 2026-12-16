@@ -453,7 +453,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     // sempre 4 espaços de golpe (vazios: "—", sem clique) e, embaixo, uma linha fixa e
     // pequena que só mostra o Struggle quando todos estão desligados (o layout não mexe)
     const row = (m, i) => {
-      if (!m) return '<li class="empty" aria-disabled="true"><span></span><span></span><span class="mv-name">—</span><span></span><span class="bar cd"></span></li>';
+      if (!m) return '<li class="empty" aria-disabled="true"><span></span><span></span><span class="mv-name">—</span><span class="mv-stat">&nbsp;</span><span class="bar cd"></span></li>';
       const mv = data.moves[m.name];
       const on = isMoveOn(m);
       // o checkbox (ou um clique em qualquer parte da linha) habilita o golpe na sequência
@@ -461,7 +461,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       return `<li class="mv-toggle${isDamaging(mv) ? '' : ' nodmg'}${on ? '' : ' off'}" title="${moveInfo(mv)}">
         <input type="checkbox" data-move="${i}"${on ? ' checked' : ''} aria-label="Usar ${mv.display_name} na sequência">
         ${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
-        <span class="mv-stat" aria-label="${moveInfo(mv)}">${isDamaging(mv) ? mv.power : '—'} · ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}</span>
+        <span class="mv-stat">${moveInfo(mv)}</span>
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
     };
     patchHtml($('battle-moves'), [0, 1, 2, 3].map((i) => row(me.moves[i], i)).join('') + `

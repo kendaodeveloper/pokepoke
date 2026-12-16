@@ -101,6 +101,18 @@ def read_layout():
         rows = re.findall(r"\{([^{}]*)\}", body)
         layers[layer] = [[ALIASES.get(s, s) for s in re.findall(r"MAPSEC_\w+", r)] for r in rows if "MAPSEC_" in r]
         assert len(layers[layer]) == GRID_H and all(len(r) == GRID_W for r in layers[layer]), layer
+    return drop_repeated(layers)
+
+
+def drop_repeated(layers):
+    """Tira a seção do mapa (rota) das células que ela divide com uma dungeon quando ela já tem
+    células só dela: a Rota 2 sob a floresta e a caverna, por exemplo, repetiria a mesma área."""
+    top, under = layers["LAYER_MAP"], layers["LAYER_DUNGEON"]
+    alone = {top[y][x] for y in range(GRID_H) for x in range(GRID_W) if under[y][x] == "MAPSEC_NONE"}
+    for y in range(GRID_H):
+        for x in range(GRID_W):
+            if under[y][x] != "MAPSEC_NONE" and top[y][x] in alone:
+                top[y][x] = "MAPSEC_NONE"
     return layers
 
 

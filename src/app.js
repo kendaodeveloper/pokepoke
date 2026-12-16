@@ -487,7 +487,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   }
 
   // destaca só o pedaço contornado sob o mouse: as células vizinhas com as mesmas seções
-  // (não a seção inteira, que pode se espalhar por outras áreas, como a Rota 2 sob a floresta)
+  // (não a seção inteira, que pode se espalhar por pedaços separados do mapa)
   function hover(btn) {
     const lit = new Set();
     if (btn) {
@@ -1188,6 +1188,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
           <span class="types">${typeIcons(p.types)}</span>
           <span class="muted">Nv. ${mon.level} · ${nature?.display_name ?? ''}</span>
           <span class="bar" title="Exp. ${mon.exp} (próximo nível: ${hi})"><span style="width:${expPct}%"></span></span>
+          <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong>${ability?.description ? ` <span class="muted">· ${ability.description}</span>` : ''}</p>
         </div>
         ${evos.length ? `<div class="sum-evolve">${evos.map((o, k) =>
           `<button type="button" class="btn" data-act="evolve" data-arg="${k}">Evoluir para ${data.pokemon[o.id].display_name}${o.item ? ` (${data.items[o.item]?.display_name ?? o.item})` : ''}</button>`).join('')}</div>` : ''}
@@ -1195,7 +1196,6 @@ function setupMenu(trainers, data, onLeaveBattle) {
       <div class="sum-cols">
         <table class="stats"><tbody>${statRows}</tbody></table>
         <div class="sum-side">
-          <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong> <span class="muted">${ability?.description ?? ''}</span></p>
           <ul class="moves">${moves}</ul>
           ${others.length ? `<span class="view-title">Outros golpes · arraste para um golpe acima</span>
             <ul class="moves moves-alt">${otherMoves}</ul>` : ''}

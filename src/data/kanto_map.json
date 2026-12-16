@@ -96,7 +96,7 @@
     "MAPSEC_NONE",
     "MAPSEC_NONE",
     "MAPSEC_ROUTE_4",
-    "MAPSEC_ROUTE_4",
+    "MAPSEC_NONE",
     "MAPSEC_ROUTE_4",
     "MAPSEC_ROUTE_4",
     "MAPSEC_ROUTE_4",
@@ -105,7 +105,7 @@
     "MAPSEC_ROUTE_9",
     "MAPSEC_ROUTE_9",
     "MAPSEC_ROUTE_9",
-    "MAPSEC_ROUTE_10",
+    "MAPSEC_NONE",
     "MAPSEC_NONE",
     "MAPSEC_NONE",
     "MAPSEC_NONE"
@@ -113,7 +113,7 @@
    [
     "MAPSEC_NONE",
     "MAPSEC_NONE",
-    "MAPSEC_ROUTE_23",
+    "MAPSEC_NONE",
     "MAPSEC_NONE",
     "MAPSEC_PEWTER_CITY",
     "MAPSEC_ROUTE_3",
@@ -129,7 +129,7 @@
     "MAPSEC_NONE",
     "MAPSEC_NONE",
     "MAPSEC_NONE",
-    "MAPSEC_ROUTE_10",
+    "MAPSEC_NONE",
     "MAPSEC_NONE",
     "MAPSEC_NONE",
     "MAPSEC_NONE"
@@ -139,7 +139,7 @@
     "MAPSEC_NONE",
     "MAPSEC_ROUTE_23",
     "MAPSEC_NONE",
-    "MAPSEC_ROUTE_2",
+    "MAPSEC_NONE",
     "MAPSEC_NONE",
     "MAPSEC_NONE",
     "MAPSEC_NONE",
@@ -163,7 +163,7 @@
     "MAPSEC_NONE",
     "MAPSEC_ROUTE_23",
     "MAPSEC_NONE",
-    "MAPSEC_ROUTE_2",
+    "MAPSEC_NONE",
     "MAPSEC_NONE",
     "MAPSEC_NONE",
     "MAPSEC_ROUTE_16",
@@ -246,7 +246,7 @@
     "MAPSEC_NONE",
     "MAPSEC_NONE",
     "MAPSEC_VERMILION_CITY",
-    "MAPSEC_ROUTE_11",
+    "MAPSEC_NONE",
     "MAPSEC_ROUTE_11",
     "MAPSEC_ROUTE_11",
     "MAPSEC_ROUTE_12",
@@ -359,7 +359,7 @@
     "MAPSEC_ROUTE_20",
     "MAPSEC_ROUTE_20",
     "MAPSEC_ROUTE_20",
-    "MAPSEC_ROUTE_20",
+    "MAPSEC_NONE",
     "MAPSEC_ROUTE_20",
     "MAPSEC_ROUTE_20",
     "MAPSEC_ROUTE_20",
@@ -888,14 +888,14 @@
    "kind": "route",
    "cell": [
     18,
-    3
+    5
    ]
   },
   "MAPSEC_ROUTE_11": {
    "name": "Route 11",
    "kind": "route",
    "cell": [
-    15,
+    16,
     9
    ]
   },
@@ -968,7 +968,7 @@
    "kind": "route",
    "cell": [
     4,
-    5
+    7
    ]
   },
   "MAPSEC_ROUTE_20": {
@@ -1000,7 +1000,7 @@
    "kind": "route",
    "cell": [
     2,
-    4
+    5
    ]
   },
   "MAPSEC_ROUTE_24": {
