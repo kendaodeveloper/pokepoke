@@ -67,8 +67,8 @@ const CATCH_RATE_MULT = 0.40;        // deixa a captura mais difícil (1 = fórm
 const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'safari-ball': 1.75, 'ultra-ball': 2, 'master-ball': Infinity };
 // prioridade padrão do jogador (arrastável na batalha); a Master Ball começa desligada
 const DEFAULT_POTION_PREFS = ['potion', 'super-potion', 'hyper-potion', 'max-potion'].map((item) => ({ item, on: true }));
-// remédios de status: os específicos primeiro, o Full Heal (serve para todos) por último
-const DEFAULT_CURE_PREFS = ['antidote', 'paralyze-heal', 'awakening', 'burn-heal', 'ice-heal', 'full-heal'].map((item) => ({ item, on: true }));
+// remédio de status: só o Full Heal (cura qualquer um; os específicos não existem no jogo)
+const DEFAULT_CURE_PREFS = [{ item: 'full-heal', on: true }];
 const DEFAULT_REVIVE_PREFS = ['revive', 'max-revive'].map((item) => ({ item, on: true }));
 const REVIVES = { revive: 0.5, 'max-revive': 1 }; // fração do PS com que o Pokémon volta
 const DEFAULT_BALL_PREFS = [
@@ -98,11 +98,10 @@ const SHOP_PRICES = {                // sem preço no items.json
   'safari-ball': 800,                // vendida em Fuchsia (Safari Zone); vale em qualquer lugar, 1,75× (entre a Great e a Ultra)
   'master-ball': 999999,             // só na Saffron (Silph Co.), bem cara: é o atalho para os lendários
 };
-// curas de status entram aos poucos, como nos Poké Marts do jogo
-const STOCK_1 = ['poke-ball', 'potion', 'antidote', 'paralyze-heal'];
-const STOCK_2 = ['poke-ball', 'great-ball', 'potion', 'super-potion', 'antidote', 'paralyze-heal', 'awakening', 'burn-heal', 'ice-heal'];
-const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potion', 'hyper-potion',
-  'antidote', 'paralyze-heal', 'awakening', 'burn-heal', 'ice-heal', 'full-heal', 'revive'];
+// o Full Heal (único remédio de status) em todas as lojas; o Revive a partir das finais
+const STOCK_1 = ['poke-ball', 'potion', 'full-heal'];
+const STOCK_2 = ['poke-ball', 'great-ball', 'potion', 'super-potion', 'full-heal'];
+const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potion', 'hyper-potion', 'full-heal', 'revive'];
 const SHOPS = {                      // estoque de cada Poké Mart, na progressão do jogo
   MAPSEC_VIRIDIAN_CITY: STOCK_1, MAPSEC_PEWTER_CITY: STOCK_1,
   MAPSEC_CERULEAN_CITY: STOCK_2, MAPSEC_VERMILION_CITY: [...STOCK_2, 'old-rod'], MAPSEC_LAVENDER_TOWN: STOCK_2,
@@ -460,7 +459,6 @@ const MULTI_HITS = [2, 2, 2, 3, 3, 3, 4, 5]; // 2–5 acertos: 37,5% / 37,5% / 1
 const STAGE_LABELS = { atk: 'Atq', def: 'Def', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Vel', acc: 'Prec.', eva: 'Evasão' };
 // o que cada remédio cura (a ordem de uso é a prioridade do jogador, cure_prefs)
 const STATUS_CURES = {
-  antidote: ['psn', 'tox'], 'paralyze-heal': ['par'], awakening: ['slp'], 'burn-heal': ['brn'], 'ice-heal': ['frz'],
   'full-heal': ['slp', 'psn', 'tox', 'brn', 'par', 'frz'],
 };
 const CATCH_STATUS_BONUS = { slp: 2, frz: 2, psn: 1.5, tox: 1.5, brn: 1.5, par: 1.5 };

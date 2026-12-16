@@ -813,8 +813,9 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .me-foot { flex-direction: column; align-items: stretch; gap: 6px; }
 /* botão | itens em ordem de prioridade | seletor (% de PS da cura / o que capturar) */
 .auto-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; }
-/* sem seletor (status, reviver): os itens usam a largura toda */
-.auto-row > .prefs:last-child { grid-column: 2 / -1; }
+/* linha da cura: Poções | Full Heal | Revives, separados por um traço */
+.pref-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.pref-groups > .prefs + .prefs { padding-left: 6px; border-left: 2px solid var(--tile); }
 .auto-row { padding: 2px 4px; border-radius: 6px; cursor: pointer; user-select: none; }
 .auto-row:hover { background: var(--tile); }
 .auto-toggle { display: flex; align-items: center; gap: 6px; width: 80px; white-space: nowrap; font: 7px var(--px); color: var(--ink); cursor: pointer; }

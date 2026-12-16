@@ -428,7 +428,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     delete me.status;
     delete vols[me.uid];
     cds[me.uid] = {};
-    const item = player.auto.revive && firstUsable(player.revive_prefs, player.bag);
+    const item = player.auto.heal && firstUsable(player.revive_prefs, player.bag);
     if (!item) return false;
     player.bag[item]--;
     me.hp = Math.max(1, Math.floor(myStats(me).hp * REVIVES[item]));
@@ -450,7 +450,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   function autoHeal(me) {
     if (!me) return;
     // status: o 1º remédio habilitado que serve para ele (linha de status, prioridade do jogador)
-    const cure = player.auto.cure && me.status && cureFor(me.status.id, player.bag, player.cure_prefs);
+    const cure = player.auto.heal && me.status && cureFor(me.status.id, player.bag, player.cure_prefs);
     if (cure) {
       const was = me.status.id;
       me.status = null;
@@ -665,7 +665,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // Poções e bolas fixas, com checkbox de habilitar e arrastar para definir a prioridade;
   // cura e captura automáticas ligam/desligam. Só muda com a mochila ou as preferências
   function drawFoot() {
+    // (só os itens que o jogo usa hoje: uma lista salva antes pode ter remédios que saíram)
+    const known = (kind, item) => (kind === 'cure' ? !!STATUS_CURES[item] : !!data.items[item]);
     const row = (kind, prefs) => prefs.map((p, i) => {
+      if (!known(kind, p.item)) return '';
       const it = data.items[p.item];
       const n = player.bag[p.item] ?? 0;
       return `<li class="pref${p.on ? '' : ' off'}${n ? '' : ' empty'}" draggable="true" data-kind="${kind}" data-i="${i}"
@@ -673,28 +676,22 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <input type="checkbox" data-pref="${kind}" data-i="${i}"${p.on ? ' checked' : ''} aria-label="Usar ${it.display_name}">
         <img src="${it.image}" alt="" width="24" height="24"><span class="pref-qty">×${n}</span></li>`;
     }).join('');
-    const { heal, cure, revive, catch: auto, catchMode, healAt } = player.auto;
+    const { heal, catch: auto, catchMode, healAt } = player.auto;
     const pctOpts = [10, 20, 30, 40, 50, 60, 70, 80, 90].map((n) =>
       `<option value="${n}"${Math.round(healAt * 100) === n ? ' selected' : ''}>PS &lt; ${n}%</option>`).join('');
     patchHtml($('battle-foot'), `
       <div class="auto-row${heal ? '' : ' off'}">
-        <label class="auto-toggle" title="Cura automática: usa a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(healAt * 100)}%">
-          <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> Poções</label>
-        <ol class="prefs" aria-label="Poções, em ordem de prioridade">${row('potion', player.potion_prefs)}</ol>
+        <label class="auto-toggle" title="Cura automática do Pokémon que está lutando: a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(healAt * 100)}%, o Full Heal quando pega status e o 1º Revive habilitado quando desmaia">
+          <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> Cura</label>
+        <span class="pref-groups">
+          <ol class="prefs" aria-label="Poções, em ordem de prioridade">${row('potion', player.potion_prefs)}</ol>
+          <ol class="prefs" aria-label="Remédio de status">${row('cure', player.cure_prefs)}</ol>
+          <ol class="prefs" aria-label="Revives, em ordem de prioridade">${row('revive', player.revive_prefs)}</ol>
+        </span>
         <span class="select auto-mode">
           <label class="sr-only" for="heal-at">Curar quando os PS caírem abaixo de</label>
           <select id="heal-at">${pctOpts}</select>
         </span>
-      </div>
-      <div class="auto-row${cure ? '' : ' off'}">
-        <label class="auto-toggle" title="Cura de status automática: usa o 1º remédio habilitado que cura o status do Pokémon que está lutando">
-          <input type="checkbox" data-auto="cure"${cure ? ' checked' : ''}> Status</label>
-        <ol class="prefs" aria-label="Remédios de status, em ordem de prioridade">${row('cure', player.cure_prefs)}</ol>
-      </div>
-      <div class="auto-row${revive ? '' : ' off'}">
-        <label class="auto-toggle" title="Reviver automático: usa o 1º Revive habilitado quando o Pokémon que está lutando desmaia">
-          <input type="checkbox" data-auto="revive"${revive ? ' checked' : ''}> Reviver</label>
-        <ol class="prefs" aria-label="Revives, em ordem de prioridade">${row('revive', player.revive_prefs)}</ol>
       </div>
       <div class="auto-row${auto ? '' : ' off'}">
         <label class="auto-toggle" title="Captura automática: joga a 1ª bola habilitada nos derrotados">
