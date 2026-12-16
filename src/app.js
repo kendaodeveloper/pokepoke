@@ -621,7 +621,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   }
 
   // botões da aba aberta, sempre visíveis (desabilitados quando não fazem sentido): Visitar
-  // (só viaja) e Batalhar (viaja e luta). Só onde existem: Loja (viaja, se preciso, e abre o
+  // (só viaja) e Batalhar (viaja e luta). Só onde existem: Recuperar (Centro Pokémon ou, em
+  // Pallet, a mãe: viaja, se preciso, e cura o time), Loja (viaja, se preciso, e abre o
   // Poké Mart) e Ginásio (na Indigo Plateau vira Liga; viaja, se preciso, e desafia).
   // Bloqueada: mostra o que falta e desabilita tudo
   function renderGo() {
@@ -635,6 +636,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-visit').title = isHere ? 'Você já está aqui' : '';
     $('area-fight').disabled = !open || !wild;
     $('area-fight').title = wild ? '' : 'Nenhum Pokémon selvagem aqui';
+    $('area-heal').hidden = !CENTERS.includes(selected.sec);
+    const hurt = p.party.some((m) => m.hp != null);
+    $('area-heal').disabled = !open || (isHere && !hurt);
+    $('area-heal').title = isHere && !hurt ? 'Seu time já está curado' : 'Cura todo o time';
     $('area-shop').hidden = !SHOPS[selected.sec];
     $('area-shop').disabled = !open;
     const list = leaders[selected.sec] || [];
@@ -666,6 +671,19 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   };
   $('area-visit').addEventListener('click', () => go(false));
   $('area-fight').addEventListener('click', () => go(true));
+  // chegar num lugar com centro já cura (onArrive); estando nele, cura aqui mesmo
+  $('area-heal').addEventListener('click', () => {
+    if ((loadPlayer().location || kanto.start) !== selected.sec) go(false);
+    else {
+      const p = withProgress(loadPlayer());
+      healParty(p.party);
+      p.center = selected.sec;
+      savePlayer(p);
+      closeArea();
+    }
+    sound.sfx('click');
+    toast('Seu time foi curado!');
+  });
   $('area-shop').addEventListener('click', () => {
     if ((loadPlayer().location || kanto.start) !== selected.sec) go(false);
     else closeArea();
