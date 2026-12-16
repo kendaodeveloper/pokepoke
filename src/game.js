@@ -64,11 +64,11 @@ const RARE_WILDS = [
   { id: 133, secs: ['MAPSEC_ROUTE_7', 'MAPSEC_ROUTE_8'], chance: 0.01, level: 25 },
 ];
 const CATCH_RATE_MULT = 0.40;        // deixa a captura mais difícil (1 = fórmula do jogo; Master Ball sempre pega)
-const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'ultra-ball': 2, 'master-ball': Infinity };
+const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'safari-ball': 1.75, 'ultra-ball': 2, 'master-ball': Infinity };
 // prioridade padrão do jogador (arrastável na batalha); a Master Ball começa desligada
 const DEFAULT_POTION_PREFS = ['potion', 'super-potion', 'hyper-potion', 'max-potion'].map((item) => ({ item, on: true }));
 const DEFAULT_BALL_PREFS = [
-  { item: 'poke-ball', on: true }, { item: 'great-ball', on: true },
+  { item: 'poke-ball', on: true }, { item: 'great-ball', on: true }, { item: 'safari-ball', on: true },
   { item: 'ultra-ball', on: true }, { item: 'master-ball', on: false },
 ];
 const PARTY_SIZE = 6;
@@ -91,7 +91,8 @@ const TREASURES = [                  // sorteio por peso entre os liberados pelo
 const SELL_RATE = 0.5;               // a loja paga metade do preço
 const SHOP_PRICES = {                // sem preço no items.json
   'moon-stone': 2100, 'link-cable': 2100, 'old-rod': 1000, 'good-rod': 5000, 'super-rod': 15000,
-  'master-ball': 500000,             // só na Saffron (Silph Co.), bem cara: é o atalho para os lendários
+  'safari-ball': 800,                // vendida em Fuchsia (Safari Zone); vale em qualquer lugar, 1,75× (entre a Great e a Ultra)
+  'master-ball': 999999,             // só na Saffron (Silph Co.), bem cara: é o atalho para os lendários
 };
 // curas de status entram aos poucos, como nos Poké Marts do jogo
 const STOCK_1 = ['poke-ball', 'potion', 'antidote', 'paralyze-heal'];
@@ -101,7 +102,7 @@ const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potio
 const SHOPS = {                      // estoque de cada Poké Mart, na progressão do jogo
   MAPSEC_VIRIDIAN_CITY: STOCK_1, MAPSEC_PEWTER_CITY: STOCK_1,
   MAPSEC_CERULEAN_CITY: STOCK_2, MAPSEC_VERMILION_CITY: [...STOCK_2, 'old-rod'], MAPSEC_LAVENDER_TOWN: STOCK_2,
-  MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod', 'master-ball'],
+  MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod', 'safari-ball'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod', 'master-ball'],
   MAPSEC_CINNABAR_ISLAND: STOCK_3,
   MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable'],
   MAPSEC_INDIGO_PLATEAU: ['great-ball', 'ultra-ball', 'super-potion', 'hyper-potion', 'max-potion', 'full-heal'],

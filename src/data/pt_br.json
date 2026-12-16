@@ -1625,7 +1625,7 @@
   "great-ball": {
    "display_name": "Grande Bola",
    "description": "Uma Bola de boa qualidade, com taxa de captura de Pokémon maior que a da Poké Bola comum.",
-   "effect": "Tenta capturar um Pokémon selvagem. Taxa de sucesso 1,5×."
+   "effect": "Tenta capturar um Pokémon selvagem. Taxa de sucesso 1,75×."
   },
   "poke-ball": {
    "display_name": "Poké Bola",
@@ -1634,8 +1634,8 @@
   },
   "safari-ball": {
    "display_name": "Bola Safári",
-   "description": "Uma Bola especial usada apenas na Zona Safári. Tem estampa de camuflagem.",
-   "effect": "Tenta capturar um Pokémon selvagem no Grande Pântano ou na Zona Safári. Taxa de sucesso 1,5×."
+   "description": "Uma Bola especial da Zona Safári. Tem estampa de camuflagem.",
+   "effect": "Tenta capturar um Pokémon selvagem. Taxa de sucesso 1,75×."
   },
   "net-ball": {
    "display_name": "Bola Rede",
