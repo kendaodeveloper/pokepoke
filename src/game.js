@@ -132,7 +132,7 @@ const PROGRESSION = {
 // de cada trecho até o Pokémon mais forte do próximo líder. Contra treinadores, o limite é o
 // nível do mais forte deles. Os dois ganham LEVEL_CAP_BONUS de folga. Fora da tabela
 // (Cerulean Cave), sem limite
-const LEVEL_CAP_BONUS = 5;
+const LEVEL_CAP_BONUS = 3;
 const LEVEL_CAPS = {
   MAPSEC_PALLET_TOWN: 7, MAPSEC_ROUTE_1: 7, MAPSEC_VIRIDIAN_CITY: 8, MAPSEC_ROUTE_2: 9,
   MAPSEC_ROUTE_22: 10, MAPSEC_VIRIDIAN_FOREST: 12, MAPSEC_PEWTER_CITY: 14,
