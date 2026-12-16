@@ -578,6 +578,8 @@ img, .walker { image-rendering: pixelated; }
 .bag-qty { font: 8px var(--px); color: var(--muted); }
 .bag-detail { min-height: 0; overflow: auto; padding: 10px; background: var(--tile); border-radius: 8px; font-size: 13px; }
 .bag-detail p { margin: 6px 0 0; }
+/* nome do item centralizado na altura do ícone */
+.bag-title { display: flex; align-items: center; gap: 8px; }
 
 /* Cartão de treinador */
 /* o cartão fica centralizado com largura de cartão, em vez de esticar na tela toda */

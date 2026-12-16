@@ -1403,8 +1403,8 @@ function setupMenu(trainers, data, onLeaveBattle) {
     }));
     const it = data.items[bagSel];
     $('bag-detail').innerHTML = it
-      ? `${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
-        <strong>${it.display_name}</strong><p>${it.description ?? ''}</p>
+      ? `<div class="bag-title">${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
+        <strong>${it.display_name}</strong></div><p>${it.description ?? ''}</p>
         <p class="muted">${it.effect ?? ''}</p>${pocketOf(it) === 'treasures'
           ? `<p class="muted">Venda: ₽ ${sellPrice(it)}</p>` : priceOf(it) ? `<p class="muted">Preço: ₽ ${priceOf(it)}</p>` : ''}`
       : '<p class="muted">Escolha um item.</p>';
