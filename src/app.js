@@ -646,8 +646,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
 
   // botões da aba aberta (o jogador já está nela: abrir viaja). Batalhar sempre visível
   // (desabilitado sem selvagens). Só onde existem: Curar (Centro Pokémon ou, em Pallet, a
-  // mãe), Loja (abre o Poké Mart), Presente e Troca (enquanto houver) e Ginásio (na Indigo
-  // Plateau vira Liga). Bloqueada: mostra o que falta e desabilita tudo
+  // mãe), Loja (abre o Poké Mart), Presente e Troca (desabilitados depois de feitos) e Ginásio
+  // (na Indigo Plateau vira Liga). Bloqueada: mostra o que falta e desabilita tudo
   function renderGo() {
     const p = withProgress(loadPlayer());
     const isHere = (p.location || kanto.start) === selected.sec;
@@ -666,13 +666,15 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-shop').hidden = !SHOPS[selected.sec];
     $('area-shop').disabled = !open;
     const gifts = giftsAt(selected.sec, p);
-    $('area-gift').hidden = !gifts.length;
-    $('area-gift').disabled = !open;
-    $('area-gift').title = gifts.map((g) => `${data.pokemon[g.id].display_name} Nv. ${g.level}`).join(', ');
+    $('area-gift').hidden = !GIFTS.some((g) => g.sec === selected.sec && g.id !== p.starter);
+    $('area-gift').disabled = !open || !gifts.length;
+    $('area-gift').title = gifts.length ? gifts.map((g) => `${data.pokemon[g.id].display_name} Nv. ${g.level}`).join(', ')
+      : 'Você já ganhou o presente daqui';
     const trades = tradesAt(selected.sec, p);
-    $('area-trade').hidden = !trades.length;
-    $('area-trade').disabled = !open;
-    $('area-trade').title = trades.map((t) => `${data.pokemon[t.give].display_name} → ${data.pokemon[t.get].display_name}`).join(', ');
+    $('area-trade').hidden = !TRADES.some((t) => t.sec === selected.sec);
+    $('area-trade').disabled = !open || !trades.length;
+    $('area-trade').title = trades.length ? trades.map((t) => `${data.pokemon[t.give].display_name} → ${data.pokemon[t.get].display_name}`).join(', ')
+      : 'Você já fez as trocas daqui';
     const list = leaders[selected.sec] || [];
     const gym = list.find((l) => l.role === 'gym');
     const league = list.some((l) => l.role === 'elite_four');
@@ -737,7 +739,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     savePlayer(p);
     playCry(CAUGHT_SOUND);
     toast(`Ganhou: ${got.join(', ')}!`);
-    renderGo(); // sem presentes, o botão some
+    renderGo(); // sem presentes, o botão desabilita
   });
   // trocas do lugar: o 1º do time da espécie pedida sai e o recebido entra no mesmo lugar,
   // com o mesmo nível; sem nenhum dos pedidos no time, só avisa
@@ -768,7 +770,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     savePlayer(p);
     playCry(CAUGHT_SOUND);
     toast(`Trocou ${done.join(' e ')}!${missing.length ? ` Para ${missing.length > 1 ? 'as outras trocas' : 'a outra troca'}, leve ${need} no time.` : ''}`);
-    renderGo(); // sem trocas pendentes, o botão some
+    renderGo(); // sem trocas pendentes, o botão desabilita
   });
   $('area-gym').addEventListener('click', () => {
     closeArea();
