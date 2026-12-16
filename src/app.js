@@ -424,7 +424,7 @@ function setupStarter(data, onChosen) {
   $('choose').addEventListener('click', () => {
     if (!selected) return;
     const player = loadPlayer();
-    player.party = [createPokemon(data.pokemon[selected], STARTER_LEVEL, data)];
+    player.party = [{ ...createPokemon(data.pokemon[selected], STARTER_LEVEL, data), gift: true }];
     player.starter = selected;
     savePlayer(player);
     onChosen();
@@ -728,7 +728,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const sec = selected.sec;
     const p = withProgress(loadPlayer());
     const got = giftsAt(sec, p).map((g) => {
-      const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString() };
+      const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString(), gift: true };
       const toParty = p.party.length < PARTY_SIZE;
       (toParty ? p.party : p.pc).push(mon);
       markCaught(p.dex, mon);
@@ -761,7 +761,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       const i = inParty(p, t);
       if (i < 0) continue;
       const old = p.party[i];
-      const mon = { ...createPokemon(data.pokemon[t.get], old.level, data), nickname: t.nickname, met_at: new Date().toISOString() };
+      const mon = { ...createPokemon(data.pokemon[t.get], old.level, data), nickname: t.nickname, met_at: new Date().toISOString(), gift: true };
       p.party[i] = mon;
       markCaught(p.dex, mon);
       p.trades.push(t.id);
@@ -989,12 +989,14 @@ function setupMenu(trainers, data, onLeaveBattle) {
       const on = teamSel.where === where && teamSel.i === i;
       // todos podem ser arrastados: no time muda a ordem (o 1º é quem luta primeiro); entre o
       // time e o PC, troca de lugar. No time, um botão de ícone também manda direto para o PC; no
-      // PC, o botão libera o Pokémon (some de vez)
+      // PC, o botão libera o Pokémon (some de vez). O inicial, presentes e trocas (gift) não podem
+      // ser liberados: só vêm uma vez, e sem eles faltariam espécies (as evoluções) para os 151
       const toPc = where === 'party'
         ? `<button type="button" class="slot-pc" data-act="to-pc" data-arg="${i}" title="Mandar para o PC"
             aria-label="Mandar ${mon.nickname || p.display_name} para o PC"${player.party.length > 1 ? '' : ' disabled'}>${PC_ICON}</button>`
-        : `<button type="button" class="slot-pc" data-act="release" data-arg="${i}" title="Liberar"
-            aria-label="Liberar ${mon.nickname || p.display_name}">${RELEASE_ICON}</button>`;
+        : `<button type="button" class="slot-pc" data-act="release" data-arg="${i}"
+            title="${mon.gift ? 'Presentes e trocas não podem ser liberados' : 'Liberar'}"
+            aria-label="Liberar ${mon.nickname || p.display_name}"${mon.gift ? ' disabled' : ''}>${RELEASE_ICON}</button>`;
       return `<li class="slot-li"><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}" draggable="true" title="Arraste para mudar a ordem ou trocar com o ${where === 'party' ? 'PC' : 'time'}">
         <span class="picon" style="background-image:url(${p.images.icon})"></span>
         <span class="slot-name">${mon.nickname || p.display_name}${mon.shiny ? ' ✨' : ''}</span>
@@ -1193,7 +1195,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     if (act === 'release') { // `arg`: posição no PC; libera sem ganhar nada
       const i = Number(arg);
       const mon = player.pc[i];
-      if (!mon) return;
+      if (!mon || mon.gift) return;
       const name = mon.nickname || data.pokemon[mon.species].display_name;
       if (!confirm(`Liberar ${name} (Nv. ${mon.level})? Não dá para desfazer.`)) return;
       const selUid = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i]?.uid;
