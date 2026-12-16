@@ -258,10 +258,17 @@ const FIXED_DAMAGE = {
 };
 // Low Kick: poder pelo peso do alvo (kg)
 const LOW_KICK_POWER = [[10, 20], [25, 40], [50, 60], [100, 80], [200, 100], [Infinity, 120]];
+// nocaute instantâneo (3ª geração): precisão = 30% + (nível do usuário − nível do alvo), falha
+// sempre contra alvo de nível maior e derruba de uma vez; ignora estágios de precisão/evasão
+// e respeita a imunidade de tipo. A carga do PP (5, como a do Hyper Beam) fica um pouco mais lenta
+const OHKO_MOVES = ['guillotine', 'horn-drill', 'fissure', 'sheer-cold'];
+const OHKO_BASE_ACCURACY = 30;
+const OHKO_CHARGE_MULT = 1.25;
 const lowKickPower = (kg) => LOW_KICK_POWER.find(([max]) => kg < max)[1];
 
-// golpe de dano = power > 0, de dano fixo ou o Low Kick
-const isDamaging = (move) => move?.power > 0 || !!FIXED_DAMAGE[move?.name] || move?.name === 'low-kick';
+// golpe de dano = power > 0, de dano fixo, o Low Kick ou nocaute instantâneo
+const isDamaging = (move) => move?.power > 0 || !!FIXED_DAMAGE[move?.name] || move?.name === 'low-kick'
+  || OHKO_MOVES.includes(move?.name);
 
 // golpes do learnset por nível até `level`, sem repetir, na ordem do learnset
 const learnableMoves = (species, level, data) =>
@@ -306,7 +313,8 @@ function createPokemon(species, level, data, rng = Math.random, { shiny } = {}) 
 // --- combate ---
 
 // tempo (s) que um golpe carrega antes de ser usado: menos PP = golpe mais forte = espera maior
-const moveCooldown = (move, spe) => COOLDOWN_PER_PP / move.pp / (1 + spe / SPEED_COOLDOWN);
+const moveCooldown = (move, spe) =>
+  (COOLDOWN_PER_PP / move.pp / (1 + spe / SPEED_COOLDOWN)) * (OHKO_MOVES.includes(move.name) ? OHKO_CHARGE_MULT : 1);
 
 const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 
@@ -314,18 +322,33 @@ const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 // card do golpe: em cima o poder (ou "Status") com o efeito, "Poder 95 · 10% paralisa";
 // embaixo a precisão, "Prec. 100%"
 const movePower = (mv) =>
-  `${FIXED_DAMAGE[mv.name]?.label ?? (mv.name === 'low-kick' ? 'Poder pelo peso'
+  `${FIXED_DAMAGE[mv.name]?.label ?? (OHKO_MOVES.includes(mv.name) ? 'Nocaute' : mv.name === 'low-kick' ? 'Poder pelo peso'
     : isDamaging(mv) ? `Poder ${mv.power}` : hasEffect(mv) ? 'Status' : 'Sem dano')}${effectLabel(mv) ? ` · ${effectLabel(mv)}` : ''}`;
-const moveAccuracy = (mv) => `Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}`;
+const moveAccuracy = (mv) => `Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}${OHKO_MOVES.includes(mv.name) ? ' + nível' : ''}`;
 // tudo numa linha (dicas)
 const moveInfo = (mv) => `${movePower(mv)} · ${moveAccuracy(mv)}`;
 
 // golpe ligado (entra na sequência do jogador); sem o campo, vem ligado
 const isMoveOn = (m) => m.on ?? true;
-// sequência de golpes do jogador: os ligados; nenhum ligado = Struggle
+// golpe que dá para usar na batalha: causa dano ou tem efeito implementado. Os outros (lista
+// "FALTA IMPLEMENTAR", mais abaixo) ficam bloqueados: aparecem no time, mas ninguém os usa
+// liberados, mas só gastam a vez: não fazem nada nem no jogo (Splash) ou não teriam efeito
+// aqui — fugir/impedir fuga (não existe fuga), batalha dupla, item segurado (ninguém segura),
+// PP (nunca acaba), trocar passando efeitos (só o jogador troca) e Spikes (quase sem entradas)
+const NO_EFFECT_MOVES = [
+  'splash', 'teleport', 'mean-look', 'block', 'helping-hand', 'follow-me', 'trick', 'recycle',
+  'spite', 'grudge', 'baton-pass', 'spikes',
+];
+const isUsableMove = (mv) => isDamaging(mv) || hasEffect(mv) || NO_EFFECT_MOVES.includes(mv.name);
+// sequência de golpes do jogador: os ligados que dá para usar; nenhum = Struggle
 const activeMoves = (mon, data) => {
-  const on = mon.moves.filter((m) => isMoveOn(m));
+  const on = mon.moves.filter((m) => isMoveOn(m) && isUsableMove(data.moves[m.name]));
   return on.length ? on : [{ name: STRUGGLE.name }];
+};
+// sequência dos adversários: todos os golpes que dá para usar; nenhum = Struggle
+const foeMoves = (mon, data) => {
+  const ok = mon.moves.filter((m) => isUsableMove(data.moves[m.name]));
+  return ok.length ? ok : [{ name: STRUGGLE.name }];
 };
 
 // golpe sem dano: os de status/atributos/cura (hasEffect) testam a precisão (se miram o
@@ -350,6 +373,12 @@ const hits = (mv, att, def, rng) =>
 // acertos somam o dano de cada um (`hits`)
 function attack(att, def, name, data, rng = Math.random) {
   const mv = data.moves[name];
+  if (OHKO_MOVES.includes(name)) {
+    const diff = att.mon.level - def.mon.level;
+    if (diff < 0 || rng() * 100 >= OHKO_BASE_ACCURACY + diff) return { damage: 0, miss: true, crit: false, eff: 1 };
+    if (effectiveness(mv.type, data.pokemon[def.mon.species].types, data.types) === 0) return { damage: 0, miss: false, crit: false, eff: 0 };
+    return { damage: def.hp ?? def.mon.hp ?? def.stats.hp, miss: false, crit: false, eff: 1, ohko: true };
+  }
   if (!hits(mv, att, def, rng)) return { damage: 0, miss: true, crit: false, eff: 1 };
   const eff = effectiveness(mv.type, data.pokemon[def.mon.species].types, data.types);
   if (eff === 0) return { damage: 0, miss: false, crit: false, eff };
@@ -375,18 +404,17 @@ function attack(att, def, name, data, rng = Math.random) {
 // --- status e efeitos dos golpes ---
 //
 // FALTA IMPLEMENTAR (golpes aprendidos por nível; o resto dos golpes já funciona):
-// - Sem efeito nenhum (aparecem como "Sem dano" e só gastam a vez):
-//   nocaute instantâneo: guillotine, horn-drill, fissure, sheer-cold
-//   barreiras/campo: reflect, light-screen, mist, safeguard, haze, spikes, sandstorm, rain-dance,
+// - Sem efeito nenhum (bloqueados na batalha):
+//   barreiras/campo: reflect, light-screen, mist, safeguard, haze, sandstorm, rain-dance,
 //     sunny-day, mud-sport, water-sport
 //   proteção/defesa: protect, detect, endure, substitute
-//   bloqueio/controle: disable, encore, spite, imprison, torment, mean-look, block, whirlwind, roar,
-//     follow-me, helping-hand
+//   bloqueio/controle: disable, encore, imprison, torment, whirlwind, roar
 //   copiar/transformar: transform, mimic, metronome, mirror-move, conversion, conversion-2,
 //     psych-up, role-play, sleep-talk
 //   outros status: nightmare, perish-song, yawn, ingrain, foresight, odor-sleuth, destiny-bond,
-//     grudge, curse, belly-drum, focus-energy, mind-reader, lock-on, baton-pass, refresh,
-//     aromatherapy, recycle, trick, camouflage, teleport, splash
+//     curse, belly-drum, focus-energy, mind-reader, lock-on, refresh, aromatherapy, camouflage
+//   (liberados sem efeito, ver NO_EFFECT_MOVES: splash, teleport, mean-look, block, helping-hand,
+//   follow-me, trick, recycle, spite, grudge, baton-pass, spikes)
 //   dano por outra regra (sem `power`): counter, mirror-coat, flail, reversal, magnitude, spit-up,
 //     endeavor
 // - Causam dano, mas sem a parte especial (fica como golpe comum):

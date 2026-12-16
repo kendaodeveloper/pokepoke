@@ -64,7 +64,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   const foeOf = (mon, trainer = null) => {
     const stats = statsOf(mon, data);
-    return { mon, stats, hp: stats.hp, cd: {}, vol: newVol(), trainer, slow: trainer ? 1 : WILD_COOLDOWN_MULT };
+    return { mon, stats, hp: stats.hp, moves: foeMoves(mon, data), cd: {}, vol: newVol(), trainer, slow: trainer ? 1 : WILD_COOLDOWN_MULT };
   };
   // selvagem até o nível do mais forte do time (ele já entra carregando o 1º golpe)
   const wild = () => foeOf(rollWild(sec, data, Math.random, Math.max(...player.party.map((m) => m.level)), player.bag));
@@ -168,7 +168,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // um lado: um golpe por vez, na ordem dos slots. O da vez carrega o tempo dele e é usado;
   // então passa para o próximo (golpes sem dano também gastam a vez)
   function turn(att, dt) {
-    const moves = att.moves ?? att.mon.moves; // jogador: só os ligados; selvagens: todos
+    const moves = att.moves; // jogador: os ligados; adversários: todos (bloqueados de fora)
     if (!moves.length) return null;
     const s = att.cd;
     s.i = (s.i ?? 0) % moves.length;
@@ -575,10 +575,18 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     $('battle-me-img').style.setProperty('--pad', sp.sprite_pad.back);
     $('battle-me-img').alt = nameOf(me);
     // sempre 4 espaços de golpe (vazios: "—", sem clique) e, embaixo, uma linha fixa e
-    // pequena que só mostra o Struggle quando todos estão desligados (o layout não mexe)
+    // pequena que só mostra o Struggle quando não sobra golpe ligado e usável (o layout não mexe)
     const row = (m, i) => {
       if (!m) return '<li class="empty" aria-disabled="true"><span></span><span></span><span class="mv-name">—</span><span class="mv-stat">&nbsp;</span><span class="mv-acc">&nbsp;</span><span class="bar cd"></span></li>';
       const mv = data.moves[m.name];
+      // golpe com efeito ainda não implementado: bloqueado (cadeado no lugar do checkbox, nunca entra na sequência)
+      if (!isUsableMove(mv)) {
+        return `<li class="mv-toggle blocked" title="${mv.display_name}: não pode ser usado na batalha" aria-disabled="true">
+        <span class="mv-lock" role="img" aria-label="Bloqueado">🔒</span>
+        ${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
+        <span class="mv-stat">${movePower(mv)}</span><span class="mv-acc">${moveAccuracy(mv)}</span>
+        <span class="bar cd"></span></li>`;
+      }
       const on = isMoveOn(m);
       // o checkbox (ou um clique em qualquer parte da linha) habilita o golpe na sequência
       // (o golpe em si não é um botão de "usar agora")
@@ -589,7 +597,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
     };
     patchHtml($('battle-moves'), [0, 1, 2, 3].map((i) => row(me.moves[i], i)).join('') + `
-      <li class="struggle-row${struggling ? '' : ' idle'}" title="${struggling ? 'Todos os golpes desligados' : 'Só é usado quando todos os golpes estão desligados'}: perde ${Math.round(STRUGGLE_RECOIL * 100)}% dos PS a cada uso">
+      <li class="struggle-row${struggling ? '' : ' idle'}" title="${struggling ? 'Nenhum golpe ligado que dê para usar' : 'Só é usado quando não sobra golpe ligado (os bloqueados não contam)'}: perde ${Math.round(STRUGGLE_RECOIL * 100)}% dos PS a cada uso">
         ${STRUGGLE.display_name} <span class="bar cd"><span data-cd="${STRUGGLE.name}"></span></span></li>`);
     drawTeam();
     drawTrainer();
@@ -763,7 +771,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     else if (hit.heal) words.push(`+${hit.heal}`);
     else if (hit.miss) words.push('Errou!');
     else if (hit.eff === 0) words.push('Não afetou...');
-    else words.push(`-${hit.damage}${hit.hits > 1 ? ` (${hit.hits}×)` : ''}`);
+    else words.push(`${hit.ohko ? 'Nocaute! ' : ''}-${hit.damage}${hit.hits > 1 ? ` (${hit.hits}×)` : ''}`);
     // a cor diz o tipo do acerto: crítico, forte (super eficaz), fraco (pouco eficaz) ou normal
     const hitKind = hit.damage > 0 ? (hit.crit ? ' hit-crit' : hit.eff > 1 ? ' hit-strong' : hit.eff < 1 ? ' hit-weak' : ' hit-normal') : '';
     const el = document.createElement('span');
@@ -792,7 +800,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   function toggleMove(i) {
     const me = active();
     const m = me.moves[i];
-    if (!m) return;
+    if (!m || !isUsableMove(data.moves[m.name])) return; // bloqueado: não liga nem desliga
     m.on = !isMoveOn(m);
     cds[me.uid] = {};
     save();

@@ -723,6 +723,11 @@ img, .walker { image-rendering: pixelated; }
 /* desligado: apaga tipo, nome e barra, mas o checkbox continua com cara de clicável */
 .me-moves .off > :not(input) { opacity: .45; }
 .me-moves .off .bar { visibility: hidden; }
+/* golpe com efeito não implementado: bloqueado, apagado e sem clique */
+.me-moves .mv-toggle.blocked { cursor: not-allowed; }
+.me-moves .blocked > * { opacity: .4; }
+.me-moves .blocked .bar { visibility: hidden; }
+.me-moves .mv-lock { width: 12px; font-size: 10px; line-height: 1; text-align: center; }
 .me-moves li.empty { opacity: .4; color: var(--muted); }
 .me-moves li.empty .bar { visibility: hidden; }
 /* linha fixa do Struggle: o espaço fica reservado mesmo quando não aparece */
