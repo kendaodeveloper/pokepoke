@@ -7,6 +7,7 @@
   "accuracy": 100,
   "pp": 35,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -23,6 +24,9 @@
   "accuracy": 100,
   "pp": 25,
   "type": "fighting",
+  "effects": {
+   "crit_rate": 1
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -39,6 +43,10 @@
   "accuracy": 85,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -55,6 +63,10 @@
   "accuracy": 85,
   "pp": 15,
   "type": "normal",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -71,6 +83,7 @@
   "accuracy": 85,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -87,6 +100,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -103,6 +117,10 @@
   "accuracy": 100,
   "pp": 15,
   "type": "fire",
+  "effects": {
+   "ailment": "burn",
+   "ailment_chance": 10
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -119,6 +137,10 @@
   "accuracy": 100,
   "pp": 15,
   "type": "ice",
+  "effects": {
+   "ailment": "freeze",
+   "ailment_chance": 10
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -135,6 +157,10 @@
   "accuracy": 100,
   "pp": 15,
   "type": "electric",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 10
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -151,6 +177,7 @@
   "accuracy": 100,
   "pp": 35,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -167,6 +194,7 @@
   "accuracy": 100,
   "pp": 30,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -183,6 +211,7 @@
   "accuracy": 30,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -199,6 +228,9 @@
   "accuracy": 100,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "crit_rate": 1
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "all-opponents",
@@ -215,6 +247,16 @@
   "accuracy": null,
   "pp": 30,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -231,6 +273,7 @@
   "accuracy": 95,
   "pp": 30,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -247,6 +290,7 @@
   "accuracy": 100,
   "pp": 35,
   "type": "flying",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -263,6 +307,7 @@
   "accuracy": 100,
   "pp": 35,
   "type": "flying",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -279,6 +324,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": -6,
   "target": "selected-pokemon",
@@ -295,6 +341,7 @@
   "accuracy": 95,
   "pp": 15,
   "type": "flying",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -311,6 +358,12 @@
   "accuracy": 75,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "ailment": "trap",
+   "ailment_chance": 100,
+   "min_turns": 5,
+   "max_turns": 6
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -327,6 +380,7 @@
   "accuracy": 75,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -343,6 +397,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "grass",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -359,6 +414,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -375,6 +431,10 @@
   "accuracy": 100,
   "pp": 30,
   "type": "fighting",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 2
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -391,6 +451,7 @@
   "accuracy": 75,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -407,6 +468,7 @@
   "accuracy": 95,
   "pp": 25,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -423,6 +485,7 @@
   "accuracy": 85,
   "pp": 15,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -439,6 +502,16 @@
   "accuracy": 100,
   "pp": 15,
   "type": "ground",
+  "effects": {
+   "stats": [
+    [
+     "acc",
+     -1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -455,6 +528,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -471,6 +545,7 @@
   "accuracy": 100,
   "pp": 25,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -487,6 +562,10 @@
   "accuracy": 85,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -503,6 +582,7 @@
   "accuracy": 30,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -519,6 +599,7 @@
   "accuracy": 95,
   "pp": 35,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -535,6 +616,10 @@
   "accuracy": 100,
   "pp": 15,
   "type": "normal",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 30
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -551,6 +636,12 @@
   "accuracy": 85,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "ailment": "trap",
+   "ailment_chance": 100,
+   "min_turns": 2,
+   "max_turns": 4
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -567,6 +658,9 @@
   "accuracy": 85,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "drain": -25
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -583,6 +677,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "random-opponent",
@@ -599,6 +694,9 @@
   "accuracy": 100,
   "pp": 15,
   "type": "normal",
+  "effects": {
+   "drain": -33
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -615,6 +713,16 @@
   "accuracy": 100,
   "pp": 30,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     -1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "all-opponents",
@@ -631,6 +739,10 @@
   "accuracy": 100,
   "pp": 35,
   "type": "poison",
+  "effects": {
+   "ailment": "poison",
+   "ailment_chance": 30
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -647,6 +759,12 @@
   "accuracy": 100,
   "pp": 20,
   "type": "bug",
+  "effects": {
+   "ailment": "poison",
+   "ailment_chance": 20,
+   "min_hits": 2,
+   "max_hits": 2
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -663,6 +781,10 @@
   "accuracy": 85,
   "pp": 20,
   "type": "bug",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -679,6 +801,16 @@
   "accuracy": 100,
   "pp": 30,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     -1
+    ]
+   ],
+   "stat_chance": 100,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "all-opponents",
@@ -695,6 +827,7 @@
   "accuracy": 100,
   "pp": 25,
   "type": "dark",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -711,6 +844,16 @@
   "accuracy": 100,
   "pp": 40,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     -1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "all-opponents",
@@ -727,6 +870,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": -6,
   "target": "selected-pokemon",
@@ -743,6 +887,12 @@
   "accuracy": 55,
   "pp": 15,
   "type": "normal",
+  "effects": {
+   "ailment": "sleep",
+   "ailment_chance": 0,
+   "min_turns": 2,
+   "max_turns": 4
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -759,6 +909,12 @@
   "accuracy": 55,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "ailment": "confusion",
+   "ailment_chance": 0,
+   "min_turns": 2,
+   "max_turns": 5
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -775,6 +931,7 @@
   "accuracy": 90,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -791,6 +948,12 @@
   "accuracy": 55,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "ailment": "disable",
+   "ailment_chance": 0,
+   "min_turns": 4,
+   "max_turns": 4
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -807,6 +970,16 @@
   "accuracy": 100,
   "pp": 30,
   "type": "poison",
+  "effects": {
+   "stats": [
+    [
+     "spd",
+     -1
+    ]
+   ],
+   "stat_chance": 10,
+   "self": false
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "all-opponents",
@@ -823,6 +996,10 @@
   "accuracy": 100,
   "pp": 25,
   "type": "fire",
+  "effects": {
+   "ailment": "burn",
+   "ailment_chance": 10
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -839,6 +1016,10 @@
   "accuracy": 100,
   "pp": 15,
   "type": "fire",
+  "effects": {
+   "ailment": "burn",
+   "ailment_chance": 10
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -855,6 +1036,7 @@
   "accuracy": null,
   "pp": 30,
   "type": "ice",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "users-field",
@@ -871,6 +1053,7 @@
   "accuracy": 100,
   "pp": 25,
   "type": "water",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -887,6 +1070,7 @@
   "accuracy": 80,
   "pp": 5,
   "type": "water",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -903,6 +1087,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "water",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "all-other-pokemon",
@@ -919,6 +1104,10 @@
   "accuracy": 100,
   "pp": 10,
   "type": "ice",
+  "effects": {
+   "ailment": "freeze",
+   "ailment_chance": 10
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -935,6 +1124,10 @@
   "accuracy": 70,
   "pp": 5,
   "type": "ice",
+  "effects": {
+   "ailment": "freeze",
+   "ailment_chance": 10
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "all-opponents",
@@ -951,6 +1144,12 @@
   "accuracy": 100,
   "pp": 20,
   "type": "psychic",
+  "effects": {
+   "ailment": "confusion",
+   "ailment_chance": 10,
+   "min_turns": 2,
+   "max_turns": 5
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -967,6 +1166,16 @@
   "accuracy": 100,
   "pp": 20,
   "type": "water",
+  "effects": {
+   "stats": [
+    [
+     "spe",
+     -1
+    ]
+   ],
+   "stat_chance": 10,
+   "self": false
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -983,6 +1192,16 @@
   "accuracy": 100,
   "pp": 20,
   "type": "ice",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     -1
+    ]
+   ],
+   "stat_chance": 10,
+   "self": false
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -999,6 +1218,7 @@
   "accuracy": 90,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1015,6 +1235,7 @@
   "accuracy": 100,
   "pp": 35,
   "type": "flying",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1031,6 +1252,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "flying",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1047,6 +1269,9 @@
   "accuracy": 80,
   "pp": 25,
   "type": "fighting",
+  "effects": {
+   "drain": -25
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1063,6 +1288,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1079,6 +1305,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": -5,
   "target": "specific-move",
@@ -1095,6 +1322,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1111,6 +1339,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1127,6 +1356,9 @@
   "accuracy": 100,
   "pp": 20,
   "type": "grass",
+  "effects": {
+   "drain": 50
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1143,6 +1375,9 @@
   "accuracy": 100,
   "pp": 10,
   "type": "grass",
+  "effects": {
+   "drain": 50
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1159,6 +1394,10 @@
   "accuracy": 90,
   "pp": 10,
   "type": "grass",
+  "effects": {
+   "ailment": "leech-seed",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1175,6 +1414,20 @@
   "accuracy": null,
   "pp": 40,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     1
+    ],
+    [
+     "spa",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -1191,6 +1444,9 @@
   "accuracy": 95,
   "pp": 25,
   "type": "grass",
+  "effects": {
+   "crit_rate": 1
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "all-opponents",
@@ -1207,6 +1463,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "grass",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1223,6 +1480,10 @@
   "accuracy": 75,
   "pp": 35,
   "type": "poison",
+  "effects": {
+   "ailment": "poison",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1239,6 +1500,10 @@
   "accuracy": 75,
   "pp": 30,
   "type": "grass",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1255,6 +1520,12 @@
   "accuracy": 75,
   "pp": 15,
   "type": "grass",
+  "effects": {
+   "ailment": "sleep",
+   "ailment_chance": 0,
+   "min_turns": 2,
+   "max_turns": 4
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1271,6 +1542,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "grass",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "random-opponent",
@@ -1287,6 +1559,16 @@
   "accuracy": 95,
   "pp": 40,
   "type": "bug",
+  "effects": {
+   "stats": [
+    [
+     "spe",
+     -2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "all-opponents",
@@ -1303,6 +1585,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "dragon",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1319,6 +1602,12 @@
   "accuracy": 70,
   "pp": 15,
   "type": "fire",
+  "effects": {
+   "ailment": "trap",
+   "ailment_chance": 100,
+   "min_turns": 5,
+   "max_turns": 6
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1335,6 +1624,10 @@
   "accuracy": 100,
   "pp": 30,
   "type": "electric",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 10
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1351,6 +1644,10 @@
   "accuracy": 100,
   "pp": 15,
   "type": "electric",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 10
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1367,6 +1664,10 @@
   "accuracy": 100,
   "pp": 20,
   "type": "electric",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1383,6 +1684,10 @@
   "accuracy": 70,
   "pp": 10,
   "type": "electric",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 30
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1399,6 +1704,7 @@
   "accuracy": 90,
   "pp": 15,
   "type": "rock",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1415,6 +1721,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "ground",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "all-other-pokemon",
@@ -1431,6 +1738,7 @@
   "accuracy": 30,
   "pp": 5,
   "type": "ground",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1447,6 +1755,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "ground",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1463,6 +1772,12 @@
   "accuracy": 85,
   "pp": 10,
   "type": "poison",
+  "effects": {
+   "ailment": "poison",
+   "ailment_chance": 0,
+   "min_turns": 15,
+   "max_turns": 15
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1479,6 +1794,12 @@
   "accuracy": 100,
   "pp": 25,
   "type": "psychic",
+  "effects": {
+   "ailment": "confusion",
+   "ailment_chance": 10,
+   "min_turns": 2,
+   "max_turns": 5
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1495,6 +1816,16 @@
   "accuracy": 100,
   "pp": 10,
   "type": "psychic",
+  "effects": {
+   "stats": [
+    [
+     "spd",
+     -1
+    ]
+   ],
+   "stat_chance": 10,
+   "self": false
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1511,6 +1842,12 @@
   "accuracy": 60,
   "pp": 20,
   "type": "psychic",
+  "effects": {
+   "ailment": "sleep",
+   "ailment_chance": 0,
+   "min_turns": 2,
+   "max_turns": 4
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1527,6 +1864,16 @@
   "accuracy": null,
   "pp": 40,
   "type": "psychic",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -1543,6 +1890,16 @@
   "accuracy": null,
   "pp": 30,
   "type": "psychic",
+  "effects": {
+   "stats": [
+    [
+     "spe",
+     2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -1559,6 +1916,7 @@
   "accuracy": 100,
   "pp": 30,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 1,
   "target": "selected-pokemon",
@@ -1575,6 +1933,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1591,6 +1950,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "psychic",
+  "effects": {},
   "damage_class": "status",
   "priority": -6,
   "target": "user",
@@ -1607,6 +1967,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "ghost",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1623,6 +1984,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1639,6 +2001,16 @@
   "accuracy": 85,
   "pp": 40,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     -2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1655,6 +2027,16 @@
   "accuracy": null,
   "pp": 15,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "eva",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -1671,6 +2053,9 @@
   "accuracy": null,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "healing": 50
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -1687,6 +2072,16 @@
   "accuracy": null,
   "pp": 30,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -1703,6 +2098,16 @@
   "accuracy": null,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "eva",
+     2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -1719,6 +2124,16 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "acc",
+     -1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1735,6 +2150,12 @@
   "accuracy": 100,
   "pp": 10,
   "type": "ghost",
+  "effects": {
+   "ailment": "confusion",
+   "ailment_chance": 0,
+   "min_turns": 2,
+   "max_turns": 5
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1751,6 +2172,16 @@
   "accuracy": null,
   "pp": 40,
   "type": "water",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -1767,6 +2198,16 @@
   "accuracy": null,
   "pp": 40,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -1783,6 +2224,16 @@
   "accuracy": null,
   "pp": 30,
   "type": "psychic",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -1799,6 +2250,7 @@
   "accuracy": null,
   "pp": 30,
   "type": "psychic",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "users-field",
@@ -1815,6 +2267,7 @@
   "accuracy": null,
   "pp": 30,
   "type": "ice",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "entire-field",
@@ -1831,6 +2284,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "psychic",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "users-field",
@@ -1847,6 +2301,7 @@
   "accuracy": null,
   "pp": 30,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -1863,6 +2318,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -1879,6 +2335,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "flying",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1895,6 +2352,7 @@
   "accuracy": 100,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "all-other-pokemon",
@@ -1911,6 +2369,7 @@
   "accuracy": 75,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1927,6 +2386,10 @@
   "accuracy": 100,
   "pp": 30,
   "type": "ghost",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 30
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1943,6 +2406,10 @@
   "accuracy": 70,
   "pp": 20,
   "type": "poison",
+  "effects": {
+   "ailment": "poison",
+   "ailment_chance": 40
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1959,6 +2426,10 @@
   "accuracy": 100,
   "pp": 20,
   "type": "poison",
+  "effects": {
+   "ailment": "poison",
+   "ailment_chance": 30
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1975,6 +2446,7 @@
   "accuracy": 85,
   "pp": 20,
   "type": "ground",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -1991,6 +2463,10 @@
   "accuracy": 85,
   "pp": 5,
   "type": "fire",
+  "effects": {
+   "ailment": "burn",
+   "ailment_chance": 10
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2007,6 +2483,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "water",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2023,6 +2500,12 @@
   "accuracy": 75,
   "pp": 10,
   "type": "water",
+  "effects": {
+   "ailment": "trap",
+   "ailment_chance": 100,
+   "min_turns": 5,
+   "max_turns": 6
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2039,6 +2522,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "all-opponents",
@@ -2055,6 +2539,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2071,6 +2556,10 @@
   "accuracy": 100,
   "pp": 15,
   "type": "normal",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2087,6 +2576,16 @@
   "accuracy": 100,
   "pp": 35,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "spe",
+     -1
+    ]
+   ],
+   "stat_chance": 10,
+   "self": false
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2103,6 +2602,16 @@
   "accuracy": null,
   "pp": 20,
   "type": "psychic",
+  "effects": {
+   "stats": [
+    [
+     "spd",
+     2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -2119,6 +2628,16 @@
   "accuracy": 80,
   "pp": 15,
   "type": "psychic",
+  "effects": {
+   "stats": [
+    [
+     "acc",
+     -1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2135,6 +2654,9 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "healing": 50
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -2151,6 +2673,7 @@
   "accuracy": 90,
   "pp": 20,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2167,6 +2690,10 @@
   "accuracy": 75,
   "pp": 30,
   "type": "normal",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2183,6 +2710,9 @@
   "accuracy": 100,
   "pp": 15,
   "type": "psychic",
+  "effects": {
+   "drain": 50
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2199,6 +2729,10 @@
   "accuracy": 55,
   "pp": 40,
   "type": "poison",
+  "effects": {
+   "ailment": "poison",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "all-opponents",
@@ -2215,6 +2749,10 @@
   "accuracy": 85,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2231,6 +2769,9 @@
   "accuracy": 100,
   "pp": 15,
   "type": "bug",
+  "effects": {
+   "drain": 50
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2247,6 +2788,12 @@
   "accuracy": 75,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "ailment": "sleep",
+   "ailment_chance": 0,
+   "min_turns": 2,
+   "max_turns": 4
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2263,6 +2810,9 @@
   "accuracy": 90,
   "pp": 5,
   "type": "flying",
+  "effects": {
+   "crit_rate": 1
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2279,6 +2829,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2295,6 +2846,16 @@
   "accuracy": 100,
   "pp": 30,
   "type": "water",
+  "effects": {
+   "stats": [
+    [
+     "spe",
+     -1
+    ]
+   ],
+   "stat_chance": 10,
+   "self": false
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "all-opponents",
@@ -2311,6 +2872,12 @@
   "accuracy": 100,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "ailment": "confusion",
+   "ailment_chance": 20,
+   "min_turns": 2,
+   "max_turns": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2327,6 +2894,12 @@
   "accuracy": 100,
   "pp": 15,
   "type": "grass",
+  "effects": {
+   "ailment": "sleep",
+   "ailment_chance": 0,
+   "min_turns": 2,
+   "max_turns": 4
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2343,6 +2916,16 @@
   "accuracy": 70,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "acc",
+     -1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2359,6 +2942,7 @@
   "accuracy": 80,
   "pp": 15,
   "type": "psychic",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2375,6 +2959,7 @@
   "accuracy": null,
   "pp": 40,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -2391,6 +2976,16 @@
   "accuracy": null,
   "pp": 40,
   "type": "poison",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -2407,6 +3002,9 @@
   "accuracy": 85,
   "pp": 10,
   "type": "water",
+  "effects": {
+   "crit_rate": 1
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2423,6 +3021,7 @@
   "accuracy": 100,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "all-other-pokemon",
@@ -2439,6 +3038,10 @@
   "accuracy": 80,
   "pp": 15,
   "type": "normal",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2455,6 +3058,10 @@
   "accuracy": 90,
   "pp": 10,
   "type": "ground",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 2
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2471,6 +3078,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "psychic",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -2487,6 +3095,7 @@
   "accuracy": 90,
   "pp": 10,
   "type": "rock",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "all-opponents",
@@ -2503,6 +3112,7 @@
   "accuracy": 90,
   "pp": 15,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2519,6 +3129,16 @@
   "accuracy": null,
   "pp": 30,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -2535,6 +3155,7 @@
   "accuracy": null,
   "pp": 30,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -2551,6 +3172,10 @@
   "accuracy": 100,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "ailment": "unknown",
+   "ailment_chance": 20
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2567,6 +3192,7 @@
   "accuracy": 90,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2583,6 +3209,9 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "crit_rate": 1
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2599,6 +3228,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -2615,6 +3245,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "dark",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2631,6 +3262,7 @@
   "accuracy": 100,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2647,6 +3279,10 @@
   "accuracy": 100,
   "pp": 15,
   "type": "ghost",
+  "effects": {
+   "ailment": "nightmare",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2663,6 +3299,10 @@
   "accuracy": 100,
   "pp": 25,
   "type": "fire",
+  "effects": {
+   "ailment": "burn",
+   "ailment_chance": 10
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2679,6 +3319,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "normal",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2695,6 +3336,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "ghost",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "specific-move",
@@ -2711,6 +3353,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2727,6 +3370,7 @@
   "accuracy": null,
   "pp": 30,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2743,6 +3387,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2759,6 +3404,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "ghost",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2775,6 +3421,10 @@
   "accuracy": 100,
   "pp": 25,
   "type": "ice",
+  "effects": {
+   "ailment": "freeze",
+   "ailment_chance": 10
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "all-opponents",
@@ -2791,6 +3441,10 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "ailment": "protect",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 4,
   "target": "user",
@@ -2807,6 +3461,7 @@
   "accuracy": 100,
   "pp": 30,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": 1,
   "target": "selected-pokemon",
@@ -2823,6 +3478,16 @@
   "accuracy": 90,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "spe",
+     -2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2839,6 +3504,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "dark",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2855,6 +3521,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -2871,6 +3538,10 @@
   "accuracy": 100,
   "pp": 10,
   "type": "poison",
+  "effects": {
+   "ailment": "poison",
+   "ailment_chance": 30
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2887,6 +3558,16 @@
   "accuracy": 100,
   "pp": 10,
   "type": "ground",
+  "effects": {
+   "stats": [
+    [
+     "acc",
+     -1
+    ]
+   ],
+   "stat_chance": 100,
+   "self": false
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2903,6 +3584,16 @@
   "accuracy": 85,
   "pp": 10,
   "type": "water",
+  "effects": {
+   "stats": [
+    [
+     "acc",
+     -1
+    ]
+   ],
+   "stat_chance": 50,
+   "self": false
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2919,6 +3610,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "ground",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "opponents-field",
@@ -2935,6 +3627,10 @@
   "accuracy": 50,
   "pp": 5,
   "type": "electric",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 100
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2951,6 +3647,10 @@
   "accuracy": null,
   "pp": 40,
   "type": "normal",
+  "effects": {
+   "ailment": "no-type-immunity",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -2967,6 +3667,7 @@
   "accuracy": null,
   "pp": 5,
   "type": "ghost",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -2983,6 +3684,12 @@
   "accuracy": null,
   "pp": 5,
   "type": "normal",
+  "effects": {
+   "ailment": "perish-song",
+   "ailment_chance": 0,
+   "min_turns": 4,
+   "max_turns": 4
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "all-pokemon",
@@ -2999,6 +3706,16 @@
   "accuracy": 95,
   "pp": 15,
   "type": "ice",
+  "effects": {
+   "stats": [
+    [
+     "spe",
+     -1
+    ]
+   ],
+   "stat_chance": 100,
+   "self": false
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "all-opponents",
@@ -3015,6 +3732,10 @@
   "accuracy": null,
   "pp": 5,
   "type": "fighting",
+  "effects": {
+   "ailment": "protect",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 4,
   "target": "user",
@@ -3031,6 +3752,10 @@
   "accuracy": 80,
   "pp": 10,
   "type": "ground",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3047,6 +3772,7 @@
   "accuracy": null,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3063,6 +3789,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "dragon",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "random-opponent",
@@ -3079,6 +3806,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "rock",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "entire-field",
@@ -3095,6 +3823,9 @@
   "accuracy": 100,
   "pp": 5,
   "type": "grass",
+  "effects": {
+   "drain": 50
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3111,6 +3842,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 4,
   "target": "user",
@@ -3127,6 +3859,16 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     -2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3143,6 +3885,7 @@
   "accuracy": 90,
   "pp": 20,
   "type": "rock",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3159,6 +3902,7 @@
   "accuracy": 100,
   "pp": 40,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3175,6 +3919,20 @@
   "accuracy": 90,
   "pp": 15,
   "type": "normal",
+  "effects": {
+   "ailment": "confusion",
+   "ailment_chance": 0,
+   "stats": [
+    [
+     "atk",
+     2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false,
+   "min_turns": 2,
+   "max_turns": 5
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3191,6 +3949,10 @@
   "accuracy": 100,
   "pp": 20,
   "type": "electric",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 30
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3207,6 +3969,7 @@
   "accuracy": 95,
   "pp": 20,
   "type": "bug",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3223,6 +3986,16 @@
   "accuracy": 90,
   "pp": 25,
   "type": "steel",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     1
+    ]
+   ],
+   "stat_chance": 10,
+   "self": true
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3239,6 +4012,7 @@
   "accuracy": null,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3255,6 +4029,10 @@
   "accuracy": 100,
   "pp": 15,
   "type": "normal",
+  "effects": {
+   "ailment": "infatuation",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3271,6 +4049,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -3287,6 +4066,7 @@
   "accuracy": null,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user-and-allies",
@@ -3303,6 +4083,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3319,6 +4100,7 @@
   "accuracy": 90,
   "pp": 15,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3335,6 +4117,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3351,6 +4134,7 @@
   "accuracy": null,
   "pp": 25,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "users-field",
@@ -3367,6 +4151,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3383,6 +4168,7 @@
   "accuracy": 100,
   "pp": 30,
   "type": "ground",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "all-other-pokemon",
@@ -3399,6 +4185,12 @@
   "accuracy": 50,
   "pp": 5,
   "type": "fighting",
+  "effects": {
+   "ailment": "confusion",
+   "ailment_chance": 100,
+   "min_turns": 2,
+   "max_turns": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3415,6 +4207,7 @@
   "accuracy": 85,
   "pp": 10,
   "type": "bug",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3431,6 +4224,10 @@
   "accuracy": 100,
   "pp": 20,
   "type": "dragon",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 30
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3447,6 +4244,7 @@
   "accuracy": null,
   "pp": 40,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -3463,6 +4261,7 @@
   "accuracy": 100,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3479,6 +4278,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "dark",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3495,6 +4295,16 @@
   "accuracy": 100,
   "pp": 40,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "spe",
+     1
+    ]
+   ],
+   "stat_chance": 100,
+   "self": true
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3511,6 +4321,16 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "eva",
+     -2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "all-opponents",
@@ -3527,6 +4347,16 @@
   "accuracy": 75,
   "pp": 15,
   "type": "steel",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     -1
+    ]
+   ],
+   "stat_chance": 30,
+   "self": false
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3543,6 +4373,16 @@
   "accuracy": 95,
   "pp": 35,
   "type": "steel",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     1
+    ]
+   ],
+   "stat_chance": 10,
+   "self": true
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3559,6 +4399,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": -1,
   "target": "selected-pokemon",
@@ -3575,6 +4416,9 @@
   "accuracy": null,
   "pp": 5,
   "type": "grass",
+  "effects": {
+   "healing": 50
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -3591,6 +4435,9 @@
   "accuracy": null,
   "pp": 5,
   "type": "normal",
+  "effects": {
+   "healing": 50
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -3607,6 +4454,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "normal",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3623,6 +4471,9 @@
   "accuracy": 80,
   "pp": 5,
   "type": "fighting",
+  "effects": {
+   "crit_rate": 1
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3639,6 +4490,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "dragon",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "all-opponents",
@@ -3655,6 +4507,7 @@
   "accuracy": null,
   "pp": 5,
   "type": "water",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "entire-field",
@@ -3671,6 +4524,7 @@
   "accuracy": null,
   "pp": 5,
   "type": "fire",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "entire-field",
@@ -3687,6 +4541,16 @@
   "accuracy": 100,
   "pp": 15,
   "type": "dark",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     -1
+    ]
+   ],
+   "stat_chance": 20,
+   "self": false
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3703,6 +4567,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "psychic",
+  "effects": {},
   "damage_class": "special",
   "priority": -5,
   "target": "specific-move",
@@ -3719,6 +4584,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3735,6 +4601,7 @@
   "accuracy": 100,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 2,
   "target": "selected-pokemon",
@@ -3751,6 +4618,32 @@
   "accuracy": 100,
   "pp": 5,
   "type": "rock",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     1
+    ],
+    [
+     "def",
+     1
+    ],
+    [
+     "spa",
+     1
+    ],
+    [
+     "spd",
+     1
+    ],
+    [
+     "spe",
+     1
+    ]
+   ],
+   "stat_chance": 10,
+   "self": true
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3767,6 +4660,16 @@
   "accuracy": 100,
   "pp": 15,
   "type": "ghost",
+  "effects": {
+   "stats": [
+    [
+     "spd",
+     -1
+    ]
+   ],
+   "stat_chance": 20,
+   "self": false
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3783,6 +4686,7 @@
   "accuracy": 90,
   "pp": 15,
   "type": "psychic",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3799,6 +4703,16 @@
   "accuracy": 100,
   "pp": 15,
   "type": "fighting",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     -1
+    ]
+   ],
+   "stat_chance": 50,
+   "self": false
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3815,6 +4729,10 @@
   "accuracy": 100,
   "pp": 10,
   "type": "dark",
+  "effects": {
+   "min_hits": 6,
+   "max_hits": 6
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3831,6 +4749,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 3,
   "target": "selected-pokemon",
@@ -3847,6 +4766,10 @@
   "accuracy": 100,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "min_turns": 3,
+   "max_turns": 3
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "random-opponent",
@@ -3863,6 +4786,20 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     1
+    ],
+    [
+     "spd",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -3879,6 +4816,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3895,6 +4833,9 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "healing": 25
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -3911,6 +4852,10 @@
   "accuracy": 90,
   "pp": 10,
   "type": "fire",
+  "effects": {
+   "ailment": "burn",
+   "ailment_chance": 10
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "all-opponents",
@@ -3927,6 +4872,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "ice",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "entire-field",
@@ -3943,6 +4889,10 @@
   "accuracy": 100,
   "pp": 15,
   "type": "dark",
+  "effects": {
+   "ailment": "torment",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3959,6 +4909,20 @@
   "accuracy": 100,
   "pp": 15,
   "type": "dark",
+  "effects": {
+   "ailment": "confusion",
+   "ailment_chance": 0,
+   "stats": [
+    [
+     "spa",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false,
+   "min_turns": 2,
+   "max_turns": 5
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3975,6 +4939,10 @@
   "accuracy": 75,
   "pp": 15,
   "type": "fire",
+  "effects": {
+   "ailment": "burn",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -3991,6 +4959,20 @@
   "accuracy": 100,
   "pp": 10,
   "type": "dark",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     -2
+    ],
+    [
+     "spa",
+     -2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4007,6 +4989,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4023,6 +5006,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": -3,
   "target": "selected-pokemon",
@@ -4039,6 +5023,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4055,6 +5040,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 2,
   "target": "user",
@@ -4071,6 +5057,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4087,6 +5074,16 @@
   "accuracy": null,
   "pp": 20,
   "type": "electric",
+  "effects": {
+   "stats": [
+    [
+     "spd",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -4103,6 +5100,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "dark",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4119,6 +5117,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 5,
   "target": "ally",
@@ -4135,6 +5134,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "psychic",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4151,6 +5151,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "psychic",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4167,6 +5168,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -4183,6 +5185,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -4199,6 +5202,10 @@
   "accuracy": null,
   "pp": 20,
   "type": "grass",
+  "effects": {
+   "ailment": "ingrain",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -4215,6 +5222,20 @@
   "accuracy": 100,
   "pp": 5,
   "type": "fighting",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     -1
+    ],
+    [
+     "def",
+     -1
+    ]
+   ],
+   "stat_chance": 100,
+   "self": true
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4231,6 +5252,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -4247,6 +5269,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": -4,
   "target": "selected-pokemon",
@@ -4263,6 +5286,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4279,6 +5303,12 @@
   "accuracy": null,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "ailment": "yawn",
+   "ailment_chance": 0,
+   "min_turns": 2,
+   "max_turns": 2
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4295,6 +5325,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "dark",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4311,6 +5342,7 @@
   "accuracy": 100,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4327,6 +5359,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "psychic",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4343,6 +5376,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "psychic",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -4359,6 +5393,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -4375,6 +5410,7 @@
   "accuracy": null,
   "pp": 5,
   "type": "ghost",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -4391,6 +5427,7 @@
   "accuracy": null,
   "pp": 10,
   "type": "dark",
+  "effects": {},
   "damage_class": "status",
   "priority": 4,
   "target": "user",
@@ -4407,6 +5444,7 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4423,6 +5461,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "water",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4439,6 +5478,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -4455,6 +5495,16 @@
   "accuracy": 100,
   "pp": 15,
   "type": "flying",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     -2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4471,6 +5521,7 @@
   "accuracy": null,
   "pp": 15,
   "type": "ground",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "entire-field",
@@ -4487,6 +5538,7 @@
   "accuracy": 90,
   "pp": 20,
   "type": "ice",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4503,6 +5555,7 @@
   "accuracy": 100,
   "pp": 10,
   "type": "normal",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "all-opponents",
@@ -4519,6 +5572,10 @@
   "accuracy": 100,
   "pp": 15,
   "type": "poison",
+  "effects": {
+   "ailment": "poison",
+   "ailment_chance": 50
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4535,6 +5592,16 @@
   "accuracy": 95,
   "pp": 10,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     -1
+    ]
+   ],
+   "stat_chance": 50,
+   "self": false
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4551,6 +5618,7 @@
   "accuracy": 90,
   "pp": 5,
   "type": "fire",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4567,6 +5635,7 @@
   "accuracy": 90,
   "pp": 5,
   "type": "water",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4583,6 +5652,16 @@
   "accuracy": 85,
   "pp": 10,
   "type": "steel",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     1
+    ]
+   ],
+   "stat_chance": 20,
+   "self": true
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4599,6 +5678,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "ghost",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4615,6 +5695,7 @@
   "accuracy": null,
   "pp": 5,
   "type": "grass",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "user-and-allies",
@@ -4631,6 +5712,16 @@
   "accuracy": 100,
   "pp": 20,
   "type": "dark",
+  "effects": {
+   "stats": [
+    [
+     "spd",
+     -2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4647,6 +5738,9 @@
   "accuracy": 95,
   "pp": 25,
   "type": "flying",
+  "effects": {
+   "crit_rate": 1
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "all-opponents",
@@ -4663,6 +5757,16 @@
   "accuracy": 90,
   "pp": 5,
   "type": "fire",
+  "effects": {
+   "stats": [
+    [
+     "spa",
+     -2
+    ]
+   ],
+   "stat_chance": 100,
+   "self": true
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4679,6 +5783,10 @@
   "accuracy": null,
   "pp": 40,
   "type": "normal",
+  "effects": {
+   "ailment": "no-type-immunity",
+   "ailment_chance": 0
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4695,6 +5803,16 @@
   "accuracy": 80,
   "pp": 10,
   "type": "rock",
+  "effects": {
+   "stats": [
+    [
+     "spe",
+     -1
+    ]
+   ],
+   "stat_chance": 100,
+   "self": false
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4711,6 +5829,32 @@
   "accuracy": 100,
   "pp": 5,
   "type": "bug",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     1
+    ],
+    [
+     "def",
+     1
+    ],
+    [
+     "spa",
+     1
+    ],
+    [
+     "spd",
+     1
+    ],
+    [
+     "spe",
+     1
+    ]
+   ],
+   "stat_chance": 10,
+   "self": true
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4727,6 +5871,16 @@
   "accuracy": 85,
   "pp": 40,
   "type": "steel",
+  "effects": {
+   "stats": [
+    [
+     "spd",
+     -2
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4743,6 +5897,12 @@
   "accuracy": 55,
   "pp": 15,
   "type": "grass",
+  "effects": {
+   "ailment": "sleep",
+   "ailment_chance": 0,
+   "min_turns": 2,
+   "max_turns": 4
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4759,6 +5919,20 @@
   "accuracy": 100,
   "pp": 20,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     -1
+    ],
+    [
+     "def",
+     -1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4775,6 +5949,20 @@
   "accuracy": null,
   "pp": 20,
   "type": "psychic",
+  "effects": {
+   "stats": [
+    [
+     "def",
+     1
+    ],
+    [
+     "spd",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -4791,6 +5979,12 @@
   "accuracy": 100,
   "pp": 15,
   "type": "bug",
+  "effects": {
+   "ailment": "confusion",
+   "ailment_chance": 10,
+   "min_turns": 2,
+   "max_turns": 5
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4807,6 +6001,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "ghost",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4823,6 +6018,7 @@
   "accuracy": 90,
   "pp": 15,
   "type": "fighting",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4839,6 +6035,12 @@
   "accuracy": 70,
   "pp": 15,
   "type": "ground",
+  "effects": {
+   "ailment": "trap",
+   "ailment_chance": 100,
+   "min_turns": 5,
+   "max_turns": 6
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4855,6 +6057,7 @@
   "accuracy": 30,
   "pp": 5,
   "type": "ice",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4871,6 +6074,10 @@
   "accuracy": 100,
   "pp": 30,
   "type": "grass",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4887,6 +6094,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "flying",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4903,6 +6111,10 @@
   "accuracy": 100,
   "pp": 30,
   "type": "ice",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4919,6 +6131,7 @@
   "accuracy": null,
   "pp": 5,
   "type": "normal",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4935,6 +6148,16 @@
   "accuracy": null,
   "pp": 40,
   "type": "normal",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": false
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user-and-allies",
@@ -4951,6 +6174,7 @@
   "accuracy": 100,
   "pp": 15,
   "type": "dragon",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4967,6 +6191,7 @@
   "accuracy": 90,
   "pp": 5,
   "type": "grass",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -4983,6 +6208,20 @@
   "accuracy": null,
   "pp": 20,
   "type": "fighting",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     1
+    ],
+    [
+     "def",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -4999,6 +6238,10 @@
   "accuracy": 85,
   "pp": 5,
   "type": "flying",
+  "effects": {
+   "ailment": "paralysis",
+   "ailment_chance": 30
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -5015,6 +6258,16 @@
   "accuracy": 95,
   "pp": 15,
   "type": "ground",
+  "effects": {
+   "stats": [
+    [
+     "spe",
+     -1
+    ]
+   ],
+   "stat_chance": 100,
+   "self": false
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -5031,6 +6284,7 @@
   "accuracy": 100,
   "pp": 40,
   "type": "normal",
+  "effects": {},
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -5047,6 +6301,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "grass",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -5063,6 +6318,7 @@
   "accuracy": null,
   "pp": 15,
   "type": "water",
+  "effects": {},
   "damage_class": "status",
   "priority": 0,
   "target": "entire-field",
@@ -5079,6 +6335,20 @@
   "accuracy": null,
   "pp": 20,
   "type": "psychic",
+  "effects": {
+   "stats": [
+    [
+     "spa",
+     1
+    ],
+    [
+     "spd",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -5095,6 +6365,20 @@
   "accuracy": null,
   "pp": 20,
   "type": "dragon",
+  "effects": {
+   "stats": [
+    [
+     "atk",
+     1
+    ],
+    [
+     "spe",
+     1
+    ]
+   ],
+   "stat_chance": 0,
+   "self": true
+  },
   "damage_class": "status",
   "priority": 0,
   "target": "user",
@@ -5111,6 +6395,10 @@
   "accuracy": 80,
   "pp": 10,
   "type": "rock",
+  "effects": {
+   "min_hits": 2,
+   "max_hits": 5
+  },
   "damage_class": "physical",
   "priority": 0,
   "target": "selected-pokemon",
@@ -5127,6 +6415,7 @@
   "accuracy": null,
   "pp": 20,
   "type": "electric",
+  "effects": {},
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",
@@ -5143,6 +6432,12 @@
   "accuracy": 100,
   "pp": 20,
   "type": "water",
+  "effects": {
+   "ailment": "confusion",
+   "ailment_chance": 20,
+   "min_turns": 2,
+   "max_turns": 5
+  },
   "damage_class": "special",
   "priority": 0,
   "target": "selected-pokemon",

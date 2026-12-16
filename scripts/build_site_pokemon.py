@@ -130,7 +130,33 @@ def gen3_moves():
                 m["type"] = past["type"]["name"]
         for k in GEN3_MOVE_KEEP.get(raw["name"], ()):
             m[k] = raw[k]["name"] if k == "type" else raw[k]
+        m["effects"] = move_effects(raw)
         out[raw["name"]] = m
+    return out
+
+
+MOVE_STATS = dict(STAT_KEYS, accuracy="acc", evasion="eva")
+
+
+def move_effects(raw):
+    """O que o golpe faz além do dano (meta do PokeAPI), só com os campos que têm valor:
+    status (`ailment`, chance 0 = sempre), mudança de atributos (`stats`: [atributo, estágios];
+    `self`: no próprio usuário), dreno/recuo (% do dano), cura (% do PS), vários acertos,
+    crítico alto e duração (turnos) de sono/confusão/preso."""
+    meta = raw.get("meta") or {}
+    cat = (meta.get("category") or {}).get("name")
+    out = {}
+    ailment = (meta.get("ailment") or {}).get("name")
+    if ailment not in (None, "none"):
+        out["ailment"] = ailment
+        out["ailment_chance"] = meta.get("ailment_chance") or 0
+    if raw["stat_changes"]:
+        out["stats"] = [[MOVE_STATS[s["stat"]["name"]], s["change"]] for s in raw["stat_changes"]]
+        out["stat_chance"] = meta.get("stat_chance") or 0
+        out["self"] = raw["target"]["name"] == "user" or cat == "damage-raise"
+    for key in ("drain", "healing", "min_hits", "max_hits", "min_turns", "max_turns", "crit_rate"):
+        if meta.get(key):
+            out[key] = meta[key]
     return out
 
 

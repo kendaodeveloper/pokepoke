@@ -827,7 +827,7 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
    ponto (aqui e nos golpes da batalha) */
 .moves .type-badge, .me-moves .type-badge { flex: none; box-sizing: border-box; width: 72px; min-width: 0; }
 .moves .mv-text { flex: 1; min-width: 0; display: grid; }
-.moves .mv-text .mv-pp { font-size: 7px; }
+.moves .mv-text .mv-pp { font-size: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .moves li.off { opacity: .55; }
 .moves .mv-row[draggable="true"]:hover { background: var(--tile-on); }
 .moves .mv-row.empty { min-height: 34px; }
@@ -1096,3 +1096,11 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 @media (max-height: 560px) {
   .title p { display: none; }
 }
+
+/* selo de status (fica no Pokémon até o Centro ou um item) */
+.status-badge { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 1px 3px; border-radius: 3px; font: 7px/1.2 var(--px); color: #fff; }
+.st-slp { background: #8a8a8a; }
+.st-psn, .st-tox { background: #9a4fb0; }
+.st-brn { background: #e0662c; }
+.st-par { background: #c9a400; }
+.st-frz { background: #4aa8d8; }

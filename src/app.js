@@ -271,6 +271,9 @@ let TYPE_LABELS = {};
 // etiqueta colorida do tipo, com o nome em português (as imagens do jogo têm o texto em inglês)
 const typeBadge = (t) => `<span class="type-badge t-${t}">${TYPE_LABELS[t] ?? t}</span>`;
 const typeIcons = (types) => types.map(typeBadge).join('');
+// selo do status (DOR, ENV, QUE, PAR, CON), que fica no Pokémon até o Centro ou um item
+const statusBadge = (mon) => (mon.status
+  ? ` <span class="status-badge st-${mon.status.id}" title="${STATUS[mon.status.id].name}">${STATUS[mon.status.id].label}</span>` : '');
 
 // --- 1. treinador ---------------------------------------------------------------------
 
@@ -665,7 +668,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-fight').disabled = !open || !wild;
     $('area-fight').title = wild ? '' : needsRod ? 'Aqui só dá pra pescar: compre uma vara' : 'Nenhum Pokémon selvagem aqui';
     $('area-heal').hidden = !CENTERS.includes(selected.sec);
-    const hurt = p.party.some((m) => m.hp != null);
+    const hurt = p.party.some((m) => m.hp != null || m.status); // PS abaixo do máximo ou com status
     $('area-heal').disabled = !open || (isHere && !hurt);
     $('area-heal').title = isHere && !hurt ? 'Seu time já está curado' : 'Cura todo o time';
     $('area-shop').hidden = !SHOPS[selected.sec];
@@ -1010,7 +1013,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       return `<li class="slot-li"><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}" draggable="true" title="Arraste para mudar a ordem ou trocar com o ${where === 'party' ? 'PC' : 'time'}">
         <span class="picon" style="background-image:url(${p.images.icon})"></span>
         <span class="slot-name">${mon.nickname || p.display_name}${mon.shiny ? ' ✨' : ''}</span>
-        <span class="slot-lv">Nv. ${mon.level}</span></button>${toPc}</li>`;
+        <span class="slot-lv">Nv. ${mon.level}${statusBadge(mon)}</span></button>${toPc}</li>`;
     };
     const slots = [...Array(PARTY_SIZE)].map((_, i) =>
       player.party[i] ? slot(player.party[i], 'party', i) : '<li class="slot slot-empty" data-drop="party" aria-hidden="true"></li>').join('');
@@ -1271,7 +1274,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     // liga/desliga de cada golpe: só os ligados entram na sequência da batalha
     // os 4 golpes de batalha (clicar escolhe qual trocar) e os outros que ele já sabe pelo nível (dele e das formas anteriores)
     const moveLi = (mv, attrs) => `<li class="mv-row" ${attrs}>${typeIcons([mv.type])}
-      <span class="mv-text"><span class="mv-name">${mv.display_name}</span><span class="mv-pp">${moveInfo(mv)}</span></span></li>`;
+      <span class="mv-text"><span class="mv-name">${mv.display_name}</span><span class="mv-pp" title="${moveInfo(mv)}">${moveInfo(mv)}</span></span></li>`;
     const moves = [0, 1, 2, 3].map((i) => {
       const m = mon.moves[i];
       if (!m) return `<li class="mv-row empty" data-slot="${i}"><span class="mv-name muted">—</span></li>`;
@@ -1289,7 +1292,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           <span class="dex-no">Nº ${pad3(p.id)}${mon.shiny ? ' · ✨' : ''}</span>
           <strong class="sum-name">${mon.nickname || p.display_name} ${gender}</strong>
           <span class="types">${typeIcons(p.types)}</span>
-          <span class="muted">Nv. ${mon.level} · ${nature?.display_name ?? ''}</span>
+          <span class="muted">Nv. ${mon.level} · ${nature?.display_name ?? ''}${statusBadge(mon)}</span>
           <span class="bar" title="Exp. ${mon.exp} (próximo nível: ${hi})"><span style="width:${expPct}%"></span></span>
           <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong>${ability?.description ? ` <span class="muted">· ${ability.description}</span>` : ''}</p>
         </div>

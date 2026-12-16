@@ -93,16 +93,18 @@ const SHOP_PRICES = {                // sem preço no items.json
   'moon-stone': 2100, 'link-cable': 2100, 'old-rod': 1000, 'good-rod': 5000, 'super-rod': 15000,
   'master-ball': 500000,             // só na Saffron (Silph Co.), bem cara: é o atalho para os lendários
 };
-const STOCK_1 = ['poke-ball', 'potion'];
-const STOCK_2 = ['poke-ball', 'great-ball', 'potion', 'super-potion'];
-const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potion', 'hyper-potion'];
+// curas de status entram aos poucos, como nos Poké Marts do jogo
+const STOCK_1 = ['poke-ball', 'potion', 'antidote', 'paralyze-heal'];
+const STOCK_2 = ['poke-ball', 'great-ball', 'potion', 'super-potion', 'antidote', 'paralyze-heal', 'awakening', 'burn-heal', 'ice-heal'];
+const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potion', 'hyper-potion',
+  'antidote', 'paralyze-heal', 'awakening', 'burn-heal', 'ice-heal', 'full-heal'];
 const SHOPS = {                      // estoque de cada Poké Mart, na progressão do jogo
   MAPSEC_VIRIDIAN_CITY: STOCK_1, MAPSEC_PEWTER_CITY: STOCK_1,
   MAPSEC_CERULEAN_CITY: STOCK_2, MAPSEC_VERMILION_CITY: [...STOCK_2, 'old-rod'], MAPSEC_LAVENDER_TOWN: STOCK_2,
   MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod', 'master-ball'],
   MAPSEC_CINNABAR_ISLAND: STOCK_3,
   MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable'],
-  MAPSEC_INDIGO_PLATEAU: ['great-ball', 'ultra-ball', 'super-potion', 'hyper-potion', 'max-potion'],
+  MAPSEC_INDIGO_PLATEAU: ['great-ball', 'ultra-ball', 'super-potion', 'hyper-potion', 'max-potion', 'full-heal'],
 };
 // Pokémon à venda no Poké Mart (no lugar do prêmio do Game Corner); dá pra comprar vários
 const SHOP_MONS = {
@@ -306,7 +308,7 @@ const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 // "Poder 40 · Prec. 95%" (precisão nula = nunca erra)
 const moveInfo = (mv) =>
   `${FIXED_DAMAGE[mv.name]?.label ?? (mv.name === 'low-kick' ? 'Poder pelo peso'
-    : isDamaging(mv) ? `Poder ${mv.power}` : 'Sem dano')} · Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}`;
+    : isDamaging(mv) ? `Poder ${mv.power}` : hasEffect(mv) ? 'Status' : 'Sem dano')}${effectLabel(mv) ? ` · ${effectLabel(mv)}` : ''} · Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}`;
 
 // golpe ligado (entra na sequência do jogador); sem o campo, vem ligado
 const isMoveOn = (m) => m.on ?? true;
@@ -316,27 +318,225 @@ const activeMoves = (mon, data) => {
   return on.length ? on : [{ name: STRUGGLE.name }];
 };
 
-// golpe sem dano (status): gasta a vez e o tempo dele, mas não faz nada por ora
+// golpe sem dano: os de status/atributos/cura (hasEffect) testam a precisão (se miram o
+// adversário); os outros (Splash, Teleport…) gastam a vez sem fazer nada
 function useMove(att, def, name, data, rng = Math.random) {
-  if (!isDamaging(data.moves[name])) return { damage: 0, miss: false, crit: false, eff: 1, idle: true };
-  return attack(att, def, name, data, rng);
+  const mv = data.moves[name];
+  if (isDamaging(mv)) return attack(att, def, name, data, rng);
+  if (!hasEffect(mv)) return { damage: 0, miss: false, crit: false, eff: 1, idle: true };
+  const onSelf = mv.target === 'user' || mv.effects?.self;
+  if (onSelf) return { damage: 0, miss: false, crit: false, eff: 1, status: true };
+  if (!hits(mv, att, def, rng)) return { damage: 0, miss: true, crit: false, eff: 1, status: true };
+  // golpes de status ignoram a imunidade de tipo, menos o Thunder Wave (Terrestre não é paralisado)
+  const immune = mv.name === 'thunder-wave' && effectiveness(mv.type, data.pokemon[def.mon.species].types, data.types) === 0;
+  return { damage: 0, miss: false, crit: false, eff: immune ? 0 : 1, status: true };
 }
 
-// dano da 3ª geração; físico/especial vem do golpe (divisão da 4ª geração)
+// o golpe acerta? precisão do golpe × estágios de precisão (atacante) e evasão (alvo)
+const hits = (mv, att, def, rng) =>
+  mv.accuracy == null || rng() * 100 < mv.accuracy * accStageMult(stage(att, 'acc') - stage(def, 'eva'));
+
+// dano da 3ª geração; físico/especial vem do golpe (divisão da 4ª geração). Golpes de vários
+// acertos somam o dano de cada um (`hits`)
 function attack(att, def, name, data, rng = Math.random) {
   const mv = data.moves[name];
-  if (mv.accuracy != null && rng() * 100 >= mv.accuracy) return { damage: 0, miss: true, crit: false, eff: 1 };
+  if (!hits(mv, att, def, rng)) return { damage: 0, miss: true, crit: false, eff: 1 };
   const eff = effectiveness(mv.type, data.pokemon[def.mon.species].types, data.types);
   if (eff === 0) return { damage: 0, miss: false, crit: false, eff };
   const fixed = FIXED_DAMAGE[name];
   if (fixed) return { damage: Math.max(1, fixed.damage(att, def, rng)), miss: false, crit: false, eff: 1 };
   const power = name === 'low-kick' ? lowKickPower(data.pokemon[def.mon.species].weight_kg) : mv.power;
-  const crit = rng() < CRIT_CHANCE;
-  const [a, d] = mv.damage_class === 'special' ? [att.stats.spa, def.stats.spd] : [att.stats.atk, def.stats.def];
-  const base = Math.floor(Math.floor((Math.floor((2 * att.mon.level) / 5 + 2) * power * a) / d) / 50) + 2;
-  const roll = (85 + Math.floor(rng() * 16)) / 100; // 85–100%
-  const mult = stab(mv, data.pokemon[att.mon.species].types) * eff * (crit ? CRIT_MULT : 1) * roll;
-  return { damage: Math.max(1, Math.floor(base * mult)), miss: false, crit, eff };
+  const [a, d] = mv.damage_class === 'special' ? [battleStat(att, 'spa'), battleStat(def, 'spd')]
+    : [battleStat(att, 'atk'), battleStat(def, 'def')];
+  const n = hitCount(mv.effects, rng);
+  let damage = 0;
+  let crit = false;
+  for (let k = 0; k < n; k++) {
+    const c = rng() < CRIT_RATES[Math.min(mv.effects?.crit_rate ?? 0, CRIT_RATES.length - 1)];
+    const base = Math.floor(Math.floor((Math.floor((2 * att.mon.level) / 5 + 2) * power * a) / d) / 50) + 2;
+    const roll = (85 + Math.floor(rng() * 16)) / 100; // 85–100%
+    const mult = stab(mv, data.pokemon[att.mon.species].types) * eff * (c ? CRIT_MULT : 1) * roll;
+    damage += Math.max(1, Math.floor(base * mult));
+    crit ||= c;
+  }
+  return { damage, miss: false, crit, eff, hits: n };
+}
+
+// --- status e efeitos dos golpes ---
+// Status (mon.status = { id, turns?, n? }) fica no Pokémon, também fora da batalha, até o
+// Centro Pokémon ou um item; andar pelo mapa não faz nada. O resto (estágios de atributo,
+// confusão, preso, Leech Seed) vale só na batalha, em `b.vol` de cada lutador.
+// A batalha é em tempo real: o "turno" de cada lado é cada vez que a carga de um golpe termina.
+
+const STATUS = {
+  slp: { label: 'DOR', name: 'Dormindo', got: 'adormeceu', cure: 'acordou' },
+  psn: { label: 'ENV', name: 'Envenenado', got: 'foi envenenado', cure: 'não está mais envenenado' },
+  tox: { label: 'ENV', name: 'Gravemente envenenado', got: 'foi gravemente envenenado', cure: 'não está mais envenenado' },
+  brn: { label: 'QUE', name: 'Queimado', got: 'foi queimado', cure: 'não está mais queimado' },
+  par: { label: 'PAR', name: 'Paralisado', got: 'foi paralisado', cure: 'não está mais paralisado' },
+  frz: { label: 'CON', name: 'Congelado', got: 'foi congelado', cure: 'descongelou' },
+};
+const AILMENT_STATUS = { sleep: 'slp', poison: 'psn', burn: 'brn', paralysis: 'par', freeze: 'frz' };
+// tipos imunes a cada status (3ª geração: Elétrico ainda podia ser paralisado)
+const STATUS_IMMUNE = { psn: ['poison', 'steel'], tox: ['poison', 'steel'], brn: ['fire'], frz: ['ice'] };
+const PARALYSIS_SKIP = 0.25;         // chance de perder o golpe paralisado
+const PARALYSIS_SPEED = 0.25;        // velocidade paralisado (carga mais lenta)
+const BURN_ATTACK = 0.5;             // ataque físico queimado
+const THAW_CHANCE = 0.2;             // chance de descongelar a cada golpe
+const CONFUSION_SELF = 0.5;          // chance de bater em si mesmo confuso (golpe de poder 40, sem tipo)
+const RESIDUAL = 1 / 8;              // veneno, queimadura e Leech Seed: fração do PS máximo por turno
+const TRAP_RESIDUAL = 1 / 16;        // Wrap, Bind, Fire Spin, Clamp
+const SLEEP_TURNS = [2, 5];          // sem duração no golpe (Sleep Powder, Spore…)
+const CONFUSION_TURNS = [2, 5];
+const REST_TURNS = 2;
+const CRIT_RATES = [1 / 16, 1 / 8, 1 / 4, 1 / 3, 1 / 2]; // por estágio de crítico (Slash, Razor Leaf: +1)
+const MULTI_HITS = [2, 2, 2, 3, 3, 3, 4, 5]; // 2–5 acertos: 37,5% / 37,5% / 12,5% / 12,5%
+const STAGE_LABELS = { atk: 'Atq', def: 'Def', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Vel', acc: 'Prec.', eva: 'Evasão' };
+// curas de status (o 1º da lista que servir é usado pela cura automática; Full Heal por último)
+const STATUS_CURES = {
+  antidote: ['psn', 'tox'], 'paralyze-heal': ['par'], awakening: ['slp'], 'burn-heal': ['brn'], 'ice-heal': ['frz'],
+  'full-heal': ['slp', 'psn', 'tox', 'brn', 'par', 'frz'],
+};
+const CATCH_STATUS_BONUS = { slp: 2, frz: 2, psn: 1.5, tox: 1.5, brn: 1.5, par: 1.5 };
+
+const between = ([lo, hi], rng) => lo + Math.floor(rng() * (hi - lo + 1));
+const newVol = () => ({ stages: {} });
+const stage = (b, key) => b.vol?.stages[key] ?? 0;
+const stageMult = (n) => (n >= 0 ? (2 + n) / 2 : 2 / (2 - n));
+const accStageMult = (n) => (n >= 0 ? (3 + n) / 3 : 3 / (3 - n));
+const hitCount = (fx, rng) => (!fx?.max_hits ? 1 : fx.min_hits === fx.max_hits ? fx.min_hits
+  : MULTI_HITS[Math.floor(rng() * MULTI_HITS.length)]);
+// atributo na batalha: estágios, paralisia (velocidade) e queimadura (ataque)
+function battleStat(b, key) {
+  const st = b.mon.status?.id;
+  return b.stats[key] * stageMult(stage(b, key)) * (key === 'spe' && st === 'par' ? PARALYSIS_SPEED : 1)
+    * (key === 'atk' && st === 'brn' ? BURN_ATTACK : 1);
+}
+const statusLabel = (mon) => (mon.status ? STATUS[mon.status.id].label : '');
+// item de cura que serve para o status (o específico antes do Full Heal)
+const cureFor = (status, bag) =>
+  Object.keys(STATUS_CURES).find((item) => STATUS_CURES[item].includes(status) && bag[item] > 0) ?? null;
+
+// "Paralisa", "30% paralisa", "Atq −1 no alvo", "Cura 50%"… (o que o golpe faz além do dano)
+const AILMENT_LABELS = {
+  paralysis: 'paralisa', sleep: 'faz dormir', poison: 'envenena', burn: 'queima', freeze: 'congela',
+  confusion: 'confunde', trap: 'prende', 'leech-seed': 'drena PS',
+};
+function effectLabel(mv) {
+  const fx = mv.effects ?? {};
+  const out = [];
+  const chance = (c) => (c && c < 100 ? `${c}% ` : '');
+  if (mv.name === 'rest') out.push('dorme e cura tudo');
+  if (AILMENT_LABELS[fx.ailment]) out.push(chance(fx.ailment_chance) + (mv.name === 'toxic' ? 'envenena (grave)' : AILMENT_LABELS[fx.ailment]));
+  if (fx.stats) {
+    const who = fx.self ? '' : ' no alvo';
+    out.push(chance(fx.stat_chance) + fx.stats.map(([k, n]) => `${STAGE_LABELS[k]} ${n > 0 ? '+' : '−'}${Math.abs(n)}`).join(', ') + who);
+  }
+  if (fx.drain > 0) out.push(`drena ${fx.drain}%`);
+  if (fx.drain < 0) out.push(`recuo ${-fx.drain}%`);
+  if (fx.healing) out.push(`cura ${fx.healing}%`);
+  if (fx.max_hits) out.push(fx.min_hits === fx.max_hits ? `${fx.min_hits}×` : `${fx.min_hits}–${fx.max_hits}×`);
+  if (fx.crit_rate) out.push('crítico alto');
+  const text = out.join(', ');
+  return text && text[0].toUpperCase() + text.slice(1);
+}
+// golpe que faz algo mesmo sem dano (status, atributos, cura)
+const hasEffect = (mv) => mv.name === 'rest' || !!AILMENT_LABELS[mv.effects?.ailment] || !!mv.effects?.stats || !!mv.effects?.healing;
+
+// tenta pôr o status `id` no lutador (falha se já tem um ou se o tipo é imune)
+function inflict(b, id, data, rng, fx = {}) {
+  if (b.mon.status) return false;
+  if ((STATUS_IMMUNE[id] ?? []).some((t) => data.pokemon[b.mon.species].types.includes(t))) return false;
+  b.mon.status = id === 'slp' ? { id, turns: between(fx.min_turns ? [fx.min_turns, fx.max_turns] : SLEEP_TURNS, rng) }
+    : id === 'tox' ? { id, n: 1 } : { id };
+  return true;
+}
+
+// antes de usar o golpe da vez: sono, congelamento, paralisia e confusão podem fazer perder a
+// vez. `{ skip, text, selfHit, cured }` (selfHit: dano em si mesmo, da confusão)
+function beforeMove(b, data, rng = Math.random) {
+  const st = b.mon.status;
+  let cured = null;
+  if (st?.id === 'slp') {
+    if (--st.turns > 0) return { skip: true, text: 'Dormindo…' };
+    b.mon.status = null;
+    cured = 'slp';
+  } else if (st?.id === 'frz') {
+    if (rng() >= THAW_CHANCE) return { skip: true, text: 'Congelado!' };
+    b.mon.status = null;
+    cured = 'frz';
+  } else if (st?.id === 'par' && rng() < PARALYSIS_SKIP) return { skip: true, text: 'Paralisado!' };
+  if (b.vol?.confused) {
+    if (--b.vol.confused === 0) return { cured, unconfused: true };
+    if (rng() < CONFUSION_SELF) {
+      const base = Math.floor(Math.floor((Math.floor((2 * b.mon.level) / 5 + 2) * 40 * battleStat(b, 'atk')) / battleStat(b, 'def')) / 50) + 2;
+      return { skip: true, cured, text: 'Confuso!', selfHit: Math.max(1, base) };
+    }
+  }
+  return { cured };
+}
+
+// depois da vez: veneno, queimadura, preso e Leech Seed tiram PS (`drain`: o que o Leech Seed
+// devolve ao adversário)
+function afterMove(b, maxHp) {
+  const out = [];
+  const st = b.mon.status;
+  if (st?.id === 'psn' || st?.id === 'brn') out.push({ damage: Math.max(1, Math.floor(maxHp * RESIDUAL)), why: st.id });
+  if (st?.id === 'tox') out.push({ damage: Math.max(1, Math.floor((maxHp * st.n++) / 16)), why: 'tox' });
+  if (b.vol?.trap) {
+    b.vol.trap--;
+    out.push({ damage: Math.max(1, Math.floor(maxHp * TRAP_RESIDUAL)), why: 'trap' });
+  }
+  if (b.vol?.seeded) out.push({ damage: Math.max(1, Math.floor(maxHp * RESIDUAL)), why: 'seed', drain: true });
+  return out;
+}
+
+// efeitos do golpe que acertou (`hit`): status, confusão, preso, Leech Seed, atributos, dreno,
+// recuo e cura. Muda o status e os estágios na hora; PS (heal/recoil) fica para a batalha.
+// Devolve o que aconteceu, para a tela: { status, confused, trapped, seeded, stages, heal, recoil, failed }
+function applyEffects(att, def, name, hit, data, maxHpAtt, rng = Math.random) {
+  const mv = data.moves[name];
+  const fx = mv.effects ?? {};
+  const out = { stages: [] };
+  if (hit.miss || hit.eff === 0) return out;
+  if (name === 'rest') {
+    att.mon.status = { id: 'slp', turns: REST_TURNS + 1 };
+    out.heal = maxHpAtt;
+    out.rest = true;
+    return out;
+  }
+  const roll = (c) => !c || rng() * 100 < c;
+  const targetTypes = data.pokemon[def.mon.species].types;
+  if (fx.ailment && roll(fx.ailment_chance) && (hit.damage > 0 || !isDamaging(mv))) {
+    const id = name === 'toxic' ? 'tox' : AILMENT_STATUS[fx.ailment];
+    if (id) {
+      if (inflict(def, id, data, rng, fx)) out.status = id;
+      else if (!isDamaging(mv)) out.failed = true;
+    } else if (fx.ailment === 'confusion') {
+      if (!def.vol.confused) out.confused = !!(def.vol.confused = between(fx.min_turns ? [fx.min_turns, fx.max_turns] : CONFUSION_TURNS, rng) + 1);
+      else if (!isDamaging(mv)) out.failed = true;
+    } else if (fx.ailment === 'trap') {
+      if (!def.vol.trap) out.trapped = !!(def.vol.trap = between([fx.min_turns ?? 2, fx.max_turns ?? 5], rng));
+    } else if (fx.ailment === 'leech-seed') {
+      if (!def.vol.seeded && !targetTypes.includes('grass')) out.seeded = def.vol.seeded = true;
+      else out.failed = true;
+    }
+  }
+  if (fx.stats && roll(fx.stat_chance)) {
+    const who = fx.self ? att : def;
+    for (const [key, n] of fx.stats) {
+      const before = stage(who, key);
+      const after = Math.max(-6, Math.min(6, before + n));
+      if (after === before) continue;
+      who.vol.stages[key] = after;
+      out.stages.push({ self: fx.self, key, change: after - before });
+    }
+    if (!out.stages.length && !isDamaging(mv)) out.failed = true;
+  }
+  if (fx.drain > 0 && hit.damage > 0) out.heal = Math.max(1, Math.floor((hit.damage * fx.drain) / 100));
+  if (fx.drain < 0 && hit.damage > 0) out.recoil = Math.max(1, Math.floor((hit.damage * -fx.drain) / 100));
+  if (fx.healing) out.heal = Math.floor((maxHpAtt * fx.healing) / 100);
+  return out;
 }
 
 // --- selvagens ---
@@ -393,10 +593,11 @@ function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null)
 // --- captura e Pokédex ---
 
 // chance da 3ª geração com o HP no mínimo (o capturável já foi derrotado), × CATCH_RATE_MULT
-function catchChance(species, ball, maxHp) {
+function catchChance(species, ball, maxHp, status = null) {
   const bonus = BALL_BONUS[ball] ?? 1;
   if (bonus === Infinity) return 1;
-  return Math.min(1, (species.capture_rate * bonus * CATCH_RATE_MULT * (3 * maxHp - 2)) / (3 * maxHp) / 255);
+  const st = CATCH_STATUS_BONUS[status?.id] ?? 1; // dormindo/congelado ×2; envenenado/queimado/paralisado ×1,5
+  return Math.min(1, (species.capture_rate * bonus * CATCH_RATE_MULT * st * (3 * maxHp - 2)) / (3 * maxHp) / 255);
 }
 
 // 1º item habilitado da lista de prioridade que o jogador tem na mochila (ou null)
@@ -418,7 +619,7 @@ function markCaught(dex, mon) {
 
 // HP atual fica em mon.hp; sem o campo = cheio
 const isAlive = (mon) => (mon.hp ?? 1) > 0;
-const healParty = (party) => party.forEach((m) => delete m.hp);
+const healParty = (party) => party.forEach((m) => { delete m.hp; delete m.status; });
 
 // --- XP e nível ---
 

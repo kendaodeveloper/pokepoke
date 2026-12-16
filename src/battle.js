@@ -47,6 +47,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   let grays = [];    // derrotados que ainda dá pra capturar: { mon }
   let leaving = null; // o cinza que acabou de sair da lista (anima a saída no próximo desenho)
   let cds = {};      // golpe da vez de cada um do time, por uid: { i: slot, t: s até usar }
+  let vols = {};     // estágios, confusão, preso e Leech Seed de cada um do time, por uid (só na batalha)
   let raf = null;
   let last = 0;
   const log = [];    // últimos acontecimentos (o mais novo primeiro); dura a sessão toda
@@ -62,7 +63,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   const foeOf = (mon, trainer = null) => {
     const stats = statsOf(mon, data);
-    return { mon, stats, hp: stats.hp, cd: {}, trainer, slow: trainer ? 1 : WILD_COOLDOWN_MULT };
+    return { mon, stats, hp: stats.hp, cd: {}, vol: newVol(), trainer, slow: trainer ? 1 : WILD_COOLDOWN_MULT };
   };
   // selvagem até o nível do mais forte do time (ele já entra carregando o 1º golpe)
   const wild = () => foeOf(rollWild(sec, data, Math.random, Math.max(...player.party.map((m) => m.level)), player.bag));
@@ -79,6 +80,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     grays = [];
     leaving = null;
     cds = {};
+    vols = {};
     chosen = null;
     drawHeader();
 
@@ -149,11 +151,19 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   });
 
   // tempo que o golpe da vez carrega (selvagens, mais devagar)
-  const chargeOf = (att, name) => moveCooldown(data.moves[name], att.stats.spe) * (att.slow ?? 1);
+  const chargeOf = (att, name) => moveCooldown(data.moves[name], battleStat(att, 'spe')) * (att.slow ?? 1);
+  // o lutador do jogador (refeito a cada quadro; a carga e os estágios ficam em cds/vols)
+  const mineOf = (me) => ({ mon: me, moves: activeMoves(me, data), stats: myStats(me), cd: (cds[me.uid] ??= {}), vol: (vols[me.uid] ??= newVol()), isMe: true });
+  // PS de um lado: o do jogador fica no Pokémon (salvo); o do adversário, no lutador
+  const hpGet = (b) => (b.isMe ? hpOf(b.mon) : b.hp);
+  const hpSet = (b, v) => {
+    if (b.isMe) b.mon.hp = Math.max(0, Math.min(b.stats.hp, v));
+    else b.hp = Math.max(0, Math.min(b.stats.hp, v));
+  };
 
   // um lado: um golpe por vez, na ordem dos slots. O da vez carrega o tempo dele e é usado;
   // então passa para o próximo (golpes sem dano também gastam a vez)
-  function turn(att, def, dt) {
+  function turn(att, dt) {
     const moves = att.moves ?? att.mon.moves; // jogador: só os ligados; selvagens: todos
     if (!moves.length) return null;
     const s = att.cd;
@@ -163,7 +173,69 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (s.t > 0) return null;
     s.i = (s.i + 1) % moves.length;
     s.t = undefined;
-    return { name, ...useMove(att, def, name, data) };
+    return name;
+  }
+
+  // a vez de `att` (lado `side`): status/confusão podem fazer perder a vez; senão usa o golpe
+  // e os efeitos dele; no fim, veneno, queimadura, preso e Leech Seed tiram PS
+  function act(side, att, def, name) {
+    const other = side === 'me' ? 'foe' : 'me';
+    const who = (b) => (b.isMe ? nameOf(b.mon) : species(b.mon).display_name);
+    const pre = beforeMove(att, data);
+    if (pre.cured) statusNote(att, `${who(att)} ${STATUS[pre.cured].cure}.`);
+    if (pre.unconfused) feedback(side, { text: 'Não está mais confuso' });
+    if (pre.text) feedback(side, { text: pre.text });
+    if (pre.selfHit) {
+      hpSet(att, hpGet(att) - pre.selfHit);
+      feedback(side, { damage: pre.selfHit, eff: 1 });
+    }
+    if (!pre.skip) {
+      const hit = { name, ...useMove(att, def, name, data) };
+      hpSet(def, hpGet(def) - hit.damage);
+      strike(side, hit);
+      // Struggle: o próprio Pokémon perde parte do HP máximo
+      if (name === STRUGGLE.name) {
+        hpSet(att, hpGet(att) - Math.ceil(att.stats.hp * STRUGGLE_RECOIL));
+        feedback(side, { text: `-${Math.ceil(att.stats.hp * STRUGGLE_RECOIL)} recuo` });
+      }
+      const fx = applyEffects(att, def, name, hit, data, att.stats.hp);
+      if (fx.failed) feedback(other, { text: 'Falhou!' });
+      if (fx.status) statusNote(def, `${who(def)} ${STATUS[fx.status].got}!`);
+      if (fx.rest) statusNote(att, `${who(att)} dormiu e recuperou os PS.`);
+      if (fx.confused) feedback(other, { text: 'Confuso!' });
+      if (fx.trapped) feedback(other, { text: 'Preso!' });
+      if (fx.seeded) feedback(other, { text: 'Semeado!' });
+      for (const st of fx.stages) {
+        feedback(st.self ? side : other, { text: `${STAGE_LABELS[st.key]} ${st.change > 0 ? '↑'.repeat(st.change) : '↓'.repeat(-st.change)}` });
+      }
+      if (fx.heal && hpGet(att) > 0) {
+        const before = hpGet(att);
+        hpSet(att, before + fx.heal);
+        if (hpGet(att) > before) feedback(side, { heal: hpGet(att) - before });
+      }
+      if (fx.recoil) {
+        hpSet(att, hpGet(att) - fx.recoil);
+        feedback(side, { text: `-${fx.recoil} recuo` });
+      }
+    }
+    if (hpGet(att) > 0 && hpGet(def) > 0) {
+      for (const r of afterMove(att, att.stats.hp)) {
+        hpSet(att, hpGet(att) - r.damage);
+        feedback(side, { damage: r.damage, eff: 1, text: `-${r.damage} ${RESIDUAL_LABELS[r.why]}` });
+        if (r.drain && hpGet(def) > 0) hpSet(def, hpGet(def) + r.damage);
+        if (hpGet(att) === 0) break;
+      }
+    }
+  }
+  const RESIDUAL_LABELS = { psn: 'veneno', tox: 'veneno', brn: 'queimadura', trap: 'preso', seed: 'Leech Seed' };
+
+  // status que entrou ou saiu: linha no registro e redesenho de quem mostra o selo
+  function statusNote(b, text) {
+    note(text, b.isMe ? (b.mon.status ? 'bad' : 'good') : '');
+    if (b.isMe) {
+      save();
+      drawMe();
+    } else drawFoeInfo();
   }
 
   // rAF para sozinho com a aba escondida; ao voltar, o salto de tempo é limitado (sem compensar)
@@ -177,24 +249,18 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       stop();
       return onWipe(foe?.trainer?.name ?? null);
     }
-    const mine = { mon: me, moves: activeMoves(me, data), stats: myStats(me), cd: (cds[me.uid] ??= {}) };
-    const hit = turn(mine, foe, dt);
-    if (hit) {
-      foe.hp = Math.max(0, foe.hp - hit.damage);
-      strike('me', hit);
-      // Struggle: o próprio Pokémon perde parte do HP máximo
-      if (hit.name === STRUGGLE.name) {
-        me.hp = Math.max(0, hpOf(me) - Math.ceil(mine.stats.hp * STRUGGLE_RECOIL));
-        feedback('me', { text: `-${Math.ceil(mine.stats.hp * STRUGGLE_RECOIL)} recuo` });
-      }
+    const mine = mineOf(me);
+    const mv = turn(mine, dt);
+    if (mv) {
+      act('me', mine, foe, mv);
       if (foe.hp === 0) return defeat(me);
       if (me.hp === 0) return faint(me);
-      autoHeal(me); // o recuo do Struggle também pode deixar o HP baixo
+      autoHeal(me); // recuo, veneno, queimadura: o HP pode ter caído
     }
-    const back = turn(foe, mine, dt);
+    const back = turn(foe, dt);
     if (back) {
-      me.hp = Math.max(0, hpOf(me) - back.damage);
-      strike('foe', back);
+      act('foe', foe, mine, back);
+      if (foe.hp === 0) return defeat(me);
       if (me.hp === 0) return faint(me);
       autoHeal(me);
     }
@@ -252,6 +318,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         leaving = grays.splice(Math.max(i, 0), 1)[0];
       }
       autoCatch();
+      vols = {}; // outro selvagem é outra batalha: estágios, confusão e preso do time voltam ao normal
       const treasure = rollTreasure(foe.mon.level);
       if (treasure) {
         player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
@@ -322,7 +389,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     grays.splice(i, 1);
     player.bag[ball]--;
     const sp = species(mon);
-    if (Math.random() < catchChance(sp, ball, statsOf(mon, data).hp)) {
+    if (Math.random() < catchChance(sp, ball, statsOf(mon, data).hp, mon.status)) {
       const caught = { ...mon, met_at: new Date().toISOString() };
       const toParty = player.party.length < PARTY_SIZE;
       (toParty ? player.party : player.pc).push(caught);
@@ -350,6 +417,17 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // HP abaixo do limite escolhido (player.auto.healAt): usa a menor Potion que cobre o que falta (se a cura está ligada)
   function autoHeal(me) {
     if (!me || !player.auto.heal) return;
+    // status: o item que serve (o específico antes do Full Heal), se tiver
+    const cure = me.status && cureFor(me.status.id, player.bag);
+    if (cure) {
+      const was = me.status.id;
+      me.status = null;
+      player.bag[cure]--;
+      note(`${data.items[cure].display_name} em ${nameOf(me)}: ${STATUS[was].cure}`);
+      save();
+      drawMe();
+      drawFoot();
+    }
     const max = myStats(me).hp;
     if (hpOf(me) >= max * player.auto.healAt) return;
     const potion = firstUsable(player.potion_prefs, player.bag); // 1ª habilitada que tiver
@@ -427,7 +505,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const foe = queue[0];
     $('battle-foe-info').innerHTML = `
       <span class="fighter-name">${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''}${player.dex.caught.includes(foe.mon.species)
-        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="Já capturado" title="Já capturado" width="12" height="12">` : ''} <span class="muted">Nv. ${foe.mon.level}</span></span>
+        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="Já capturado" title="Já capturado" width="12" height="12">` : ''} <span class="muted">Nv. ${foe.mon.level}</span>${statusBadge(foe.mon)}</span>
       <span class="bar hp"><span id="foe-hp"></span></span>`;
   }
 
@@ -509,7 +587,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         title="${tip}" aria-label="${tip}"${on || !isAlive(m) ? ' disabled' : ''}>
         <span class="picon" style="background-image:url(${sp.images.icon})"></span>
         <span class="tc-name">${nameOf(m)}${m.shiny ? ' ✨' : ''}</span>
-        <span class="tc-lv">Nv. ${m.level} · <span data-hp-text="${m.uid}">${hpOf(m)}/${max}</span></span>
+        <span class="tc-lv">Nv. ${m.level} · <span data-hp-text="${m.uid}">${hpOf(m)}/${max}</span>${statusBadge(m)}</span>
         <span class="bar hp"><span data-hp="${m.uid}" style="width:${pct(hpOf(m), max)}"></span></span>
         <span class="bar xp" title="Exp."><span style="width:${hi > lo ? pct(m.exp - lo, hi - lo) : '100%'}"></span></span>
       </button>${evos ? `<span class="evo-tags">${evos}</span>` : ''}</li>`;
@@ -552,7 +630,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       `<option value="${n}"${Math.round(healAt * 100) === n ? ' selected' : ''}>PS &lt; ${n}%</option>`).join('');
     patchHtml($('battle-foot'), `
       <div class="auto-row${heal ? '' : ' off'}">
-        <label class="auto-toggle" title="Usa a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(healAt * 100)}%">
+        <label class="auto-toggle" title="Usa a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(healAt * 100)}%, e o remédio do status (Antidote, Awakening… ou Full Heal) quando tiver">
           <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> Cura automática</label>
         <ol class="prefs" aria-label="Poções, em ordem de prioridade">${row('potion', player.potion_prefs)}</ol>
         <span class="select auto-mode">
@@ -586,7 +664,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (text) text.textContent = `${hpOf(me)}/${max}`;
     // só o golpe da vez enche a barra; os outros esperam vazios
     const s = cds[me.uid] || {};
-    const mine = { stats: myStats(me) };
+    const mine = mineOf(me);
     const seq = activeMoves(me, data);
     const current = seq[(s.i ?? 0) % seq.length].name;
     for (const el of $('battle-body').querySelectorAll('[data-cd]')) {
@@ -613,7 +691,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const target = side === 'me' ? 'foe' : 'me';
     replay(document.querySelector(`.${side}-img`), `lunge-${side}`);
     feedback(side, { text: `${data.moves[hit.name].display_name}!`, move: true });
-    if (hit.idle) return;
+    if (hit.idle || (hit.status && !hit.miss && hit.eff !== 0)) return; // status: o efeito aparece depois
     if (!hit.miss) typeBurst(document.querySelector(`.${target}-img`), data.moves[hit.name].type);
     if (hit.damage > 0) replay(document.querySelector(`.${target}-img`), 'shake');
     feedback(target, hit);
@@ -640,7 +718,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     else if (hit.heal) words.push(`+${hit.heal}`);
     else if (hit.miss) words.push('Errou!');
     else if (hit.eff === 0) words.push('Não afetou...');
-    else words.push(`-${hit.damage}`);
+    else words.push(`-${hit.damage}${hit.hits > 1 ? ` (${hit.hits}×)` : ''}`);
     // a cor diz o tipo do acerto: crítico, forte (super eficaz), fraco (pouco eficaz) ou normal
     const hitKind = hit.damage > 0 ? (hit.crit ? ' hit-crit' : hit.eff > 1 ? ' hit-strong' : hit.eff < 1 ? ' hit-weak' : ' hit-normal') : '';
     const el = document.createElement('span');
@@ -656,6 +734,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const next = player.party.find((m) => m.uid === uid);
     if (!next || next === prev || !isAlive(next)) return;
     chosen = uid;
+    delete vols[prev.uid]; // quem sai perde estágios, confusão e o resto que é só da batalha
     note(`${nameOf(prev)} ⇄ ${nameOf(next)}`);
     sound.sfx('click');
     autoHeal(next);
