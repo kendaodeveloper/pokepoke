@@ -245,6 +245,14 @@ const learnableMoves = (species, level, data) =>
   [...new Set(species.learnset.level.filter(([lv]) => lv <= level).map(([, m]) => m))]
     .filter((name) => data.moves[name]);
 
+// golpes que o Pokémon pode ter até o nível: os da espécie e os das formas anteriores (o Metapod
+// guarda Tackle e String Shot do Caterpie, que ele mesmo não aprende)
+function lineMoves(species, level, data) {
+  const all = [];
+  for (let sp = species; sp; sp = data.pokemon[sp.evolution?.from]) all.push(...learnableMoves(sp, level, data));
+  return [...new Set(all)];
+}
+
 // até 4 golpes sorteados, primeiro entre os de dano
 function pickMoves(species, level, data, rng = Math.random) {
   const all = learnableMoves(species, level, data);

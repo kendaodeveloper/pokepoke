@@ -1252,7 +1252,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
       return `<tr class="${cls}"><th>${label}</th><td>${k === 'hp' ? `${mon.hp ?? stats.hp}/${stats.hp}` : stats[k]}</td></tr>`;
     }).join('');
     // liga/desliga de cada golpe: só os ligados entram na sequência da batalha
-    // os 4 golpes de batalha (clicar escolhe qual trocar) e os outros que ele já sabe pelo nível
+    // os 4 golpes de batalha (clicar escolhe qual trocar) e os outros que ele já sabe pelo nível (dele e das formas anteriores)
     const moveLi = (mv, attrs) => `<li class="mv-row" ${attrs}>${typeIcons([mv.type])}
       <span class="mv-text"><span class="mv-name">${mv.display_name}</span><span class="mv-pp">${moveInfo(mv)}</span></span></li>`;
     const moves = [0, 1, 2, 3].map((i) => {
@@ -1261,7 +1261,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
       return moveLi(data.moves[m.name], `data-slot="${i}" draggable="true" title="Arraste para mudar a ordem"`);
     }).join('');
     const known = new Set(mon.moves.map((m) => m.name));
-    const others = learnableMoves(p, mon.level, data).filter((n) => !known.has(n));
+    const others = lineMoves(p, mon.level, data).filter((n) => !known.has(n));
     // evoluções disponíveis agora: botões ao lado do nome, no topo do resumo
     const evos = evolutionOptions(mon, p, player.bag);
     const otherMoves = others.map((n) => moveLi(data.moves[n], `data-move="${n}" draggable="true" title="Arraste para um dos movimentos"`)).join('');
