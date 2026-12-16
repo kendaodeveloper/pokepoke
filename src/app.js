@@ -636,6 +636,11 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   }
   addEventListener('resize', fitFoot);
 
+  const refreshArea = () => {
+    renderArea(selected);
+    renderGo();
+  };
+
   function closeArea() {
     $('area').hidden = true;
     $('map-area').classList.remove('is-dim');
@@ -739,7 +744,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     savePlayer(p);
     playCry(CAUGHT_SOUND);
     toast(`Ganhou: ${got.join(', ')}!`);
-    renderGo(); // sem presentes, o botão desabilita
+    refreshArea(); // sem presentes, o botão desabilita; a lista marca os novos como capturados
   });
   // trocas do lugar: o 1º do time da espécie pedida sai e o recebido entra no mesmo lugar,
   // com o mesmo nível; sem nenhum dos pedidos no time, só avisa
@@ -770,7 +775,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     savePlayer(p);
     playCry(CAUGHT_SOUND);
     toast(`Trocou ${done.join(' e ')}!${missing.length ? ` Para ${missing.length > 1 ? 'as outras trocas' : 'a outra troca'}, leve ${need} no time.` : ''}`);
-    renderGo(); // sem trocas pendentes, o botão desabilita
+    refreshArea(); // sem trocas pendentes, o botão desabilita; a lista marca os novos como capturados
   });
   $('area-gym').addEventListener('click', () => {
     closeArea();
@@ -894,7 +899,11 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   }
 
   return {
-    refresh: placePlayer, // posição, cadeados e treinador (nível/XP) atualizados
+    // posição, cadeados e treinador (nível/XP) atualizados, e o painel do lugar, se aberto
+    refresh: () => {
+      placePlayer();
+      if (!$('area').hidden) refreshArea();
+    },
     show: () => {
       closeArea();
       placePlayer();
@@ -957,13 +966,14 @@ const RELEASE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h
 
 const pad3 = (n) => String(n).padStart(3, '0');
 
-function setupMenu(trainers, data, onLeaveBattle) {
+function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   const views = ['map', 'team', 'dex', 'bag', 'trainer', 'battle', 'shop'];
   const buttons = [...document.querySelectorAll('[data-view]')];
   let current = 'map';
 
   function showView(name, quiet = false) {
     if (current === 'battle' && name !== 'battle') onLeaveBattle();
+    else if (name === 'map') onShowMap(); // voltou ao mapa: o painel do lugar pode estar velho
     current = name;
     for (const v of views) $(`view-${v}`).hidden = v !== name;
     for (const b of buttons) b.toggleAttribute('aria-current', b.dataset.view === name);
@@ -1088,7 +1098,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const mv = e.target.closest('.mv-row[draggable]');
     if (mon) drag = { kind: 'mon', where: mon.dataset.where, i: Number(mon.dataset.i) };
     else if (mv) drag = { kind: 'move', ...(mv.dataset.slot != null ? { slot: Number(mv.dataset.slot) } : { name: mv.dataset.move }) };
-    else return;
+    else return void (drag = null); // outra coisa (imagem, texto): não é um Pokémon nem golpe
     e.dataTransfer.setData('text/plain', ''); // o Firefox só arrasta com algum dado
     e.dataTransfer.effectAllowed = 'move';
     (mon || mv).classList.add('dragging');
@@ -1130,9 +1140,13 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const t = dropTarget(e.target);
     if (!t) return;
     e.preventDefault();
-    if (drag.kind === 'mon') {
-      dropMon(drag, t.dataset.i != null ? { where: t.dataset.where, i: Number(t.dataset.i) } : { where: t.dataset.drop, i: null });
-    } else dropMove(drag, t.dataset.slot != null ? Number(t.dataset.slot) : null);
+    // o redesenho tira o arrastado da página e o dragend não chega: limpa aqui
+    const from = drag;
+    drag = null;
+    clearDrop();
+    if (from.kind === 'mon') {
+      dropMon(from, t.dataset.i != null ? { where: t.dataset.where, i: Number(t.dataset.i) } : { where: t.dataset.drop, i: null });
+    } else dropMove(from, t.dataset.slot != null ? Number(t.dataset.slot) : null);
   });
 
   // solta o Pokémon `from` em `to` (i null = fim da lista). Na mesma lista, muda de posição; entre
@@ -1215,9 +1229,10 @@ function setupMenu(trainers, data, onLeaveBattle) {
       const selUid = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i]?.uid;
       player.party.splice(i, 1);
       player.pc.push(mon);
-      // a seleção acompanha quem estava selecionado (ou vai para o que foi ao PC)
+      // a seleção acompanha quem estava selecionado, no time ou no PC (ou vai para o que foi ao PC)
       const at = player.party.findIndex((m) => m.uid === selUid);
-      teamSel = at >= 0 ? { where: 'party', i: at } : { where: 'pc', i: player.pc.length - 1 };
+      const inPc = player.pc.findIndex((m) => m.uid === selUid);
+      teamSel = at >= 0 ? { where: 'party', i: at } : { where: 'pc', i: inPc >= 0 ? inPc : player.pc.length - 1 };
       savePlayer(player);
       sound.sfx('click');
       return renderTeam();
@@ -1388,6 +1403,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
       renderBag();
     }));
     const items = Object.entries(bag).filter(([name, qty]) => qty > 0 && data.items[name] && pocketOf(data.items[name]) === pocket);
+    if (!(bag[bagSel] > 0)) bagSel = null; // o selecionado acabou (usado na evolução, vendido)
     $('bag-list').innerHTML = items.length
       ? items.map(([name, qty]) => {
         const it = data.items[name];
@@ -1477,7 +1493,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
         // escolhida desce até o novo Máx.
         const top = shopTab === 'buy' ? Math.max(1, Math.min(max, Math.floor(player.money / price))) : max;
         const qty = Math.min(shopQty[name] ?? 1, top);
-        if (shopTab === 'buy' && shopQty[name] > top) shopQty[name] = top;
+        if (shopQty[name] > top) shopQty[name] = Math.max(1, top);
         const total = price * qty;
         const had = shopTab === 'buy' && !mon && isKeyItem(it) && owned(name) > 0; // item-chave: só um
         const none = shopTab === 'sell' && !max; // tesouro que não tem: aparece apagado
@@ -1515,6 +1531,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     view.querySelectorAll('[data-deal]').forEach((b) => b.addEventListener('click', () => deal(b.dataset.deal, Number(b.dataset.qty))));
     view.querySelector('[data-sell-all]')?.addEventListener('click', () => {
       for (const r of rows) deal(r.name, r.max, true);
+      sound.sfx('click');
       toast(`Vendeu todos os tesouros por ₽ ${sellAll.toLocaleString('pt-BR')}.`);
       renderShop();
     });
@@ -1540,8 +1557,9 @@ function setupMenu(trainers, data, onLeaveBattle) {
       if (!quiet) toast(`Vendeu ${qty}× ${it.display_name} por ₽ ${(sellPrice(it) * qty).toLocaleString('pt-BR')}.`);
     }
     savePlayer(player);
+    if (quiet) return; // vender tudo: um som e um redesenho só, no fim
     sound.sfx('click');
-    if (!quiet) renderShop();
+    renderShop();
   }
 
   // Pokémon comprado: vai para o time ou, cheio, para o PC (como os presentes)
@@ -1651,7 +1669,7 @@ async function main() {
     battle.stop();
     map.refresh();
     sound.setScene('map', here());
-  });
+  }, () => map.refresh());
   battle = setupBattle(data, {
     trainers,
     // time todo desmaiado: volta para o último Pokémon Center (em Pallet, para casa), curado
@@ -1678,6 +1696,12 @@ async function main() {
       }
       const gym = beaten.find((t) => t.role === 'gym');
       if (gym) toast(`Você venceu ${gym.name} e ganhou a ${gym.badge}!`);
+      menu.showView('map', true);
+      map.show();
+    },
+    // o jogo mudou em outra aba: a batalha parou sem salvar; volta ao mapa com o save de lá
+    onElsewhere: () => {
+      toast('O jogo foi aberto em outra aba. A batalha parou aqui.');
       menu.showView('map', true);
       map.show();
     },

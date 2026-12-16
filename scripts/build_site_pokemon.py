@@ -81,15 +81,25 @@ def en(entries, key, vg=None):
             return text(e[key])
 
 
-def gen3_abilities(pid):
-    """Habilidades (não ocultas) da espécie em FRLG. O PokeAPI lista as atuais; `past_abilities`
-    diz o que valia até cada geração (Pidgey ganhou Tangled Feet na 4ª, Gengar trocou Levitate
-    por Cursed Body na 7ª). Desfaz as mudanças da mais nova para a mais velha, até a 3ª."""
+# O PokeAPI traz os valores atuais; os `past_*` dizem o que valia ATÉ cada geração (ou grupo de
+# versões). Para FRLG, desfazemos as mudanças da mais nova para a mais velha, parando na 3ª
+def since_gen3(past, key=lambda x: GENERATIONS.index(x["generation"]["name"]), floor=GENERATIONS.index("generation-iii")):
+    return sorted((x for x in past if key(x) >= floor), key=lambda x: -key(x))
+
+
+def gen3_pokemon(pid):
+    """Tipos, base stats e habilidades (não ocultas) da espécie em FRLG: Clefairy era Normal (Fada
+    veio na 6ª), Pikachu tinha Def 30 (mudou na 6ª), Pidgey ganhou Tangled Feet na 4ª, Gengar
+    trocou Levitate por Cursed Body na 7ª."""
     raw = load(os.path.join(API, "pokemon", f"{pid}.json"))
+    types = [t["type"]["name"] for t in sorted(raw["types"], key=lambda t: t["slot"])]
+    for past in since_gen3(raw.get("past_types", [])):
+        types = [t["type"]["name"] for t in sorted(past["types"], key=lambda t: t["slot"])]
+    stats = {s["stat"]["name"]: s["base_stat"] for s in raw["stats"]}
+    for past in since_gen3(raw.get("past_stats", [])):
+        stats.update({s["stat"]["name"]: s["base_stat"] for s in past["stats"]})
     slots = {a["slot"]: a["ability"]["name"] for a in raw["abilities"] if not a["is_hidden"]}
-    for past in sorted(raw.get("past_abilities", []), key=lambda x: -GENERATIONS.index(x["generation"]["name"])):
-        if GENERATIONS.index(past["generation"]["name"]) < GENERATIONS.index("generation-iii"):
-            continue
+    for past in since_gen3(raw.get("past_abilities", [])):
         for a in past["abilities"]:
             if a["is_hidden"]:
                 continue
@@ -97,7 +107,31 @@ def gen3_abilities(pid):
                 slots[a["slot"]] = a["ability"]["name"]
             else:
                 slots.pop(a["slot"], None)
-    return [slots[k] for k in sorted(slots)]
+    return {"types": types, "stats": {STAT_KEYS[k]: stats[k] for k in STAT_KEYS}, "abilities": [slots[k] for k in sorted(slots)]}
+
+
+FRLG_VG = 7  # id do grupo de versões firered-leafgreen no PokeAPI (os ids seguem a ordem de lançamento)
+# o que o PokeAPI guarda para a 3ª geração mas o jogo não sabe tratar: Hidden Power tem poder
+# variável (fica o 60 atual) e Curse era do tipo "???" (fica Fantasma, como hoje)
+GEN3_MOVE_KEEP = {"hidden-power": ("power",), "curse": ("type",)}
+
+
+def gen3_moves():
+    """Poder, precisão, PP e tipo de cada golpe em FRLG (`past_values` por grupo de versões):
+    Thunderbolt tinha 95 (90 desde X/Y), Charm era Normal (Fada desde X/Y)."""
+    out = {}
+    vg = lambda x: int(x["version_group"]["url"].rstrip("/").split("/")[-1])
+    for f in glob.glob(os.path.join(API, "move", "*.json")):
+        raw = load(f)
+        m = {"power": raw["power"], "accuracy": raw["accuracy"], "pp": raw["pp"], "type": raw["type"]["name"]}
+        for past in since_gen3(raw.get("past_values", []), key=vg, floor=FRLG_VG):
+            m.update({k: past[k] for k in ("power", "accuracy", "pp") if past[k] is not None})
+            if past["type"]:
+                m["type"] = past["type"]["name"]
+        for k in GEN3_MOVE_KEEP.get(raw["name"], ()):
+            m[k] = raw[k]["name"] if k == "type" else raw[k]
+        out[raw["name"]] = m
+    return out
 
 
 def build_type_icons():
@@ -181,7 +215,8 @@ def main():
         ls = p["learnset_frlg"]
         drops = held_items(p["id"])
         used_items |= {d["item"] for d in drops}
-        abilities = gen3_abilities(p["id"])
+        g3 = gen3_pokemon(p["id"])
+        abilities = g3["abilities"]
         used_abilities |= set(abilities)
         learnset = {
             "level": [[m["level"], m["move"]] for m in ls["level-up"]],
@@ -195,8 +230,8 @@ def main():
             "name": p["name"],
             "display_name": p["display_name"],
             "genus": p["genus"],
-            "types": p["types"],
-            "stats": {STAT_KEYS[k]: v for k, v in p["base_stats"].items()},
+            "types": g3["types"],
+            "stats": g3["stats"],
             "ev_yield": {STAT_KEYS[k]: v for k, v in p["ev_yield"].items()},
             "abilities": abilities,
             "height_m": p["height_dm"] / 10,
@@ -224,9 +259,10 @@ def main():
 
     missing = used_moves - set(all_moves)
     assert not missing, f"golpes sem dados: {sorted(missing)}"
+    g3_moves = gen3_moves()
     moves = [{
-        "id": m["id"], "name": m["name"], "display_name": m["display_name"], "type": m["type"],
-        "damage_class": m["damage_class"], "power": m["power"], "accuracy": m["accuracy"], "pp": m["pp"],
+        "id": m["id"], "name": m["name"], "display_name": m["display_name"], **g3_moves[m["name"]],
+        "damage_class": m["damage_class"],
         "priority": m["priority"], "target": m["target"], "effect_chance": m["effect_chance"],
         "effect": text(m["effect"]), "description": text(m["description"]), "tm": m["tm"],
     } for m in sorted((all_moves[n] for n in used_moves), key=lambda m: m["id"])]

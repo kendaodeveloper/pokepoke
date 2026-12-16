@@ -91,6 +91,7 @@ const TREASURES = [                  // sorteio por peso entre os liberados pelo
 const SELL_RATE = 0.5;               // a loja paga metade do preço
 const SHOP_PRICES = {                // sem preço no items.json
   'moon-stone': 2100, 'link-cable': 2100, 'old-rod': 1000, 'good-rod': 5000, 'super-rod': 15000,
+  'master-ball': 500000,             // só na Saffron (Silph Co.), bem cara: é o atalho para os lendários
 };
 const STOCK_1 = ['poke-ball', 'potion'];
 const STOCK_2 = ['poke-ball', 'great-ball', 'potion', 'super-potion'];
@@ -98,7 +99,7 @@ const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potio
 const SHOPS = {                      // estoque de cada Poké Mart, na progressão do jogo
   MAPSEC_VIRIDIAN_CITY: STOCK_1, MAPSEC_PEWTER_CITY: STOCK_1,
   MAPSEC_CERULEAN_CITY: STOCK_2, MAPSEC_VERMILION_CITY: [...STOCK_2, 'old-rod'], MAPSEC_LAVENDER_TOWN: STOCK_2,
-  MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod'],
+  MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod', 'master-ball'],
   MAPSEC_CINNABAR_ISLAND: STOCK_3,
   MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable'],
   MAPSEC_INDIGO_PLATEAU: ['great-ball', 'ultra-ball', 'super-potion', 'hyper-potion', 'max-potion'],
@@ -237,8 +238,23 @@ const statsOf = (mon, data, trainerLevel = 1) =>
 
 // --- golpes e criação ---
 
-// golpe de dano = power > 0 (os de dano fixo, como Sonic Boom, ficam sem efeito por ora)
-const isDamaging = (move) => move?.power > 0;
+// golpes sem `power` nos dados que causam dano por outra regra (3ª geração): `damage` dá o dano
+// (respeita precisão e imunidade de tipo, sem STAB, crítico nem variação) e `label` o texto.
+// PS atual do alvo: `def.hp` no selvagem/treinador, `mon.hp` no do jogador (sem = cheio)
+const FIXED_DAMAGE = {
+  'seismic-toss': { label: 'Dano = nível', damage: (att) => att.mon.level },
+  'night-shade': { label: 'Dano = nível', damage: (att) => att.mon.level },
+  'dragon-rage': { label: 'Dano 40', damage: () => 40 },
+  'sonic-boom': { label: 'Dano 20', damage: () => 20 },
+  'super-fang': { label: 'Metade dos PS', damage: (att, def) => Math.floor((def.hp ?? def.mon.hp ?? def.stats.hp) / 2) },
+  psywave: { label: 'Dano ~nível', damage: (att, def, rng) => Math.floor((att.mon.level * (5 + Math.floor(rng() * 11))) / 10) },
+};
+// Low Kick: poder pelo peso do alvo (kg)
+const LOW_KICK_POWER = [[10, 20], [25, 40], [50, 60], [100, 80], [200, 100], [Infinity, 120]];
+const lowKickPower = (kg) => LOW_KICK_POWER.find(([max]) => kg < max)[1];
+
+// golpe de dano = power > 0, de dano fixo ou o Low Kick
+const isDamaging = (move) => move?.power > 0 || !!FIXED_DAMAGE[move?.name] || move?.name === 'low-kick';
 
 // golpes do learnset por nível até `level`, sem repetir, na ordem do learnset
 const learnableMoves = (species, level, data) =>
@@ -289,7 +305,8 @@ const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 
 // "Poder 40 · Prec. 95%" (precisão nula = nunca erra)
 const moveInfo = (mv) =>
-  `${isDamaging(mv) ? `Poder ${mv.power}` : 'Sem dano'} · Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}`;
+  `${FIXED_DAMAGE[mv.name]?.label ?? (mv.name === 'low-kick' ? 'Poder pelo peso'
+    : isDamaging(mv) ? `Poder ${mv.power}` : 'Sem dano')} · Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}`;
 
 // golpe ligado (entra na sequência do jogador); sem o campo, vem ligado
 const isMoveOn = (m) => m.on ?? true;
@@ -299,7 +316,7 @@ const activeMoves = (mon, data) => {
   return on.length ? on : [{ name: STRUGGLE.name }];
 };
 
-// golpe sem dano (status, dano fixo): gasta a vez e o tempo dele, mas não faz nada por ora
+// golpe sem dano (status): gasta a vez e o tempo dele, mas não faz nada por ora
 function useMove(att, def, name, data, rng = Math.random) {
   if (!isDamaging(data.moves[name])) return { damage: 0, miss: false, crit: false, eff: 1, idle: true };
   return attack(att, def, name, data, rng);
@@ -311,9 +328,12 @@ function attack(att, def, name, data, rng = Math.random) {
   if (mv.accuracy != null && rng() * 100 >= mv.accuracy) return { damage: 0, miss: true, crit: false, eff: 1 };
   const eff = effectiveness(mv.type, data.pokemon[def.mon.species].types, data.types);
   if (eff === 0) return { damage: 0, miss: false, crit: false, eff };
+  const fixed = FIXED_DAMAGE[name];
+  if (fixed) return { damage: Math.max(1, fixed.damage(att, def, rng)), miss: false, crit: false, eff: 1 };
+  const power = name === 'low-kick' ? lowKickPower(data.pokemon[def.mon.species].weight_kg) : mv.power;
   const crit = rng() < CRIT_CHANCE;
   const [a, d] = mv.damage_class === 'special' ? [att.stats.spa, def.stats.spd] : [att.stats.atk, def.stats.def];
-  const base = Math.floor(Math.floor((Math.floor((2 * att.mon.level) / 5 + 2) * mv.power * a) / d) / 50) + 2;
+  const base = Math.floor(Math.floor((Math.floor((2 * att.mon.level) / 5 + 2) * power * a) / d) / 50) + 2;
   const roll = (85 + Math.floor(rng() * 16)) / 100; // 85–100%
   const mult = stab(mv, data.pokemon[att.mon.species].types) * eff * (crit ? CRIT_MULT : 1) * roll;
   return { damage: Math.max(1, Math.floor(base * mult)), miss: false, crit, eff };

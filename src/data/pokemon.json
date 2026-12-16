@@ -1470,7 +1470,7 @@
    "hp": 60,
    "atk": 45,
    "def": 50,
-   "spa": 90,
+   "spa": 80,
    "spd": 80,
    "spe": 70
   },
@@ -1745,7 +1745,7 @@
   ],
   "stats": {
    "hp": 65,
-   "atk": 90,
+   "atk": 80,
    "def": 40,
    "spa": 45,
    "spd": 80,
@@ -2128,7 +2128,7 @@
    "def": 75,
    "spa": 70,
    "spd": 70,
-   "spe": 101
+   "spe": 91
   },
   "ev_yield": {
    "spe": 3
@@ -2916,7 +2916,7 @@
   ],
   "stats": {
    "hp": 60,
-   "atk": 95,
+   "atk": 85,
    "def": 69,
    "spa": 65,
    "spd": 79,
@@ -3060,9 +3060,9 @@
   "stats": {
    "hp": 35,
    "atk": 55,
-   "def": 40,
+   "def": 30,
    "spa": 50,
-   "spd": 50,
+   "spd": 40,
    "spe": 90
   },
   "ev_yield": {
@@ -3202,7 +3202,7 @@
    "def": 55,
    "spa": 90,
    "spd": 80,
-   "spe": 110
+   "spe": 100
   },
   "ev_yield": {
    "spe": 3
@@ -3863,7 +3863,7 @@
   ],
   "stats": {
    "hp": 90,
-   "atk": 92,
+   "atk": 82,
    "def": 87,
    "spa": 75,
    "spd": 85,
@@ -4270,7 +4270,7 @@
   ],
   "stats": {
    "hp": 81,
-   "atk": 102,
+   "atk": 92,
    "def": 77,
    "spa": 85,
    "spd": 75,
@@ -4395,7 +4395,7 @@
   "display_name": "Clefairy",
   "genus": "Fairy Pokémon",
   "types": [
-   "fairy"
+   "normal"
   ],
   "stats": {
    "hp": 70,
@@ -4562,13 +4562,13 @@
   "display_name": "Clefable",
   "genus": "Fairy Pokémon",
   "types": [
-   "fairy"
+   "normal"
   ],
   "stats": {
    "hp": 95,
    "atk": 70,
    "def": 73,
-   "spa": 95,
+   "spa": 85,
    "spd": 90,
    "spe": 60
   },
@@ -4939,8 +4939,7 @@
   "display_name": "Jigglypuff",
   "genus": "Balloon Pokémon",
   "types": [
-   "normal",
-   "fairy"
+   "normal"
   ],
   "stats": {
    "hp": 115,
@@ -5095,14 +5094,13 @@
   "display_name": "Wigglytuff",
   "genus": "Balloon Pokémon",
   "types": [
-   "normal",
-   "fairy"
+   "normal"
   ],
   "stats": {
    "hp": 140,
    "atk": 70,
    "def": 45,
-   "spa": 85,
+   "spa": 75,
    "spd": 50,
    "spe": 45
   },
@@ -5748,7 +5746,7 @@
    "hp": 75,
    "atk": 80,
    "def": 85,
-   "spa": 110,
+   "spa": 100,
    "spd": 90,
    "spe": 50
   },
@@ -6550,7 +6548,7 @@
   ],
   "stats": {
    "hp": 35,
-   "atk": 100,
+   "atk": 80,
    "def": 50,
    "spa": 50,
    "spd": 70,
@@ -8082,7 +8080,7 @@
   ],
   "stats": {
    "hp": 90,
-   "atk": 95,
+   "atk": 85,
    "def": 95,
    "spa": 70,
    "spd": 90,
@@ -8480,7 +8478,7 @@
    "atk": 50,
    "def": 45,
    "spa": 135,
-   "spd": 95,
+   "spd": 85,
    "spe": 120
   },
   "ev_yield": {
@@ -9357,7 +9355,7 @@
    "atk": 105,
    "def": 65,
    "spa": 100,
-   "spd": 70,
+   "spd": 60,
    "spe": 70
   },
   "ev_yield": {
@@ -10029,7 +10027,7 @@
   ],
   "stats": {
    "hp": 80,
-   "atk": 120,
+   "atk": 110,
    "def": 130,
    "spa": 55,
    "spd": 65,
@@ -11028,7 +11026,7 @@
   ],
   "stats": {
    "hp": 52,
-   "atk": 90,
+   "atk": 65,
    "def": 55,
    "spa": 58,
    "spd": 62,
@@ -11296,7 +11294,7 @@
    "def": 70,
    "spa": 60,
    "spd": 60,
-   "spe": 110
+   "spe": 100
   },
   "ev_yield": {
    "atk": 2
@@ -13545,7 +13543,7 @@
    "def": 70,
    "spa": 80,
    "spd": 80,
-   "spe": 150
+   "spe": 140
   },
   "ev_yield": {
    "spe": 2
@@ -13819,7 +13817,7 @@
    "atk": 95,
    "def": 85,
    "spa": 125,
-   "spd": 75,
+   "spd": 65,
    "spe": 55
   },
   "ev_yield": {
@@ -16487,8 +16485,7 @@
   "display_name": "Mr. Mime",
   "genus": "Barrier Pokémon",
   "types": [
-   "psychic",
-   "fairy"
+   "psychic"
   ],
   "stats": {
    "hp": 40,

@@ -39,7 +39,7 @@ function patchChildren(a, b) {
 
 // sem `trainers`: selvagens sem fim. Com `trainers` (ginásio, Elite 4): os times deles em
 // sequência, sem captura; vencer o último chama onVictory
-function setupBattle(data, { onWipe, onVictory, trainers: people }) {
+function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people }) {
   let sec = null;
   let trainers = null; // [{ name, role, order, badge, team: [{ id, level }] }] ou null
   let player = null; // save carregado no início; salvo a cada evento
@@ -125,6 +125,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     drawMe();
     drawFoot();
     drawBars();
+    autoHeal(active()); // quem começa lutando já pode estar abaixo do limite da cura
     last = performance.now();
     raf = requestAnimationFrame(tick);
   }
@@ -135,8 +136,17 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     raf = null;
     save(); // o HP muda a cada golpe; garante o último estado
   }
-  // fechou a aba no meio da batalha: guarda o HP dos golpes desde o último evento
+  // fechou ou escondeu a aba no meio da batalha: guarda o HP dos golpes desde o último evento
+  // (no celular, a aba em segundo plano pode ser encerrada sem o pagehide)
   window.addEventListener('pagehide', () => { if (raf) save(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && raf) save(); });
+  // o jogo mudou em outra aba: para sem salvar (o save desta batalha está velho e apagaria o de lá)
+  window.addEventListener('storage', (e) => {
+    if (e.key !== STORAGE_KEY || !raf) return;
+    cancelAnimationFrame(raf);
+    raf = null;
+    onElsewhere();
+  });
 
   // tempo que o golpe da vez carrega (selvagens, mais devagar)
   const chargeOf = (att, name) => moveCooldown(data.moves[name], att.stats.spe) * (att.slow ?? 1);
@@ -200,7 +210,8 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     const big = [];
     let good = false;
     for (const m of player.party) {
-      if (!isAlive(m)) continue;
+      // quem derrubou ganha a XP mesmo se desmaiou junto (recuo do Struggle)
+      if (!isAlive(m) && m !== me) continue;
       const { levels, learned } = gainExp(m, m === me ? exp : Math.floor(exp * EXP_SHARE), data, before, levelCap(sec, trainers));
       if (levels.length) parts.push(`${nameOf(m)} Nv. ${m.level}`);
       for (const n of learned) parts.push(`${nameOf(m)} aprendeu ${data.moves[n].display_name}`);
@@ -262,6 +273,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       stop();
       return onWipe(queue[0].trainer?.name ?? null);
     }
+    autoHeal(active()); // quem entra no lugar de um desmaiado pode estar com pouco HP
     playMonCry(queue[0].mon, species(queue[0].mon));
     announce();
     drawHeader();
@@ -277,6 +289,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       stop();
       return onWipe(queue[0].trainer?.name ?? null);
     }
+    autoHeal(active()); // quem entra no lugar dele pode estar com pouco HP
     drawMe();
     drawBars();
   }
@@ -336,7 +349,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
 
   // HP abaixo do limite escolhido (player.auto.healAt): usa a menor Potion que cobre o que falta (se a cura está ligada)
   function autoHeal(me) {
-    if (!player.auto.heal) return;
+    if (!me || !player.auto.heal) return;
     const max = myStats(me).hp;
     if (hpOf(me) >= max * player.auto.healAt) return;
     const potion = firstUsable(player.potion_prefs, player.bag); // 1ª habilitada que tiver
@@ -645,6 +658,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     chosen = uid;
     note(`${nameOf(prev)} ⇄ ${nameOf(next)}`);
     sound.sfx('click');
+    autoHeal(next);
     drawMe();
     drawBars();
   }
@@ -690,20 +704,18 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     if (e.target.matches('[data-move], [data-auto]')) pressFx(e.target.closest('.mv-toggle, .auto-row'));
     if (e.target.id === 'catch-mode') { // o que a captura automática pega: só novos ou todos
       player.auto.catchMode = e.target.value;
-      prefsChanged();
-      return autoCatch();
+      return prefsChanged();
     }
     if (e.target.id === 'heal-at') { // % de PS abaixo da qual a cura automática usa Poção
       player.auto.healAt = Number(e.target.value) / 100;
-      return prefsChanged(); // vale a partir do próximo golpe recebido
+      return prefsChanged();
     }
     const move = e.target.closest('[data-move]');
     if (move) return toggleMove(Number(move.dataset.move));
     const auto = e.target.closest('[data-auto]');
     if (auto) {
       player.auto[auto.dataset.auto] = auto.checked;
-      prefsChanged();
-      return autoCatch(); // ligou a captura: começa pelos cinzas pendentes
+      return prefsChanged(); // ligou a captura: começa pelos cinzas pendentes
     }
     const box = e.target.closest('[data-pref]');
     if (!box) return;
@@ -741,11 +753,15 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
   });
 
   const prefsOf = (kind) => (kind === 'potion' ? player.potion_prefs : player.ball_prefs);
+  // vale na hora: ligar uma bola retoma a captura dos cinzas pendentes, e mudar a cura (ou as
+  // Poções) já cura quem está lutando, se ficou abaixo do limite
   function prefsChanged() {
     save();
     sound.sfx('click');
     drawFoot();
     drawGrays(null); // o ícone e o botão de captura dependem da 1ª bola habilitada
+    autoCatch();
+    if (raf) autoHeal(active());
   }
 
   return { start, stop };
