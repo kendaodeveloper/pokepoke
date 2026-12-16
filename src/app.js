@@ -1041,10 +1041,14 @@ function setupMenu(trainers, data, onLeaveBattle) {
     drag = null;
   });
   // alvo de cada tipo: Pokémon caem num slot (ou na lista do PC / slot vazio do time);
-  // golpes caem num dos 4 de batalha
-  const dropTarget = (el) => (drag?.kind === 'mon'
-    ? el.closest('.slot[data-i], [data-drop]')
-    : drag?.kind === 'move' ? el.closest('.mv-row[data-slot]') : null);
+  // golpes caem num dos 4 de batalha. O PC vazio não aceita Pokémon arrastado (o botão do
+  // PC no slot do time ainda manda)
+  const dropTarget = (el) => {
+    if (drag?.kind === 'move') return el.closest('.mv-row[data-slot]');
+    if (drag?.kind !== 'mon') return null;
+    const t = el.closest('.slot[data-i], [data-drop]');
+    return t?.dataset.drop === 'pc' && !t.querySelector('.slot') ? null : t;
+  };
   teamView.addEventListener('dragover', (e) => {
     const t = dropTarget(e.target);
     if (!t) return;

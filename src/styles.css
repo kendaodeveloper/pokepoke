@@ -660,10 +660,12 @@ img, .walker { image-rendering: pixelated; }
 .me { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 12px; align-items: start; }
 .evo-tag { justify-self: start; font: 7px var(--px); color: var(--accent-ink); background: var(--accent); border-radius: 3px; padding: 1px 3px; }
 .me-moves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.me-moves li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 4px 6px; padding: 6px; background: var(--tile); border-radius: 6px; }
+.me-moves li { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 4px 6px; padding: 6px; background: var(--tile); border-radius: 6px; }
 .me-moves .mv-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .me-moves .bar { grid-column: 1 / -1; }
 .me-moves .nodmg .mv-name { color: var(--muted); }
+/* poder · precisão, à direita do nome */
+.me-moves .mv-stat { font: 7px var(--px); color: var(--muted); white-space: nowrap; }
 .moves-title { display: block; }
 .me-moves input { width: 12px; height: 12px; margin: 0; cursor: pointer; }
 .me-moves .mv-toggle { cursor: pointer; user-select: none; }
@@ -787,6 +789,9 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .hof-team { display: flex; gap: 2px; }
 
 /* liga/desliga dos golpes (tela Time) */
+/* tipo com largura fixa (cabe "Terrestre", o maior), para os nomes começarem todos no mesmo
+   ponto (aqui e nos golpes da batalha) */
+.moves .type-badge, .me-moves .type-badge { flex: none; box-sizing: border-box; width: 72px; min-width: 0; }
 .moves .mv-text { flex: 1; min-width: 0; display: grid; }
 .moves .mv-text .mv-pp { font-size: 7px; }
 .moves li.off { opacity: .55; }
