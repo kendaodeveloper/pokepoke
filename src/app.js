@@ -27,7 +27,7 @@ const METHODS = {
   super_rod: 'Super Vara',
   rock_smash: 'Quebra-Pedra',
 };
-const SPECIAL_METHODS = { gift: 'Presente', 'npc-trade': 'Troca', static: 'Encontro fixo', pokeflute: 'Poké Flute', event: 'Evento' };
+const SPECIAL_METHODS = { gift: 'Presente', 'npc-trade': 'Troca', static: 'Encontro fixo', pokeflute: 'Selvagem raro', event: 'Evento' };
 // etiquetas de versão (Red/Blue/Yellow); sem etiqueta quando aparece nas três
 const VERSION_GROUPS = [{ tag: 'RBY', cls: 'rby', versions: ['red', 'blue', 'yellow'] }];
 const VERSION_TAGS = { red: 'R', blue: 'B', yellow: 'Y' };

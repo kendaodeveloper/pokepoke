@@ -39,7 +39,6 @@ const GIFTS = [
   { sec: 'MAPSEC_VERMILION_CITY', id: 7, level: 10 },
   { sec: 'MAPSEC_CELADON_CITY', id: 133, level: 25 },    // Eevee
   { sec: 'MAPSEC_CELADON_CITY', id: 137, level: 18 },    // Porygon (Game Corner)
-  { sec: 'MAPSEC_ROUTE_12', id: 143, level: 30 },        // Snorlax (Poké Flute)
   { sec: 'MAPSEC_SAFFRON_CITY', id: 131, level: 15 },    // Lapras (Silph Co.)
   { sec: 'MAPSEC_SAFFRON_CITY', id: 106, level: 30 },    // Hitmonlee (Dojo)
   { sec: 'MAPSEC_SAFFRON_CITY', id: 107, level: 30 },    // Hitmonchan (Dojo)
@@ -48,6 +47,10 @@ const GIFTS = [
   { sec: 'MAPSEC_CINNABAR_ISLAND', id: 142, level: 30 },
 ];
 const LEGENDARY_LEVELS = { 144: 50, 145: 50, 146: 50, 150: 70, 151: 30 };
+// selvagens raros fora da tabela da seção: chance por selvagem e nível fixo
+const RARE_WILDS = [
+  { id: 143, secs: ['MAPSEC_ROUTE_12', 'MAPSEC_ROUTE_16'], chance: 0.01, level: 30 }, // Snorlax
+];
 const CATCH_RATE_MULT = 0.55;        // deixa a captura mais difícil (1 = fórmula do jogo; Master Ball sempre pega)
 const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'ultra-ball': 2, 'master-ball': Infinity };
 // prioridade padrão do jogador (arrastável na batalha); a Master Ball começa desligada
@@ -299,7 +302,8 @@ const RODS = { old_rod: 'old-rod', good_rod: 'good-rod', super_rod: 'super-rod' 
 const hasRodFor = (method, bag) => !RODS[method] || (bag[RODS[method]] ?? 0) > 0;
 
 // todas as áreas e métodos da seção; peso = média da chance nas três versões. O array
-// `special` (presentes, trocas, encontros fixos) fica de fora: lendários vêm de LEGENDARY_HOMES.
+// `special` (presentes, trocas, encontros fixos) fica de fora: lendários vêm de LEGENDARY_HOMES
+// e outros raros, de RARE_WILDS.
 // Com `bag`, os métodos de pesca só entram se a mochila tiver a vara deles
 function wildTable(sec, encounters, bag = null) {
   const rows = [];
@@ -325,10 +329,13 @@ function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null)
   const fits = all.filter((x) => x.min <= maxLevel);
   const rows = fits.length ? fits : all.filter((x) => x.min === lowest);
   const home = Object.keys(LEGENDARY_HOMES).find((id) => LEGENDARY_HOMES[id] === sec);
+  const rare = RARE_WILDS.find((r) => r.secs.includes(sec));
   let id = null;
+  let level;
   if (home && rng() < LEGENDARY_CHANCE) id = Number(home);
+  else if (rare && rng() < rare.chance) [id, level] = [rare.id, rare.level];
   else if (rng() < MEW_CHANCE) id = MEW_ID;
-  let level = LEGENDARY_LEVELS[id];
+  level ??= LEGENDARY_LEVELS[id];
   if (!id) {
     let r = rng() * rows.reduce((s, x) => s + x.weight, 0);
     const row = rows.find((x) => (r -= x.weight) < 0) ?? rows[rows.length - 1];
