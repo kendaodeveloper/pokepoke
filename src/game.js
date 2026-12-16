@@ -227,7 +227,7 @@ function createPokemon(species, level, data, rng = Math.random, { shiny } = {}) 
     ability: pick(species.abilities, rng),
     ivs: Object.fromEntries(STAT_KEYS.map((k) => [k, Math.floor(rng() * 32)])),
     evs: Object.fromEntries(STAT_KEYS.map((k) => [k, 0])),
-    moves: pickMoves(species, level, data, rng).map((name) => ({ name, pp: data.moves[name].pp, on: isDamaging(data.moves[name]) })),
+    moves: pickMoves(species, level, data, rng).map((name) => ({ name, pp: data.moves[name].pp, on: true })),
     met_at: new Date().toISOString(),
   };
 }
@@ -243,11 +243,11 @@ const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 const moveInfo = (mv) =>
   `${isDamaging(mv) ? `Poder ${mv.power}` : 'Sem dano'} · Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}`;
 
-// golpe ligado (entra na sequência do jogador); sem o campo, os de dano vêm ligados
-const isMoveOn = (m, data) => m.on ?? isDamaging(data.moves[m.name]);
+// golpe ligado (entra na sequência do jogador); sem o campo, vem ligado
+const isMoveOn = (m) => m.on ?? true;
 // sequência de golpes do jogador: os ligados; nenhum ligado = Struggle
 const activeMoves = (mon, data) => {
-  const on = mon.moves.filter((m) => isMoveOn(m, data));
+  const on = mon.moves.filter((m) => isMoveOn(m));
   return on.length ? on : [{ name: STRUGGLE.name }];
 };
 
@@ -352,7 +352,7 @@ const trainerMaxExp = (growth) => growth[PLAYER_GROWTH][Math.min(PLAYER_MAX_LEVE
 function learnMove(mon, name, data) {
   if (mon.moves.some((m) => m.name === name)) return false;
   const mv = data.moves[name];
-  const entry = { name, pp: mv.pp, on: isDamaging(mv) };
+  const entry = { name, pp: mv.pp, on: true };
   if (mon.moves.length < 4) {
     mon.moves.push(entry);
     return true;

@@ -416,9 +416,10 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     const row = (m, i) => {
       if (!m) return '<li class="empty" aria-disabled="true"><span></span><span></span><span class="mv-name">—</span><span class="bar cd"></span></li>';
       const mv = data.moves[m.name];
-      const on = isMoveOn(m, data);
-      // o checkbox habilita o golpe na sequência (o golpe em si não é um botão de "usar agora")
-      return `<li class="${isDamaging(mv) ? '' : 'nodmg'}${on ? '' : ' off'}" title="${moveInfo(mv)}">
+      const on = isMoveOn(m);
+      // o checkbox (ou um clique em qualquer parte da linha) habilita o golpe na sequência
+      // (o golpe em si não é um botão de "usar agora")
+      return `<li class="mv-toggle${isDamaging(mv) ? '' : ' nodmg'}${on ? '' : ' off'}" title="${moveInfo(mv)}">
         <input type="checkbox" data-move="${i}"${on ? ' checked' : ''} aria-label="Usar ${mv.display_name} na sequência">
         ${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
@@ -495,14 +496,14 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     }).join('');
     const { heal, catch: auto, catchMode } = player.auto;
     $('battle-foot').innerHTML = `
-      <div class="auto-row">
-        <button type="button" class="btn btn-ghost auto-toggle" data-auto="heal" aria-pressed="${heal}"
-          title="Usa a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(AUTO_HEAL_AT * 100)}%">Cura automática</button>
+      <div class="auto-row${heal ? '' : ' off'}">
+        <label class="auto-toggle" title="Usa a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(AUTO_HEAL_AT * 100)}%">
+          <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> Cura automática</label>
         <ol class="prefs" aria-label="Poções, em ordem de prioridade">${row('potion', player.potion_prefs)}</ol>
       </div>
-      <div class="auto-row">
-        <button type="button" class="btn btn-ghost auto-toggle" data-auto="catch" aria-pressed="${auto}"
-          title="Joga a 1ª bola habilitada nos derrotados">Captura automática</button>
+      <div class="auto-row${auto ? '' : ' off'}">
+        <label class="auto-toggle" title="Joga a 1ª bola habilitada nos derrotados">
+          <input type="checkbox" data-auto="catch"${auto ? ' checked' : ''}> Captura automática</label>
         <ol class="prefs" aria-label="Bolas, em ordem de prioridade">${row('ball', player.ball_prefs)}</ol>
         <span class="select catch-mode">
           <label class="sr-only" for="catch-mode">O que capturar</label>
@@ -607,7 +608,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     const me = active();
     const m = me.moves[i];
     if (!m) return;
-    m.on = !isMoveOn(m, data);
+    m.on = !isMoveOn(m);
     cds[me.uid] = {};
     save();
     sound.sfx('click');
@@ -617,20 +618,21 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
 
   // o conteúdo é redesenhado, então os eventos ficam no contêiner
   $('battle-body').addEventListener('click', (e) => {
+    // clique na linha do golpe, fora do checkbox: marca/desmarca o checkbox (dispara o change)
+    const mvRow = e.target.closest('.mv-toggle');
+    if (mvRow && !e.target.matches('input')) return mvRow.querySelector('input').click();
+    // idem na faixa da cura/captura automática, menos nas Poções/bolas, no seletor e no
+    // próprio rótulo (que já marca o checkbox sozinho)
+    const autoRow = e.target.closest('.auto-row');
+    if (autoRow && !e.target.closest('.pref, .catch-mode, label')) return autoRow.querySelector('[data-auto]').click();
     const c = e.target.closest('[data-catch]');
     if (c) return capture(c.dataset.catch);
     const evo = e.target.closest('[data-evolve]');
     if (evo) return evolveMon(evo.dataset.evolve, Number(evo.dataset.arg));
     const sw = e.target.closest('[data-swap]');
     if (sw) return switchTo(sw.dataset.swap);
-    const auto = e.target.closest('[data-auto]');
-    if (auto) {
-      player.auto[auto.dataset.auto] = !player.auto[auto.dataset.auto];
-      prefsChanged();
-      return autoCatch(); // ligou a captura: começa pelos cinzas pendentes
-    }
   });
-  // checkbox de cada golpe (sequência) e de cada Poção/bola: habilita ou não
+  // checkbox de cada golpe (sequência), da cura/captura automática e de cada Poção/bola
   $('battle-body').addEventListener('change', (e) => {
     if (e.target.id === 'catch-mode') { // o que a captura automática pega: só novos ou todos
       player.auto.catchMode = e.target.value;
@@ -639,6 +641,12 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     }
     const move = e.target.closest('[data-move]');
     if (move) return toggleMove(Number(move.dataset.move));
+    const auto = e.target.closest('[data-auto]');
+    if (auto) {
+      player.auto[auto.dataset.auto] = auto.checked;
+      prefsChanged();
+      return autoCatch(); // ligou a captura: começa pelos cinzas pendentes
+    }
     const box = e.target.closest('[data-pref]');
     if (!box) return;
     prefsOf(box.dataset.pref)[Number(box.dataset.i)].on = box.checked;

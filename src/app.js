@@ -1008,7 +1008,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
       [mon.moves[from.slot], mon.moves[slot]] = [mon.moves[slot], mon.moves[from.slot]];
     } else {
       const mv = data.moves[from.name];
-      const entry = { name: from.name, pp: mv.pp, on: isDamaging(mv) };
+      const entry = { name: from.name, pp: mv.pp, on: true };
       if (mon.moves[slot]) mon.moves[slot] = entry;
       else mon.moves.push(entry);
     }
