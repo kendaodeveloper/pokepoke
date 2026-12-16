@@ -726,10 +726,11 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   const chanceTitle = (c) =>
     Object.entries(c).map(([v, x]) => `${VERSION_TAGS[v]} ${x}%`).join(' · ');
   let caughtIds = new Set(); // espécies da Pokédex do jogador, atualizado a cada renderArea
-  const monHtml = (id, line1, line2, versions, hint, where = []) => {
+  // `missing`: o que falta para ele aparecer (a vara de pesca); deixa o card cinza
+  const monHtml = (id, line1, line2, versions, hint, where = [], missing = null) => {
     const p = data.pokemon[id];
     const caught = caughtIds.has(id);
-    return `<li class="mon" title="${p.display_name}${caught ? ' (já capturado)' : ''}">
+    return `<li class="mon${missing ? ' off' : ''}" title="${p.display_name}${caught ? ' (já capturado)' : ''}${missing ? ` (precisa da ${missing})` : ''}">
       <span class="picon" style="background-image:url(${p.images.icon})"></span>
       <span class="mon-name">${p.display_name}${caught ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="Já capturado" width="12" height="12">` : ''}</span>
       <span class="mon-info"${hint ? ` title="${hint}"` : ''}><span class="nw">${line1}</span>${line2 ? ` · <span class="nw">${line2}</span>` : ''}</span>
@@ -788,11 +789,11 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     for (const [key, label] of Object.entries(METHODS)) {
       const mons = mergeMons(areas, key);
       if (!mons.length) continue;
-      const rod = hasRodFor(key, bag) ? '' : ` <small class="muted">· precisa da ${data.items[RODS[key]].display_name}</small>`;
-      groups.push(`<h3>${label}${rod}</h3><ul class="mons">${mons.map((m) => monHtml(m.id, levels(m.min, m.max),
+      const missing = hasRodFor(key, bag) ? null : data.items[RODS[key]].display_name;
+      groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) => monHtml(m.id, levels(m.min, m.max),
         chance(m.chances.map(([, c]) => c)), m.versions,
         m.chances.map(([area, c]) => (multi ? `${area}: ` : '') + chanceTitle(c)).join('\n'),
-        multi && m.where.length < areas.length ? m.where : [])).join('')}</ul>`);
+        multi && m.where.length < areas.length ? m.where : [], missing)).join('')}</ul>`);
     }
     if (special.length) {
       groups.push(`<h3>Especiais</h3><ul class="mons">${special.map((s) =>
