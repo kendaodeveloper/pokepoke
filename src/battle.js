@@ -105,7 +105,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       </div>
       </div>
       <div class="me">
-        <span class="view-title moves-title">Sequência de golpes</span>
         <ul class="me-moves" id="battle-moves"></ul>
         <ul class="team-cards" id="battle-team"></ul>
         <div class="me-foot" id="battle-foot"></div>
@@ -671,8 +670,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       if (!known(kind, p.item)) return '';
       const it = data.items[p.item];
       const n = player.bag[p.item] ?? 0;
-      return `<li class="pref${p.on ? '' : ' off'}${n ? '' : ' empty'}" draggable="true" data-kind="${kind}" data-i="${i}"
-        title="${it.display_name} ×${n} · arraste para mudar a prioridade">
+      // arrastar muda a prioridade (o Full Heal está sozinho: não arrasta)
+      const drag = kind !== 'cure';
+      return `<li class="pref${p.on ? '' : ' off'}${n ? '' : ' empty'}"${drag ? ' draggable="true"' : ''} data-kind="${kind}" data-i="${i}"
+        title="${it.display_name} ×${n}${drag ? ' · arraste para mudar a prioridade' : ''}">
         <input type="checkbox" data-pref="${kind}" data-i="${i}"${p.on ? ' checked' : ''} aria-label="Usar ${it.display_name}">
         <img src="${it.image}" alt="" width="24" height="24"><span class="pref-qty">×${n}</span></li>`;
     }).join('');
@@ -868,12 +869,20 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     e.dataTransfer.setData('text/plain', li.dataset.i);
     li.classList.add('dragging');
   });
+  // onde dá para soltar (outro item da mesma lista): contorno tracejado, como na tela de time
+  const clearDrop = () => $('battle-body').querySelectorAll('.pref.drop-target').forEach((el) => el.classList.remove('drop-target'));
   $('battle-body').addEventListener('dragover', (e) => {
     const li = e.target.closest?.('.pref');
-    if (li && dragging && li.dataset.kind === dragging.kind) e.preventDefault();
+    if (!dragging) return;
+    if (!li || li.dataset.kind !== dragging.kind || Number(li.dataset.i) === dragging.i) return clearDrop(); // fora de um alvo
+    e.preventDefault();
+    if (li.classList.contains('drop-target')) return;
+    clearDrop();
+    li.classList.add('drop-target');
   });
   $('battle-body').addEventListener('drop', (e) => {
     const li = e.target.closest?.('.pref');
+    clearDrop();
     if (!li || !dragging || li.dataset.kind !== dragging.kind) return;
     e.preventDefault();
     const list = prefsOf(dragging.kind);
@@ -884,6 +893,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   });
   $('battle-body').addEventListener('dragend', () => {
     dragging = null;
+    clearDrop();
     drawFoot();
   });
 

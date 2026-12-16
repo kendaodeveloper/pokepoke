@@ -727,7 +727,6 @@ img, .walker { image-rendering: pixelated; }
 /* poder · precisão, embaixo do nome (como na tela Time) */
 .me-moves .mv-acc { grid-column: 3; grid-row: 3; font: 7px/11px var(--px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .me-moves .mv-stat { grid-column: 3; grid-row: 2; font: 7px/11px var(--px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.moves-title { display: block; }
 .me-moves input { width: 12px; height: 12px; margin: 0; cursor: pointer; }
 .me-moves .mv-toggle { cursor: pointer; user-select: none; }
 /* desligado: apaga tipo, nome e barra, mas o checkbox continua com cara de clicável */
@@ -833,6 +832,8 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .pref input { width: 12px; height: 12px; }
 .pref.off img, .pref.empty img { opacity: .35; filter: grayscale(1); }
 .pref.dragging { opacity: .4; }
+.pref.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; }
+.pref:not([draggable]) { cursor: default; }
 .pref:hover { border-color: var(--line); }
 .float-heal { color: #2e9d5b; }
 .float-idle { color: var(--muted); }
