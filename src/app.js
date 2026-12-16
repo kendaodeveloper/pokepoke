@@ -27,7 +27,7 @@ const METHODS = {
   super_rod: 'Super Vara',
   rock_smash: 'Quebra-Pedra',
 };
-const SPECIAL_METHODS = { gift: 'Presente', 'npc-trade': 'Troca', static: 'Encontro fixo', pokeflute: 'Selvagem raro', event: 'Evento' };
+const SPECIAL_METHODS = { gift: 'Presente', 'npc-trade': 'Troca', static: 'Encontro fixo', pokeflute: 'Selvagem raro', rare: 'Selvagem raro', event: 'Evento' };
 // etiquetas de versão (Red/Blue/Yellow); sem etiqueta quando aparece nas três
 const VERSION_GROUPS = [{ tag: 'RBY', cls: 'rby', versions: ['red', 'blue', 'yellow'] }];
 const VERSION_TAGS = { red: 'R', blue: 'B', yellow: 'Y' };
@@ -819,8 +819,11 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
         m.chances.map(([area, c]) => (multi ? `${area}: ` : '') + chanceTitle(c)).join('\n'),
         multi && m.where.length < areas.length ? m.where : [], missing)).join('')}</ul>`);
     }
-    if (special.length) {
-      groups.push(`<h3>Especiais</h3><ul class="mons">${special.map((s) =>
+    // selvagens raros daqui que os dados do jogo não listam (ver RARE_WILDS)
+    const rares = RARE_WILDS.filter((r) => r.secs.includes(sec) && !special.some((s) => s.id === r.id))
+      .map((r) => ({ id: r.id, method: 'rare', level: r.level, versions: null }));
+    if (special.length || rares.length) {
+      groups.push(`<h3>Especiais</h3><ul class="mons">${[...special, ...rares].map((s) =>
         monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions)).join('')}</ul>`);
     }
     // limite de nível dos selvagens daqui (só onde dá pra batalhar com eles)

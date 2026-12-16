@@ -50,6 +50,8 @@ const LEGENDARY_LEVELS = { 144: 50, 145: 50, 146: 50, 150: 70, 151: 30 };
 // selvagens raros fora da tabela da seção: chance por selvagem e nível fixo
 const RARE_WILDS = [
   { id: 143, secs: ['MAPSEC_ROUTE_12', 'MAPSEC_ROUTE_16'], chance: 0.01, level: 30 }, // Snorlax
+  // Eevee: além do presente de Celadon, raro nas rotas vizinhas (dá pra ter as 3 evoluções)
+  { id: 133, secs: ['MAPSEC_ROUTE_7', 'MAPSEC_ROUTE_8'], chance: 0.01, level: 25 },
 ];
 const CATCH_RATE_MULT = 0.55;        // deixa a captura mais difícil (1 = fórmula do jogo; Master Ball sempre pega)
 const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'ultra-ball': 2, 'master-ball': Infinity };
