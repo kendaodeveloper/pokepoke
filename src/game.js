@@ -67,6 +67,10 @@ const CATCH_RATE_MULT = 0.40;        // deixa a captura mais difícil (1 = fórm
 const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'safari-ball': 1.75, 'ultra-ball': 2, 'master-ball': Infinity };
 // prioridade padrão do jogador (arrastável na batalha); a Master Ball começa desligada
 const DEFAULT_POTION_PREFS = ['potion', 'super-potion', 'hyper-potion', 'max-potion'].map((item) => ({ item, on: true }));
+// remédios de status: os específicos primeiro, o Full Heal (serve para todos) por último
+const DEFAULT_CURE_PREFS = ['antidote', 'paralyze-heal', 'awakening', 'burn-heal', 'ice-heal', 'full-heal'].map((item) => ({ item, on: true }));
+const DEFAULT_REVIVE_PREFS = ['revive', 'max-revive'].map((item) => ({ item, on: true }));
+const REVIVES = { revive: 0.5, 'max-revive': 1 }; // fração do PS com que o Pokémon volta
 const DEFAULT_BALL_PREFS = [
   { item: 'poke-ball', on: true }, { item: 'great-ball', on: true }, { item: 'safari-ball', on: true },
   { item: 'ultra-ball', on: true }, { item: 'master-ball', on: false },
@@ -98,14 +102,14 @@ const SHOP_PRICES = {                // sem preço no items.json
 const STOCK_1 = ['poke-ball', 'potion', 'antidote', 'paralyze-heal'];
 const STOCK_2 = ['poke-ball', 'great-ball', 'potion', 'super-potion', 'antidote', 'paralyze-heal', 'awakening', 'burn-heal', 'ice-heal'];
 const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potion', 'hyper-potion',
-  'antidote', 'paralyze-heal', 'awakening', 'burn-heal', 'ice-heal', 'full-heal'];
+  'antidote', 'paralyze-heal', 'awakening', 'burn-heal', 'ice-heal', 'full-heal', 'revive'];
 const SHOPS = {                      // estoque de cada Poké Mart, na progressão do jogo
   MAPSEC_VIRIDIAN_CITY: STOCK_1, MAPSEC_PEWTER_CITY: STOCK_1,
   MAPSEC_CERULEAN_CITY: STOCK_2, MAPSEC_VERMILION_CITY: [...STOCK_2, 'old-rod'], MAPSEC_LAVENDER_TOWN: STOCK_2,
   MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod', 'safari-ball'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod', 'master-ball'],
   MAPSEC_CINNABAR_ISLAND: STOCK_3,
   MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable'],
-  MAPSEC_INDIGO_PLATEAU: ['great-ball', 'ultra-ball', 'super-potion', 'hyper-potion', 'max-potion', 'full-heal'],
+  MAPSEC_INDIGO_PLATEAU: ['great-ball', 'ultra-ball', 'super-potion', 'hyper-potion', 'max-potion', 'full-heal', 'revive', 'max-revive'],
 };
 // Pokémon à venda no Poké Mart (no lugar do prêmio do Game Corner); dá pra comprar vários
 const SHOP_MONS = {
@@ -426,7 +430,7 @@ const REST_TURNS = 2;
 const CRIT_RATES = [1 / 16, 1 / 8, 1 / 4, 1 / 3, 1 / 2]; // por estágio de crítico (Slash, Razor Leaf: +1)
 const MULTI_HITS = [2, 2, 2, 3, 3, 3, 4, 5]; // 2–5 acertos: 37,5% / 37,5% / 12,5% / 12,5%
 const STAGE_LABELS = { atk: 'Atq', def: 'Def', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Vel', acc: 'Prec.', eva: 'Evasão' };
-// curas de status (o 1º da lista que servir é usado pela cura automática; Full Heal por último)
+// o que cada remédio cura (a ordem de uso é a prioridade do jogador, cure_prefs)
 const STATUS_CURES = {
   antidote: ['psn', 'tox'], 'paralyze-heal': ['par'], awakening: ['slp'], 'burn-heal': ['brn'], 'ice-heal': ['frz'],
   'full-heal': ['slp', 'psn', 'tox', 'brn', 'par', 'frz'],
@@ -451,9 +455,9 @@ function battleStat(b, key) {
 function calmPoison(mon) {
   if (mon.status?.id === 'tox') mon.status = { id: 'psn' };
 }
-// item de cura que serve para o status (o específico antes do Full Heal)
-const cureFor = (status, bag) =>
-  Object.keys(STATUS_CURES).find((item) => STATUS_CURES[item].includes(status) && bag[item] > 0) ?? null;
+// 1º remédio habilitado (na prioridade do jogador) que serve para o status e está na mochila
+const cureFor = (status, bag, prefs) =>
+  prefs.find((p) => p.on && bag[p.item] > 0 && STATUS_CURES[p.item]?.includes(status))?.item ?? null;
 
 // "Paralisa", "30% paralisa", "Atq −1 no alvo", "Cura 50%"… (o que o golpe faz além do dano)
 const AILMENT_LABELS = {
@@ -678,11 +682,7 @@ const trainerLevel = (exp, growth) => levelForExp(growth[PLAYER_GROWTH], exp ?? 
 // XP do treinador depois de ganhar `amount` numa área de limite `cap`: como os Pokémon, não passa
 // do nível máximo da área (fica logo abaixo do próximo); quem já estava acima não perde nada
 function trainerExpAfter(exp, amount, growth, cap = MAX_LEVEL) {
-  const table = growth[PLAYER_GROWTH];
-  const max = Math.min(PLAYER_MAX_LEVEL, table.length);
-  const top = Math.min(max, cap);
-  const ceiling = top < max ? table[top] - 1 : table[top - 1];
-  return Math.max(exp, Math.min(exp + amount, ceiling));
+  return Math.max(exp, Math.min(exp + amount, expCeiling(growth[PLAYER_GROWTH], cap, PLAYER_MAX_LEVEL)));
 }
 
 // com menos de 4 golpes, aprende; com 4, um golpe de dano novo troca o mais fraco se for mais forte
@@ -710,11 +710,21 @@ function levelCap(sec, trainers) {
 
 // soma XP e sobe nível a nível (HP atual sobe junto com o máximo; aprende os golpes de cada nível).
 // No `cap`, a XP para logo antes do próximo nível; quem já está acima dele não ganha nada
+// XP máxima com o limite de nível `cap`: logo abaixo do próximo nível (ou a do nível máximo)
+function expCeiling(table, cap, maxLevel) {
+  const max = Math.min(maxLevel, table.length);
+  const top = Math.min(max, cap);
+  return top < max ? table[top] - 1 : table[top - 1];
+}
+// chegou no limite da área (ou no nível máximo) com a XP cheia: não ganha mais nada ali
+const monCapped = (mon, data, cap) => mon.exp >= expCeiling(data.growth[data.pokemon[mon.species].growth_rate], cap, MAX_LEVEL);
+const trainerCapped = (exp, growth, cap) => (exp ?? 0) >= expCeiling(growth[PLAYER_GROWTH], cap, PLAYER_MAX_LEVEL);
+
 function gainExp(mon, amount, data, trainerLv = 1, cap = MAX_LEVEL) {
   const sp = data.pokemon[mon.species];
   const table = data.growth[sp.growth_rate];
   const top = Math.min(MAX_LEVEL, cap, table.length);
-  const ceiling = top < Math.min(MAX_LEVEL, table.length) ? table[top] - 1 : table[top - 1];
+  const ceiling = expCeiling(table, cap, MAX_LEVEL);
   mon.exp = Math.max(mon.exp, Math.min(mon.exp + amount, ceiling));
   const levels = [];
   const learned = [];

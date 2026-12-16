@@ -252,7 +252,13 @@ function portraitHtml(t, big = false) {
 }
 
 // treinador: retrato, nível e XP até o próximo nível (cabeçalho do mapa e da batalha)
-function trainerChipHtml(player, trainers, data) {
+// barra de XP: outra cor (e a dica) quando chegou no limite de nível da área com a XP cheia
+// (cheia: quem já estava acima do limite também não sobe mais ali)
+const xpBar = (capped, width, title, cls = '') =>
+  `<span class="bar${cls}${capped ? ' capped' : ''}" title="${capped ? 'Limite de nível da área: não ganha mais XP aqui' : title}"><span style="width:${capped ? '100%' : width}"></span></span>`;
+
+// `cap`: limite de nível da área (a da batalha ou onde o jogador está)
+function trainerChipHtml(player, trainers, data, cap = levelCap(player.location || data.kanto.start, null)) {
   const t = trainers.find((x) => x.id === player.trainer) || trainers.find((x) => x.id === DEFAULT_TRAINER);
   const table = data.growth[PLAYER_GROWTH];
   const exp = player.trainer_exp ?? 0;
@@ -262,7 +268,7 @@ function trainerChipHtml(player, trainers, data) {
   const fill = hi > lo ? Math.min(100, ((exp - lo) / (hi - lo)) * 100) : 100;
   return `${t.front ? `<img src="${t.front}" alt="" width="28" height="28">` : ''}
     <span class="tc-info"><span>Treinador Nv. ${lv}</span>
-      <span class="bar" title="${exp.toLocaleString('pt-BR')} XP"><span style="width:${fill}%"></span></span>
+      ${xpBar(trainerCapped(exp, data.growth, cap), `${fill}%`, `${exp.toLocaleString('pt-BR')} XP`)}
       <span class="muted">${exp.toLocaleString('pt-BR')} XP</span></span>`;
 }
 
@@ -953,9 +959,11 @@ function withProgress(player) {
   p.trades ??= []; // trocas já feitas (TRADES)
   p.center ??= 'MAPSEC_PALLET_TOWN';
   // automáticos da batalha (healAt: fração do PS abaixo da qual a cura usa Poção) e a
-  // prioridade de Poções/bolas
-  p.auto ??= { heal: true, catch: true, catchMode: 'new', healAt: AUTO_HEAL_AT };
+  // prioridade de Poções, remédios de status, Revives e bolas
+  p.auto ??= { heal: true, cure: true, revive: true, catch: true, catchMode: 'new', healAt: AUTO_HEAL_AT };
   p.potion_prefs ??= DEFAULT_POTION_PREFS.map((x) => ({ ...x }));
+  p.cure_prefs ??= DEFAULT_CURE_PREFS.map((x) => ({ ...x }));
+  p.revive_prefs ??= DEFAULT_REVIVE_PREFS.map((x) => ({ ...x }));
   p.ball_prefs ??= DEFAULT_BALL_PREFS.map((x) => ({ ...x }));
   p.champion ??= false;
   p.hall_of_fame ??= [];
@@ -1293,7 +1301,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           <strong class="sum-name">${mon.nickname || p.display_name} ${gender}</strong>
           <span class="types">${typeIcons(p.types)}</span>
           <span class="muted">Nv. ${mon.level} · ${nature?.display_name ?? ''}${statusBadge(mon)}</span>
-          <span class="bar" title="Exp. ${mon.exp} (próximo nível: ${hi})"><span style="width:${expPct}%"></span></span>
+          ${xpBar(monCapped(mon, data, levelCap(player.location || data.kanto.start, null)), `${expPct}%`, `Exp. ${mon.exp} (próximo nível: ${hi})`)}
           <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong>${ability?.description ? ` <span class="muted">· ${ability.description}</span>` : ''}</p>
         </div>
         ${evos.length ? `<div class="sum-evolve">${evos.map((o, k) =>

@@ -332,7 +332,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     note(parts, good ? 'good' : '');
     for (const n of big) note(n, 'good');
     // o golpe que derrubou o adversário também pode ter derrubado quem usou (recuo do Struggle)
-    if (!isAlive(me)) note(`${nameOf(me)} desmaiou!`, 'bad');
+    if (!isAlive(me)) {
+      note(`${nameOf(me)} desmaiou!`, 'bad');
+      autoRevive(me);
+    }
     save();
     if (!queue.length) {
       stop();
@@ -353,6 +356,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   function faint(me) {
     note(`${nameOf(me)} desmaiou!`, 'bad');
+    autoRevive(me);
     save();
     if (!active()) {
       stop();
@@ -412,6 +416,23 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     drawBars();
   }
 
+  // desmaiou: perde o status e o que era só da batalha; com a linha de Revive ligada, o 1º
+  // habilitado que tiver o traz de volta na hora (Revive: metade do PS; Max Revive: cheio)
+  function autoRevive(me) {
+    delete me.status;
+    delete vols[me.uid];
+    cds[me.uid] = {};
+    const item = player.auto.revive && firstUsable(player.revive_prefs, player.bag);
+    if (!item) return false;
+    player.bag[item]--;
+    me.hp = Math.max(1, Math.floor(myStats(me).hp * REVIVES[item]));
+    note(`${data.items[item].display_name} em ${nameOf(me)}: voltou com ${me.hp} PS`, 'good');
+    feedback('me', { heal: me.hp });
+    drawMe();
+    drawFoot();
+    return true;
+  }
+
   // recupera até `amount` de HP (sem passar do máximo) e mostra o quanto em verde: "+15"
   function heal(me, amount) {
     const before = hpOf(me);
@@ -421,9 +442,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // HP abaixo do limite escolhido (player.auto.healAt): usa a menor Potion que cobre o que falta (se a cura está ligada)
   function autoHeal(me) {
-    if (!me || !player.auto.heal) return;
-    // status: o item que serve (o específico antes do Full Heal), se tiver
-    const cure = me.status && cureFor(me.status.id, player.bag);
+    if (!me) return;
+    // status: o 1º remédio habilitado que serve para ele (linha de status, prioridade do jogador)
+    const cure = player.auto.cure && me.status && cureFor(me.status.id, player.bag, player.cure_prefs);
     if (cure) {
       const was = me.status.id;
       me.status = null;
@@ -433,6 +454,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       drawMe();
       drawFoot();
     }
+    if (!player.auto.heal) return;
     const max = myStats(me).hp;
     if (hpOf(me) >= max * player.auto.healAt) return;
     const potion = firstUsable(player.potion_prefs, player.bag); // 1ª habilitada que tiver
@@ -594,7 +616,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <span class="tc-name">${nameOf(m)}${m.shiny ? ' ✨' : ''}</span>
         <span class="tc-lv">Nv. ${m.level} · <span data-hp-text="${m.uid}">${hpOf(m)}/${max}</span>${statusBadge(m)}</span>
         <span class="bar hp"><span data-hp="${m.uid}" style="width:${pct(hpOf(m), max)}"></span></span>
-        <span class="bar xp" title="Exp."><span style="width:${hi > lo ? pct(m.exp - lo, hi - lo) : '100%'}"></span></span>
+        ${xpBar(monCapped(m, data, levelCap(sec, trainers)), hi > lo ? pct(m.exp - lo, hi - lo) : '100%', 'Exp.', ' xp')}
       </button>${evos ? `<span class="evo-tags">${evos}</span>` : ''}</li>`;
     }).join('');
   }
@@ -616,7 +638,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // treinador no cabeçalho: retrato, nível e XP até o próximo nível
   function drawTrainer() {
-    $('battle-trainer').innerHTML = trainerChipHtml(player, people, data);
+    $('battle-trainer').innerHTML = trainerChipHtml(player, people, data, levelCap(sec, trainers));
   }
 
   // Poções e bolas fixas, com checkbox de habilitar e arrastar para definir a prioridade;
@@ -630,22 +652,32 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <input type="checkbox" data-pref="${kind}" data-i="${i}"${p.on ? ' checked' : ''} aria-label="Usar ${it.display_name}">
         <img src="${it.image}" alt="" width="24" height="24"><span class="pref-qty">×${n}</span></li>`;
     }).join('');
-    const { heal, catch: auto, catchMode, healAt } = player.auto;
+    const { heal, cure, revive, catch: auto, catchMode, healAt } = player.auto;
     const pctOpts = [10, 20, 30, 40, 50, 60, 70, 80, 90].map((n) =>
       `<option value="${n}"${Math.round(healAt * 100) === n ? ' selected' : ''}>PS &lt; ${n}%</option>`).join('');
     patchHtml($('battle-foot'), `
       <div class="auto-row${heal ? '' : ' off'}">
-        <label class="auto-toggle" title="Usa a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(healAt * 100)}%, e o remédio do status (Antidote, Awakening… ou Full Heal) quando tiver">
-          <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> Cura automática</label>
+        <label class="auto-toggle" title="Cura automática: usa a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(healAt * 100)}%">
+          <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> Poções</label>
         <ol class="prefs" aria-label="Poções, em ordem de prioridade">${row('potion', player.potion_prefs)}</ol>
         <span class="select auto-mode">
           <label class="sr-only" for="heal-at">Curar quando os PS caírem abaixo de</label>
           <select id="heal-at">${pctOpts}</select>
         </span>
       </div>
+      <div class="auto-row${cure ? '' : ' off'}">
+        <label class="auto-toggle" title="Cura de status automática: usa o 1º remédio habilitado que cura o status do Pokémon que está lutando">
+          <input type="checkbox" data-auto="cure"${cure ? ' checked' : ''}> Status</label>
+        <ol class="prefs" aria-label="Remédios de status, em ordem de prioridade">${row('cure', player.cure_prefs)}</ol>
+      </div>
+      <div class="auto-row${revive ? '' : ' off'}">
+        <label class="auto-toggle" title="Reviver automático: usa o 1º Revive habilitado quando o Pokémon que está lutando desmaia">
+          <input type="checkbox" data-auto="revive"${revive ? ' checked' : ''}> Reviver</label>
+        <ol class="prefs" aria-label="Revives, em ordem de prioridade">${row('revive', player.revive_prefs)}</ol>
+      </div>
       <div class="auto-row${auto ? '' : ' off'}">
-        <label class="auto-toggle" title="Joga a 1ª bola habilitada nos derrotados">
-          <input type="checkbox" data-auto="catch"${auto ? ' checked' : ''}> Captura automática</label>
+        <label class="auto-toggle" title="Captura automática: joga a 1ª bola habilitada nos derrotados">
+          <input type="checkbox" data-auto="catch"${auto ? ' checked' : ''}> Captura</label>
         <ol class="prefs" aria-label="Bolas, em ordem de prioridade">${row('ball', player.ball_prefs)}</ol>
         <span class="select auto-mode">
           <label class="sr-only" for="catch-mode">O que capturar</label>
@@ -837,7 +869,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     drawFoot();
   });
 
-  const prefsOf = (kind) => (kind === 'potion' ? player.potion_prefs : player.ball_prefs);
+  const prefsOf = (kind) => ({ potion: player.potion_prefs, cure: player.cure_prefs, revive: player.revive_prefs, ball: player.ball_prefs })[kind];
   // vale na hora: ligar uma bola retoma a captura dos cinzas pendentes, e mudar a cura (ou as
   // Poções) já cura quem está lutando, se ficou abaixo do limite
   function prefsChanged() {
