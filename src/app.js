@@ -73,9 +73,9 @@ let toastTimer;
 function toast(text) {
   const el = $('toast');
   el.textContent = text;
-  el.hidden = false;
+  el.classList.add('is-on'); // aparece e some com fade (transição no CSS)
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+  toastTimer = setTimeout(() => el.classList.remove('is-on'), 2600);
 }
 
 function playCry(src) {
@@ -710,7 +710,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const caught = caughtIds.has(id);
     return `<li class="mon" title="${p.display_name}${caught ? ' (já capturado)' : ''}">
       <span class="picon" style="background-image:url(${p.images.icon})"></span>
-      <span class="mon-name">${caught ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="Já capturado" width="12" height="12">` : ''}${p.display_name}</span>
+      <span class="mon-name">${p.display_name}${caught ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="Já capturado" width="12" height="12">` : ''}</span>
       <span class="mon-info"${hint ? ` title="${hint}"` : ''}><span class="nw">${line1}</span>${line2 ? ` · <span class="nw">${line2}</span>` : ''}</span>
       ${versions || where.length ? `<span class="mon-vers">${versions ? versionTag(versions) : ''}${
         where.map((w) => `<span class="ver ver-area">${w}</span>`).join('')}</span>` : ''}</li>`;

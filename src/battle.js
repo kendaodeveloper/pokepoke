@@ -370,8 +370,8 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
   function drawFoeInfo() {
     const foe = queue[0];
     $('battle-foe-info').innerHTML = `
-      <span class="fighter-name">${player.dex.caught.includes(foe.mon.species)
-        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="Já capturado" title="Já capturado" width="12" height="12">` : ''}${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''} <span class="muted">Nv. ${foe.mon.level}</span></span>
+      <span class="fighter-name">${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''}${player.dex.caught.includes(foe.mon.species)
+        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="Já capturado" title="Já capturado" width="12" height="12">` : ''} <span class="muted">Nv. ${foe.mon.level}</span></span>
       <span class="bar hp"><span id="foe-hp"></span></span>`;
   }
 

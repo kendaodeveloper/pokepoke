@@ -697,7 +697,7 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .tc-info { display: grid; gap: 2px; width: 140px; font: 7px var(--px); }
 .tc-info .muted { font: 7px var(--px); }
 
-.caught-icon { vertical-align: -1px; margin-right: 4px; image-rendering: pixelated; }
+.caught-icon { vertical-align: -1px; margin-left: 4px; image-rendering: pixelated; }
 
 /* dano e avisos flutuando sobre quem apanhou */
 .fx { position: absolute; inset: 0; pointer-events: none; }
@@ -806,7 +806,6 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
   left: 50%;
   top: 16px;
   z-index: 20;
-  translate: -50% 0;
   max-width: min(420px, calc(100vw - 32px));
   padding: 8px 12px;
   font: 8px/1.6 var(--px);
@@ -815,7 +814,15 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
   border: 3px solid var(--line);
   border-radius: 8px;
   box-shadow: 2px 2px 0 var(--shadow);
+  /* escondido até receber .is-on: some com fade e, só depois, sai de vez (visibility) */
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% -8px;
+  pointer-events: none;
+  transition: opacity .25s ease, translate .25s ease, visibility 0s linear .25s;
 }
+.toast.is-on { opacity: 1; visibility: visible; translate: -50% 0; transition: opacity .25s ease, translate .25s ease; }
+@media (prefers-reduced-motion: reduce) { .toast, .toast.is-on { translate: -50% 0; } }
 
 /* --- áudio ------------------------------------------------------------------------- */
 
