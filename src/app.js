@@ -84,6 +84,11 @@ function playCry(src) {
   audio.volume = sound.settings.soundLevel; // no meio da barra (0.5) é o volume original
   audio.play().catch(() => {});
 }
+// grito do Pokémon; se for shiny, o brilho (SHINY_SOUND) toca junto
+function playMonCry(mon, species) {
+  playCry(species.cry);
+  if (mon.shiny) playCry(SHINY_SOUND);
+}
 
 // --- áudio: música de fundo e liga/desliga de música e sons --------------------------
 // Antes do mapa toca a música inicial; no mapa, a música do lugar onde o jogador está.
@@ -1005,7 +1010,8 @@ function setupMenu(trainers, data, onLeaveBattle) {
       </div>`;
     $('view-team').querySelectorAll('.slot[data-i]').forEach((b) => b.addEventListener('click', () => {
       teamSel = { where: b.dataset.where, i: Number(b.dataset.i) };
-      sound.sfx('click');
+      const mon = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i];
+      playMonCry(mon, data.pokemon[mon.species]);
       renderTeam();
     }));
     $('view-team').querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => teamAction(b.dataset.act, b.dataset.arg)));
@@ -1249,11 +1255,11 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const where = [...(whereFound[p.id] || [])];
     const hasShiny = dex.shiny.includes(dexSel);
     const shiny = hasShiny && dexShiny;
-    const toggle = hasShiny
-      ? `<div class="seg" role="group" aria-label="Versão">
+    // sem shiny dessa espécie, o Brilhante aparece desabilitado
+    const toggle = `<div class="seg" role="group" aria-label="Versão">
           <button type="button" class="tab" data-shiny="0" aria-pressed="${!shiny}">Normal</button>
-          <button type="button" class="tab" data-shiny="1" aria-pressed="${shiny}">Brilhante</button></div>`
-      : '';
+          <button type="button" class="tab" data-shiny="1" aria-pressed="${shiny}"${hasShiny ? ''
+            : ' disabled title="Capture um shiny desta espécie para ver"'}>Brilhante</button></div>`;
     box.innerHTML = `<button type="button" class="pager-btn dex-close" aria-label="Fechar">✕</button>
       <img class="dex-sprite" src="${shiny ? p.images.shiny : p.images.front}" alt="${p.display_name}${shiny ? ' (shiny)' : ''}" width="64" height="64">
       ${toggle}
@@ -1266,7 +1272,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     box.querySelector('.dex-close').addEventListener('click', () => $('view-dex').classList.remove('has-detail'));
     box.querySelectorAll('[data-shiny]').forEach((b) => b.addEventListener('click', () => {
       dexShiny = b.dataset.shiny === '1';
-      sound.sfx('click');
+      playMonCry({ shiny: dexShiny }, p); // no Brilhante, o brilho junto com o grito
       drawDexDetail();
     }));
   }

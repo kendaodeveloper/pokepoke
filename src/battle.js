@@ -4,6 +4,7 @@
 
 const QUEUE_SIZE = 3; // selvagem ativo + 2 esperando
 const CAUGHT_SOUND = 'assets/sfx/caught.mp3'; // mus_caught_intro, renderizado com o soundfont das músicas
+const SHINY_SOUND = 'assets/sfx/shiny.mp3';   // se_shiny (o brilho), com o mesmo soundfont
 
 // troca o conteúdo de `el` por `html` mexendo só no que mudou. Os elementos continuam os
 // mesmos, então um clique não se perde quando a tela é redesenhada entre apertar e soltar
@@ -105,7 +106,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
         <ol id="battle-log" aria-live="polite"></ol>
       </aside>`;
     drawLog();
-    playCry(species(queue[0].mon).cry);
+    playMonCry(queue[0].mon, species(queue[0].mon));
     if (trainers) note(`${queue[0].trainer.name} quer batalhar!`, 'trainer');
     else note(`Batalha em ${data.kanto.sections[sec].name}`);
     // quem já passou do nível de evoluir (saves antigos, capturados acima dele) evolui agora
@@ -261,7 +262,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       stop();
       return onWipe(queue[0].trainer?.name ?? null);
     }
-    playCry(species(queue[0].mon).cry);
+    playMonCry(queue[0].mon, species(queue[0].mon));
     announce();
     drawHeader();
     drawField(true);

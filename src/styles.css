@@ -518,6 +518,7 @@ img, .walker { image-rendering: pixelated; }
 .dex-detail p { margin: 0; font-size: 12px; }
 .seg { display: flex; gap: 4px; }
 .seg .tab[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
+.seg .tab:disabled { opacity: .45; cursor: not-allowed; }
 .dex-close { display: none; align-self: flex-end; width: 28px; height: 28px; }
 
 /* barras de rolagem discretas, no tema */
