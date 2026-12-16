@@ -324,8 +324,8 @@ img, .walker { image-rendering: pixelated; }
 .area-head .pager-btn { width: 30px; height: 30px; font-size: 12px; flex: none; }
 .area-select { flex: none; max-width: 360px; }
 .area-body { min-height: 0; overflow: auto; }
-.area-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.area-foot .btn { padding: 10px 12px; font-size: 8px; }
+.area-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.area-foot .btn { padding: 10px 8px; font-size: 8px; white-space: nowrap; }
 
 .leaders { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .leader-card { display: flex; gap: 8px; align-items: center; padding: 4px 6px; background: var(--tile); border-radius: 6px; }

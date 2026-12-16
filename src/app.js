@@ -621,9 +621,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   }
 
   // botões da aba aberta, sempre visíveis (desabilitados quando não fazem sentido): Visitar
-  // (só viaja) e Batalhar (viaja e luta). Só onde existem: Recuperar (Centro Pokémon ou, em
+  // (só viaja) e Batalhar (viaja e luta). Só onde existem: Curar (Centro Pokémon ou, em
   // Pallet, a mãe: viaja, se preciso, e cura o time), Loja (viaja, se preciso, e abre o
-  // Poké Mart) e Ginásio (na Indigo Plateau vira Liga; viaja, se preciso, e desafia).
+  // Poké Mart), Presente (enquanto houver; viaja, se preciso, e entrega) e Ginásio (na
+  // Indigo Plateau vira Liga; viaja, se preciso, e desafia).
   // Bloqueada: mostra o que falta e desabilita tudo
   function renderGo() {
     const p = withProgress(loadPlayer());
