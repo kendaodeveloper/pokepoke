@@ -100,6 +100,7 @@ img, .walker { image-rendering: pixelated; }
 .btn.btn-heal { background: #2e9d5b; color: #fff; }
 .btn.btn-gym { background: #8a4fbf; color: #fff; }
 .btn.btn-gift { background: #c2407a; color: #fff; }
+.btn.btn-trade { background: #138a8a; color: #fff; }
 .btn:focus-visible, .pager-btn:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .actions { flex: none; display: flex; gap: var(--gap); justify-content: flex-end; }
@@ -324,8 +325,14 @@ img, .walker { image-rendering: pixelated; }
 .area-head .pager-btn { width: 30px; height: 30px; font-size: 12px; flex: none; }
 .area-select { flex: none; max-width: 360px; }
 .area-body { min-height: 0; overflow: auto; }
-.area-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-.area-foot .btn { padding: 10px 8px; font-size: 8px; white-space: nowrap; }
+/* todos os botões numa linha só (até 7 numa cidade): com texto quando cabe; senão, .compact
+   (fitFoot no app.js) deixa só os ícones, dividindo a largura igual */
+.area-foot { flex: none; display: flex; justify-content: flex-end; gap: 6px; }
+.area-foot .btn { flex: none; padding: 10px 8px; font-size: 8px; white-space: nowrap; }
+.area-foot .btn-ico { display: none; }
+.area-foot.compact .btn { flex: 1 1 0; min-width: 0; padding: 8px 0; font-size: 16px; line-height: 1; }
+.area-foot.compact .btn-ico { display: inline; }
+.area-foot.compact .btn-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .leaders { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .leader-card { display: flex; gap: 8px; align-items: center; padding: 4px 6px; background: var(--tile); border-radius: 6px; }

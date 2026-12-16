@@ -29,12 +29,10 @@ const LEGENDARY_HOMES = {            // seção onde cada lendário aparece
   146: 'MAPSEC_KANTO_VICTORY_ROAD', 150: 'MAPSEC_CERULEAN_CAVE',
 };
 const MEW_ID = 151;
-// presentes e trocas do jogo: ganhos ao chegar no lugar pela 1ª vez. Os iniciais não
-// escolhidos vêm como no Yellow; Hitmonlee e Hitmonchan, e os três fósseis, todos (no jogo, um só)
+// presentes do jogo: ganhos ao chegar no lugar pela 1ª vez. Os iniciais não escolhidos
+// vêm como no Yellow; Hitmonlee e Hitmonchan, e os três fósseis, todos (no jogo, um só)
 const GIFTS = [
-  { sec: 'MAPSEC_ROUTE_2', id: 122, level: 8 },          // Mr. Mime (troca)
   { sec: 'MAPSEC_CERULEAN_CITY', id: 1, level: 10 },
-  { sec: 'MAPSEC_CERULEAN_CITY', id: 124, level: 23 },   // Jynx (troca)
   { sec: 'MAPSEC_ROUTE_24', id: 4, level: 10 },
   { sec: 'MAPSEC_VERMILION_CITY', id: 7, level: 10 },
   { sec: 'MAPSEC_CELADON_CITY', id: 133, level: 25 },    // Eevee
@@ -44,6 +42,19 @@ const GIFTS = [
   { sec: 'MAPSEC_CINNABAR_ISLAND', id: 138, level: 30 }, // fósseis, revividos no laboratório
   { sec: 'MAPSEC_CINNABAR_ISLAND', id: 140, level: 30 },
   { sec: 'MAPSEC_CINNABAR_ISLAND', id: 142, level: 30 },
+];
+// trocas do FireRed (db/data/ingame_trades.json): `give` sai do time, `get` entra no lugar
+// dele, com o mesmo nível (como no jogo) e o apelido do NPC
+const TRADES = [
+  { id: 'mr-mime', sec: 'MAPSEC_ROUTE_2', give: 63, get: 122, nickname: 'Mimien' },
+  { id: 'jynx', sec: 'MAPSEC_CERULEAN_CITY', give: 61, get: 124, nickname: 'Zynx' },
+  { id: 'nidoran', sec: 'MAPSEC_ROUTE_5', give: 29, get: 32, nickname: 'Mr. Nido' },
+  { id: 'farfetchd', sec: 'MAPSEC_VERMILION_CITY', give: 21, get: 83, nickname: "Ch'Ding" },
+  { id: 'nidorino', sec: 'MAPSEC_ROUTE_11', give: 30, get: 33, nickname: 'Nino' },
+  { id: 'lickitung', sec: 'MAPSEC_ROUTE_18', give: 80, get: 108, nickname: 'Marc' },
+  { id: 'electrode', sec: 'MAPSEC_CINNABAR_ISLAND', give: 26, get: 101, nickname: 'Esphere' },
+  { id: 'tangela', sec: 'MAPSEC_CINNABAR_ISLAND', give: 48, get: 114, nickname: 'Tangeny' },
+  { id: 'seel', sec: 'MAPSEC_CINNABAR_ISLAND', give: 77, get: 86, nickname: 'Seelor' },
 ];
 const LEGENDARY_LEVELS = { 144: 50, 145: 50, 146: 50, 150: 70, 151: 30 };
 // selvagens raros fora da tabela da seção: chance por selvagem e nível fixo
@@ -368,6 +379,10 @@ const isNewCatch = (mon, dex) => !dex.caught.includes(mon.species) || (mon.shiny
 // presentes da seção que o jogador ainda não ganhou (o inicial dele não vem de novo)
 const giftsAt = (sec, player) =>
   GIFTS.filter((g) => g.sec === sec && g.id !== player.starter && !player.gifts.includes(g.id));
+
+// trocas da seção ainda não feitas (saves antigos ganharam Mr. Mime e Jynx de presente)
+const tradesAt = (sec, player) =>
+  TRADES.filter((t) => t.sec === sec && !player.trades.includes(t.id) && !player.gifts.includes(t.get));
 
 function markCaught(dex, mon) {
   if (!dex.caught.includes(mon.species)) dex.caught.push(mon.species);

@@ -610,7 +610,21 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     };
     show(0);
     $('area').hidden = false;
+    fitFoot();
   }
+
+  // todos os botões numa linha: se o texto não cabe, ficam só os ícones (o texto vira sr-only)
+  function fitFoot() {
+    const foot = $('area-foot');
+    if ($('area').hidden) return;
+    foot.classList.remove('compact');
+    // soma as larguras (o excesso de um flex alinhado à direita não entra no scrollWidth)
+    const btns = [...foot.children].filter((b) => !b.hidden);
+    const gap = parseFloat(getComputedStyle(foot).columnGap) || 0;
+    const need = btns.reduce((w, b) => w + b.offsetWidth, 0) + gap * (btns.length - 1);
+    foot.classList.toggle('compact', need > foot.clientWidth);
+  }
+  addEventListener('resize', fitFoot);
 
   function closeArea() {
     $('area').hidden = true;
@@ -623,7 +637,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   // botões da aba aberta, sempre visíveis (desabilitados quando não fazem sentido): Visitar
   // (só viaja) e Batalhar (viaja e luta). Só onde existem: Curar (Centro Pokémon ou, em
   // Pallet, a mãe: viaja, se preciso, e cura o time), Loja (viaja, se preciso, e abre o
-  // Poké Mart), Presente (enquanto houver; viaja, se preciso, e entrega) e Ginásio (na
+  // Poké Mart), Presente (enquanto houver; viaja, se preciso, e entrega), Troca (enquanto
+  // houver; viaja, se preciso, e troca o que estiver no time) e Ginásio (na
   // Indigo Plateau vira Liga; viaja, se preciso, e desafia).
   // Bloqueada: mostra o que falta e desabilita tudo
   function renderGo() {
@@ -649,13 +664,18 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-gift').hidden = !gifts.length;
     $('area-gift').disabled = !open;
     $('area-gift').title = gifts.map((g) => `${data.pokemon[g.id].display_name} Nv. ${g.level}`).join(', ');
+    const trades = tradesAt(selected.sec, p);
+    $('area-trade').hidden = !trades.length;
+    $('area-trade').disabled = !open;
+    $('area-trade').title = trades.map((t) => `${data.pokemon[t.give].display_name} → ${data.pokemon[t.get].display_name}`).join(', ');
     const list = leaders[selected.sec] || [];
     const gym = list.find((l) => l.role === 'gym');
     const league = list.some((l) => l.role === 'elite_four');
     const btn = $('area-gym');
     btn.hidden = !gym && !league;
     btn.dataset.kind = league ? 'league' : 'gym';
-    btn.textContent = league ? 'Liga' : 'Ginásio';
+    btn.querySelector('.btn-txt').textContent = league ? 'Liga' : 'Ginásio';
+    btn.querySelector('.btn-ico').textContent = league ? '🏆' : '🏅';
     if (league) {
       const ready = leagueOpen(selected.sec, p, leaders, data.growth);
       btn.disabled = !open || !ready;
@@ -667,6 +687,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       btn.title = p.badges.includes(gym.order) ? `Você já tem a ${gym.badge}`
         : ready ? `Desafiar ${gym.name}` : `Vença antes ${gymLeader(gym.order - 1, leaders).name}`;
     }
+    fitFoot();
   }
   const go = (fight) => {
     if (!selected || !openCell) return;
@@ -715,6 +736,38 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     playCry(CAUGHT_SOUND);
     toast(`Ganhou: ${got.join(', ')}!`);
     renderGo(); // sem presentes, o botão some
+  });
+  // trocas do lugar: o 1º do time da espécie pedida sai e o recebido entra no mesmo lugar,
+  // com o mesmo nível. Só viaja (se preciso) quando alguma troca dá certo; senão só avisa
+  $('area-trade').addEventListener('click', () => {
+    const sec = selected.sec;
+    const name = (id) => data.pokemon[id].display_name;
+    const inParty = (p, t) => p.party.findIndex((m) => m.species === t.give);
+    const pending = tradesAt(sec, withProgress(loadPlayer()));
+    const missing = pending.filter((t) => inParty(withProgress(loadPlayer()), t) < 0);
+    // "um Raichu, um Venonat ou um Ponyta"
+    const need = missing.map((t) => `um ${name(t.give)}`).join(', ').replace(/, ([^,]*)$/, ' ou $1');
+    if (missing.length === pending.length) {
+      sound.sfx('click');
+      return toast(`Troca não feita: leve ${need} no time.`);
+    }
+    if ((loadPlayer().location || kanto.start) !== sec) go(false);
+    const p = withProgress(loadPlayer());
+    const done = [];
+    for (const t of pending) {
+      const i = inParty(p, t);
+      if (i < 0) continue;
+      const old = p.party[i];
+      const mon = { ...createPokemon(data.pokemon[t.get], old.level, data), nickname: t.nickname, met_at: new Date().toISOString() };
+      p.party[i] = mon;
+      markCaught(p.dex, mon);
+      p.trades.push(t.id);
+      done.push(`${old.nickname || name(t.give)} por ${name(t.get)}`);
+    }
+    savePlayer(p);
+    playCry(CAUGHT_SOUND);
+    toast(`Trocou ${done.join(' e ')}!${missing.length ? ` Para ${missing.length > 1 ? 'as outras trocas' : 'a outra troca'}, leve ${need} no time.` : ''}`);
+    renderGo(); // sem trocas pendentes, o botão some
   });
   $('area-gym').addEventListener('click', () => {
     const sec = selected.sec;
@@ -824,9 +877,13 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       .map((r) => ({ id: r.id, method: 'rare', level: r.level, versions: null }));
     // os vendidos no Poké Mart (SHOP_MONS) aparecem como "Loja", não como o presente do jogo
     const sold = (s) => (SHOP_MONS[sec]?.some((m) => m.id === s.id) ? { ...s, method: 'shop' } : s);
-    if (special.length || rares.length) {
-      groups.push(`<h3>Especiais</h3><ul class="mons">${[...special.map(sold), ...rares].map((s) =>
-        monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions)).join('')}</ul>`);
+    // trocas: as do FireRed (TRADES) no lugar das do Red/Blue/Yellow que vêm nos dados
+    const trades = TRADES.filter((t) => t.sec === sec)
+      .map((t) => monHtml(t.get, SPECIAL_METHODS['npc-trade'], `por ${data.pokemon[t.give].display_name}`));
+    const others = [...special.filter((s) => s.method !== 'npc-trade').map(sold), ...rares]
+      .map((s) => monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions));
+    if (trades.length || others.length) {
+      groups.push(`<h3>Especiais</h3><ul class="mons">${[...others, ...trades].join('')}</ul>`);
     }
     // limite de nível dos selvagens daqui (só onde dá pra batalhar com eles)
     const cap = levelCap(sec);
@@ -881,6 +938,7 @@ function withProgress(player) {
   p.badges ??= [];
   p.trainer_exp ??= 0;
   p.gifts ??= []; // espécies já ganhas de presente (GIFTS)
+  p.trades ??= []; // trocas já feitas (TRADES)
   p.center ??= 'MAPSEC_PALLET_TOWN';
   // automáticos da batalha e a prioridade de Poções/bolas (saves antigos tinham só auto_heal)
   p.auto ??= { heal: p.auto_heal ?? true, catch: false, catchMode: 'new' };

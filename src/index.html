@@ -89,13 +89,15 @@
             </span>
             <div id="area-body" class="area-body"></div>
             <p id="area-lock" class="area-lock" hidden></p>
-            <div class="area-foot">
-              <button id="area-visit" class="btn btn-visit" type="button">Visitar</button>
-              <button id="area-heal" class="btn btn-heal" type="button">Curar</button>
-              <button id="area-shop" class="btn btn-shop" type="button">Loja</button>
-              <button id="area-gift" class="btn btn-gift" type="button">Presente</button>
-              <button id="area-gym" class="btn btn-gym" type="button">Ginásio</button>
-              <button id="area-fight" class="btn" type="button">Batalhar</button>
+            <!-- sem espaço para o texto, os botões viram só ícone (classe compact, posta pelo JS) -->
+            <div id="area-foot" class="area-foot">
+              <button id="area-visit" class="btn btn-visit" type="button"><span class="btn-ico" aria-hidden="true">📍</span><span class="btn-txt">Visitar</span></button>
+              <button id="area-heal" class="btn btn-heal" type="button"><span class="btn-ico" aria-hidden="true">❤️</span><span class="btn-txt">Curar</span></button>
+              <button id="area-shop" class="btn btn-shop" type="button"><span class="btn-ico" aria-hidden="true">🛒</span><span class="btn-txt">Loja</span></button>
+              <button id="area-gift" class="btn btn-gift" type="button"><span class="btn-ico" aria-hidden="true">🎁</span><span class="btn-txt">Presente</span></button>
+              <button id="area-trade" class="btn btn-trade" type="button"><span class="btn-ico" aria-hidden="true">🔄</span><span class="btn-txt">Troca</span></button>
+              <button id="area-gym" class="btn btn-gym" type="button"><span class="btn-ico" aria-hidden="true">🏅</span><span class="btn-txt">Ginásio</span></button>
+              <button id="area-fight" class="btn" type="button"><span class="btn-ico" aria-hidden="true">⚔️</span><span class="btn-txt">Batalhar</span></button>
             </div>
           </div>
         </div>
