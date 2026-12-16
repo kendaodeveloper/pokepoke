@@ -188,6 +188,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
         const prize = foe.mon.level * (t.role === 'champion' ? CHAMPION_PRIZE_PER_LEVEL : PRIZE_PER_LEVEL);
         player.money += prize;
         if (t.role === 'gym' && !player.badges.includes(t.order)) player.badges.push(t.order);
+        playCry(CAUGHT_SOUND); // a mesma fanfarra da captura: líder, cada um da Elite 4 e o Campeão
         big.push(`Venceu ${t.name}!${t.role === 'gym' ? ` ${t.badge}.` : ''} ₽ ${prize.toLocaleString('pt-BR')}`);
       }
     } else {
