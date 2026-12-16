@@ -34,6 +34,14 @@ const VERSION_TAGS = { red: 'R', blue: 'B', yellow: 'Y' };
 const LEADER_ROLES = { gym: 'Líder de ginásio', elite_four: 'Elite dos Quatro', champion: 'Campeão' };
 // o rival escolhe o inicial com vantagem sobre o do jogador (Pikachu: fica com o Squirtle)
 const RIVAL_STARTER = { 1: 4, 4: 7, 7: 1, 25: 7 };
+// o rival (Campeão da Liga): personagem bonzinho enfrenta o Blue; maldoso (a Equipe Rocket),
+// o Red. Quem joga com o próprio Blue também enfrenta o Red (não luta contra si mesmo)
+const EVIL_TRAINERS = ['leader_giovanni', 'rocket_grunt_f', 'rocket_grunt_m'];
+const RED_RIVAL_FOR = [...EVIL_TRAINERS, 'rival_late'];
+function rivalFor(l, player, trainers) {
+  if (l.role !== 'champion' || !RED_RIVAL_FOR.includes(player.trainer)) return l;
+  return { ...l, trainer: 'red', name: trainers.find((t) => t.id === 'red')?.name ?? l.name };
+}
 const OW_SCALE = 0.5; // sprites no mapa em meia escala
 
 // Overworld: 3 quadros lado a lado (baixo, cima, esquerda); a direita é a esquerda espelhada.
@@ -583,13 +591,19 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const el = document.createElement('div');
     el.className = 'leader';
     $('map').insertBefore(el, $('player'));
-    placeSprite(el, trainerById(l.trainer).overworld, kanto.sections[sec].cell, cell / 2);
-    return { el, l };
+    return { el, l }; // o sprite é posto em drawLeaders (o campeão depende do jogador)
   });
   // vencidos ficam em cinza: líder com a insígnia dele; o campeão, depois de vencer a Liga
   function drawLeaders() {
     const p = withProgress(loadPlayer());
-    for (const { el, l } of leaderEls) {
+    for (const { el, l: base } of leaderEls) {
+      const l = rivalFor(base, p, trainers);
+      // o campeão depende do treinador do jogador: troca o sprite se mudou
+      if (el.dataset.trainer !== l.trainer) {
+        el.dataset.trainer = l.trainer;
+        const sec = Object.keys(leaders).find((k) => leaders[k].includes(base));
+        placeSprite(el, trainerById(l.trainer).overworld, kanto.sections[sec].cell, cell / 2);
+      }
       const done = l.role === 'gym' ? p.badges.includes(l.order) : p.champion;
       el.classList.toggle('is-done', done);
       el.title = `${LEADER_ROLES[l.role]}: ${l.name}${done ? ' (concluído)' : ''}`;
@@ -830,9 +844,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
         where.map((w) => `<span class="ver ver-area">${w}</span>`).join('')}</span>` : ''}</li>`;
   };
 
-  const leaderHtml = (l) => {
-    const t = trainerById(l.trainer);
+  const leaderHtml = (base) => {
     const player = withProgress(loadPlayer());
+    const l = rivalFor(base, player, trainers);
+    const t = trainerById(l.trainer);
     const team = l.team || l.teams[RIVAL_STARTER[player.starter] || 7];
     // concluído: líder com a insígnia dele no bolso; Elite 4 e Campeão, depois de vencer a Liga
     const done = l.role === 'gym' ? player.badges.includes(l.order) : player.champion;
@@ -1692,7 +1707,7 @@ async function main() {
       ? [gymChallenge(sec, p, leaders)]
       : leaders[sec].filter((l) => l.role !== 'gym').sort((a, b) => a.order - b.order);
     menu.showView('battle', true);
-    battle.start(sec, { trainers: list.map((l) => ({ ...l, team: l.team || l.teams[RIVAL_STARTER[starter] || 7] })) });
+    battle.start(sec, { trainers: list.map((l) => ({ ...rivalFor(l, p, trainers), team: l.team || l.teams[RIVAL_STARTER[starter] || 7] })) });
     sound.setScene('battle', sec);
   };
   const map = setupMap(trainers, data, { onArrive: arrive, onShop: () => menu.showView('shop'), onChallenge: challenge });
