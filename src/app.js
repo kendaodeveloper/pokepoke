@@ -942,7 +942,8 @@ function withProgress(player) {
   p.trades ??= []; // trocas já feitas (TRADES)
   p.center ??= 'MAPSEC_PALLET_TOWN';
   // automáticos da batalha e a prioridade de Poções/bolas (saves antigos tinham só auto_heal)
-  p.auto ??= { heal: p.auto_heal ?? true, catch: false, catchMode: 'new' };
+  p.auto ??= { heal: p.auto_heal ?? true, catch: true, catchMode: 'new' };
+  p.auto.healAt ??= AUTO_HEAL_AT; // fração do PS abaixo da qual a cura automática usa Poção
   delete p.auto_heal;
   p.potion_prefs ??= DEFAULT_POTION_PREFS.map((x) => ({ ...x }));
   p.ball_prefs ??= DEFAULT_BALL_PREFS.map((x) => ({ ...x }));

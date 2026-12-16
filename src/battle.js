@@ -334,11 +334,11 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     if (me.hp > before) feedback('me', { heal: me.hp - before });
   }
 
-  // HP abaixo de AUTO_HEAL_AT: usa a menor Potion que cobre o que falta (se a cura está ligada)
+  // HP abaixo do limite escolhido (player.auto.healAt): usa a menor Potion que cobre o que falta (se a cura está ligada)
   function autoHeal(me) {
     if (!player.auto.heal) return;
     const max = myStats(me).hp;
-    if (hpOf(me) >= max * AUTO_HEAL_AT) return;
+    if (hpOf(me) >= max * player.auto.healAt) return;
     const potion = firstUsable(player.potion_prefs, player.bag); // 1ª habilitada que tiver
     if (!potion) return;
     heal(me, POTIONS[potion]);
@@ -533,18 +533,24 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
         <input type="checkbox" data-pref="${kind}" data-i="${i}"${p.on ? ' checked' : ''} aria-label="Usar ${it.display_name}">
         <img src="${it.image}" alt="" width="24" height="24"><span class="pref-qty">×${n}</span></li>`;
     }).join('');
-    const { heal, catch: auto, catchMode } = player.auto;
+    const { heal, catch: auto, catchMode, healAt } = player.auto;
+    const pctOpts = [10, 20, 30, 40, 50, 60, 70, 80, 90].map((n) =>
+      `<option value="${n}"${Math.round(healAt * 100) === n ? ' selected' : ''}>PS &lt; ${n}%</option>`).join('');
     patchHtml($('battle-foot'), `
       <div class="auto-row${heal ? '' : ' off'}">
-        <label class="auto-toggle" title="Usa a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(AUTO_HEAL_AT * 100)}%">
+        <label class="auto-toggle" title="Usa a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(healAt * 100)}%">
           <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> Cura automática</label>
         <ol class="prefs" aria-label="Poções, em ordem de prioridade">${row('potion', player.potion_prefs)}</ol>
+        <span class="select auto-mode">
+          <label class="sr-only" for="heal-at">Curar quando os PS caírem abaixo de</label>
+          <select id="heal-at">${pctOpts}</select>
+        </span>
       </div>
       <div class="auto-row${auto ? '' : ' off'}">
         <label class="auto-toggle" title="Joga a 1ª bola habilitada nos derrotados">
           <input type="checkbox" data-auto="catch"${auto ? ' checked' : ''}> Captura automática</label>
         <ol class="prefs" aria-label="Bolas, em ordem de prioridade">${row('ball', player.ball_prefs)}</ol>
-        <span class="select catch-mode">
+        <span class="select auto-mode">
           <label class="sr-only" for="catch-mode">O que capturar</label>
           <select id="catch-mode">
             <option value="new"${catchMode === 'new' ? ' selected' : ''}>Só novos</option>
@@ -660,10 +666,10 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     // clique na linha do golpe, fora do checkbox: marca/desmarca o checkbox (dispara o change)
     const mvRow = e.target.closest('.mv-toggle');
     if (mvRow && !e.target.matches('input')) return mvRow.querySelector('input').click();
-    // idem na faixa da cura/captura automática, menos nas Poções/bolas, no seletor e no
+    // idem na faixa da cura/captura automática, menos nas Poções/bolas, nos seletores e no
     // próprio rótulo (que já marca o checkbox sozinho)
     const autoRow = e.target.closest('.auto-row');
-    if (autoRow && !e.target.closest('.pref, .catch-mode, label')) return autoRow.querySelector('[data-auto]').click();
+    if (autoRow && !e.target.closest('.pref, .auto-mode, label')) return autoRow.querySelector('[data-auto]').click();
     const c = e.target.closest('[data-catch]');
     if (c) return capture(c.dataset.catch);
     const evo = e.target.closest('[data-evolve]');
@@ -677,6 +683,10 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       player.auto.catchMode = e.target.value;
       prefsChanged();
       return autoCatch();
+    }
+    if (e.target.id === 'heal-at') { // % de PS abaixo da qual a cura automática usa Poção
+      player.auto.healAt = Number(e.target.value) / 100;
+      return prefsChanged(); // vale a partir do próximo golpe recebido
     }
     const move = e.target.closest('[data-move]');
     if (move) return toggleMove(Number(move.dataset.move));
