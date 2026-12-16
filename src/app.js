@@ -75,7 +75,7 @@ function toast(text) {
   el.textContent = text;
   el.classList.add('is-on'); // aparece e some com fade (transição no CSS)
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('is-on'), 2600);
+  toastTimer = setTimeout(() => el.classList.remove('is-on'), 3500);
 }
 
 function playCry(src) {
