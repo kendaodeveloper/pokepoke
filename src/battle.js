@@ -411,7 +411,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       if (firstTime) playCry(CAUGHT_SOUND); // fanfarra de captura do FireRed: só a 1ª vez
       note(`Capturou ${sp.display_name} Nv. ${mon.level}${toParty ? '' : ' (PC)'}`, 'good');
       toast(`${sp.display_name}${mon.shiny ? ' ✨' : ''} capturado!${toParty ? '' : ' Foi para o PC.'}`);
-    } else note(`${sp.display_name} Nv. ${mon.level} escapou da ${data.items[ball].display_name}`, 'bad');
+    } else note(`${sp.display_name} Nv. ${mon.level} escapou`, 'bad');
     save();
     drawGrays(null);
     drawMe();
