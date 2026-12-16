@@ -726,6 +726,11 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       groups.push(`<h3>Especiais</h3><ul class="mons">${special.map((s) =>
         monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, `Nv. ${s.level}`, s.versions)).join('')}</ul>`);
     }
+    // limite de nível dos selvagens daqui (só onde dá pra batalhar com eles)
+    const cap = LEVEL_CAPS[sec];
+    if (cap && wildTable(sec, encounters).length) {
+      groups.unshift(`<p class="area-cap">Nível máximo do time aqui: ${cap}</p>`);
+    }
     $('area-body').innerHTML = groups.join('') || '<p class="muted">Nenhum Pokémon por aqui.</p>';
   }
 
@@ -820,19 +825,19 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const slot = (mon, where, i) => {
       const p = data.pokemon[mon.species];
       const on = teamSel.where === where && teamSel.i === i;
-      // os do time podem ser arrastados para mudar a ordem (o 1º é quem luta primeiro)
-      // no time, um botão de ícone manda direto para o PC (o time nunca fica vazio)
+      // todos podem ser arrastados: no time muda a ordem (o 1º é quem luta primeiro); entre o
+      // time e o PC, troca de lugar. No time, um botão de ícone também manda direto para o PC
       const toPc = where === 'party'
         ? `<button type="button" class="slot-pc" data-act="to-pc" data-arg="${i}" title="Mandar para o PC"
             aria-label="Mandar ${mon.nickname || p.display_name} para o PC"${player.party.length > 1 ? '' : ' disabled'}>${PC_ICON}</button>`
         : '';
-      return `<li class="slot-li"><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}"${where === 'party' ? ' draggable="true" title="Arraste para mudar a ordem"' : ''}>
+      return `<li class="slot-li"><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}" draggable="true" title="Arraste para mudar a ordem ou trocar com o ${where === 'party' ? 'PC' : 'time'}">
         <span class="picon" style="background-image:url(${p.images.icon})"></span>
-        <span class="slot-name">${mon.nickname || p.display_name}</span>
+        <span class="slot-name">${mon.nickname || p.display_name}${mon.shiny ? ' ✨' : ''}</span>
         <span class="slot-lv">Nv. ${mon.level}</span></button>${toPc}</li>`;
     };
     const slots = [...Array(PARTY_SIZE)].map((_, i) =>
-      player.party[i] ? slot(player.party[i], 'party', i) : '<li class="slot slot-empty" aria-hidden="true"></li>').join('');
+      player.party[i] ? slot(player.party[i], 'party', i) : '<li class="slot slot-empty" data-drop="party" aria-hidden="true"></li>').join('');
     const pc = player.pc.map((m, i) => slot(m, 'pc', i)).join('');
     const mon = lists[teamSel.where][teamSel.i];
     $('view-team').innerHTML = `
@@ -841,9 +846,9 @@ function setupMenu(trainers, data, onLeaveBattle) {
         <div class="team-lists">
           <ul class="slots">${slots}</ul>
           <span class="view-title">PC (${player.pc.length})</span>
-          <ul class="slots pc">${pc || '<li class="muted">Vazio.</li>'}</ul>
+          <ul class="slots pc" data-drop="pc">${pc || '<li class="muted">Vazio. Arraste um Pokémon do time para cá.</li>'}</ul>
         </div>
-        ${mon ? summaryHtml(mon, player, teamSel.where) : ''}
+        ${mon ? summaryHtml(mon, player) : ''}
       </div>`;
     $('view-team').querySelectorAll('.slot[data-i]').forEach((b) => b.addEventListener('click', () => {
       teamSel = { where: b.dataset.where, i: Number(b.dataset.i) };
@@ -859,34 +864,97 @@ function setupMenu(trainers, data, onLeaveBattle) {
       e.preventDefault();
       teamAction(li.dataset.act, li.dataset.arg);
     }));
-    // arrastar e soltar: muda a ordem do time
-    $('view-team').querySelectorAll('.slot[data-where="party"]').forEach((b) => {
-      b.addEventListener('dragstart', (e) => {
-        e.dataTransfer.setData('text/plain', b.dataset.i);
-        e.dataTransfer.effectAllowed = 'move';
-        b.classList.add('dragging');
-      });
-      b.addEventListener('dragend', () => b.classList.remove('dragging'));
-      b.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        b.classList.add('drop-target');
-      });
-      b.addEventListener('dragleave', () => b.classList.remove('drop-target'));
-      b.addEventListener('drop', (e) => {
-        e.preventDefault();
-        moveInParty(Number(e.dataTransfer.getData('text/plain')), Number(b.dataset.i));
-      });
-    });
   }
 
-  // tira o Pokémon da posição `from` e o coloca em `to`; a seleção acompanha quem foi movido
-  function moveInParty(from, to) {
+  // arrastar e soltar: Pokémon (ordem do time, time ⇄ PC) e golpes (trocar e reordenar). O
+  // conteúdo é redesenhado, então os eventos ficam no contêiner (registrados uma vez só)
+  const teamView = $('view-team');
+  let drag = null; // { kind: 'mon', where, i } | { kind: 'move', slot } | { kind: 'move', name }
+  const clearDrop = () => teamView.querySelectorAll('.drop-target').forEach((el) => el.classList.remove('drop-target'));
+  teamView.addEventListener('dragstart', (e) => {
+    const mon = e.target.closest('.slot[data-i]');
+    const mv = e.target.closest('.mv-row[draggable]');
+    if (mon) drag = { kind: 'mon', where: mon.dataset.where, i: Number(mon.dataset.i) };
+    else if (mv) drag = { kind: 'move', ...(mv.dataset.slot != null ? { slot: Number(mv.dataset.slot) } : { name: mv.dataset.arg }) };
+    else return;
+    e.dataTransfer.setData('text/plain', ''); // o Firefox só arrasta com algum dado
+    e.dataTransfer.effectAllowed = 'move';
+    (mon || mv).classList.add('dragging');
+  });
+  teamView.addEventListener('dragend', () => {
+    teamView.querySelector('.dragging')?.classList.remove('dragging');
+    clearDrop();
+    drag = null;
+  });
+  // alvo de cada tipo: Pokémon caem num slot (ou na lista do PC / slot vazio do time);
+  // golpes caem num dos 4 de batalha
+  const dropTarget = (el) => (drag?.kind === 'mon'
+    ? el.closest('.slot[data-i], [data-drop]')
+    : drag?.kind === 'move' ? el.closest('.mv-row[data-slot]') : null);
+  teamView.addEventListener('dragover', (e) => {
+    const t = dropTarget(e.target);
+    if (!t) return;
+    e.preventDefault();
+    if (t.classList.contains('drop-target')) return;
+    clearDrop();
+    t.classList.add('drop-target');
+  });
+  teamView.addEventListener('drop', (e) => {
+    const t = dropTarget(e.target);
+    if (!t) return;
+    e.preventDefault();
+    if (drag.kind === 'mon') {
+      dropMon(drag, t.dataset.i != null ? { where: t.dataset.where, i: Number(t.dataset.i) } : { where: t.dataset.drop, i: null });
+    } else dropMove(drag, Number(t.dataset.slot));
+  });
+
+  // solta o Pokémon `from` em `to` (i null = fim da lista). Na mesma lista, muda de posição; entre
+  // o time e o PC, troca com quem estava lá (ou só vai, se soltou no vazio). O time nunca passa de
+  // PARTY_SIZE nem fica vazio; quem vai para o PC é curado. A seleção acompanha quem estava nela
+  function dropMon(from, to) {
     const player = withProgress(loadPlayer());
-    if (from === to || !player.party[from] || !player.party[to]) return renderTeam();
-    const selUid = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i]?.uid;
-    const [mon] = player.party.splice(from, 1);
-    player.party.splice(to, 0, mon);
-    if (teamSel.where === 'party') teamSel.i = Math.max(0, player.party.findIndex((m) => m.uid === selUid));
+    const lists = { party: player.party, pc: player.pc };
+    const src = lists[from.where];
+    const dst = lists[to.where];
+    const mon = src[from.i];
+    const target = to.i != null ? dst[to.i] : null;
+    const selUid = lists[teamSel.where][teamSel.i]?.uid;
+    if (!mon || mon === target) return renderTeam();
+    if (from.where === to.where) {
+      src.splice(from.i, 1);
+      src.splice(target ? to.i : src.length, 0, mon);
+    } else if (target) {
+      src[from.i] = target;
+      dst[to.i] = mon;
+    } else {
+      if (to.where === 'party' ? player.party.length >= PARTY_SIZE : player.party.length < 2) return renderTeam();
+      src.splice(from.i, 1);
+      dst.push(mon);
+    }
+    player.pc.forEach((m) => delete m.hp); // o PC cura, como no jogo
+    const at = player.party.findIndex((m) => m.uid === selUid);
+    teamSel = at >= 0 ? { where: 'party', i: at } : { where: 'pc', i: Math.max(0, player.pc.findIndex((m) => m.uid === selUid)) };
+    savePlayer(player);
+    sound.sfx('click');
+    renderTeam();
+  }
+
+  // golpes do selecionado: um dos 4 solto em outro troca a ordem; um dos outros solto num dos
+  // 4 entra no lugar dele (ou no fim, se o espaço estava vazio)
+  function dropMove(from, slot) {
+    const player = withProgress(loadPlayer());
+    const mon = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i];
+    if (!mon) return;
+    if (from.slot != null) {
+      if (from.slot === slot || !mon.moves[slot]) return renderTeam();
+      [mon.moves[from.slot], mon.moves[slot]] = [mon.moves[slot], mon.moves[from.slot]];
+    } else {
+      const mv = data.moves[from.name];
+      const entry = { name: from.name, pp: mv.pp, on: isDamaging(mv) };
+      if (mon.moves[slot]) mon.moves[slot] = entry;
+      else mon.moves.push(entry);
+    }
+    moveSel = null;
     savePlayer(player);
     sound.sfx('click');
     renderTeam();
@@ -919,11 +987,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     const list = teamSel.where === 'party' ? player.party : player.pc;
     const mon = list[teamSel.i];
     if (!mon) return;
-    if (act === 'to-party' && player.party.length < PARTY_SIZE) {
-      player.pc.splice(teamSel.i, 1);
-      player.party.push(mon);
-      teamSel = { where: 'party', i: player.party.length - 1 };
-    } else if (act === 'swap-move') {
+    if (act === 'swap-move') {
       // troca o golpe escolhido por `arg`; com espaço livre e nenhum escolhido, só adiciona
       const mv = data.moves[arg];
       const entry = { name: arg, pp: mv.pp, on: isDamaging(mv) };
@@ -944,7 +1008,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
     renderTeam();
   }
 
-  function summaryHtml(mon, player, where) {
+  function summaryHtml(mon, player) {
     const p = data.pokemon[mon.species];
     const nature = data.natures.find((n) => n.name === mon.nature);
     const ability = data.abilities[mon.ability];
@@ -964,15 +1028,17 @@ function setupMenu(trainers, data, onLeaveBattle) {
       <span class="mv-text"><span class="mv-name">${mv.display_name}</span><span class="mv-pp">${moveInfo(mv)}</span></span></li>`;
     const moves = [0, 1, 2, 3].map((i) => {
       const m = mon.moves[i];
-      if (!m) return '<li class="mv-row empty"><span class="mv-name muted">—</span></li>';
-      return moveLi(data.moves[m.name], `data-act="pick-move" data-arg="${i}" role="button" tabindex="0"
-        aria-pressed="${moveSel === i}" title="Escolher para trocar"`);
+      if (!m) return `<li class="mv-row empty" data-slot="${i}"><span class="mv-name muted">—</span></li>`;
+      return moveLi(data.moves[m.name], `data-act="pick-move" data-arg="${i}" data-slot="${i}" role="button" tabindex="0"
+        draggable="true" aria-pressed="${moveSel === i}" title="Clique para escolher qual trocar ou arraste para mudar a ordem"`);
     }).join('');
     const known = new Set(mon.moves.map((m) => m.name));
     const others = learnableMoves(p, mon.level, data).filter((n) => !known.has(n));
     const canSwap = moveSel != null || mon.moves.length < 4;
+    // evoluções disponíveis agora: botões ao lado do nome, no topo do resumo
+    const evos = evolutionOptions(mon, p, player.bag);
     const otherMoves = others.map((n) => moveLi(data.moves[n], `data-act="swap-move" data-arg="${n}" role="button" tabindex="0"
-      ${canSwap ? '' : 'aria-disabled="true"'} title="${canSwap ? 'Trocar por este' : 'Escolha antes um dos golpes acima'}"`)).join('');
+      draggable="true" ${canSwap ? '' : 'aria-disabled="true"'} title="Arraste para um golpe acima${canSwap ? ' ou clique para trocar' : ''}"`)).join('');
     return `<div class="summary">
       <div class="sum-head">
         <img class="sum-sprite" src="${mon.shiny ? p.images.shiny : p.images.front}" alt="" width="64" height="64">
@@ -983,22 +1049,17 @@ function setupMenu(trainers, data, onLeaveBattle) {
           <span class="muted">Nv. ${mon.level} · ${nature?.display_name ?? ''}</span>
           <span class="bar" title="Exp. ${mon.exp} (próximo nível: ${hi})"><span style="width:${expPct}%"></span></span>
         </div>
+        ${evos.length ? `<div class="sum-evolve">${evos.map((o, k) =>
+          `<button type="button" class="btn" data-act="evolve" data-arg="${k}">Evoluir para ${data.pokemon[o.id].display_name}${o.item ? ` (${data.items[o.item]?.display_name ?? o.item})` : ''}</button>`).join('')}</div>` : ''}
       </div>
       <div class="sum-cols">
         <table class="stats"><tbody>${statRows}</tbody></table>
         <div class="sum-side">
           <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong> <span class="muted">${ability?.description ?? ''}</span></p>
           <ul class="moves">${moves}</ul>
-          ${others.length ? `<span class="view-title">Outros golpes ${canSwap ? '· escolha o novo' : '· clique num golpe acima para trocar'}</span>
+          ${others.length ? `<span class="view-title">Outros golpes · arraste para um golpe acima</span>
             <ul class="moves moves-alt">${otherMoves}</ul>` : ''}
         </div>
-      </div>
-      <div class="sum-actions">
-        ${where === 'pc'
-          ? `<button type="button" class="btn btn-ghost" data-act="to-party"${player.party.length < PARTY_SIZE ? '' : ' disabled'}>Para o time</button>`
-          : ''}
-        ${evolutionOptions(mon, p, player.bag).map((o, k) =>
-          `<button type="button" class="btn" data-act="evolve" data-arg="${k}">Evoluir para ${data.pokemon[o.id].display_name}${o.item ? ` (${data.items[o.item]?.display_name ?? o.item})` : ''}</button>`).join('')}
       </div></div>`;
   }
 

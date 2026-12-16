@@ -128,6 +128,31 @@ const PROGRESSION = {
   MAPSEC_INDIGO_PLATEAU: [{ after: 'MAPSEC_KANTO_VICTORY_ROAD' }],
   MAPSEC_CERULEAN_CAVE: [{ champion: true }],
 };
+// nível máximo que o time alcança ganhando XP contra selvagens em cada seção; sobe ao longo
+// de cada trecho até o Pokémon mais forte do próximo líder. Contra treinadores, o limite é o
+// nível do mais forte deles. Fora da tabela (Cerulean Cave), sem limite
+const LEVEL_CAPS = {
+  MAPSEC_PALLET_TOWN: 7, MAPSEC_ROUTE_1: 7, MAPSEC_VIRIDIAN_CITY: 8, MAPSEC_ROUTE_2: 9,
+  MAPSEC_ROUTE_22: 10, MAPSEC_VIRIDIAN_FOREST: 12, MAPSEC_PEWTER_CITY: 14,
+  // Brock (14)
+  MAPSEC_ROUTE_3: 15, MAPSEC_MT_MOON: 17, MAPSEC_ROUTE_4: 18, MAPSEC_CERULEAN_CITY: 20,
+  MAPSEC_ROUTE_24: 20, MAPSEC_ROUTE_25: 21,
+  // Misty (21)
+  MAPSEC_ROUTE_5: 22, MAPSEC_ROUTE_6: 23, MAPSEC_VERMILION_CITY: 24, MAPSEC_ROUTE_11: 24,
+  MAPSEC_DIGLETTS_CAVE: 24,
+  // Lt. Surge (24)
+  MAPSEC_ROUTE_9: 25, MAPSEC_ROUTE_10: 26, MAPSEC_ROCK_TUNNEL: 27, MAPSEC_LAVENDER_TOWN: 28,
+  MAPSEC_ROUTE_8: 28, MAPSEC_ROUTE_7: 29, MAPSEC_CELADON_CITY: 29,
+  // Erika (29)
+  MAPSEC_POKEMON_TOWER: 32, MAPSEC_ROUTE_12: 34, MAPSEC_ROUTE_13: 36, MAPSEC_ROUTE_14: 38,
+  MAPSEC_ROUTE_15: 40, MAPSEC_ROUTE_16: 34, MAPSEC_ROUTE_17: 37, MAPSEC_ROUTE_18: 40,
+  MAPSEC_FUCHSIA_CITY: 43, MAPSEC_KANTO_SAFARI_ZONE: 43,
+  // Koga e Sabrina (43), Blaine (47)
+  MAPSEC_SAFFRON_CITY: 43, MAPSEC_POWER_PLANT: 45, MAPSEC_ROUTE_19: 44, MAPSEC_ROUTE_20: 45,
+  MAPSEC_ROUTE_21: 45, MAPSEC_SEAFOAM_ISLANDS: 46, MAPSEC_CINNABAR_ISLAND: 47, MAPSEC_POKEMON_MANSION: 47,
+  // Giovanni (50), Liga (63)
+  MAPSEC_ROUTE_23: 52, MAPSEC_KANTO_VICTORY_ROAD: 56, MAPSEC_INDIGO_PLATEAU: 63,
+};
 const STAT_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 const VERSIONS = ['red', 'blue', 'yellow'];
 
@@ -346,12 +371,18 @@ function learnMove(mon, name, data) {
   return true;
 }
 
-// soma XP e sobe nível a nível (HP atual sobe junto com o máximo; aprende os golpes de cada nível)
-function gainExp(mon, amount, data, trainerLv = 1) {
+// limite de nível de uma batalha: o mais forte dos treinadores, ou o da seção
+const levelCap = (sec, trainers) =>
+  trainers ? Math.max(...trainers.flatMap((t) => t.team.map((m) => m.level))) : LEVEL_CAPS[sec] ?? MAX_LEVEL;
+
+// soma XP e sobe nível a nível (HP atual sobe junto com o máximo; aprende os golpes de cada nível).
+// No `cap`, a XP para logo antes do próximo nível; quem já está acima dele não ganha nada
+function gainExp(mon, amount, data, trainerLv = 1, cap = MAX_LEVEL) {
   const sp = data.pokemon[mon.species];
   const table = data.growth[sp.growth_rate];
-  const top = Math.min(MAX_LEVEL, table.length);
-  mon.exp = Math.min(mon.exp + amount, table[top - 1]);
+  const top = Math.min(MAX_LEVEL, cap, table.length);
+  const ceiling = top < Math.min(MAX_LEVEL, table.length) ? table[top] - 1 : table[top - 1];
+  mon.exp = Math.max(mon.exp, Math.min(mon.exp + amount, ceiling));
   const levels = [];
   const learned = [];
   while (mon.level < top && mon.exp >= table[mon.level]) {
@@ -368,10 +399,14 @@ function gainExp(mon, amount, data, trainerLv = 1) {
 
 // --- evolução ---
 
-// evoluções disponíveis agora: por nível, por pedra na mochila ou (troca) com Link Cable
+// evolução por nível que ele já alcançou (ou null); essa acontece sozinha, ao subir de nível
+const levelEvolution = (mon, species) =>
+  species.evolution.to.find((e) => e.trigger === 'level-up' && mon.level >= e.level) ?? null;
+
+// evoluções que o jogador escolhe fazer agora: por pedra na mochila ou (troca) com Link Cable
 function evolutionOptions(mon, species, bag) {
   return species.evolution.to.flatMap((e) => {
-    if (e.trigger === 'level-up') return mon.level >= e.level ? [{ id: e.id }] : [];
+    if (e.trigger === 'level-up') return [];
     const item = e.trigger === 'trade' ? TRADE_EVO_ITEM : e.item;
     return bag[item] > 0 ? [{ id: e.id, item }] : [];
   });
@@ -383,6 +418,17 @@ function evolve(mon, option, data, bag, trainerLv = 1) {
   mon.species = option.id;
   if (mon.hp != null) mon.hp = Math.round((mon.hp * statsOf(mon, data, trainerLv).hp) / before);
   if (option.item) bag[option.item]--;
+}
+
+// evolui por nível enquanto der (Charmander que chega ao Nv. 36 vira Charizard); devolve as
+// espécies novas, em ordem
+function autoEvolve(mon, data, trainerLv = 1) {
+  const out = [];
+  for (let e; (e = levelEvolution(mon, data.pokemon[mon.species]));) {
+    evolve(mon, { id: e.id }, data, {}, trainerLv);
+    out.push(e.id);
+  }
+  return out;
 }
 
 // --- fundo da batalha (cenários do FireRed, em assets/battle) ---

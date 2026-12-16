@@ -335,7 +335,8 @@ img, .walker { image-rendering: pixelated; }
 .team-mon .picon { display: block; }
 .team-mon small { position: absolute; right: -2px; bottom: -2px; font: 8px/1 var(--px); color: var(--ink); background: var(--panel); border-radius: 3px; padding: 1px 2px; }
 .area-body h3 { font: 8px/1.5 var(--px); color: var(--muted); text-transform: uppercase; margin: 8px 0 6px; }
-.area-body h3:first-child { margin-top: 0; }
+.area-body h3:first-child, .area-cap + h3 { margin-top: 0; }
+.area-cap { margin: 0 0 6px; font: 8px/1.5 var(--px); color: var(--accent); }
 .mons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px; }
 .mon {
   display: grid;
@@ -392,10 +393,14 @@ img, .walker { image-rendering: pixelated; }
 .bar > span { display: block; height: 100%; background: #3a9ad9; }
 
 /* Time */
-.team-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 200px 1fr; gap: 12px; }
+.team-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 200px 1fr; grid-template-rows: minmax(0, 1fr); gap: 12px; }
 .slots { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 52px; gap: 6px; align-content: start; min-height: 0; }
-.team-lists { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; }
+/* o time fica parado; só a lista do PC rola (facilita arrastar de um para o outro) */
+.team-lists { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
+.team-lists > * { flex: none; }
+.team-lists > .slots.pc { flex: 1 1 auto; min-height: 44px; overflow-y: auto; padding: 3px; margin: -3px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .slots.pc { grid-auto-rows: 44px; }
+.slots.pc.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; border-radius: 8px; }
 .slot.fainted { opacity: .5; }
 /* botão de ícone "mandar para o PC" à direita de cada slot do time */
 .slot-li { position: relative; }
@@ -414,9 +419,11 @@ img, .walker { image-rendering: pixelated; }
 .slot-li:has(.slot-pc) .slot .slot-lv { grid-column: 2; }
 .slot[draggable="true"] { cursor: grab; }
 .slot.dragging { opacity: .4; }
-.slot.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; }
-.sum-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.sum-actions .btn { width: auto; padding: 6px 10px; font-size: 7px; }
+.slot.drop-target, .slot-empty.drop-target, .mv-row.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; }
+.mv-row[draggable="true"] { cursor: grab; }
+.mv-row.dragging { opacity: .4; }
+.sum-evolve .btn { width: auto; padding: 6px 10px; font-size: 7px; }
+.sum-evolve { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 45%; }
 .slot {
   width: 100%;
   height: 100%;
@@ -446,14 +453,15 @@ img, .walker { image-rendering: pixelated; }
 .sum-id .types { justify-content: flex-start; }
 .g-f { color: #e0567a; }
 .g-m { color: #3a7bd5; }
-.sum-cols { display: grid; grid-template-columns: minmax(150px, 200px) 1fr; gap: 12px; min-height: 0; }
+.sum-cols { flex: 1; display: grid; grid-template-columns: minmax(150px, 200px) 1fr; grid-template-rows: minmax(0, 1fr); gap: 12px; min-height: 0; }
 .stats { border-collapse: collapse; width: 100%; font-size: 13px; align-self: start; }
 .stats th { text-align: left; font-weight: 400; color: var(--muted); padding: 3px 0; }
 .stats td { text-align: right; font-weight: 700; }
 .stats tr.up th, .stats tr.up td { color: #d1401f; }
 .stats tr.down th, .stats tr.down td { color: #3a7bd5; }
-.sum-side { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.sum-ability { margin: 0; font-size: 13px; }
+.sum-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.sum-side > * { flex: none; }
+.sum-ability { margin: 0; font-size: 13px; display: flex; flex-direction: column; gap: 2px; }
 .moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .moves li { display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: var(--tile); border-radius: 6px; font-size: 13px; }
 .mv-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -623,6 +631,9 @@ img, .walker { image-rendering: pixelated; }
 .gray-catch:disabled { opacity: .45; cursor: not-allowed; }
 .gray.is-new { animation: to-gray .4s ease-out; }
 @keyframes to-gray { from { translate: 120px 0; opacity: 0; } }
+/* o mais antigo, empurrado para fora: sai pela esquerda de onde estava (um lugar antes do 1º) */
+.gray.is-out { position: absolute; left: -34px; top: 0; pointer-events: none; animation: from-gray .4s ease-in forwards; }
+@keyframes from-gray { to { translate: -80px 0; opacity: 0; } }
 
 .foe-img, .me-img, .queue img { image-rendering: pixelated; }
 .foe-img.is-new { animation: enter .35s ease-out; }
@@ -664,7 +675,12 @@ img, .walker { image-rendering: pixelated; }
 .team-card .bar.xp { height: 4px; }
 .team-card .bar.xp > span { background: #3a9ad9; }
 .team-card { position: relative; }
-.team-card .evo-tag { position: absolute; top: 4px; right: 4px; font-size: 6px; }
+.team-slot { position: relative; }
+.evo-tags { position: absolute; top: 4px; right: 4px; display: flex; gap: 2px; }
+.evo-tags .evo-tag { display: inline-flex; align-items: center; gap: 2px; font-size: 6px; border: 0; cursor: pointer; }
+.evo-tags .evo-tag img { image-rendering: pixelated; }
+.evo-tags .evo-tag:hover { filter: brightness(1.1); }
+.evo-tags .evo-tag:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .team-card:hover:not(:disabled) { background: var(--tile-on); }
 .team-card.on { border-color: var(--accent); background: var(--tile-on); cursor: default; }
 .team-card.out { opacity: .4; filter: grayscale(1); cursor: not-allowed; }
@@ -703,7 +719,7 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 @keyframes float-foe { to { translate: -50% -28px; opacity: 0; } }
 @keyframes float-me { to { translate: -50% -28px; opacity: 0; } }
 
-@media (prefers-reduced-motion: reduce) { .gray.is-new, .foe-img.is-new, .float, .lunge-me, .lunge-foe, .shake { animation: none; } .burst { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gray.is-out { display: none; } .gray.is-new, .foe-img.is-new, .float, .lunge-me, .lunge-foe, .shake { animation: none; } .burst { display: none; } }
 
 /* rodapé da batalha: cura e captura automáticas + Poções/bolas fixas (checkbox e prioridade) */
 .me-foot { flex-direction: column; align-items: stretch; gap: 6px; }
@@ -763,7 +779,7 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
 .moves .mv-row[aria-disabled="true"]:hover { background: var(--tile); }
 .moves .mv-row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .moves .mv-row.empty { min-height: 34px; }
-.moves-alt { max-height: 180px; overflow-y: auto; }
+.sum-side > .moves-alt { flex: 1 1 auto; min-height: 40px; overflow-y: auto; align-content: start; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 
 /* --- loja -------------------------------------------------------------------------- */
 
@@ -963,12 +979,13 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
   .map-panel { padding: 6px; }
   .area { width: calc(100% - 12px); }
   .view { padding: 8px; }
-  .team-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .team-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
   .slots { grid-auto-rows: 44px; grid-template-columns: repeat(6, 1fr); }
   .slot { grid-template-columns: 1fr; justify-items: center; padding: 2px; }
   .slot-name, .slot-lv { display: none; }
   .sum-sprite { width: 96px; height: 96px; }
-  .sum-cols { grid-template-columns: 1fr; }
+  .sum-cols { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .team-lists > .slots.pc { max-height: 96px; }
   .stats { font-size: 12px; }
   .dex-body, .bag-body { grid-template-columns: 1fr; }
   /* no celular o detalhe do Pokédex abre por cima da grade */

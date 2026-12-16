@@ -13,6 +13,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
   let player = null; // save carregado no início; salvo a cada evento
   let queue = [];    // adversários: { mon, stats, hp, cd, trainer }
   let grays = [];    // derrotados que ainda dá pra capturar: { mon }
+  let leaving = null; // o cinza que acabou de sair da lista (anima a saída no próximo desenho)
   let cds = {};      // golpe da vez de cada um do time, por uid: { i: slot, t: s até usar }
   let raf = null;
   let last = 0;
@@ -44,6 +45,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
         foeOf(createPokemon(data.pokemon[m.id], m.level, data, Math.random, { shiny: false }), t)))
       : Array.from({ length: QUEUE_SIZE }, wild);
     grays = [];
+    leaving = null;
     cds = {};
     chosen = null;
     drawHeader();
@@ -75,6 +77,17 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     playCry(species(queue[0].mon).cry);
     if (trainers) note(`${queue[0].trainer.name} quer batalhar!`, 'trainer');
     else note(`Batalha em ${data.kanto.sections[sec].name}`);
+    // quem já passou do nível de evoluir (saves antigos, capturados acima dele) evolui agora
+    let evolved = false;
+    for (const m of player.party) {
+      const from = nameOf(m);
+      for (const id of autoEvolve(m, data, tLevel())) {
+        note(`${from} evoluiu para ${data.pokemon[id].display_name}!`, 'good');
+        markCaught(player.dex, m);
+        evolved = true;
+      }
+    }
+    if (evolved) save();
     announce();
     drawField(false);
     drawMe();
@@ -155,9 +168,15 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
     let good = false;
     for (const m of player.party) {
       if (!isAlive(m)) continue;
-      const { levels, learned } = gainExp(m, m === me ? exp : Math.floor(exp * EXP_SHARE), data, before);
+      const { levels, learned } = gainExp(m, m === me ? exp : Math.floor(exp * EXP_SHARE), data, before, levelCap(sec, trainers));
       if (levels.length) parts.push(`${nameOf(m)} Nv. ${m.level}`);
       for (const n of learned) parts.push(`${nameOf(m)} aprendeu ${data.moves[n].display_name}`);
+      // chegou no nível de evoluir: evolui na hora
+      const from = nameOf(m);
+      for (const id of levels.length ? autoEvolve(m, data, before) : []) {
+        big.push(`${from} evoluiu para ${data.pokemon[id].display_name}!`);
+        markCaught(player.dex, m);
+      }
       good ||= levels.length > 0;
     }
     player.trainer_exp = Math.min(player.trainer_exp + exp, trainerMaxExp(data.growth));
@@ -179,7 +198,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       grays.push({ mon: foe.mon });
       autoCatch();
       // o cinza mais antigo (não capturado) sai para dar lugar ao novo, sem ir para o registro
-      if (grays.length > MAX_GRAYS) grays.shift();
+      if (grays.length > MAX_GRAYS) leaving = grays.shift();
       const treasure = rollTreasure(foe.mon.level);
       if (treasure) {
         player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
@@ -250,10 +269,10 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       const caught = { ...mon, met_at: new Date().toISOString() };
       const toParty = player.party.length < PARTY_SIZE;
       (toParty ? player.party : player.pc).push(caught);
-      const firstTime = !player.dex.caught.includes(mon.species);
+      const firstTime = isNewCatch(mon, player.dex); // espécie nova ou 1º shiny dela
       markCaught(player.dex, caught);
       drawFoeInfo(); // se for a mesma espécie do selvagem atual, a pokébola aparece já
-      if (firstTime) playCry(CAUGHT_SOUND); // fanfarra de captura do FireRed: só espécie nova
+      if (firstTime) playCry(CAUGHT_SOUND); // fanfarra de captura do FireRed: só a 1ª vez
       note(`Capturou ${sp.display_name} Nv. ${mon.level}${toParty ? '' : ' (PC)'}`, 'good');
     } else note(`${sp.display_name} Nv. ${mon.level} escapou da ${data.items[ball].display_name}`, 'bad');
     save();
@@ -325,9 +344,11 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
   function drawHeader() {
     const place = data.kanto.sections[sec].name;
     const n = defeatsIn(sec, player);
-    $('battle-place').textContent = trainers
+    const cap = levelCap(sec, trainers);
+    $('battle-place').textContent = (trainers
       ? `${place} · ${queue[0].trainer.name}`
-      : `${place} · ${n >= CLEAR_DEFEATS ? 'concluída' : `${n}/${CLEAR_DEFEATS}`}`;
+      : `${place} · ${n >= CLEAR_DEFEATS ? 'concluída' : `${n}/${CLEAR_DEFEATS}`}`) +
+      (cap < MAX_LEVEL ? ` · Nv. máx. ${cap}` : '');
   }
 
   // `fresh`: chegou um selvagem novo (anima a entrada dele e a ida do derrotado para os cinzas)
@@ -365,6 +386,16 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
           <img src="${icon}" alt="" width="24" height="24"></button>
       </li>`;
     }).join('');
+    // o que saiu desliza para a esquerda, fora do fluxo, e some no fim da animação
+    if (leaving) {
+      const li = document.createElement('li');
+      li.className = 'gray is-out';
+      li.setAttribute('aria-hidden', 'true');
+      li.innerHTML = `<img src="${sprite(leaving.mon)}" alt="" width="48" height="48">`;
+      li.addEventListener('animationend', () => li.remove());
+      $('battle-grays').prepend(li);
+      leaving = null;
+    }
   }
 
   // o Pokémon do jogador: sprite no palco e golpes (nome, nível, PS e XP ficam no card do time)
@@ -406,18 +437,39 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
       const growth = data.growth[sp.growth_rate];
       const lo = growth[m.level - 1];
       const hi = growth[Math.min(m.level, growth.length - 1)];
-      const canEvolve = evolutionOptions(m, sp, player.bag).length > 0;
+      // evoluções por item (pedra, Link Cable): um botão por opção, fora do card (que já é botão)
+      const opts = evolutionOptions(m, sp, player.bag);
+      const evos = opts.map((o, k) => {
+        const it = data.items[o.item];
+        const tip = `Evoluir para ${data.pokemon[o.id].display_name} (${it?.display_name ?? o.item})`;
+        return `<button type="button" class="evo-tag" data-evolve="${m.uid}" data-arg="${k}" title="${tip}" aria-label="${tip}">
+          ${it?.image ? `<img src="${it.image}" alt="" width="12" height="12">` : ''}${opts.length === 1 ? 'evoluir' : ''}</button>`;
+      }).join('');
       const tip = `${nameOf(m)} Nv. ${m.level}${isAlive(m) ? (on ? ' (lutando)' : ' · clique para trocar') : ' (desmaiado)'}`;
-      return `<li><button type="button" class="team-card${on ? ' on' : ''}${isAlive(m) ? '' : ' out'}" data-swap="${m.uid}"
+      return `<li class="team-slot"><button type="button" class="team-card${on ? ' on' : ''}${isAlive(m) ? '' : ' out'}" data-swap="${m.uid}"
         title="${tip}" aria-label="${tip}"${on || !isAlive(m) ? ' disabled' : ''}>
         <span class="picon" style="background-image:url(${sp.images.icon})"></span>
         <span class="tc-name">${nameOf(m)}${m.shiny ? ' ✨' : ''}</span>
         <span class="tc-lv">Nv. ${m.level} · <span data-hp-text="${m.uid}">${hpOf(m)}/${max}</span></span>
-        ${canEvolve ? '<span class="evo-tag" title="Pode evoluir (na tela Time)">evoluir</span>' : ''}
         <span class="bar hp"><span data-hp="${m.uid}" style="width:${pct(hpOf(m), max)}"></span></span>
         <span class="bar xp" title="Exp."><span style="width:${hi > lo ? pct(m.exp - lo, hi - lo) : '100%'}"></span></span>
-      </button></li>`;
+      </button>${evos ? `<span class="evo-tags">${evos}</span>` : ''}</li>`;
     }).join('');
+  }
+
+  // evolução por item no meio da batalha: gasta o item; os atributos novos valem já no próximo golpe
+  function evolveMon(uid, k) {
+    const m = player.party.find((x) => x.uid === uid);
+    const opt = m && evolutionOptions(m, species(m), player.bag)[k];
+    if (!opt) return;
+    const from = nameOf(m);
+    evolve(m, opt, data, player.bag, tLevel());
+    markCaught(player.dex, m);
+    playCry(species(m).cry);
+    note(`${from} evoluiu para ${species(m).display_name}!`, 'good');
+    save();
+    drawMe();
+    drawBars();
   }
 
   // treinador no cabeçalho: retrato, nível e XP até o próximo nível
@@ -562,6 +614,8 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
   $('battle-body').addEventListener('click', (e) => {
     const c = e.target.closest('[data-catch]');
     if (c) return capture(c.dataset.catch);
+    const evo = e.target.closest('[data-evolve]');
+    if (evo) return evolveMon(evo.dataset.evolve, Number(evo.dataset.arg));
     const sw = e.target.closest('[data-swap]');
     if (sw) return switchTo(sw.dataset.swap);
     const auto = e.target.closest('[data-auto]');
