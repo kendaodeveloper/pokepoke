@@ -1375,7 +1375,7 @@ function setupMenu(trainers, data, onLeaveBattle) {
       <div class="bag-pockets" role="tablist">
         <button type="button" class="tab" role="tab" data-tab="buy" aria-selected="${shopTab === 'buy'}">Comprar</button>
         <button type="button" class="tab" role="tab" data-tab="sell" aria-selected="${shopTab === 'sell'}">Vender</button>
-        ${shopTab === 'sell' && rows.length ? `<button type="button" class="btn btn-ghost shop-all" data-sell-all>Vender tudo · ₽ ${sellAll.toLocaleString('pt-BR')}</button>` : ''}
+        ${shopTab === 'sell' ? `<button type="button" class="btn btn-ghost shop-all" data-sell-all${rows.length ? '' : ' disabled'}>Vender tudo · ₽ ${sellAll.toLocaleString('pt-BR')}</button>` : ''}
       </div>
       <ul class="shop-list">${rows.length ? rows.map(({ name, price, max, mon }) => {
         const it = mon ? null : data.items[name];
