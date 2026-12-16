@@ -63,7 +63,7 @@ const RARE_WILDS = [
   // Eevee: além do presente de Celadon, raro nas rotas vizinhas (dá pra ter as 3 evoluções)
   { id: 133, secs: ['MAPSEC_ROUTE_7', 'MAPSEC_ROUTE_8'], chance: 0.01, level: 25 },
 ];
-const CATCH_RATE_MULT = 0.55;        // deixa a captura mais difícil (1 = fórmula do jogo; Master Ball sempre pega)
+const CATCH_RATE_MULT = 0.40;        // deixa a captura mais difícil (1 = fórmula do jogo; Master Ball sempre pega)
 const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'ultra-ball': 2, 'master-ball': Infinity };
 // prioridade padrão do jogador (arrastável na batalha); a Master Ball começa desligada
 const DEFAULT_POTION_PREFS = ['potion', 'super-potion', 'hyper-potion', 'max-potion'].map((item) => ({ item, on: true }));
@@ -306,12 +306,14 @@ const moveCooldown = (move, spe) => COOLDOWN_PER_PP / move.pp / (1 + spe / SPEED
 const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 
 // precisão nula = nunca erra
-// "Poder 95 · Prec. 100%" (o efeito fica numa linha à parte, effectLabel)
-const moveStats = (mv) =>
+// card do golpe: em cima o poder (ou "Status") com o efeito, "Poder 95 · 10% paralisa";
+// embaixo a precisão, "Prec. 100%"
+const movePower = (mv) =>
   `${FIXED_DAMAGE[mv.name]?.label ?? (mv.name === 'low-kick' ? 'Poder pelo peso'
-    : isDamaging(mv) ? `Poder ${mv.power}` : hasEffect(mv) ? 'Status' : 'Sem dano')} · Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}`;
-// tudo numa linha (dicas): "Poder 95 · Prec. 100% · 10% paralisa"
-const moveInfo = (mv) => `${moveStats(mv)}${effectLabel(mv) ? ` · ${effectLabel(mv)}` : ''}`;
+    : isDamaging(mv) ? `Poder ${mv.power}` : hasEffect(mv) ? 'Status' : 'Sem dano')}${effectLabel(mv) ? ` · ${effectLabel(mv)}` : ''}`;
+const moveAccuracy = (mv) => `Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}`;
+// tudo numa linha (dicas)
+const moveInfo = (mv) => `${movePower(mv)} · ${moveAccuracy(mv)}`;
 
 // golpe ligado (entra na sequência do jogador); sem o campo, vem ligado
 const isMoveOn = (m) => m.on ?? true;

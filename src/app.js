@@ -1274,7 +1274,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     // liga/desliga de cada golpe: só os ligados entram na sequência da batalha
     // os 4 golpes de batalha (clicar escolhe qual trocar) e os outros que ele já sabe pelo nível (dele e das formas anteriores)
     const moveLi = (mv, attrs) => `<li class="mv-row" ${attrs}>${typeIcons([mv.type])}
-      <span class="mv-text"><span class="mv-name">${mv.display_name}</span><span class="mv-pp">${moveStats(mv)}</span><span class="mv-pp mv-fx" title="${effectLabel(mv)}">${effectLabel(mv) || '&nbsp;'}</span></span></li>`;
+      <span class="mv-text"><span class="mv-name">${mv.display_name}</span><span class="mv-pp" title="${movePower(mv)}">${movePower(mv)}</span><span class="mv-pp">${moveAccuracy(mv)}</span></span></li>`;
     const moves = [0, 1, 2, 3].map((i) => {
       const m = mon.moves[i];
       if (!m) return `<li class="mv-row empty" data-slot="${i}"><span class="mv-name muted">—</span></li>`;
