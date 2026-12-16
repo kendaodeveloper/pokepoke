@@ -934,6 +934,12 @@ const VIEW_SUBTITLES = {
   battle: 'Batalha! Os golpes são automáticos.',
 };
 const STARTING_BAG = { 'poke-ball': 25, potion: 5 };
+// todos os itens que dá para ter (os que as lojas vendem e os tesouros dos selvagens)
+const GAME_ITEMS = [...new Set([...Object.values(SHOPS).flat(), ...TREASURES.map((t) => t.item), ...Object.keys(STARTING_BAG)])];
+// ordem na mochila: Poções, remédios de status, Revives e bolas como na batalha; tesouros do
+// mais barato ao mais caro; o resto (pedras, varas…) na ordem do jogo
+const BAG_ORDER = [DEFAULT_POTION_PREFS, DEFAULT_CURE_PREFS, DEFAULT_REVIVE_PREFS, DEFAULT_BALL_PREFS]
+  .flatMap((prefs) => prefs.map((p) => p.item)).concat(TREASURES.map((t) => t.item));
 const STARTING_MONEY = 3000;
 const BADGE_COUNT = 8;
 const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', key_items: 'Itens-chave', treasures: 'Tesouros' };
@@ -1413,16 +1419,22 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       sound.sfx('click');
       renderBag();
     }));
-    const items = Object.entries(bag).filter(([name, qty]) => qty > 0 && data.items[name] && pocketOf(data.items[name]) === pocket);
-    if (!(bag[bagSel] > 0)) bagSel = null; // o selecionado acabou (usado na evolução, vendido)
-    $('bag-list').innerHTML = items.length
-      ? items.map(([name, qty]) => {
-        const it = data.items[name];
-        return `<li><button type="button" class="bag-item" data-item="${name}" aria-pressed="${name === bagSel}">
+    // sempre os mesmos itens em cada bolso (todos os que o jogo dá: lojas, tesouros), na ordem
+    // do jogo; os que não tem ficam apagados. Qualquer outro que esteja na mochila entra também
+    const names = [...new Set([...GAME_ITEMS, ...Object.keys(bag).filter((n) => bag[n] > 0)])]
+      .filter((n) => data.items[n] && pocketOf(data.items[n]) === pocket)
+      .sort((a, b) => {
+        const rank = (n) => (BAG_ORDER.includes(n) ? BAG_ORDER.indexOf(n) : BAG_ORDER.length + data.items[n].id);
+        return rank(a) - rank(b);
+      });
+    if (!names.includes(bagSel)) bagSel = null;
+    $('bag-list').innerHTML = names.map((name) => {
+      const it = data.items[name];
+      const qty = bag[name] ?? 0;
+      return `<li><button type="button" class="bag-item${qty ? '' : ' none'}" data-item="${name}" aria-pressed="${name === bagSel}">
           ${it.image ? `<img src="${it.image}" alt="" width="24" height="24">` : '<span></span>'}
           <span class="bag-name">${it.display_name}</span><span class="bag-qty">×${qty}</span></button></li>`;
-      }).join('')
-      : '<li class="muted">Vazio.</li>';
+    }).join('');
     $('bag-list').querySelectorAll('[data-item]').forEach((b) => b.addEventListener('click', () => {
       bagSel = b.dataset.item;
       sound.sfx('click');

@@ -89,6 +89,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // lado, o log com os últimos acontecimentos
     $('battle-body').innerHTML = `
       <div class="battle-main">
+      <div class="stage-wrap">
       <div class="stage" id="battle-stage">
         <div class="foe-info" id="battle-foe-info"></div>
         <ul class="queue" id="battle-queue"></ul>
@@ -96,6 +97,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <div class="foe" id="battle-foe"></div>
         <img class="me-img" id="battle-me-img" alt="">
         <div class="fx" id="battle-fx" aria-hidden="true"></div>
+      </div>
       </div>
       <div class="me">
         <span class="view-title moves-title">Sequência de golpes</span>
@@ -516,7 +518,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // `fresh`: chegou um selvagem novo (anima a entrada dele e a ida do derrotado para os cinzas)
   function drawField(fresh) {
     const foe = queue[0];
-    $('battle-stage').style.backgroundImage = `url(${battleBg(sec, data.kanto.sections[sec].kind, foe.trainer)})`;
+    // duas camadas do mesmo cenário: ele inteiro na base e, atrás, a 1ª linha (o céu, de uma
+    // cor só) esticada para cobrir o palco mais alto que o cenário (ver .stage no CSS)
+    const bg = `url(${battleBg(sec, data.kanto.sections[sec].kind, foe.trainer)})`;
+    $('battle-stage').style.backgroundImage = `${bg}, ${bg}`;
     // --pad: linhas vazias na base do sprite; o CSS desce o Pokémon para os pés ficarem na plataforma
     $('battle-foe').style.setProperty('--pad', species(foe.mon).sprite_pad.front);
     $('battle-foe').innerHTML = `

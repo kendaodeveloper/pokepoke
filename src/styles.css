@@ -560,8 +560,8 @@ img, .walker { image-rendering: pixelated; }
 .bag-pockets { flex: none; display: flex; flex-wrap: wrap; gap: 6px; }
 .bag-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 260px; gap: 12px; }
 .bag-list { list-style: none; margin: 0; padding: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
-/* bolso vazio: o aviso fica no centro da área */
-.bag-list > li.muted:only-child { margin: auto; }
+/* item que não tem: fica na lista, apagado (dá para ver o que é e quanto custa) */
+.bag-item.none { opacity: .45; filter: grayscale(1); }
 /* sem item escolhido: o aviso do painel também fica no centro (como na Pokédex) */
 .bag-detail:has(> p.muted:only-child) { display: flex; align-items: center; justify-content: center; }
 .bag-detail > p.muted:only-child { margin: 0; }
@@ -631,24 +631,32 @@ img, .walker { image-rendering: pixelated; }
 .log-trainer { box-shadow: inset 3px 0 0 var(--line); }
 
 /* palco: o cenário do FireRed (240×112) com as duas plataformas; as posições em % seguem o
-   jogo (selvagem centrado em x 176, jogador em x 72; sprites de 64 px = 26.7% da largura) */
+   jogo (selvagem centrado em x 176, jogador em x 72; sprites de 64 px = 26.7% da largura).
+   Ocupa todo o espaço que sobra na coluna da batalha (.stage-wrap): com pouca altura, encolhe
+   mantendo a proporção; com altura sobrando, fica com a largura toda e cresce para cima, com o
+   céu (1ª linha do cenário, de uma cor só) esticado atrás. Por isso tudo é medido a partir da
+   base, em px do cenário: 1 px = 100cqw / 240 (largura do palco) */
+.stage-wrap { flex: 1 1 0; min-height: 140px; container-type: size; display: flex; justify-content: center; }
 .stage {
   position: relative;
   flex: none;
-  width: min(100%, calc(50vh * 240 / 112));
-  aspect-ratio: 240 / 112;
-  margin: 0 auto;
-  background: var(--tile) center / 100% 100% no-repeat;
+  width: min(100cqw, 100cqh * 240 / 112);
+  height: 100cqh;
+  container-type: inline-size;
+  background-color: var(--tile);
+  background-position: bottom, top;
+  background-size: 100% auto, 100% 100000%;
+  background-repeat: no-repeat;
   image-rendering: pixelated;
   border: 3px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
 }
-/* --pad (linhas vazias na base do sprite, de 64) desce cada um até a plataforma; 1 px do
-   cenário = 100% / 112 da altura. Referências: Pidgey de frente (13) e Charmander de costas (10) */
-.stage .foe { position: absolute; left: 60%; top: calc(13% + (var(--pad, 13) - 13) * 100% / 112); width: 26.7%; }
+/* --pad (linhas vazias na base do sprite, de 64) desce cada um até a plataforma.
+   Referências: Pidgey de frente (13) e Charmander de costas (10) */
+.stage .foe { position: absolute; left: 60%; bottom: calc((46.44 - var(--pad, 13)) * 100cqw / 240); width: 26.7%; }
 .stage .foe-img { display: block; width: 100%; height: auto; }
-.stage .me-img { position: absolute; left: 16.6%; bottom: calc(-9% - (var(--pad, 10) - 10) * 100% / 112); width: 26.7%; height: auto; }
+.stage .me-img { position: absolute; left: 16.6%; bottom: calc((-0.08 - var(--pad, 10)) * 100cqw / 240); width: 26.7%; height: auto; }
 .foe-info {
   position: absolute; left: 3%; top: 6%; z-index: 1;
   display: grid; gap: 4px; min-width: 34%; padding: 5px 8px;
@@ -662,7 +670,7 @@ img, .walker { image-rendering: pixelated; }
 
 /* derrotados: até 3, sobrepostos, em cinza, com o botão de capturar */
 /* entre o Pokémon do jogador e a plataforma do selvagem, no chão livre */
-.grays { position: absolute; left: 45%; bottom: 4%; z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; }
+.grays { position: absolute; left: 45%; bottom: calc(4.48 * 100cqw / 240); z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; }
 .gray { display: grid; justify-items: center; gap: 2px; width: 48px; margin-right: -14px; }
 .gray:last-child { margin-right: 0; }
 .gray > img { filter: grayscale(1) opacity(.7); image-rendering: pixelated; }
@@ -1040,6 +1048,9 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   /* min-height: auto — com 0 (herdado do desktop) as linhas da grade encolhem abaixo do
      conteúdo e o log fica por cima dos golpes */
   .battle-main { overflow: visible; min-height: auto; }
+  /* no celular a tela rola: o palco volta a ter a proporção do cenário, na largura toda */
+  .stage-wrap { flex: none; container-type: inline-size; }
+  .stage { width: 100%; height: auto; aspect-ratio: 240 / 112; }
   .battle-log { min-height: auto; max-height: 160px; padding-left: 0; border-left: 0; }
   :root { --gap: 10px; }
   .app { padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
