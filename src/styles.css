@@ -430,6 +430,8 @@ img, .walker { image-rendering: pixelated; }
 .t-stats { grid-area: st; background: var(--well); border-radius: 8px; border-collapse: separate; border-spacing: 0; }
 .stats.t-stats tr:first-child > * { padding-top: 8px; }
 .stats.t-stats tr:last-child > * { padding-bottom: 8px; }
+/* estica até a base dos 4 golpes ao lado (as linhas se espalham na altura) */
+.stats.t-stats { align-self: stretch; height: 100%; }
 .stats.t-stats th { padding-left: 10px; }
 .stats.t-stats td { padding-right: 10px; }
 .t-moves { grid-area: mv; align-self: start; }
