@@ -5,6 +5,37 @@
 const QUEUE_SIZE = 3; // selvagem ativo + 2 esperando
 const CAUGHT_SOUND = 'assets/sfx/caught.mp3'; // mus_caught_intro, renderizado com o soundfont das músicas
 
+// troca o conteúdo de `el` por `html` mexendo só no que mudou. Os elementos continuam os
+// mesmos, então um clique não se perde quando a tela é redesenhada entre apertar e soltar
+// o botão (com nós novos, o navegador não reconhece o clique)
+function patchHtml(el, html) {
+  const t = document.createElement('template');
+  t.innerHTML = html;
+  patchChildren(el, t.content);
+}
+function patchChildren(a, b) {
+  const an = [...a.childNodes];
+  const bn = [...b.childNodes];
+  if (an.length !== bn.length || an.some((n, i) => n.nodeName !== bn[i].nodeName)) {
+    a.replaceChildren(...bn);
+    return;
+  }
+  an.forEach((n, i) => {
+    const m = bn[i];
+    if (n.nodeType === Node.TEXT_NODE) {
+      if (n.data !== m.data) n.data = m.data;
+      return;
+    }
+    if (n.nodeType !== Node.ELEMENT_NODE) return;
+    for (const { name } of [...n.attributes]) if (!m.hasAttribute(name)) n.removeAttribute(name);
+    for (const { name, value } of m.attributes) if (n.getAttribute(name) !== value) n.setAttribute(name, value);
+    patchChildren(n, m);
+    // o estado que o jogador mexe fica na propriedade, não no atributo
+    if (n.tagName === 'INPUT') n.checked = m.hasAttribute('checked');
+    if (n.tagName === 'SELECT') n.value = m.querySelector('option[selected]')?.value ?? n.value;
+  });
+}
+
 // sem `trainers`: selvagens sem fim. Com `trainers` (ginásio, Elite 4): os times deles em
 // sequência, sem captura; vencer o último chama onVictory
 function setupBattle(data, { onWipe, onVictory, trainers: people }) {
@@ -431,9 +462,9 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
         ${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
     };
-    $('battle-moves').innerHTML = [0, 1, 2, 3].map((i) => row(me.moves[i], i)).join('') + `
+    patchHtml($('battle-moves'), [0, 1, 2, 3].map((i) => row(me.moves[i], i)).join('') + `
       <li class="struggle-row${struggling ? '' : ' idle'}" title="${struggling ? 'Todos os golpes desligados' : 'Só é usado quando todos os golpes estão desligados'}: perde ${Math.round(STRUGGLE_RECOIL * 100)}% dos PS a cada uso">
-        ${STRUGGLE.display_name} <span class="bar cd"><span data-cd="${STRUGGLE.name}"></span></span></li>`;
+        ${STRUGGLE.display_name} <span class="bar cd"><span data-cd="${STRUGGLE.name}"></span></span></li>`);
     drawTeam();
     drawTrainer();
   }
@@ -502,7 +533,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
         <img src="${it.image}" alt="" width="24" height="24"><span class="pref-qty">×${n}</span></li>`;
     }).join('');
     const { heal, catch: auto, catchMode } = player.auto;
-    $('battle-foot').innerHTML = `
+    patchHtml($('battle-foot'), `
       <div class="auto-row${heal ? '' : ' off'}">
         <label class="auto-toggle" title="Usa a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(AUTO_HEAL_AT * 100)}%">
           <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> Cura automática</label>
@@ -519,7 +550,7 @@ function setupBattle(data, { onWipe, onVictory, trainers: people }) {
             <option value="all"${catchMode === 'all' ? ' selected' : ''}>Todos</option>
           </select>
         </span>
-      </div>`;
+      </div>`);
   }
 
   function drawBars() {
