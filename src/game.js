@@ -305,10 +305,13 @@ const moveCooldown = (move, spe) => COOLDOWN_PER_PP / move.pp / (1 + spe / SPEED
 
 const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 
-// "Poder 40 · Prec. 95%" (precisão nula = nunca erra)
-const moveInfo = (mv) =>
+// precisão nula = nunca erra
+// "Poder 95 · Prec. 100%" (o efeito fica numa linha à parte, effectLabel)
+const moveStats = (mv) =>
   `${FIXED_DAMAGE[mv.name]?.label ?? (mv.name === 'low-kick' ? 'Poder pelo peso'
-    : isDamaging(mv) ? `Poder ${mv.power}` : hasEffect(mv) ? 'Status' : 'Sem dano')}${effectLabel(mv) ? ` · ${effectLabel(mv)}` : ''} · Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}`;
+    : isDamaging(mv) ? `Poder ${mv.power}` : hasEffect(mv) ? 'Status' : 'Sem dano')} · Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}`;
+// tudo numa linha (dicas): "Poder 95 · Prec. 100% · 10% paralisa"
+const moveInfo = (mv) => `${moveStats(mv)}${effectLabel(mv) ? ` · ${effectLabel(mv)}` : ''}`;
 
 // golpe ligado (entra na sequência do jogador); sem o campo, vem ligado
 const isMoveOn = (m) => m.on ?? true;
@@ -669,7 +672,15 @@ function levelForExp(table, exp, maxLevel) {
 }
 
 const trainerLevel = (exp, growth) => levelForExp(growth[PLAYER_GROWTH], exp ?? 0, PLAYER_MAX_LEVEL);
-const trainerMaxExp = (growth) => growth[PLAYER_GROWTH][Math.min(PLAYER_MAX_LEVEL, growth[PLAYER_GROWTH].length) - 1];
+// XP do treinador depois de ganhar `amount` numa área de limite `cap`: como os Pokémon, não passa
+// do nível máximo da área (fica logo abaixo do próximo); quem já estava acima não perde nada
+function trainerExpAfter(exp, amount, growth, cap = MAX_LEVEL) {
+  const table = growth[PLAYER_GROWTH];
+  const max = Math.min(PLAYER_MAX_LEVEL, table.length);
+  const top = Math.min(max, cap);
+  const ceiling = top < max ? table[top] - 1 : table[top - 1];
+  return Math.max(exp, Math.min(exp + amount, ceiling));
+}
 
 // com menos de 4 golpes, aprende; com 4, um golpe de dano novo troca o mais fraco se for mais forte
 function learnMove(mon, name, data) {

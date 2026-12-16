@@ -290,7 +290,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       }
       good ||= levels.length > 0;
     }
-    player.trainer_exp = Math.min(player.trainer_exp + exp, trainerMaxExp(data.growth));
+    player.trainer_exp = trainerExpAfter(player.trainer_exp, exp, data.growth, levelCap(sec, trainers));
     if (tLevel() > before) {
       parts.push(`Treinador Nv. ${tLevel()}`);
       // cidades que esse nível liberou
@@ -392,8 +392,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     player.bag[ball]--;
     const sp = species(mon);
     if (Math.random() < catchChance(sp, ball, statsOf(mon, data).hp, mon.status)) {
+      // chega com o PS cheio e sem status (como numa Poké Ball de verdade, sem o desgaste da luta)
       const caught = { ...mon, met_at: new Date().toISOString() };
-      calmPoison(caught);
+      delete caught.hp;
+      delete caught.status;
       const toParty = player.party.length < PARTY_SIZE;
       (toParty ? player.party : player.pc).push(caught);
       const firstTime = isNewCatch(mon, player.dex); // espécie nova ou 1º shiny dela
@@ -547,7 +549,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // sempre 4 espaços de golpe (vazios: "—", sem clique) e, embaixo, uma linha fixa e
     // pequena que só mostra o Struggle quando todos estão desligados (o layout não mexe)
     const row = (m, i) => {
-      if (!m) return '<li class="empty" aria-disabled="true"><span></span><span></span><span class="mv-name">—</span><span class="mv-stat">&nbsp;</span><span class="bar cd"></span></li>';
+      if (!m) return '<li class="empty" aria-disabled="true"><span></span><span></span><span class="mv-name">—</span><span class="mv-stat">&nbsp;</span><span class="mv-fx">&nbsp;</span><span class="bar cd"></span></li>';
       const mv = data.moves[m.name];
       const on = isMoveOn(m);
       // o checkbox (ou um clique em qualquer parte da linha) habilita o golpe na sequência
@@ -555,7 +557,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       return `<li class="mv-toggle${isDamaging(mv) ? '' : ' nodmg'}${on ? '' : ' off'}" title="${moveInfo(mv)}">
         <input type="checkbox" data-move="${i}"${on ? ' checked' : ''} aria-label="Usar ${mv.display_name} na sequência">
         ${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
-        <span class="mv-stat">${moveInfo(mv)}</span>
+        <span class="mv-stat">${moveStats(mv)}</span><span class="mv-fx">${effectLabel(mv) || '&nbsp;'}</span>
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
     };
     patchHtml($('battle-moves'), [0, 1, 2, 3].map((i) => row(me.moves[i], i)).join('') + `

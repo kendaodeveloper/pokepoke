@@ -439,10 +439,10 @@ img, .walker { image-rendering: pixelated; }
 .strip > ul > li { scroll-snap-align: start; }
 /* faixa vazia: o aviso fica no centro da área (a dos golpes mantém a altura de 2 linhas) */
 .strip > ul:has(> li.muted) { display: flex; align-items: center; justify-content: center; }
-.t-others .moves-alt:has(> li.muted) { min-height: 74px; }
+.t-others .moves-alt:has(> li.muted) { min-height: 94px; }
 .strip > ul > li.muted { background: transparent; }
 /* outros golpes: colunas de 2 */
-.t-others .moves-alt { grid-template-rows: repeat(2, minmax(34px, auto)); }
+.t-others .moves-alt { grid-template-rows: repeat(2, minmax(44px, auto)); }
 .moves-alt.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; border-radius: 8px; }
 /* PC: quantas linhas couberem (--rows, calculado pelo JS), preenchendo o resto da tela */
 .t-pc .slots.pc { flex: 1; min-height: 50px; grid-template-rows: repeat(var(--rows, 1), minmax(44px, 1fr)); grid-auto-rows: 44px; }
@@ -694,12 +694,13 @@ img, .walker { image-rendering: pixelated; }
 .me-moves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .me-moves li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0 6px; padding: 6px; background: var(--tile); border-radius: 6px; font-size: 13px; }
 .me-moves .mv-name { grid-column: 3; grid-row: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* checkbox e tipo ocupam as duas linhas (nome + poder · precisão) */
-.me-moves li:not(.struggle-row) > :nth-child(-n+2) { grid-row: 1 / span 2; }
+/* checkbox e tipo ocupam as três linhas (nome, poder · precisão, efeito) */
+.me-moves li:not(.struggle-row) > :nth-child(-n+2) { grid-row: 1 / span 3; }
 .me-moves .bar { grid-column: 1 / -1; margin-top: 4px; }
 .me-moves .nodmg .mv-name { color: var(--muted); }
 /* poder · precisão, embaixo do nome (como na tela Time) */
-.me-moves .mv-stat { grid-column: 3; grid-row: 2; font: 7px var(--px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me-moves .mv-fx { grid-column: 3; grid-row: 3; font: 7px/11px var(--px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me-moves .mv-stat { grid-column: 3; grid-row: 2; font: 7px/11px var(--px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .moves-title { display: block; }
 .me-moves input { width: 12px; height: 12px; margin: 0; cursor: pointer; }
 .me-moves .mv-toggle { cursor: pointer; user-select: none; }
@@ -827,10 +828,10 @@ li.team-card.empty { min-height: 58px; border: 2px dashed var(--tile); backgroun
    ponto (aqui e nos golpes da batalha) */
 .moves .type-badge, .me-moves .type-badge { flex: none; box-sizing: border-box; width: 72px; min-width: 0; }
 .moves .mv-text { flex: 1; min-width: 0; display: grid; }
-.moves .mv-text .mv-pp { font-size: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.moves .mv-text .mv-pp { font-size: 7px; line-height: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .moves li.off { opacity: .55; }
 .moves .mv-row[draggable="true"]:hover { background: var(--tile-on); }
-.moves .mv-row.empty { min-height: 34px; }
+.moves .mv-row.empty { min-height: 44px; }
 
 /* --- loja -------------------------------------------------------------------------- */
 
