@@ -805,9 +805,9 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .auto-toggle input { width: 12px; height: 12px; margin: 0; cursor: pointer; }
 .auto-row.off .auto-toggle { color: var(--muted); }
 .auto-row.off .prefs, .auto-row.off .auto-mode { opacity: .45; filter: grayscale(1); }
-.auto-mode { flex: none; width: 120px; }
-.auto-mode select { padding: 6px 26px 6px 8px; font-size: 7px; }
-.auto-mode::after { right: 10px; }
+.auto-mode { flex: none; width: 100px; }
+.auto-mode select { padding: 6px 22px 6px 7px; font-size: 7px; }
+.auto-mode::after { right: 8px; }
 .prefs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px; }
 .pref { display: flex; align-items: center; gap: 1px; padding: 2px 4px 2px 1px; background: var(--tile); border: 2px solid transparent; border-radius: 6px; cursor: grab; }
 .pref img { width: 20px; height: 20px; image-rendering: pixelated; }
@@ -853,7 +853,6 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .moves .mv-text .mv-pp { font-size: 7px; line-height: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .moves li.off { opacity: .55; }
 .moves .mv-row[draggable="true"]:hover { background: var(--tile-on); }
-.moves .mv-row.empty { min-height: 44px; }
 
 /* --- loja -------------------------------------------------------------------------- */
 

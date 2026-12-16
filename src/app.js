@@ -730,7 +730,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     p.center = selected.sec;
     savePlayer(p);
     closeArea();
-    sound.sfx('click');
+    playCry(HEAL_SOUND); // o jingle do Centro Pokémon
     toast('Seu time foi curado!');
   });
   $('area-shop').addEventListener('click', () => {
@@ -942,7 +942,13 @@ const BAG_ORDER = [DEFAULT_POTION_PREFS, DEFAULT_CURE_PREFS, DEFAULT_REVIVE_PREF
   .flatMap((prefs) => prefs.map((p) => p.item)).concat(TREASURES.map((t) => t.item));
 const STARTING_MONEY = 3000;
 const BADGE_COUNT = 8;
-const BAG_POCKETS = { items: 'Itens', poke_balls: 'Poké Balls', key_items: 'Itens-chave', treasures: 'Tesouros' };
+// abas da mochila: o bolso "Itens" do jogo é separado por uso (Poções, remédios, Revives, evolução)
+const BAG_POCKETS = {
+  potions: 'Poções', cures: 'Remédios', revives: 'Reviver', evolution: 'Evolução',
+  poke_balls: 'Poké Balls', key_items: 'Itens-chave', treasures: 'Tesouros', items: 'Outros',
+};
+const bagPocketOf = (item) => (POTIONS[item.name] ? 'potions' : STATUS_CURES[item.name] ? 'cures'
+  : REVIVES[item.name] ? 'revives' : item.category === 'evolution' ? 'evolution' : pocketOf(item));
 const STAT_NAMES = { hp: 'PS', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidade' };
 
 // completa os dados de progresso de um jogo novo (valores iniciais)
@@ -1291,7 +1297,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       <span class="mv-text"><span class="mv-name">${mv.display_name}</span><span class="mv-pp" title="${movePower(mv)}">${movePower(mv)}</span><span class="mv-pp">${moveAccuracy(mv)}</span></span></li>`;
     const moves = [0, 1, 2, 3].map((i) => {
       const m = mon.moves[i];
-      if (!m) return `<li class="mv-row empty" data-slot="${i}"><span class="mv-name muted">—</span></li>`;
+      // vazio com as mesmas 3 linhas de um golpe (a mesma altura), só com o "—"
+      if (!m) return `<li class="mv-row empty" data-slot="${i}"><span class="mv-text"><span class="mv-name muted">—</span><span class="mv-pp">&nbsp;</span><span class="mv-pp">&nbsp;</span></span></li>`;
       return moveLi(data.moves[m.name], `data-slot="${i}" draggable="true" title="Arraste para mudar a ordem"`);
     }).join('');
     const known = new Set(mon.moves.map((m) => m.name));
@@ -1406,12 +1413,14 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   }
 
   // --- Mochila: bolsos, lista de itens e descrição ---
-  let pocket = 'items';
+  let pocket = 'potions';
   let bagSel = null;
   function renderBag() {
     const { bag, money } = withProgress(loadPlayer());
     $('bag-money').textContent = `₽ ${money.toLocaleString('pt-BR')}`;
-    $('bag-pockets').innerHTML = Object.entries(BAG_POCKETS).map(([k, label]) =>
+    // "Outros" só aparece se tiver algo nele
+    const used = new Set([...GAME_ITEMS, ...Object.keys(bag).filter((n) => bag[n] > 0)].filter((n) => data.items[n]).map((n) => bagPocketOf(data.items[n])));
+    $('bag-pockets').innerHTML = Object.entries(BAG_POCKETS).filter(([k]) => used.has(k)).map(([k, label]) =>
       `<button type="button" class="tab" role="tab" data-pocket="${k}" aria-selected="${k === pocket}">${label}</button>`).join('');
     $('bag-pockets').querySelectorAll('[data-pocket]').forEach((b) => b.addEventListener('click', () => {
       pocket = b.dataset.pocket;
@@ -1422,7 +1431,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     // sempre os mesmos itens em cada bolso (todos os que o jogo dá: lojas, tesouros), na ordem
     // do jogo; os que não tem ficam apagados. Qualquer outro que esteja na mochila entra também
     const names = [...new Set([...GAME_ITEMS, ...Object.keys(bag).filter((n) => bag[n] > 0)])]
-      .filter((n) => data.items[n] && pocketOf(data.items[n]) === pocket)
+      .filter((n) => data.items[n] && bagPocketOf(data.items[n]) === pocket)
       .sort((a, b) => {
         const rank = (n) => (BAG_ORDER.includes(n) ? BAG_ORDER.indexOf(n) : BAG_ORDER.length + data.items[n].id);
         return rank(a) - rank(b);
