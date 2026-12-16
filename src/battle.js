@@ -81,6 +81,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     leaving = null;
     cds = {};
     vols = {};
+    player.party.forEach(calmPoison);
     chosen = null;
     drawHeader();
 
@@ -198,7 +199,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         hpSet(att, hpGet(att) - Math.ceil(att.stats.hp * STRUGGLE_RECOIL));
         feedback(side, { text: `-${Math.ceil(att.stats.hp * STRUGGLE_RECOIL)} recuo` });
       }
-      const fx = applyEffects(att, def, name, hit, data, att.stats.hp);
+      const fx = applyEffects(att, def, name, hit, data, att.stats.hp, { att: hpGet(att), def: hpGet(def) });
       if (fx.failed) feedback(other, { text: 'Falhou!' });
       if (fx.status) statusNote(def, `${who(def)} ${STATUS[fx.status].got}!`);
       if (fx.rest) statusNote(att, `${who(att)} dormiu e recuperou os PS.`);
@@ -319,6 +320,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       }
       autoCatch();
       vols = {}; // outro selvagem é outra batalha: estágios, confusão e preso do time voltam ao normal
+      player.party.forEach(calmPoison);
       const treasure = rollTreasure(foe.mon.level);
       if (treasure) {
         player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
@@ -391,6 +393,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const sp = species(mon);
     if (Math.random() < catchChance(sp, ball, statsOf(mon, data).hp, mon.status)) {
       const caught = { ...mon, met_at: new Date().toISOString() };
+      calmPoison(caught);
       const toParty = player.party.length < PARTY_SIZE;
       (toParty ? player.party : player.pc).push(caught);
       const firstTime = isNewCatch(mon, player.dex); // espécie nova ou 1º shiny dela
@@ -735,6 +738,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (!next || next === prev || !isAlive(next)) return;
     chosen = uid;
     delete vols[prev.uid]; // quem sai perde estágios, confusão e o resto que é só da batalha
+    calmPoison(prev);
     note(`${nameOf(prev)} ⇄ ${nameOf(next)}`);
     sound.sfx('click');
     autoHeal(next);

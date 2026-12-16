@@ -363,6 +363,33 @@ function attack(att, def, name, data, rng = Math.random) {
 }
 
 // --- status e efeitos dos golpes ---
+//
+// FALTA IMPLEMENTAR (golpes aprendidos por nível; o resto dos golpes já funciona):
+// - Sem efeito nenhum (aparecem como "Sem dano" e só gastam a vez):
+//   nocaute instantâneo: guillotine, horn-drill, fissure, sheer-cold
+//   barreiras/campo: reflect, light-screen, mist, safeguard, haze, spikes, sandstorm, rain-dance,
+//     sunny-day, mud-sport, water-sport
+//   proteção/defesa: protect, detect, endure, substitute
+//   bloqueio/controle: disable, encore, spite, imprison, torment, mean-look, block, whirlwind, roar,
+//     follow-me, helping-hand
+//   copiar/transformar: transform, mimic, metronome, mirror-move, conversion, conversion-2,
+//     psych-up, role-play, sleep-talk
+//   outros status: nightmare, perish-song, yawn, ingrain, foresight, odor-sleuth, destiny-bond,
+//     grudge, curse, belly-drum, focus-energy, mind-reader, lock-on, baton-pass, refresh,
+//     aromatherapy, recycle, trick, camouflage, teleport, splash
+//   dano por outra regra (sem `power`): counter, mirror-coat, flail, reversal, magnitude, spit-up,
+//     endeavor
+// - Causam dano, mas sem a parte especial (fica como golpe comum):
+//   flinch (fazer o alvo perder a vez; sem turnos, não se aplica): bite, stomp, headbutt,
+//     rolling-kick, bone-club, waterfall, sky-attack, hyper-fang, snore, twister, astonish, fake-out
+//   carga/2 turnos (acertam na hora): solar-beam, sky-attack, dig, bounce, future-sight
+//   recarga: hyper-beam · usuário desmaia: self-destruct, explosion
+//   repetição/fúria: thrash, petal-dance, outrage (sem confundir o usuário), rollout, fury-cutter,
+//     uproar, rage
+//   outros: jump-kick e high-jump-kick (sem dano ao errar), false-swipe (pode derrubar),
+//     pay-day (sem dinheiro), rapid-spin (não solta preso/Leech Seed), revenge, pursuit,
+//     brick-break, knock-off, covet, gust/earthquake/sky-uppercut (acertar quem voa/cava)
+//
 // Status (mon.status = { id, turns?, n? }) fica no Pokémon, também fora da batalha, até o
 // Centro Pokémon ou um item; andar pelo mapa não faz nada. O resto (estágios de atributo,
 // confusão, preso, Leech Seed) vale só na batalha, em `b.vol` de cada lutador.
@@ -377,6 +404,7 @@ const STATUS = {
   frz: { label: 'CON', name: 'Congelado', got: 'foi congelado', cure: 'descongelou' },
 };
 const AILMENT_STATUS = { sleep: 'slp', poison: 'psn', burn: 'brn', paralysis: 'par', freeze: 'frz' };
+const BAD_POISON = ['toxic', 'poison-fang']; // envenenamento grave (dano crescente)
 // tipos imunes a cada status (3ª geração: Elétrico ainda podia ser paralisado)
 const STATUS_IMMUNE = { psn: ['poison', 'steel'], tox: ['poison', 'steel'], brn: ['fire'], frz: ['ice'] };
 const PARALYSIS_SKIP = 0.25;         // chance de perder o golpe paralisado
@@ -412,7 +440,11 @@ function battleStat(b, key) {
   return b.stats[key] * stageMult(stage(b, key)) * (key === 'spe' && st === 'par' ? PARALYSIS_SPEED : 1)
     * (key === 'atk' && st === 'brn' ? BURN_ATTACK : 1);
 }
-const statusLabel = (mon) => (mon.status ? STATUS[mon.status.id].label : '');
+// Toxic vira veneno comum ao sair da luta (trocar, capturar, batalha nova), como no jogo: o
+// dano crescente não acumula de uma batalha para a outra
+function calmPoison(mon) {
+  if (mon.status?.id === 'tox') mon.status = { id: 'psn' };
+}
 // item de cura que serve para o status (o específico antes do Full Heal)
 const cureFor = (status, bag) =>
   Object.keys(STATUS_CURES).find((item) => STATUS_CURES[item].includes(status) && bag[item] > 0) ?? null;
@@ -427,7 +459,7 @@ function effectLabel(mv) {
   const out = [];
   const chance = (c) => (c && c < 100 ? `${c}% ` : '');
   if (mv.name === 'rest') out.push('dorme e cura tudo');
-  if (AILMENT_LABELS[fx.ailment]) out.push(chance(fx.ailment_chance) + (mv.name === 'toxic' ? 'envenena (grave)' : AILMENT_LABELS[fx.ailment]));
+  if (AILMENT_LABELS[fx.ailment]) out.push(chance(fx.ailment_chance) + (BAD_POISON.includes(mv.name) ? 'envenena (grave)' : AILMENT_LABELS[fx.ailment]));
   if (fx.stats) {
     const who = fx.self ? '' : ' no alvo';
     out.push(chance(fx.stat_chance) + fx.stats.map(([k, n]) => `${STAGE_LABELS[k]} ${n > 0 ? '+' : '−'}${Math.abs(n)}`).join(', ') + who);
@@ -494,12 +526,15 @@ function afterMove(b, maxHp) {
 // efeitos do golpe que acertou (`hit`): status, confusão, preso, Leech Seed, atributos, dreno,
 // recuo e cura. Muda o status e os estágios na hora; PS (heal/recoil) fica para a batalha.
 // Devolve o que aconteceu, para a tela: { status, confused, trapped, seeded, stages, heal, recoil, failed }
-function applyEffects(att, def, name, hit, data, maxHpAtt, rng = Math.random) {
+// `hp`: PS atuais { att, def } (o alvo derrubado não recebe status nem perde atributos; Rest
+// com o PS cheio falha)
+function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random) {
   const mv = data.moves[name];
   const fx = mv.effects ?? {};
   const out = { stages: [] };
   if (hit.miss || hit.eff === 0) return out;
   if (name === 'rest') {
+    if (hp.att >= maxHpAtt) return { ...out, failed: true };
     att.mon.status = { id: 'slp', turns: REST_TURNS + 1 };
     out.heal = maxHpAtt;
     out.rest = true;
@@ -507,8 +542,9 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, rng = Math.random) {
   }
   const roll = (c) => !c || rng() * 100 < c;
   const targetTypes = data.pokemon[def.mon.species].types;
-  if (fx.ailment && roll(fx.ailment_chance) && (hit.damage > 0 || !isDamaging(mv))) {
-    const id = name === 'toxic' ? 'tox' : AILMENT_STATUS[fx.ailment];
+  const targetUp = hp.def > 0;
+  if (fx.ailment && targetUp && roll(fx.ailment_chance) && (hit.damage > 0 || !isDamaging(mv))) {
+    const id = BAD_POISON.includes(name) ? 'tox' : AILMENT_STATUS[fx.ailment];
     if (id) {
       if (inflict(def, id, data, rng, fx)) out.status = id;
       else if (!isDamaging(mv)) out.failed = true;
@@ -522,7 +558,7 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, rng = Math.random) {
       else out.failed = true;
     }
   }
-  if (fx.stats && roll(fx.stat_chance)) {
+  if (fx.stats && (fx.self || targetUp) && roll(fx.stat_chance)) {
     const who = fx.self ? att : def;
     for (const [key, n] of fx.stats) {
       const before = stage(who, key);
