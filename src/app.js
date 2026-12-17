@@ -1076,15 +1076,14 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const keep = { pc: was('.t-pc .slots'), others: mon.uid === teamUid ? was('.t-others .moves') : 0 };
     teamUid = mon.uid;
     $('view-team').innerHTML = `
-      <div class="view-bar"><span class="view-title">Time</span><span class="view-title">${player.party.length}/${PARTY_SIZE}</span></div>
       <div class="team-body">
         <ul class="slots t-party">${slots}</ul>
         ${sum.head}
         <span class="view-title t-moves-title">Movimentos</span>
         ${sum.stats}
         ${sum.moves}
-        ${strip('t-others', 'Outros movimentos · arraste para um dos movimentos', sum.others)}
-        ${strip('t-pc', `Outros Pokémons (${player.pc.length}) · arraste para a equipe`, `<ul class="slots pc" data-drop="pc">${pc || '<li class="muted">Vazio.</li>'}</ul>`)}
+        ${strip('t-others', 'Outros movimentos · arraste para seus movimentos', sum.others)}
+        ${strip('t-pc', `Outros Pokémons (${player.pc.length}) · arraste para a sua equipe`, `<ul class="slots pc" data-drop="pc">${pc || '<li class="muted">Vazio.</li>'}</ul>`)}
       </div>`;
     $('view-team').querySelectorAll('.slot[data-i]').forEach((b) => b.addEventListener('click', () => {
       teamSel = { where: b.dataset.where, i: Number(b.dataset.i) };
@@ -1396,7 +1395,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       t.setAttribute('aria-pressed', String(id === dexSel));
       t.title = caught ? p.display_name : '???';
     }
-    $('dex-count').textContent = `${dex.caught.length}/${allIds.length}`;
+    $('subtitle').textContent = `Pokédex de Kanto · ${dex.caught.length}/${allIds.length} capturados`; // no cabeçalho
   }
 
   function drawDexDetail() {
@@ -1442,11 +1441,12 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   let bagSel = null;
   function renderBag() {
     const { bag, money } = withProgress(loadPlayer());
-    $('bag-money').textContent = `₽ ${money.toLocaleString('pt-BR')}`;
     // "Outros" só aparece se tiver algo nele
     const used = new Set([...GAME_ITEMS, ...Object.keys(bag).filter((n) => bag[n] > 0)].filter((n) => data.items[n]).map((n) => bagPocketOf(data.items[n])));
     $('bag-pockets').innerHTML = Object.entries(BAG_POCKETS).filter(([k]) => used.has(k)).map(([k, label]) =>
-      `<button type="button" class="tab" role="tab" data-pocket="${k}" aria-selected="${k === pocket}">${label}</button>`).join('');
+      `<button type="button" class="tab" role="tab" data-pocket="${k}" aria-selected="${k === pocket}">${label}</button>`).join('')
+      // o dinheiro no fim da linha das abas
+      + `<span class="view-title bag-money" title="Dinheiro">₽ ${money.toLocaleString('pt-BR')}</span>`;
     $('bag-pockets').querySelectorAll('[data-pocket]').forEach((b) => b.addEventListener('click', () => {
       pocket = b.dataset.pocket;
       bagSel = null;

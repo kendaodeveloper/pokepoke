@@ -426,16 +426,17 @@ img, .walker { image-rendering: pixelated; }
 /* Time */
 .team-body {
   flex: 1; min-height: 0; display: grid; gap: 8px 12px;
-  /* metade esquerda: o time, o resumo com os status (numa faixa), os 4 golpes e, embaixo, os
-     outros movimentos; metade direita inteira: os outros Pokémon (PC) */
-  grid-template-columns: 168px minmax(0, 1fr) minmax(0, calc(50% - 6px));
+  /* esquerda: o resumo com os status (numa faixa), os 4 golpes e, embaixo, os outros
+     movimentos; no meio, o time (colado nos outros Pokémon, para arrastar entre os dois);
+     direita inteira: os outros Pokémon (PC) */
+  grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
   grid-template-rows: auto auto auto auto minmax(0, 1fr);
   grid-template-areas:
-    "party head pc"
-    "party st pc"
-    "party mv-t pc"
-    "party mv pc"
-    "others others pc";
+    "head party pc"
+    "st party pc"
+    "mv-t party pc"
+    "mv party pc"
+    "others party pc";
 }
 .slots { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 52px; gap: 6px; align-content: start; min-height: 0; }
 .t-party { grid-area: party; }
@@ -448,8 +449,9 @@ img, .walker { image-rendering: pixelated; }
 .st-cell { display: grid; gap: 3px; min-width: 0; }
 .st-cell small { font: 7px var(--px); color: var(--muted); white-space: nowrap; }
 .st-cell b { font-size: 13px; white-space: nowrap; }
-.st-cell.up small, .st-cell.up b { color: #d1401f; }
-.st-cell.down small, .st-cell.down b { color: #3a7bd5; }
+/* natureza: só o número muda de cor (sobe: vermelho; desce: azul); o nome fica cinza */
+.st-cell.up b { color: #d1401f; }
+.st-cell.down b { color: #3a7bd5; }
 /* os 4 golpes em 2 × 2 */
 .t-moves { grid-area: mv; align-self: start; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* (em 2 × 2 o card é estreito: o selo de tipo encolhe para o nome e os detalhes caberem) */
@@ -590,6 +592,8 @@ img, .walker { image-rendering: pixelated; }
 
 /* Mochila */
 .bag-pockets { flex: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.bag-pockets { align-items: center; }
+.bag-money { margin-left: auto; }
 .bag-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 260px; gap: 12px; }
 .bag-list { list-style: none; margin: 0; padding: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
 /* item que não tem: fica na lista, apagado (dá para ver o que é e quanto custa) */
