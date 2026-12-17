@@ -704,7 +704,7 @@ img, .walker { image-rendering: pixelated; }
 /* --- batalha ----------------------------------------------------------------------- */
 
 .battle { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; }
-.battle-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 12px; }
+.battle-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 275px; gap: 12px; }
 .battle-main { min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; container-type: inline-size; }
 
 /* log lateral: últimos acontecimentos, o mais novo em cima */
@@ -721,12 +721,17 @@ img, .walker { image-rendering: pixelated; }
 @media (prefers-reduced-motion: reduce) { .battle-log li.log-new { animation: none; } }
 .battle-log li { padding: 5px 8px; border-radius: 4px; background: var(--tile); }
 .battle-log li { display: grid; gap: 1px; }
-.battle-log time { justify-self: start; padding: 2px 5px; border-radius: 3px; font: 8px var(--px); color: var(--ink); background: color-mix(in srgb, var(--line) 22%, var(--tile)); } /* a hora numa etiqueta mais escura */
+/* a hora num cabeçalho mais escuro na largura do card (sem cobrir a faixa de cor da esquerda) */
+.battle-log time {
+  justify-self: stretch; margin: -5px -8px 2px -5px; padding: 3px 8px 3px 5px; border-radius: 0 4px 0 0;
+  font: 8px var(--px); color: var(--ink); background: color-mix(in srgb, var(--line) 22%, var(--tile));
+}
 .battle-log .log-line { display: block; }
 .log-good { box-shadow: inset 3px 0 0 #3cb371; }
 .log-bad { box-shadow: inset 3px 0 0 var(--accent); }
 .log-rare { box-shadow: inset 3px 0 0 #d9a400; font-weight: 600; }
 .log-trainer { box-shadow: inset 3px 0 0 var(--line); }
+.log-info { box-shadow: inset 3px 0 0 #3a86d9; } /* fora da batalha (batalha em…, cidade liberada): azul */
 .log-item { box-shadow: inset 3px 0 0 #e8890c; } /* cura automática (Poções, remédios, Revives): laranja */
 
 /* palco: o cenário do FireRed (240×112) com as duas plataformas; as posições em % seguem o

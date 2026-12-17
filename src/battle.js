@@ -135,7 +135,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (trainers) showIntro(queue[0].trainer); // o grito do 1º Pokémon vem no fim da apresentação
     else playMonCry(queue[0].mon, species(queue[0].mon));
     if (trainers) note(t('battle.log.wantsBattle', { name: queue[0].trainer.name }), 'trainer');
-    else note(t('battle.log.battleIn', { place: data.kanto.sections[sec].name }));
+    else note(t('battle.log.battleIn', { place: data.kanto.sections[sec].name }), 'info');
     // quem já passou do nível de evoluir (capturado ou ganho acima dele) evolui agora
     let evolved = false;
     for (const m of player.party) {
@@ -308,6 +308,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     let good = false;
     let evolvedNow = false;
     let beaten = null; // treinador vencido agora (o último Pokémon dele): { tr, prize }
+    const infos = []; // fora da batalha (cidade liberada): linhas em azul
     for (const m of player.party) {
       // quem derrubou ganha a XP mesmo se desmaiou junto (recuo do Struggle)
       if (!isAlive(m) && m !== me) continue;
@@ -331,7 +332,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       good = true; // subir de nível (Pokémon ou treinador) pinta a linha de verde
       // cidades que esse nível liberou
       for (const [town, lv] of Object.entries(TOWN_LEVELS)) {
-        if (lv > before && lv <= tLevel() && isUnlocked(town, player, data.growth)) big.push(t('battle.log.townUnlocked', { place: data.kanto.sections[town].name }));
+        if (lv > before && lv <= tLevel() && isUnlocked(town, player, data.growth)) infos.push(t('battle.log.townUnlocked', { place: data.kanto.sections[town].name }));
       }
     }
     if (foe.trainer) {
@@ -379,6 +380,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     }
     note(parts, good ? 'good' : '');
     for (const n of big) note(n, 'good');
+    for (const n of infos) note(n, 'info');
     if (evolvedNow && !beaten) playCry(EVOLVED_SOUND); // (vencendo um treinador, a fanfarra dele já toca)
     // o golpe que derrubou o adversário também pode ter derrubado quem usou (recuo do Struggle)
     if (!isAlive(me)) {
