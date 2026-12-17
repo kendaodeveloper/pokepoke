@@ -563,7 +563,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // posição de cada um antes do redesenho: quem continua na lista desliza (sprite + bola) até o
     // lugar novo, em vez de pular (quando um sai ou é capturado, os outros andam)
     const box = $('battle-grays');
-    const before = new Map([...box.querySelectorAll('.gray[data-uid]')].map((li) => [li.dataset.uid, li.getBoundingClientRect().left]));
+    const before = new Map([...box.querySelectorAll('.gray[data-uid]')].map((li) => [li.dataset.uid, li.getBoundingClientRect()]));
     // os que saem (empurrado por um novo, ou tentado com a bola): o card (sprite + bola), para
     // animar a saída a partir de onde estava
     const htmlOf = (uid) => box.querySelector(`.gray[data-uid="${uid}"]`)?.innerHTML;
@@ -588,19 +588,28 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // o que saiu (sprite + bola) desliza para a esquerda a partir de onde estava, fora do fluxo,
     // sumindo aos poucos (o espelho da entrada dos novos), e é removido no fim da animação
     // (fora do fluxo, na posição de antes; só visual: a bola dele não captura mais)
-    const ghost = (mon, html, cls, mark = '') => {
-      const li = document.createElement('li');
+    // `behind`: vai direto no palco, antes do sprite do jogador (por trás dele), em vez de na lista
+    const ghost = (mon, html, cls, mark = '', behind = false) => {
+      const li = document.createElement(behind ? 'div' : 'li');
       li.className = `gray ${cls}`;
       li.setAttribute('aria-hidden', 'true');
       li.innerHTML = (html ?? `<img src="${sprite(mon)}" alt="" width="48" height="48">`) + mark;
       li.querySelectorAll('button').forEach((b) => { b.tabIndex = -1; delete b.dataset.catch; });
       li.addEventListener('animationend', (e) => { if (e.target === li) li.remove(); });
-      box.prepend(li);
       const was = before.get(mon.uid);
-      li.style.left = was == null ? '-34px' : `${was - box.getBoundingClientRect().left}px`;
+      if (behind) {
+        const stage = $('battle-stage');
+        const st = stage.getBoundingClientRect();
+        stage.insertBefore(li, $('battle-me-img'));
+        li.style.left = `${(was?.left ?? box.getBoundingClientRect().left) - st.left - stage.clientLeft}px`;
+        li.style.top = `${(was?.top ?? box.getBoundingClientRect().top) - st.top - stage.clientTop}px`;
+        return;
+      }
+      box.prepend(li);
+      li.style.left = was == null ? '-34px' : `${was.left - box.getBoundingClientRect().left}px`;
     };
     if (leaving) {
-      ghost(leaving.mon, oldHtml, 'is-out');
+      ghost(leaving.mon, oldHtml, 'is-out', '', true); // sai deslizando por trás do Pokémon do jogador
       leaving = null;
     }
     // tentou capturar: o Pokémon some e a bola desce, para e some, com ✓ verde (pegou) ou ✗ vermelho (escapou) nela
@@ -611,7 +620,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     for (const li of box.querySelectorAll('.gray[data-uid]')) {
-      const was = before.get(li.dataset.uid);
+      const was = before.get(li.dataset.uid)?.left;
       const dx = was == null ? 0 : was - li.getBoundingClientRect().left;
       if (Math.abs(dx) > 0.5) li.animate([{ translate: `${dx}px 0` }, { translate: '0 0' }], { duration: 300, easing: 'ease-out' });
     }
