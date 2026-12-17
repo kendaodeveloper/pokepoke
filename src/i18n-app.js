@@ -84,9 +84,8 @@ Object.assign(I18N.pt, {
   'app.trade.one': 'um {name}',
   'app.trade.pair': '{old} por {got}',
   // mochila
-  'app.pocket.potions': 'Poções',
-  'app.pocket.cures': 'Remédios',
-  'app.pocket.revives': 'Reviver',
+  'app.pocket.medicine': 'Cura',
+  'app.pocket.berries': 'Frutas',
   'app.pocket.evolution': 'Evolução',
   'app.pocket.poke_balls': 'Poké Bolas',
   'app.pocket.key_items': 'Itens-chave',
@@ -317,9 +316,8 @@ Object.assign(I18N.en, {
   'app.trade.one': 'a {name}',
   'app.trade.pair': '{old} for {got}',
   // mochila
-  'app.pocket.potions': 'Potions',
-  'app.pocket.cures': 'Medicine',
-  'app.pocket.revives': 'Revives',
+  'app.pocket.medicine': 'Medicine',
+  'app.pocket.berries': 'Berries',
   'app.pocket.evolution': 'Evolution',
   'app.pocket.poke_balls': 'Poké Balls',
   'app.pocket.key_items': 'Key Items',

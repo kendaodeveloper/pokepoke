@@ -1874,28 +1874,28 @@
   },
   "chesto-berry": {
    "display_name": "Fruta Chesto",
-   "description": "Quando segurada por um Pokémon, é usada em batalha para acordá-lo.",
-   "effect": "Segurada: consumida quando adormecido para curar o sono."
+   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila.",
+   "effect": "Cura o sono."
   },
   "rawst-berry": {
    "display_name": "Fruta Rawst",
-   "description": "Quando segurada por um Pokémon, é usada em batalha para curar queimaduras.",
-   "effect": "Segurada: consumida quando queimado para curar a queimadura."
+   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila.",
+   "effect": "Cura a queimadura."
   },
   "aspear-berry": {
    "display_name": "Fruta Aspear",
-   "description": "Quando segurada por um Pokémon, é usada em batalha para descongelá-lo.",
-   "effect": "Segurada: consumida quando congelado para curar o congelamento."
+   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila.",
+   "effect": "Cura o congelamento."
   },
   "oran-berry": {
    "display_name": "Fruta Oran",
-   "description": "Quando segurada por um Pokémon, é usada em batalha para restaurar 10 PS.",
-   "effect": "Segurada: consumida com 1/2 dos PS máximos para recuperar 10 PS."
+   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila.",
+   "effect": "Restaura 10 PS."
   },
   "sitrus-berry": {
    "display_name": "Fruta Sitrus",
-   "description": "Quando segurada por um Pokémon, é usada em batalha para restaurar 30 PS.",
-   "effect": "Segurada: consumida com 1/2 dos PS máximos para recuperar 1/4 dos PS máximos."
+   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila.",
+   "effect": "Restaura 30 PS."
   },
   "silver-powder": {
    "display_name": "Pó Prateado",
@@ -1996,6 +1996,21 @@
    "display_name": "Doce Raro",
    "description": "Um doce cheio de energia. Aumenta em um o nível de um Pokémon.",
    "effect": "Aumenta em um o nível de um Pokémon."
+  },
+  "cheri-berry": {
+   "display_name": "Fruta Cheri",
+   "effect": "Cura a paralisia.",
+   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila."
+  },
+  "pecha-berry": {
+   "display_name": "Fruta Pecha",
+   "effect": "Cura o envenenamento.",
+   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila."
+  },
+  "lum-berry": {
+   "display_name": "Fruta Lum",
+   "effect": "Cura qualquer problema de status.",
+   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila."
   }
  },
  "abilities": {

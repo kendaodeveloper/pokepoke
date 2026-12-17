@@ -71,7 +71,8 @@ const RARE_WILDS = [
 const CATCH_RATE_MULT = 0.40;        // deixa a captura mais difícil (1 = fórmula do jogo; Master Ball sempre pega)
 const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'safari-ball': 1.75, 'ultra-ball': 2, 'master-ball': Infinity };
 // prioridade padrão do jogador (arrastável na batalha); a Master Ball começa desligada
-const DEFAULT_POTION_PREFS = ['potion', 'super-potion', 'hyper-potion', 'max-potion'].map((item) => ({ item, on: true }));
+// o Full Restore (enche o PS e cura o status) por último: é o mais caro
+const DEFAULT_POTION_PREFS = ['potion', 'super-potion', 'hyper-potion', 'max-potion', 'full-restore'].map((item) => ({ item, on: true }));
 // remédio de status: só o Full Heal (cura qualquer um; os específicos não existem no jogo)
 const DEFAULT_CURE_PREFS = [{ item: 'full-heal', on: true }];
 const DEFAULT_REVIVE_PREFS = ['revive', 'max-revive'].map((item) => ({ item, on: true }));
@@ -87,7 +88,8 @@ const hasRoom = (player) => player.party.length < PARTY_SIZE || player.pc.length
 const MAX_GRAYS = 5;
 const BATTLE_LOG_SIZE = 100;        // acontecimentos guardados no log lateral da batalha
 const POTIONS = {                    // HP curado por cada Potion (Infinity = enche)
-  potion: 20, 'super-potion': 50, 'hyper-potion': 200, 'max-potion': Infinity,
+  potion: 20, 'super-potion': 50, 'hyper-potion': 200, 'max-potion': Infinity, 'full-restore': Infinity,
+  'oran-berry': 10, 'sitrus-berry': 30, // frutas: só pela mochila (a cura automática usa as Poções)
 };
 const AUTO_HEAL_AT = 0.5;            // padrão da cura automática (HP abaixo de 50%); o jogador muda na batalha
 const AUTO_CATCH_LEVEL = 25;         // captura automática: liberada a partir deste nível de treinador
@@ -97,6 +99,18 @@ const BATTLE_SPEEDS = [{ x: 1, level: 1 }, { x: 2, level: 50 }, { x: 3, level: 7
 const TREASURE_CHANCE = 0.1;         // chance de um selvagem derrotado soltar um tesouro
 const RARE_CANDY = 'rare-candy';     // sobe 1 nível (usado pela mochila)
 const RARE_CANDY_CHANCE = 1 / 300;   // chance de um selvagem derrotado soltar um Rare Candy
+const BERRY_CHANCE = 0.08;           // chance de um selvagem derrotado soltar uma fruta (à parte do tesouro)
+const BERRIES = [                    // sorteio por peso entre as liberadas pelo nível do selvagem
+  { item: 'oran-berry', weight: 30, min: 1 },
+  { item: 'cheri-berry', weight: 14, min: 1 },
+  { item: 'pecha-berry', weight: 14, min: 1 },
+  { item: 'chesto-berry', weight: 12, min: 1 },
+  { item: 'rawst-berry', weight: 12, min: 1 },
+  { item: 'aspear-berry', weight: 8, min: 10 },
+  { item: 'sitrus-berry', weight: 8, min: 15 },
+  { item: 'lum-berry', weight: 2, min: 30 },
+];
+const ITEM_MAX = 999999;             // máximo de cada item na mochila (comprando ou ganhando); item-chave: 1
 const TREASURES = [                  // sorteio por peso entre os liberados pelo nível do selvagem
   { item: 'tiny-mushroom', weight: 40, min: 1 },
   { item: 'pearl', weight: 30, min: 1 },
@@ -122,7 +136,7 @@ const SHOPS = {                      // estoque de cada Poké Mart, na progress�
   MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod', 'safari-ball'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod'],
   MAPSEC_CINNABAR_ISLAND: STOCK_3,
   MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable'],
-  MAPSEC_INDIGO_PLATEAU: ['ultra-ball', 'master-ball', 'super-potion', 'hyper-potion', 'max-potion', 'full-heal', 'revive', 'max-revive', 'rare-candy'],
+  MAPSEC_INDIGO_PLATEAU: ['ultra-ball', 'master-ball', 'super-potion', 'hyper-potion', 'max-potion', 'full-restore', 'full-heal', 'revive', 'max-revive', 'rare-candy'],
 };
 // Pokémon à venda no Poké Mart (no lugar do prêmio do Game Corner); dá pra comprar vários
 const SHOP_MONS = {
@@ -483,9 +497,13 @@ const CRIT_RATES = [1 / 16, 1 / 8, 1 / 4, 1 / 3, 1 / 2]; // por estágio de crí
 const MULTI_HITS = [2, 2, 2, 3, 3, 3, 4, 5]; // 2–5 acertos: 37,5% / 37,5% / 12,5% / 12,5%
 const STAGE_LABELS = Object.fromEntries(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'].map((k) => [k, t(`game.stage.${k}`)]));
 // o que cada remédio cura (a ordem de uso é a prioridade do jogador, cure_prefs)
+const ALL_STATUS = ['slp', 'psn', 'tox', 'brn', 'par', 'frz'];
 const STATUS_CURES = {
-  'full-heal': ['slp', 'psn', 'tox', 'brn', 'par', 'frz'],
+  'full-heal': ALL_STATUS, 'full-restore': ALL_STATUS, // o Full Restore enche o PS e também cura
+  'cheri-berry': ['par'], 'chesto-berry': ['slp'], 'pecha-berry': ['psn', 'tox'], 'rawst-berry': ['brn'],
+  'aspear-berry': ['frz'], 'lum-berry': ALL_STATUS,
 };
+const isBerry = (name) => BERRIES.some((b) => b.item === name);
 const CATCH_STATUS_BONUS = { slp: 2, frz: 2, psn: 1.5, tox: 1.5, brn: 1.5, par: 1.5 };
 
 const between = ([lo, hi], rng) => lo + Math.floor(rng() * (hi - lo + 1));
@@ -838,7 +856,8 @@ function autoEvolve(mon, data, trainerLv = 1) {
 // o item serve para algo neste Pokémon agora? (quem não pode fica desabilitado na escolha)
 function canUseItem(name, mon, data, bag, trainerLv = 1) {
   const max = statsOf(mon, data, trainerLv).hp;
-  if (POTIONS[name]) return isAlive(mon) && (mon.hp ?? max) < max;
+  // Poção e fruta de PS: falta PS (o Full Restore serve também só para o status)
+  if (POTIONS[name]) return isAlive(mon) && ((mon.hp ?? max) < max || (!!mon.status && !!STATUS_CURES[name]?.includes(mon.status.id)));
   if (REVIVES[name]) return !isAlive(mon);
   if (STATUS_CURES[name]) return isAlive(mon) && !!mon.status && STATUS_CURES[name].includes(mon.status.id);
   if (name === RARE_CANDY) return mon.level < MAX_LEVEL;
@@ -853,8 +872,10 @@ function useItem(name, mon, data, bag, trainerLv = 1) {
   if (POTIONS[name]) {
     const before = mon.hp ?? max;
     mon.hp = Math.min(max, before + POTIONS[name]);
+    const cured = STATUS_CURES[name]?.includes(mon.status?.id) ? mon.status.id : null;
+    if (cured) delete mon.status;
     bag[name]--;
-    return { healed: mon.hp - before };
+    return { healed: mon.hp - before, cured };
   }
   if (REVIVES[name]) {
     mon.hp = Math.max(1, Math.floor(max * REVIVES[name]));
@@ -912,12 +933,23 @@ const isKeyItem = (item) => item.pocket === 'key_items';
 // tesouros (categoria loot) ficam num bolso próprio da mochila: são o que dá pra vender
 const pocketOf = (item) => (item.category === 'loot' ? 'treasures' : item.pocket);
 
-// tesouro solto por um selvagem derrotado (ou null)
-function rollTreasure(level, rng = Math.random) {
-  if (rng() >= TREASURE_CHANCE) return null;
-  const open = TREASURES.filter((t) => level >= t.min);
+// sorteio de um drop (tesouro, fruta) por um selvagem derrotado: `chance` de vir algo e, se vier,
+// um item por peso entre os liberados pelo nível (ou null)
+function rollDrop(table, chance, level, rng = Math.random) {
+  if (rng() >= chance) return null;
+  const open = table.filter((t) => level >= t.min);
   let r = rng() * open.reduce((s, t) => s + t.weight, 0);
   return (open.find((t) => (r -= t.weight) < 0) ?? open[open.length - 1]).item;
+}
+const rollTreasure = (level, rng) => rollDrop(TREASURES, TREASURE_CHANCE, level, rng);
+const rollBerry = (level, rng) => rollDrop(BERRIES, BERRY_CHANCE, level, rng);
+
+// põe `n` do item na mochila, sem passar do máximo (item-chave: 1); devolve quanto entrou
+function addItem(bag, name, n, data) {
+  const max = isKeyItem(data.items[name]) ? 1 : ITEM_MAX;
+  const add = Math.max(0, Math.min(n, max - (bag[name] ?? 0)));
+  bag[name] = (bag[name] ?? 0) + add;
+  return add;
 }
 
 // --- progressão: áreas liberadas, ginásios e Liga ---

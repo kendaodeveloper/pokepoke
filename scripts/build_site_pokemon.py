@@ -41,7 +41,14 @@ STONE_EFFECTS = {
     "water-stone": "Evolves an Eevee into Vaporeon, a Poliwhirl into Poliwrath, a Shellder into Cloyster, or a Staryu into Starmie.",
     "leaf-stone": "Evolves an Exeggcute into Exeggutor, a Gloom into Vileplume, or a Weepinbell into Victreebel.",
 }
-EXTRA_ITEMS = {"rare-candy"}  # usado pela mochila; selvagens derrotados soltam (bem raro)
+EXTRA_ITEMS = {"rare-candy", "cheri-berry", "pecha-berry", "lum-berry"}  # mochila e drops dos selvagens
+# frutas: só caem dos selvagens e se usam pela mochila (ninguém segura item)
+BERRY_EFFECTS = {
+    "oran-berry": "Restores 10 HP.", "sitrus-berry": "Restores 30 HP.", "cheri-berry": "Cures paralysis.",
+    "chesto-berry": "Cures sleep.", "pecha-berry": "Cures poison.", "rawst-berry": "Cures a burn.",
+    "aspear-berry": "Cures freezing.", "lum-berry": "Cures any status ailment.",
+}
+BERRY_DESCRIPTION = "A fruit dropped by wild Pokémon. It can only be used from the Bag."
 STAT_KEYS = {"hp": "hp", "attack": "atk", "defense": "def",
              "special-attack": "spa", "special-defense": "spd", "speed": "spe"}
 
@@ -312,7 +319,8 @@ def main():
         items.append({
             "id": i["id"], "name": i["name"], "display_name": i["display_name"], "price": i["price"],
             "pocket": i["pocket"].removeprefix("POCKET_").lower(), "category": i["category"],
-            "effect": STONE_EFFECTS.get(i["name"]) or text(i["effect"]), "description": text(i["description"]),
+            "effect": STONE_EFFECTS.get(i["name"]) or BERRY_EFFECTS.get(i["name"]) or text(i["effect"]),
+            "description": BERRY_DESCRIPTION if i["name"] in BERRY_EFFECTS else text(i["description"]),
             "image": copy(img, f"assets/items/{i['name']}.png") if has_img else None,
         })
     # Link Cable: não existe no jogo; substitui a evolução por troca (ícone do Itemfinder)

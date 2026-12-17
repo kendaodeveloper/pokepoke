@@ -1011,23 +1011,24 @@ const VIEW_SUBTITLES = {
 };
 const STARTING_BAG = { 'poke-ball': 25, potion: 5 };
 // todos os itens que dá para ter (os que as lojas vendem e os tesouros dos selvagens)
-const GAME_ITEMS = [...new Set([...Object.values(SHOPS).flat(), ...TREASURES.map((t) => t.item), ...Object.keys(STARTING_BAG), RARE_CANDY])];
+const GAME_ITEMS = [...new Set([...Object.values(SHOPS).flat(), ...TREASURES.map((t) => t.item), ...Object.keys(STARTING_BAG), RARE_CANDY, ...BERRIES.map((b) => b.item)])];
 // itens que a mochila usa num Pokémon do time (botão Usar)
 const usableItem = (item) => !!(POTIONS[item.name] || REVIVES[item.name] || STATUS_CURES[item.name]
   || item.name === RARE_CANDY || item.category === 'evolution');
 // ordem na mochila: Poções, remédios de status, Revives e bolas como na batalha; tesouros do
 // mais barato ao mais caro; o resto (pedras, varas…) na ordem do jogo
 const BAG_ORDER = [DEFAULT_POTION_PREFS, DEFAULT_CURE_PREFS, DEFAULT_REVIVE_PREFS, DEFAULT_BALL_PREFS]
-  .flatMap((prefs) => prefs.map((p) => p.item)).concat(TREASURES.map((t) => t.item));
+  .flatMap((prefs) => prefs.map((p) => p.item)).concat(BERRIES.map((b) => b.item), TREASURES.map((t) => t.item));
 const STARTING_MONEY = 3000;
 const BADGE_COUNT = 8;
-// abas da mochila: o bolso "Itens" do jogo é separado por uso (Poções, remédios, Revives, evolução)
+// abas da mochila: o bolso "Itens" do jogo é separado por uso (cura — Poções, remédios e
+// Revives —, frutas e evolução)
 const BAG_POCKETS = {
-  potions: t('app.pocket.potions'), cures: t('app.pocket.cures'), revives: t('app.pocket.revives'), evolution: t('app.pocket.evolution'),
+  medicine: t('app.pocket.medicine'), berries: t('app.pocket.berries'), evolution: t('app.pocket.evolution'),
   poke_balls: t('app.pocket.poke_balls'), key_items: t('app.pocket.key_items'), treasures: t('app.pocket.treasures'), items: t('app.pocket.items'),
 };
-const bagPocketOf = (item) => (POTIONS[item.name] ? 'potions' : STATUS_CURES[item.name] ? 'cures'
-  : REVIVES[item.name] ? 'revives' : item.category === 'evolution' ? 'evolution' : pocketOf(item));
+const bagPocketOf = (item) => (isBerry(item.name) ? 'berries' : POTIONS[item.name] || STATUS_CURES[item.name] || REVIVES[item.name] ? 'medicine'
+  : item.category === 'evolution' ? 'evolution' : pocketOf(item));
 // STAT_KEYS vem do game.js
 const STAT_NAMES = Object.fromEntries(STAT_KEYS.map((k) => [k, t(`app.stat.${k}`)]));
 const STAT_SHORT = Object.fromEntries(STAT_KEYS.map((k) => [k, t(`app.statShort.${k}`)]));
@@ -1060,6 +1061,11 @@ function withProgress(player) {
   p.cure_prefs ??= DEFAULT_CURE_PREFS.map((x) => ({ ...x }));
   p.revive_prefs ??= DEFAULT_REVIVE_PREFS.map((x) => ({ ...x }));
   p.ball_prefs ??= DEFAULT_BALL_PREFS.map((x) => ({ ...x }));
+  // item novo numa lista padrão (o Full Restore) entra no fim da lista de quem já jogava
+  for (const [key, defs] of [['potion_prefs', DEFAULT_POTION_PREFS], ['cure_prefs', DEFAULT_CURE_PREFS],
+    ['revive_prefs', DEFAULT_REVIVE_PREFS], ['ball_prefs', DEFAULT_BALL_PREFS]]) {
+    for (const d of defs) if (!p[key].some((x) => x.item === d.item)) p[key] = [...p[key], { ...d }];
+  }
   p.champion ??= false;
   p.hall_of_fame ??= [];
   return p;
@@ -1552,7 +1558,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   }
 
   // --- Mochila: bolsos, lista de itens e descrição ---
-  let pocket = 'potions';
+  let pocket = 'medicine';
   let bagSel = null;
   let bagUse = false; // escolhendo em qual Pokémon usar o item selecionado
   function renderBag() {
@@ -1597,7 +1603,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     // onde conseguir: as lojas que vendem (na ordem do jogo) ou, tesouro, os selvagens derrotados
     const shops = it ? Object.keys(SHOPS).filter((sec) => SHOPS[sec].includes(bagSel))
       .sort((x, y) => townLevel(x) - townLevel(y)) : [];
-    const treasure = TREASURES.find((t) => t.item === bagSel);
+    const treasure = [...TREASURES, ...BERRIES].find((t) => t.item === bagSel); // tesouros e frutas: drops
     const shopList = shops.length === Object.keys(SHOPS).length ? t('app.bag.allShops')
       : shops.map((sec) => data.kanto.sections[sec].name).join(', ');
     // o Rare Candy é vendido (Índigo) e também cai dos selvagens: mostra os dois
@@ -1627,7 +1633,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       ? `<div class="bag-title">${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
         <strong>${it.display_name}</strong></div><p>${it.description ?? ''}</p>
         <p class="muted">${it.effect ?? ''}</p>${pocketOf(it) === 'treasures'
-          ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it).toLocaleString(LOCALE) })}</p>` : priceOf(it) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it).toLocaleString(LOCALE) })}</p>` : ''}${where}${useBtn}${picker}`
+          ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it).toLocaleString(LOCALE) })}</p>` : priceOf(it) && !isBerry(it.name) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it).toLocaleString(LOCALE) })}</p>` : ''}${where}${useBtn}${picker}`
       : `<p class="muted">${t('app.bag.pick')}</p>`;
     const detail = $('bag-detail');
     detail.querySelector('[data-use-open]')?.addEventListener('click', () => {
@@ -1654,7 +1660,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const res = useItem(bagSel, mon, data, player.bag, trainerLevel(player.trainer_exp, data.growth));
     if (!res) return;
     const msgs = [];
-    if (res.healed != null) msgs.push(t('app.use.healed', { name, n: res.healed }));
+    if (res.healed) msgs.push(t('app.use.healed', { name, n: res.healed }));
     if (res.revived != null) msgs.push(t('app.use.revived', { name, hp: res.revived }));
     if (res.cured) msgs.push(t('app.use.cured', { name, cure: STATUS[res.cured].cure }));
     if (res.levels?.length) msgs.push(t('app.use.level', { name, level: mon.level }));
@@ -1715,7 +1721,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     // Pokémon à venda (SHOP_MONS) entram como linhas `mon-<id>`, depois dos itens
     const monsOwned = (id) => [...player.party, ...player.pc].filter((m) => m.species === id).length;
     const rows = shopTab === 'buy'
-      ? [...stock.map((name) => ({ name, price: priceOf(data.items[name]), max: isKeyItem(data.items[name]) ? 1 : 99 })),
+      // até o máximo da mochila (ITEM_MAX; item-chave: 1), descontado o que já tem
+      ? [...stock.map((name) => ({ name, price: priceOf(data.items[name]), max: (isKeyItem(data.items[name]) ? 1 : ITEM_MAX) - owned(name) })),
         ...(SHOP_MONS[sec] || []).map((m) => ({ name: `mon-${m.id}`, price: m.price, max: 99, mon: m }))]
       // vender: sempre os tesouros que os selvagens soltam (os que não tem ficam apagados), mais
       // qualquer outro tesouro que esteja na mochila
@@ -1737,7 +1744,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       <ul class="shop-list">${rows.length ? rows.map(({ name, price, max, mon }) => {
         const it = mon ? null : data.items[name];
         const sp = mon && data.pokemon[mon.id];
-        // Máx. (e limite do +): comprando, o que o dinheiro paga só deste item (até 99, mínimo 1);
+        // Máx. (e limite do +): comprando, o que o dinheiro paga só deste item (até encher a mochila, mínimo 1);
         // vendendo, tudo o que tem. Se o dinheiro baixou (comprou noutra linha), a quantidade
         // escolhida desce até o novo Máx.
         const top = shopTab === 'buy' ? Math.max(1, Math.min(max, Math.floor(player.money / price))) : max;
@@ -1746,7 +1753,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         const total = price * qty;
         const had = shopTab === 'buy' && !mon && isKeyItem(it) && owned(name) > 0; // item-chave: só um
         const none = shopTab === 'sell' && !max; // tesouro que não tem: aparece apagado
-        const can = shopTab === 'sell' ? !none : total <= player.money && !had;
+        const full = shopTab === 'buy' && !mon && !had && max <= 0; // já tem o máximo
+        const can = shopTab === 'sell' ? !none : total <= player.money && !had && !full;
         return `<li class="shop-row${none ? ' none' : ''}">
           ${mon ? `<span class="picon" style="background-image:url(${sp.images.icon})"></span>` : `<img src="${it.image}" alt="" width="24" height="24">`}
           <span class="shop-name">${mon ? `${sp.display_name} ${lvText(mon.level)}` : it.display_name}<small class="muted">₽ ${price.toLocaleString(LOCALE)} · ${mon
@@ -1795,8 +1803,9 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       if (isKeyItem(it) && player.bag[name] > 0) return;
       const cost = priceOf(it) * qty;
       if (cost > player.money) return;
-      player.money -= cost;
-      player.bag[name] = (player.bag[name] ?? 0) + qty;
+      qty = addItem(player.bag, name, qty, data); // não passa do máximo
+      if (!qty) return;
+      player.money -= priceOf(it) * qty;
       toast(t('app.toast.bought', { qty, name: it.display_name }), 'good');
     } else {
       qty = Math.min(qty, player.bag[name] ?? 0);

@@ -1014,7 +1014,7 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .shop-name small { font-weight: 400; font-size: 11px; }
 .stepper { display: flex; align-items: center; gap: 6px; }
 /* larguras fixas: mais dígitos na quantidade ou no total não empurram a linha */
-.stepper-qty { width: 3ch; text-align: center; font: 9px var(--px); }
+.stepper-qty { width: 6ch; text-align: center; font: 9px var(--px); }
 .stepper-max { width: auto; padding: 0 8px; font: 7px var(--px); }
 .shop-row .btn { width: 170px; padding: 6px 10px; font-size: 7px; white-space: nowrap; }
 /* no celular a quantidade e o botão ficam empilhados à direita do nome */

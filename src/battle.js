@@ -336,14 +336,13 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       vols = {}; // outro selvagem é outra batalha: estágios, confusão e preso do time voltam ao normal
       player.party.forEach(calmPoison);
       const treasure = rollTreasure(foe.mon.level);
-      if (treasure) {
-        player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
-        parts.push(`+${data.items[treasure].display_name}`); // item: aparece, mas não pinta a linha
-      }
+      if (treasure && addItem(player.bag, treasure, 1, data)) parts.push(`+${data.items[treasure].display_name}`); // item: aparece, mas não pinta a linha
+      // fruta: sorteio à parte (pode vir junto com o tesouro)
+      const berry = rollBerry(foe.mon.level);
+      if (berry && addItem(player.bag, berry, 1, data)) parts.push(`+${data.items[berry].display_name}`);
       // Rare Candy: bem raro, e à parte do tesouro (pode vir junto)
       if (Math.random() < RARE_CANDY_CHANCE) {
-        player.bag[RARE_CANDY] = (player.bag[RARE_CANDY] ?? 0) + 1;
-        big.push(`+${data.items[RARE_CANDY].display_name}`);
+        if (addItem(player.bag, RARE_CANDY, 1, data)) big.push(`+${data.items[RARE_CANDY].display_name}`);
       }
       queue.push(wild());
     }
@@ -489,6 +488,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (!potion) return;
     heal(me, POTIONS[potion]);
     player.bag[potion]--;
+    // Full Restore: cura o status junto
+    if (STATUS_CURES[potion]?.includes(me.status?.id)) {
+      me.status = null;
+      drawMe();
+    }
     note(t('battle.log.usedItem', { item: data.items[potion].display_name, name: logName(me) }));
     save();
     drawFoot();

@@ -583,15 +583,37 @@
   "image": "assets/items/nugget.png"
  },
  {
+  "id": 126,
+  "name": "cheri-berry",
+  "display_name": "Cheri Berry",
+  "price": 20,
+  "pocket": "berry_pouch",
+  "category": "medicine",
+  "effect": "Cures paralysis.",
+  "description": "A fruit dropped by wild Pokémon. It can only be used from the Bag.",
+  "image": "assets/items/cheri-berry.png"
+ },
+ {
   "id": 127,
   "name": "chesto-berry",
   "display_name": "Chesto Berry",
   "price": 20,
   "pocket": "berry_pouch",
   "category": "medicine",
-  "effect": "Held: Consumed when asleep to cure sleep.",
-  "description": "When held by a POKéMON, it will be used in battle to wake up.",
+  "effect": "Cures sleep.",
+  "description": "A fruit dropped by wild Pokémon. It can only be used from the Bag.",
   "image": "assets/items/chesto-berry.png"
+ },
+ {
+  "id": 128,
+  "name": "pecha-berry",
+  "display_name": "Pecha Berry",
+  "price": 20,
+  "pocket": "berry_pouch",
+  "category": "medicine",
+  "effect": "Cures poison.",
+  "description": "A fruit dropped by wild Pokémon. It can only be used from the Bag.",
+  "image": "assets/items/pecha-berry.png"
  },
  {
   "id": 129,
@@ -600,8 +622,8 @@
   "price": 20,
   "pocket": "berry_pouch",
   "category": "medicine",
-  "effect": "Held: Consumed when burned to cure a burn.",
-  "description": "When held by a POKéMON, it will be used in battle to heal a burn.",
+  "effect": "Cures a burn.",
+  "description": "A fruit dropped by wild Pokémon. It can only be used from the Bag.",
   "image": "assets/items/rawst-berry.png"
  },
  {
@@ -611,8 +633,8 @@
   "price": 20,
   "pocket": "berry_pouch",
   "category": "medicine",
-  "effect": "Held: Consumed when frozen to cure frozen.",
-  "description": "When held by a POKéMON, it will be used in battle for defrosting.",
+  "effect": "Cures freezing.",
+  "description": "A fruit dropped by wild Pokémon. It can only be used from the Bag.",
   "image": "assets/items/aspear-berry.png"
  },
  {
@@ -622,9 +644,20 @@
   "price": 20,
   "pocket": "berry_pouch",
   "category": "medicine",
-  "effect": "Held: Consumed at 1/2 max HP to recover 10 HP.",
-  "description": "When held by a POKéMON, it will be used in battle to restore 10 HP.",
+  "effect": "Restores 10 HP.",
+  "description": "A fruit dropped by wild Pokémon. It can only be used from the Bag.",
   "image": "assets/items/oran-berry.png"
+ },
+ {
+  "id": 134,
+  "name": "lum-berry",
+  "display_name": "Lum Berry",
+  "price": 20,
+  "pocket": "berry_pouch",
+  "category": "medicine",
+  "effect": "Cures any status ailment.",
+  "description": "A fruit dropped by wild Pokémon. It can only be used from the Bag.",
+  "image": "assets/items/lum-berry.png"
  },
  {
   "id": 135,
@@ -633,8 +666,8 @@
   "price": 20,
   "pocket": "berry_pouch",
   "category": "medicine",
-  "effect": "Held: Consumed at 1/2 max HP to recover 1/4 max HP.",
-  "description": "When held by a POKéMON, it will be used in battle to restore 30 HP.",
+  "effect": "Restores 30 HP.",
+  "description": "A fruit dropped by wild Pokémon. It can only be used from the Bag.",
   "image": "assets/items/sitrus-berry.png"
  },
  {
