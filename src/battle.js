@@ -421,7 +421,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       const toParty = player.party.length < PARTY_SIZE;
       (toParty ? player.party : player.pc).push(caught);
       const firstTime = isNewCatch(mon, player.dex); // espécie nova ou 1º shiny dela
-      player.chain = nextChain(player.chain, mon); // chain de capturas seguidas (shiny zera)
+      player.chain = nextChain(player.chain, mon); // chain de capturas seguidas da mesma espécie
       drawChain();
       markCaught(player.dex, caught);
       drawFoeInfo(); // se for a mesma espécie do selvagem atual, a pokébola aparece já
@@ -728,7 +728,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     drawFoot();
   }
 
-  // chain de capturas no palco: ícone da espécie, "Chain ×3" e a chance de shiny dela agora
+  // chain de capturas no palco: ícone da espécie e "Chain ×3"
   function drawChain() {
     const el = $('battle-chain');
     if (!el) return;
@@ -744,8 +744,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (!c?.n) return;
     const sp = data.pokemon[c.species];
     el.innerHTML = `<span class="picon" style="background-image:url(${sp.images.icon})"></span>
-      <span>Chain ×${c.n}</span><span class="chain-odds">✨ 1 em ${Math.round(1 / shinyChanceFor(c.species, c))}</span>`;
-    el.title = `${sp.display_name}: ${c.n} capturado${c.n > 1 ? 's' : ''} em sequência. Capturar outra espécie recomeça a chain; capturar o shiny zera`;
+      <span>Chain ×${c.n}</span>`;
+    el.title = `${sp.display_name}: ${c.n} capturado${c.n > 1 ? 's' : ''} em sequência (mais chance de shiny dele). Capturar outra espécie recomeça a chain`;
   }
 
   // velocidade escolhida, se já liberada (senão, a maior liberada)

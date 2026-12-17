@@ -3,12 +3,12 @@
 // Toda aleatoriedade vem de `rng` (padrão Math.random), para dar pra reproduzir um sorteio.
 
 const MAX_LEVEL = 100;
-const SHINY_CHANCE = 1 / 512;        // por selvagem e para o inicial
+const SHINY_CHANCE = 1 / 1024;       // por selvagem e para o inicial (no jogo é 1/8192)
 // chain: capturas seguidas da mesma espécie (player.chain = { species, n }) aumentam a chance de
-// shiny dela: +25% por captura, até ×4 (1/128) com 12 seguidas. Capturar outra espécie começa
-// outra chain; capturar o shiny dela zera
-const SHINY_CHAIN_STEP = 0.25;
-const SHINY_CHAIN_MAX = 12;
+// shiny dela: ~+18,5% por captura, até 1 em 100 com 50 seguidas. Capturar outra espécie começa outra
+// chain; capturar o shiny dela conta como mais uma (não zera)
+const SHINY_CHAIN_STEP = (1024 / 100 - 1) / 50; // ≈ 0,185: com 50 seguidas, 1 em 100
+const SHINY_CHAIN_MAX = 50;
 const SHINY_STAT_MULT = 3;           // base stats × 3
 const LEGENDARY_CHANCE = 0.005;      // por selvagem, só na seção do lendário
 const MEW_CHANCE = 0.0005;           // por selvagem, em qualquer seção com selvagens
@@ -650,9 +650,8 @@ function wildTable(sec, encounters, bag = null) {
 // chance de shiny da espécie para o jogador (sobe se ela é a da chain atual)
 const shinyChanceFor = (id, chain = null) =>
   SHINY_CHANCE * (1 + (chain?.species === id ? Math.min(chain.n, SHINY_CHAIN_MAX) * SHINY_CHAIN_STEP : 0));
-// depois de uma captura: soma na chain da espécie, começa outra (espécie diferente) ou zera (shiny)
-const nextChain = (chain, mon) => (mon.shiny ? { species: mon.species, n: 0 }
-  : chain?.species === mon.species ? { species: mon.species, n: chain.n + 1 } : { species: mon.species, n: 1 });
+// depois de uma captura: soma na chain da espécie (shiny também) ou começa outra (espécie diferente)
+const nextChain = (chain, mon) => (chain?.species === mon.species ? { species: mon.species, n: chain.n + 1 } : { species: mon.species, n: 1 });
 
 // `chain`: a sequência de capturas do jogador (player.chain), que aumenta o shiny da espécie dela
 function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null, chain = null) {

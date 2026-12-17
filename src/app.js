@@ -1488,13 +1488,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     $('subtitle').textContent = `Pokédex · ${dex.caught.length}/${allIds.length} Pokémons capturados`; // no cabeçalho
   }
 
-  // chance de shiny da espécie agora (sobe se ela é a da chain de capturas), "1 em 256"
-  function shinyOddsHtml(id) {
-    const { chain } = withProgress(loadPlayer());
-    const n = chain?.species === id ? chain.n : 0;
-    const odds = Math.round(1 / shinyChanceFor(id, chain));
-    return `<p class="muted"><strong>Chance de shiny ✨:</strong> 1 em ${odds}${n ? ` (chain ×${n})` : ''}</p>`;
-  }
 
   function drawDexDetail() {
     const box = $('dex-detail');
@@ -1520,8 +1513,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       <span class="types">${typeIcons(p.types)}</span>
       <span class="muted">${p.genus} · ${p.height_m.toLocaleString('pt-BR')} m · ${p.weight_kg.toLocaleString('pt-BR')} kg</span>
       <p class="dex-entry">${p.dex_entry ?? ''}</p>
-      <p class="muted"><strong>Onde encontrar:</strong> ${where.length ? where.join(', ') : 'evolução'}</p>
-      ${shinyOddsHtml(p.id)}`;
+      <p class="muted"><strong>Onde encontrar:</strong> ${where.length ? where.join(', ') : 'evolução'}</p>`;
     box.querySelector('.dex-close').addEventListener('click', () => $('view-dex').classList.remove('has-detail'));
     box.querySelectorAll('[data-shiny]').forEach((b) => b.addEventListener('click', () => {
       dexShiny = b.dataset.shiny === '1';
@@ -1844,7 +1836,8 @@ async function main() {
       playCry(DEFEAT_SOUND); // o jingle de derrota (selvagens, ginásio ou Liga)
       const p = withProgress(loadPlayer());
       healParty(p.party);
-      savePlayer({ ...p, location: p.center, cell: null });
+      // time todo desmaiado: volta ao Centro e perde a chain de capturas
+      savePlayer({ ...p, location: p.center, cell: null, chain: null });
       const place = kanto.sections[p.center].name;
       toast(`${lostTo ? `Você perdeu para ${lostTo}…` : 'Seu time desmaiou…'} voltando ${p.center === 'MAPSEC_PALLET_TOWN' ? 'para casa' : `para o Centro Pokémon de ${place}`}.`, 'bad');
       menu.showView('map', true);
