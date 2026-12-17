@@ -1045,8 +1045,8 @@ function withProgress(player) {
 
 // ícone do PC (monitor) do botão de mandar para o PC
 const PC_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v9H2zM4 4v5h8V4zM6 12h4v1h2v1H4v-1h2z"/></svg>';
-// ícone de soltar (seta saindo da caixa) do botão de liberar um Pokémon do PC
-const RELEASE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h7v2H4v8h5v2H2zM10 4l4 4-4 4V9H6V7h4z"/></svg>';
+// ícone de X do botão de liberar um Pokémon do PC (duas barras cruzadas, preenchidas como o do PC)
+const RELEASE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2 8 6.5 12.5 2 14 3.5 9.5 8 14 12.5 12.5 14 8 9.5 3.5 14 2 12.5 6.5 8 2 3.5z"/></svg>';
 
 const pad3 = (n) => String(n).padStart(3, '0');
 
