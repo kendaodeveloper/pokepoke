@@ -33,6 +33,7 @@ GENERATIONS = ["generation-i", "generation-ii", "generation-iii", "generation-iv
 EVO_ITEMS = {"fire-stone", "water-stone", "thunder-stone", "leaf-stone", "moon-stone"}
 ITEM_CATEGORIES = {"healing", "status-cures", "revival", "pp-recovery"}
 RODS = {"old-rod", "good-rod", "super-rod"}  # vendidas nas lojas; liberam a pesca
+EXTRA_ITEMS = {"rare-candy"}  # usado pela mochila; selvagens derrotados soltam (bem raro)
 STAT_KEYS = {"hp": "hp", "attack": "atk", "defense": "def",
              "special-attack": "spa", "special-defense": "spd", "speed": "spe"}
 
@@ -235,7 +236,7 @@ def main():
     all_moves = {m["name"]: m for m in load(os.path.join(DATA, "moves.json"))}
     all_items = {i["name"]: i for i in load(os.path.join(DATA, "items.json"))}
 
-    pokemon, used_moves, used_items, used_abilities = [], set(), set(EVO_ITEMS), set()
+    pokemon, used_moves, used_items, used_abilities = [], set(), set(EVO_ITEMS) | EXTRA_ITEMS, set()
     for p in dex:
         n = f"{p['id']:03d}"
         ls = p["learnset_frlg"]

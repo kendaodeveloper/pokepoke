@@ -537,8 +537,6 @@ img, .walker { image-rendering: pixelated; }
 .slot.drop-target, .slot-empty.drop-target, .mv-row.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; }
 .mv-row[draggable="true"] { cursor: grab; }
 .mv-row.dragging { opacity: .4; }
-.sum-evolve .btn { width: auto; padding: 6px 10px; font-size: 7px; }
-.sum-evolve { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 45%; }
 .slot {
   width: 100%;
   height: 100%;
@@ -627,7 +625,7 @@ img, .walker { image-rendering: pixelated; }
 .bag-pockets { flex: none; display: flex; flex-wrap: wrap; gap: 6px; }
 .bag-pockets { align-items: center; }
 .bag-money { margin-left: auto; }
-.bag-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 260px; gap: 12px; }
+.bag-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 300px; gap: 12px; }
 .bag-list { list-style: none; margin: 0; padding: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
 /* item que não tem: fica na lista, apagado (dá para ver o que é e quanto custa) */
 .bag-item.none { opacity: .45; filter: grayscale(1); }
@@ -656,6 +654,23 @@ img, .walker { image-rendering: pixelated; }
 .bag-detail p { margin: 6px 0 0; }
 /* nome do item centralizado na altura do ícone */
 .bag-title { display: flex; align-items: center; justify-content: center; gap: 8px; }
+/* Usar: o botão no fim do detalhe e, aberto, os Pokémon do time para escolher (2 por linha) */
+.bag-use { width: auto; margin-top: 12px; padding: 8px 18px; font-size: 8px; }
+.use-pick { width: 100%; margin-top: 12px; display: grid; gap: 8px; justify-items: center; }
+.use-mons { width: 100%; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.use-mon {
+  width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 1px 6px;
+  align-items: center; padding: 4px 6px; text-align: left; font: inherit; color: var(--ink);
+  background: var(--panel); border: 2px solid var(--line); border-radius: 6px; cursor: pointer;
+}
+.use-mon .picon { grid-row: 1 / 4; }
+.use-mon:hover:not(:disabled) { background: var(--tile-on); }
+.use-mon:disabled { opacity: .4; cursor: not-allowed; border-color: transparent; }
+.use-mon:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.use-name { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.use-lv { font: 7px var(--px); color: var(--muted); white-space: nowrap; overflow: hidden; }
+.use-lv .status-badge { margin-left: 2px; }
+.use-pick .btn { width: auto; padding: 6px 14px; font-size: 7px; }
 
 /* Cartão de treinador */
 /* o cartão fica centralizado com largura de cartão, em vez de esticar na tela toda */
@@ -829,7 +844,6 @@ img, .walker { image-rendering: pixelated; }
 .me > .team-cards li.team-card.empty { min-height: 0; height: 100%; }
 .me > .team-cards .team-slot { min-height: 0; }
 .me > .me-moves { grid-column: 2; grid-row: 2; }
-.evo-tag { justify-self: start; font: 7px var(--px); color: var(--accent-ink); background: var(--accent); border-radius: 3px; padding: 1px 3px; }
 .me-moves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .me-moves li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0 6px; padding: 6px; background: var(--tile); border-radius: 6px; font-size: 13px; }
 .me-moves .mv-name { grid-column: 3; grid-row: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -876,11 +890,6 @@ img, .walker { image-rendering: pixelated; }
 .team-card .bar.xp > span { background: #3a9ad9; }
 .team-card { position: relative; }
 .team-slot { position: relative; }
-.evo-tags { position: absolute; top: 4px; right: 4px; display: flex; gap: 2px; }
-.evo-tags .evo-tag { display: inline-flex; align-items: center; gap: 2px; font-size: 6px; border: 0; cursor: pointer; }
-.evo-tags .evo-tag img { image-rendering: pixelated; }
-.evo-tags .evo-tag:hover { filter: brightness(1.1); }
-.evo-tags .evo-tag:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .team-card:hover:not(:disabled) { background: var(--tile-on); }
 .team-card.on { border-color: var(--accent); background: var(--tile-on); cursor: default; }
 .team-card.out { opacity: .4; filter: grayscale(1); cursor: not-allowed; }
@@ -1285,7 +1294,8 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   .view-dex.has-detail .dex-detail, #view-dex.has-detail .dex-detail { display: flex; }
   /* fica no canto (o conteúdo é centralizado na altura) */
   .dex-close { display: grid; place-items: center; position: absolute; top: 8px; right: 8px; }
-  .bag-body { grid-template-rows: 1fr auto; }
+  .bag-body { grid-template-rows: minmax(96px, 1fr) auto; }
+  .bag-detail { max-height: 55dvh; } /* com a escolha do Pokémon aberta, a lista continua aparecendo */
   /* no celular o retrato fica menor, ainda à direita dos dados */
   .tcard { padding: 12px; gap: 12px; }
   .card-body { gap: 10px; }

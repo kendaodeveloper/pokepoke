@@ -95,6 +95,8 @@ const AUTO_CATCH_LEVEL = 25;         // captura automática: liberada a partir d
 // nível de treinador que libera cada uma
 const BATTLE_SPEEDS = [{ x: 1, level: 1 }, { x: 2, level: 50 }, { x: 3, level: 75 }];
 const TREASURE_CHANCE = 0.1;         // chance de um selvagem derrotado soltar um tesouro
+const RARE_CANDY = 'rare-candy';     // sobe 1 nível (usado pela mochila)
+const RARE_CANDY_CHANCE = 1 / 300;   // chance de um selvagem derrotado soltar um Rare Candy
 const TREASURES = [                  // sorteio por peso entre os liberados pelo nível do selvagem
   { item: 'tiny-mushroom', weight: 40, min: 1 },
   { item: 'pearl', weight: 30, min: 1 },
@@ -829,6 +831,54 @@ function autoEvolve(mon, data, trainerLv = 1) {
     out.push(e.id);
   }
   return out;
+}
+
+// --- itens usados pela mochila num Pokémon do time ---
+
+// o item serve para algo neste Pokémon agora? (quem não pode fica desabilitado na escolha)
+function canUseItem(name, mon, data, bag, trainerLv = 1) {
+  const max = statsOf(mon, data, trainerLv).hp;
+  if (POTIONS[name]) return isAlive(mon) && (mon.hp ?? max) < max;
+  if (REVIVES[name]) return !isAlive(mon);
+  if (STATUS_CURES[name]) return isAlive(mon) && !!mon.status && STATUS_CURES[name].includes(mon.status.id);
+  if (name === RARE_CANDY) return mon.level < MAX_LEVEL;
+  return evolutionOptions(mon, data.pokemon[mon.species], bag).some((o) => o.item === name);
+}
+
+// usa o item (gasta 1) e devolve o que aconteceu: { healed } | { revived } | { cured } |
+// { evolved: [espécies] } | { levels, learned, evolved } (Rare Candy, que pode evoluir junto)
+function useItem(name, mon, data, bag, trainerLv = 1) {
+  if (!bag[name] || !canUseItem(name, mon, data, bag, trainerLv)) return null;
+  const max = statsOf(mon, data, trainerLv).hp;
+  if (POTIONS[name]) {
+    const before = mon.hp ?? max;
+    mon.hp = Math.min(max, before + POTIONS[name]);
+    bag[name]--;
+    return { healed: mon.hp - before };
+  }
+  if (REVIVES[name]) {
+    mon.hp = Math.max(1, Math.floor(max * REVIVES[name]));
+    delete mon.status;
+    bag[name]--;
+    return { revived: mon.hp };
+  }
+  if (STATUS_CURES[name]) {
+    const cured = mon.status.id;
+    delete mon.status;
+    bag[name]--;
+    return { cured };
+  }
+  if (name === RARE_CANDY) {
+    // XP no começo do próximo nível; sobe como numa batalha (golpes novos e evolução por nível)
+    const table = data.growth[data.pokemon[mon.species].growth_rate];
+    mon.exp = Math.max(mon.exp, table[mon.level]);
+    const { levels, learned } = gainExp(mon, 0, data, trainerLv);
+    bag[name]--;
+    return { levels, learned, evolved: autoEvolve(mon, data, trainerLv) };
+  }
+  const opt = evolutionOptions(mon, data.pokemon[mon.species], bag).find((o) => o.item === name);
+  evolve(mon, opt, data, bag, trainerLv);
+  return { evolved: [opt.id] };
 }
 
 // --- fundo da batalha (cenários do FireRed, em assets/battle) ---

@@ -58,8 +58,6 @@ Object.assign(I18N.pt, {
   'battle.struggle.active': 'Nenhum golpe ligado que dê para usar',
   'battle.struggle.idle': 'Só é usado quando não sobra golpe ligado (os bloqueados não contam)',
   // time
-  'battle.team.evolveTo': 'Evoluir para {to} ({item})',
-  'battle.team.evolve': 'evoluir',
   'battle.team.hp': 'PS {hp}/{max}',
   'battle.team.fighting': '(lutando)',
   'battle.team.clickSwap': 'clique para trocar',
@@ -151,8 +149,6 @@ Object.assign(I18N.en, {
   'battle.struggle.active': 'No usable move enabled',
   'battle.struggle.idle': 'Only used when no enabled move is left (locked moves don’t count)',
   // time
-  'battle.team.evolveTo': 'Evolve into {to} ({item})',
-  'battle.team.evolve': 'evolve',
   'battle.team.hp': 'HP {hp}/{max}',
   'battle.team.fighting': '(battling)',
   'battle.team.clickSwap': 'click to switch',

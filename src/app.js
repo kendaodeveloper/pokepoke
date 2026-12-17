@@ -1021,7 +1021,10 @@ const VIEW_SUBTITLES = {
 };
 const STARTING_BAG = { 'poke-ball': 25, potion: 5 };
 // todos os itens que dá para ter (os que as lojas vendem e os tesouros dos selvagens)
-const GAME_ITEMS = [...new Set([...Object.values(SHOPS).flat(), ...TREASURES.map((t) => t.item), ...Object.keys(STARTING_BAG)])];
+const GAME_ITEMS = [...new Set([...Object.values(SHOPS).flat(), ...TREASURES.map((t) => t.item), ...Object.keys(STARTING_BAG), RARE_CANDY])];
+// itens que a mochila usa num Pokémon do time (botão Usar)
+const usableItem = (item) => !!(POTIONS[item.name] || REVIVES[item.name] || STATUS_CURES[item.name]
+  || item.name === RARE_CANDY || item.category === 'evolution');
 // ordem na mochila: Poções, remédios de status, Revives e bolas como na batalha; tesouros do
 // mais barato ao mais caro; o resto (pedras, varas…) na ordem do jogo
 const BAG_ORDER = [DEFAULT_POTION_PREFS, DEFAULT_CURE_PREFS, DEFAULT_REVIVE_PREFS, DEFAULT_BALL_PREFS]
@@ -1419,20 +1422,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       sound.sfx('click');
       return renderTeam();
     }
-    const list = teamSel.where === 'party' ? player.party : player.pc;
-    const mon = list[teamSel.i];
-    if (!mon) return;
-    if (act === 'evolve') {
-      const opt = evolutionOptions(mon, data.pokemon[mon.species], player.bag)[Number(arg)];
-      if (!opt) return;
-      evolve(mon, opt, data, player.bag, trainerLevel(player.trainer_exp, data.growth));
-      markCaught(player.dex, mon);
-      playCry(data.pokemon[mon.species].cry);
-      toast(t('app.toast.evolved', { name: data.pokemon[mon.species].display_name }), 'good');
-    } else return;
-    savePlayer(player);
-    sound.sfx('click');
-    renderTeam();
   }
 
   // pedaços do resumo do selecionado, cada um numa área da grade do Time
@@ -1463,8 +1452,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     }).join('');
     const known = new Set(mon.moves.map((m) => m.name));
     const others = lineMoves(p, mon.level, data).filter((n) => !known.has(n));
-    // evoluções disponíveis agora: botões ao lado do nome, no topo do resumo
-    const evos = evolutionOptions(mon, p, player.bag);
     const otherMoves = others.map((n) => moveLi(data.moves[n], `data-move="${n}" draggable="true" title="${t('app.team.dragOther')}"`)).join('');
     return {
       head: `<div class="sum-head t-head">
@@ -1478,8 +1465,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           ${xpBar(monCapped(mon, data, levelCap(player.location || data.kanto.start, null)), `${expPct}%`, t('app.team.exp', { exp: mon.exp, next: hi }))}
           <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong>${ability?.description ? ` <span class="muted">· ${ability.description}</span>` : ''}</p>
         </div>
-        ${evos.length ? `<div class="sum-evolve">${evos.map((o, k) =>
-          `<button type="button" class="btn" data-act="evolve" data-arg="${k}">${t('app.team.evolve', { name: data.pokemon[o.id].display_name })}${o.item ? ` (${data.items[o.item]?.display_name ?? o.item})` : ''}</button>`).join('')}</div>` : ''}
       </div>`,
       stats: `<div class="t-stats" role="group" aria-label="${t('app.team.stats')}">${statCells}</div>`,
       moves: `<ul class="moves t-moves">${moves}</ul>`,
@@ -1577,8 +1562,10 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   // --- Mochila: bolsos, lista de itens e descrição ---
   let pocket = 'potions';
   let bagSel = null;
+  let bagUse = false; // escolhendo em qual Pokémon usar o item selecionado
   function renderBag() {
-    const { bag, money } = withProgress(loadPlayer());
+    const player = withProgress(loadPlayer());
+    const { bag, money } = player;
     // "Outros" só aparece se tiver algo nele
     const used = new Set([...GAME_ITEMS, ...Object.keys(bag).filter((n) => bag[n] > 0)].filter((n) => data.items[n]).map((n) => bagPocketOf(data.items[n])));
     $('bag-pockets').innerHTML = Object.entries(BAG_POCKETS).filter(([k]) => used.has(k)).map(([k, label]) =>
@@ -1588,6 +1575,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     $('bag-pockets').querySelectorAll('[data-pocket]').forEach((b) => b.addEventListener('click', () => {
       pocket = b.dataset.pocket;
       bagSel = null;
+      bagUse = false;
       sound.sfx('click');
       renderBag();
     }));
@@ -1609,6 +1597,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     }).join('');
     $('bag-list').querySelectorAll('[data-item]').forEach((b) => b.addEventListener('click', () => {
       bagSel = b.dataset.item;
+      bagUse = false;
       sound.sfx('click');
       renderBag();
     }));
@@ -1620,13 +1609,72 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const shopList = shops.length === Object.keys(SHOPS).length ? t('app.bag.allShops')
       : shops.map((sec) => data.kanto.sections[sec].name).join(', ');
     const where = shops.length ? `<p class="muted"><strong>${t('app.bag.whereBuy')}</strong> ${shopList}</p>`
-      : treasure ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.dropped')}${treasure.min > 1 ? t('app.bag.fromLv', { lv: treasure.min }) : ''}</p>` : '';
+      : treasure ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.dropped')}${treasure.min > 1 ? t('app.bag.fromLv', { lv: treasure.min }) : ''}</p>`
+        : bagSel === RARE_CANDY ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.droppedRare')}</p>` : '';
+    // Usar: abre a escolha entre os Pokémon do time; quem não pode receber o item fica desabilitado
+    const tLv = trainerLevel(player.trainer_exp, data.growth);
+    const useBtn = it && usableItem(it) && !bagUse
+      ? `<button type="button" class="btn bag-use" data-use-open${bag[bagSel] > 0 ? '' : ' disabled'}>${t('app.bag.use')}</button>` : '';
+    const picker = it && bagUse ? `<div class="use-pick">
+        <span class="view-title">${t('app.bag.useOn')}</span>
+        <ul class="use-mons">${player.party.map((m, i) => {
+          const sp = data.pokemon[m.species];
+          const max = statsOf(m, data, tLv).hp;
+          const hp = m.hp ?? max;
+          const ok = canUseItem(bagSel, m, data, bag, tLv);
+          const tip = `${m.nickname || sp.display_name} ${lvText(m.level)} · ${t('app.bag.hp', { hp, max })}${ok ? '' : ` · ${t('app.bag.cantUse')}`}`;
+          return `<li><button type="button" class="use-mon${isAlive(m) ? '' : ' out'}" data-use="${i}" title="${tip}"${ok ? '' : ' disabled'}>
+            <span class="picon" style="background-image:url(${sp.images.icon})"></span>
+            <span class="use-name">${m.nickname || sp.display_name}${m.shiny ? ' ✨' : ''}</span>
+            <span class="use-lv">${lvText(m.level)}${statusBadge(m)}</span>
+            <span class="bar hp"><span style="width:${Math.round((hp / max) * 100)}%"></span></span></button></li>`;
+        }).join('')}</ul>
+        <button type="button" class="btn btn-ghost" data-use-cancel>${t('app.bag.cancel')}</button></div>` : '';
     $('bag-detail').innerHTML = it
       ? `<div class="bag-title">${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
         <strong>${it.display_name}</strong></div><p>${it.description ?? ''}</p>
         <p class="muted">${it.effect ?? ''}</p>${pocketOf(it) === 'treasures'
-          ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it) })}</p>` : priceOf(it) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it) })}</p>` : ''}${where}`
+          ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it) })}</p>` : priceOf(it) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it) })}</p>` : ''}${where}${useBtn}${picker}`
       : `<p class="muted">${t('app.bag.pick')}</p>`;
+    const detail = $('bag-detail');
+    detail.querySelector('[data-use-open]')?.addEventListener('click', () => {
+      bagUse = true;
+      sound.sfx('click');
+      renderBag();
+    });
+    detail.querySelector('[data-use-cancel]')?.addEventListener('click', () => {
+      bagUse = false;
+      sound.sfx('click');
+      renderBag();
+    });
+    detail.querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => useOn(Number(b.dataset.use))));
+    // no celular o detalhe é baixo: rola até a escolha do Pokémon
+    detail.querySelector('.use-pick')?.scrollIntoView({ block: 'nearest' });
+  }
+
+  // usa o item selecionado no Pokémon `i` do time e conta o que aconteceu
+  function useOn(i) {
+    const player = withProgress(loadPlayer());
+    const mon = player.party[i];
+    if (!mon) return;
+    const name = mon.nickname || data.pokemon[mon.species].display_name;
+    const res = useItem(bagSel, mon, data, player.bag, trainerLevel(player.trainer_exp, data.growth));
+    if (!res) return;
+    const msgs = [];
+    if (res.healed != null) msgs.push(t('app.use.healed', { name, n: res.healed }));
+    if (res.revived != null) msgs.push(t('app.use.revived', { name, hp: res.revived }));
+    if (res.cured) msgs.push(t('app.use.cured', { name, cure: STATUS[res.cured].cure }));
+    if (res.levels?.length) msgs.push(t('app.use.level', { name, level: mon.level }));
+    for (const n of res.learned ?? []) msgs.push(t('app.use.learned', { name, move: data.moves[n].display_name }));
+    if (res.evolved?.length) {
+      markCaught(player.dex, mon);
+      msgs.push(t('app.use.evolved', { name, to: data.pokemon[mon.species].display_name }));
+      playCry(data.pokemon[mon.species].cry);
+    } else sound.sfx('menu');
+    savePlayer(player);
+    bagUse = false;
+    toast(msgs.join(' '), 'good');
+    renderBag();
   }
 
   // --- Cartão de treinador ---

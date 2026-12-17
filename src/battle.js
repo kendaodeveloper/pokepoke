@@ -340,6 +340,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         player.bag[treasure] = (player.bag[treasure] ?? 0) + 1;
         parts.push(`+${data.items[treasure].display_name}`); // item: aparece, mas não pinta a linha
       }
+      // Rare Candy: bem raro, e à parte do tesouro (pode vir junto)
+      if (Math.random() < RARE_CANDY_CHANCE) {
+        player.bag[RARE_CANDY] = (player.bag[RARE_CANDY] ?? 0) + 1;
+        big.push(`+${data.items[RARE_CANDY].display_name}`);
+      }
       queue.push(wild());
     }
     note(parts, good ? 'good' : '');
@@ -686,14 +691,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       const growth = data.growth[sp.growth_rate];
       const lo = growth[m.level - 1];
       const hi = growth[Math.min(m.level, growth.length - 1)];
-      // evoluções por item (pedra, Link Cable): um botão por opção, fora do card (que já é botão)
-      const opts = evolutionOptions(m, sp, player.bag);
-      const evos = opts.map((o, k) => {
-        const it = data.items[o.item];
-        const tip = t('battle.team.evolveTo', { to: data.pokemon[o.id].display_name, item: it?.display_name ?? o.item });
-        return `<button type="button" class="evo-tag" data-evolve="${m.uid}" data-arg="${k}" title="${tip}" aria-label="${tip}">
-          ${it?.image ? `<img src="${it.image}" alt="" width="12" height="12">` : ''}${opts.length === 1 ? t('battle.team.evolve') : ''}</button>`;
-      }).join('');
       // card compacto (6 numa linha): nome e PS vão na dica; no li também, porque o botão
       // desabilitado (quem luta, desmaiado) não mostra dica em alguns navegadores
       const tip = `${nameOf(m)}${m.shiny ? ' ✨' : ''} ${lv(m.level)} · ${t('battle.team.hp', { hp: hpOf(m), max })}${isAlive(m) ? (on ? ` ${t('battle.team.fighting')}` : ` · ${t('battle.team.clickSwap')}`) : ` ${t('battle.team.fainted')}`}`;
@@ -704,23 +701,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <span class="tc-lv">${lv(m.level)}<span class="tc-hp"> · <span data-hp-text="${m.uid}">${hpOf(m)}/${max}</span></span>${statusBadge(m)}</span>
         <span class="bar hp"><span data-hp="${m.uid}" style="width:${pct(hpOf(m), max)}"></span></span>
         ${xpBar(monCapped(m, data, levelCap(sec, trainers)), hi > lo ? pct(m.exp - lo, hi - lo) : '100%', 'Exp.', ' xp')}
-      </button>${evos ? `<span class="evo-tags">${evos}</span>` : ''}</li>`;
+      </button></li>`;
     }).join('');
-  }
-
-  // evolução por item no meio da batalha: gasta o item; os atributos novos valem já no próximo golpe
-  function evolveMon(uid, k) {
-    const m = player.party.find((x) => x.uid === uid);
-    const opt = m && evolutionOptions(m, species(m), player.bag)[k];
-    if (!opt) return;
-    const from = logName(m);
-    evolve(m, opt, data, player.bag, tLevel());
-    markCaught(player.dex, m);
-    playCry(species(m).cry);
-    note(`${from} evoluiu para ${logSpecies(m)}`, 'good');
-    save();
-    drawMe();
-    drawBars();
   }
 
   // treinador no cabeçalho: retrato, nível e XP até o próximo nível
@@ -931,8 +913,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (autoRow && !e.target.closest('.pref, .auto-mode, label')) return autoRow.querySelector('[data-auto]').click();
     const c = e.target.closest('[data-catch]');
     if (c) return capture(c.dataset.catch);
-    const evo = e.target.closest('[data-evolve]');
-    if (evo) return evolveMon(evo.dataset.evolve, Number(evo.dataset.arg));
     const sw = e.target.closest('[data-swap]');
     if (sw) return switchTo(sw.dataset.swap);
     const sp = e.target.closest('[data-speed]');

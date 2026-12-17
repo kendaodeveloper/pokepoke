@@ -440,6 +440,17 @@
   "image": "assets/items/sacred-ash.png"
  },
  {
+  "id": 50,
+  "name": "rare-candy",
+  "display_name": "Rare Candy",
+  "price": 4800,
+  "pocket": "items",
+  "category": "vitamins",
+  "effect": "Raises a Pokémon's level by one.",
+  "description": "A candy that is packed with energy. It raises the level of a POKéMON by one.",
+  "image": "assets/items/rare-candy.png"
+ },
+ {
   "id": 81,
   "name": "moon-stone",
   "display_name": "Moon Stone",
