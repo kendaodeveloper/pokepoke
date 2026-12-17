@@ -747,12 +747,12 @@ img, .walker { image-rendering: pixelated; }
 @keyframes from-gray { to { translate: -120px 0; opacity: 0; } } /* o espelho da entrada (to-gray) */
 /* (os que saem ficam presos à base da lista: com a lista vazia ela não tem altura) */
 /* tentou capturar: o Pokémon some rápido e a bola, com o ✓ (verde, pegou) ou ✗ (vermelho, escapou)
-   em cima, desce sumindo */
-.gray.is-tried { position: absolute; bottom: 0; margin: 0; pointer-events: none; animation: tried .55s ease-in forwards; }
+   em cima, desce rápido, para e some */
+.gray.is-tried { position: absolute; bottom: 0; margin: 0; pointer-events: none; animation: tried .8s linear forwards; }
 .gray.is-tried > img { animation: tried-img .2s ease-out forwards; } /* o Pokémon some rápido; fica a bola */
 @keyframes tried-img { to { opacity: 0; } }
-/* a bola dá um pulinho e desce sumindo (a lista fica um pouco acima do chão, para caber a descida) */
-@keyframes tried { 0% { translate: 0 0; opacity: 1; } 20% { translate: 0 -6px; opacity: 1; } 70% { opacity: .85; } 100% { translate: 0 56px; opacity: 0; } }
+/* a bola desce rápido um pouco, para, e só então some (com o ✓/✗) ali mesmo */
+@keyframes tried { 0% { translate: 0 0; opacity: 1; animation-timing-function: ease-out; } 18% { translate: 0 22px; opacity: 1; } 65% { translate: 0 22px; opacity: 1; } 100% { translate: 0 22px; opacity: 0; } }
 .try-mark {
   /* em cima da bola (o botão de 30px na base do card), no centro do círculo */
   position: absolute; left: 50%; bottom: 15px; translate: -50% 50%;

@@ -406,7 +406,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     player.bag[ball]--;
     const sp = species(mon);
     const ok = Math.random() < catchChance(sp, ball, statsOf(mon, data).hp, mon.status);
-    tried = { mon, ok }; // o próximo desenho dos cinzas anima: o Pokémon some e a bola, com ✓ verde ou ✗ vermelho, desce sumindo
+    tried = { mon, ok }; // o próximo desenho dos cinzas anima: o Pokémon some e a bola, com ✓ verde ou ✗ vermelho, desce, para e some
     if (ok) {
       // chega com o PS cheio e sem status (como numa Poké Ball de verdade, sem o desgaste da luta)
       const caught = { ...mon, met_at: new Date().toISOString() };
@@ -603,7 +603,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       ghost(leaving.mon, oldHtml, 'is-out');
       leaving = null;
     }
-    // tentou capturar: o Pokémon some e a bola desce sumindo, com ✓ verde (pegou) ou ✗ vermelho (escapou) nela
+    // tentou capturar: o Pokémon some e a bola desce, para e some, com ✓ verde (pegou) ou ✗ vermelho (escapou) nela
     if (tried) {
       ghost(tried.mon, triedHtml, `is-tried ${tried.ok ? 'ok' : 'fail'}`,
         `<span class="try-mark" aria-hidden="true">${tried.ok ? '✓' : '✗'}</span>`);
