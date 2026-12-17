@@ -952,6 +952,7 @@ const VIEW_SUBTITLES = {
   dex: 'Pokédex de Kanto.',
   bag: 'Mochila.',
   trainer: 'Cartão de treinador.',
+  about: 'Sobre o projeto.',
   shop: 'Loja.',
   battle: 'Batalha! Os golpes são automáticos.',
 };
@@ -1013,7 +1014,7 @@ const RELEASE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h
 const pad3 = (n) => String(n).padStart(3, '0');
 
 function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
-  const views = ['map', 'team', 'dex', 'bag', 'trainer', 'battle', 'shop'];
+  const views = ['map', 'team', 'dex', 'bag', 'trainer', 'about', 'battle', 'shop'];
   const buttons = [...document.querySelectorAll('[data-view]')];
   let current = 'map';
 
@@ -1033,6 +1034,15 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     if (!quiet) sound.sfx('menu'); // o mesmo som para todas as opções do menu
   }
   for (const b of buttons) b.addEventListener('click', () => showView(b.dataset.view));
+  // Sobre: copiar o Pix copia e cola (o mesmo código do QR)
+  $('about-pix').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('about-pix').dataset.code);
+      $('about-pix-status').textContent = 'código copiado! cole no app do banco (Pix copia e cola)';
+    } catch {
+      $('about-pix-status').textContent = 'não deu para copiar: use o QR Code';
+    }
+  });
 
   // --- Time: em cima, o time, os atributos e os golpes lado a lado (com o resumo do selecionado
   // sobre os dois últimos); embaixo, a faixa dos outros golpes e o PC ocupando o resto ---

@@ -1196,3 +1196,12 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .st-brn { background: #e0662c; }
 .st-par { background: #c9a400; }
 .st-frz { background: #4aa8d8; }
+
+/* Sobre: texto no centro do painel */
+.about { align-items: center; justify-content: center; text-align: center; }
+.about-box { max-width: 520px; display: grid; gap: 10px; }
+.about-box p { margin: 0; }
+.about-box a { color: var(--accent); font-weight: 600; }
+.about-coffee { margin-top: 14px; display: grid; justify-items: center; gap: 6px; padding: 14px; background: var(--well); border-radius: 8px; }
+.about-qr { width: 180px; height: 180px; image-rendering: pixelated; border-radius: 6px; background: #fff; }
+.about-pix { width: auto; padding: 8px 14px; font-size: 7px; }
