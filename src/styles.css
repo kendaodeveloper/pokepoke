@@ -1244,3 +1244,9 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 /* captura automática ainda bloqueada pelo nível: o rótulo apagado */
 .auto-row.locked { cursor: default; }
 .auto-row.locked .auto-toggle, .auto-row.locked .auto-toggle input { cursor: not-allowed; }
+
+/* filtro dos outros Pokémon, na barra da faixa (entre o título e as setas) */
+.pc-filter { flex: none; width: 132px; margin-left: auto; }
+.pc-filter select { padding: 5px 24px 5px 7px; font-size: 7px; }
+.pc-filter::after { right: 8px; }
+.t-pc .strip-bar .view-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1068,6 +1068,17 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   // --- Time: em cima, o time, os atributos e os golpes lado a lado (com o resumo do selecionado
   // sobre os dois últimos); embaixo, a faixa dos outros golpes e o PC ocupando o resto ---
   let teamSel = { where: 'party', i: 0 };
+  // filtro/ordem dos outros Pokémon (PC); só muda o que aparece: a ordem guardada é a de chegada
+  let pcFilter = 'recent';
+  const PC_FILTERS = {
+    recent: { label: 'Mais recentes', sort: (a, b) => b.i - a.i },
+    oldest: { label: 'Mais antigos', sort: (a, b) => a.i - b.i },
+    'level-desc': { label: 'Maior nível', sort: (a, b) => b.m.level - a.m.level || b.i - a.i },
+    'level-asc': { label: 'Menor nível', sort: (a, b) => a.m.level - b.m.level || b.i - a.i },
+    dex: { label: 'Nº da Pokédex', sort: (a, b) => a.m.species - b.m.species || b.m.level - a.m.level },
+    name: { label: 'Nome (A–Z)', sort: (a, b, name) => name(a.m).localeCompare(name(b.m), 'pt-BR') },
+    shiny: { label: 'Só shinies ✨', keep: (m) => m.shiny, sort: (a, b) => b.i - a.i },
+  };
   function renderTeam() {
     const player = withProgress(loadPlayer());
     const lists = { party: player.party, pc: player.pc };
@@ -1092,12 +1103,19 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     };
     const slots = [...Array(PARTY_SIZE)].map((_, i) =>
       player.party[i] ? slot(player.party[i], 'party', i) : '<li class="slot slot-empty" data-drop="party" aria-hidden="true"></li>').join('');
-    const pc = player.pc.map((m, i) => slot(m, 'pc', i)).join('');
+    // (data-i continua sendo a posição real no PC: arrastar e soltar não muda)
+    const pcName = (m) => m.nickname || data.pokemon[m.species].display_name;
+    const filter = PC_FILTERS[pcFilter];
+    const pc = player.pc.map((m, i) => ({ m, i })).filter(({ m }) => !filter.keep || filter.keep(m))
+      .sort((a, b) => filter.sort(a, b, pcName)).map(({ m, i }) => slot(m, 'pc', i)).join('');
+    const pcSelect = `<span class="select pc-filter"><label class="sr-only" for="pc-filter">Mostrar os outros Pokémon por</label>
+      <select id="pc-filter">${Object.entries(PC_FILTERS).map(([k, f]) =>
+    `<option value="${k}"${k === pcFilter ? ' selected' : ''}>${f.label}</option>`).join('')}</select></span>`;
     const mon = lists[teamSel.where][teamSel.i];
     const sum = summaryParts(mon, player);
     // faixa com rolagem lateral pelas setas (desligadas quando não há o que passar)
-    const strip = (cls, title, list) => `<div class="strip ${cls}">
-        <div class="strip-bar"><span class="view-title">${title}</span><span class="pager">
+    const strip = (cls, title, list, extra = '') => `<div class="strip ${cls}">
+        <div class="strip-bar"><span class="view-title">${title}</span>${extra}<span class="pager">
           <button type="button" class="pager-btn" data-scroll="-1" aria-label="Anteriores">‹</button>
           <button type="button" class="pager-btn" data-scroll="1" aria-label="Próximos">›</button></span></div>
         ${list}</div>`;
@@ -1113,8 +1131,9 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         <span class="view-title t-moves-title">Movimentos</span>
         ${sum.stats}
         ${sum.moves}
-        ${strip('t-others', 'Outros movimentos · arraste para seus movimentos', sum.others)}
-        ${strip('t-pc', `Outros Pokémons (${player.pc.length}) · arraste para a sua equipe`, `<ul class="slots pc" data-drop="pc">${pc || '<li class="muted">Vazio.</li>'}</ul>`)}
+        ${strip('t-others', 'Outros movimentos', sum.others)}
+        ${strip('t-pc', `Outros Pokémons (${player.pc.length})`, `<ul class="slots pc" data-drop="pc">${pc
+    || `<li class="muted">${player.pc.length ? 'Nenhum com esse filtro.' : 'Vazio.'}</li>`}</ul>`, pcSelect)}
       </div>`;
     $('view-team').querySelectorAll('.slot[data-i]').forEach((b) => b.addEventListener('click', () => {
       teamSel = { where: b.dataset.where, i: Number(b.dataset.i) };
@@ -1124,6 +1143,12 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     }));
     $('view-team').querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => teamAction(b.dataset.act, b.dataset.arg)));
     $('view-team').querySelectorAll('[data-scroll]').forEach((b) => b.addEventListener('click', () => scrollStrip(b)));
+    $('pc-filter').addEventListener('change', (e) => {
+      pcFilter = e.target.value;
+      sound.sfx('click');
+      renderTeam();
+      $('view-team').querySelector('.t-pc .slots').scrollLeft = 0; // outra ordem: volta ao começo
+    });
     layoutStrips();
     for (const [key, sel] of [['pc', '.t-pc .slots'], ['others', '.t-others .moves']]) {
       const ul = $('view-team').querySelector(sel);
