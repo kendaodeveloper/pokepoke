@@ -972,6 +972,7 @@ const BAG_POCKETS = {
 const bagPocketOf = (item) => (POTIONS[item.name] ? 'potions' : STATUS_CURES[item.name] ? 'cures'
   : REVIVES[item.name] ? 'revives' : item.category === 'evolution' ? 'evolution' : pocketOf(item));
 const STAT_NAMES = { hp: 'PS', atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidade' };
+const STAT_SHORT = { hp: 'PS', atk: 'Atq', def: 'Def', spa: 'At.Esp', spd: 'Df.Esp', spe: 'Vel' };
 
 // completa os dados de progresso de um jogo novo (valores iniciais)
 function withProgress(player) {
@@ -1079,7 +1080,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       <div class="team-body">
         <ul class="slots t-party">${slots}</ul>
         ${sum.head}
-        <span class="view-title t-stats-title">Status</span>
         <span class="view-title t-moves-title">Movimentos</span>
         ${sum.stats}
         ${sum.moves}
@@ -1311,9 +1311,10 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const hi = growth[Math.min(mon.level, growth.length - 1)];
     const expPct = hi > lo ? Math.round(((mon.exp - lo) / (hi - lo)) * 100) : 100;
     const gender = mon.gender === 'female' ? '<span class="g-f">♀</span>' : mon.gender === 'male' ? '<span class="g-m">♂</span>' : '';
-    const statRows = Object.entries(STAT_NAMES).map(([k, label]) => {
+    // status numa faixa de 6 (nome curto em cima, valor embaixo; o nome inteiro na dica)
+    const statCells = Object.entries(STAT_NAMES).map(([k, label]) => {
       const cls = nature?.up === k && nature?.down !== k ? 'up' : nature?.down === k && nature?.up !== k ? 'down' : '';
-      return `<tr class="${cls}"><th>${label}</th><td>${k === 'hp' ? `${mon.hp ?? stats.hp}/${stats.hp}` : stats[k]}</td></tr>`;
+      return `<span class="st-cell ${cls}" title="${label}"><small>${STAT_SHORT[k]}</small><b>${k === 'hp' ? `${mon.hp ?? stats.hp}/${stats.hp}` : stats[k]}</b></span>`;
     }).join('');
     // liga/desliga de cada golpe: só os ligados entram na sequência da batalha
     // os 4 golpes de batalha (clicar escolhe qual trocar) e os outros que ele já sabe pelo nível (dele e das formas anteriores)
@@ -1344,7 +1345,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         ${evos.length ? `<div class="sum-evolve">${evos.map((o, k) =>
           `<button type="button" class="btn" data-act="evolve" data-arg="${k}">Evoluir para ${data.pokemon[o.id].display_name}${o.item ? ` (${data.items[o.item]?.display_name ?? o.item})` : ''}</button>`).join('')}</div>` : ''}
       </div>`,
-      stats: `<table class="stats t-stats"><tbody>${statRows}</tbody></table>`,
+      stats: `<div class="t-stats" role="group" aria-label="Status">${statCells}</div>`,
       moves: `<ul class="moves t-moves">${moves}</ul>`,
       others: `<ul class="moves moves-alt">${otherMoves || '<li class="muted">Vazio.</li>'}</ul>`,
     };

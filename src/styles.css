@@ -426,29 +426,35 @@ img, .walker { image-rendering: pixelated; }
 /* Time */
 .team-body {
   flex: 1; min-height: 0; display: grid; gap: 8px 12px;
-  /* status (e o PC embaixo) até o meio; movimentos (e outros movimentos) na outra metade */
-  grid-template-columns: 200px minmax(150px, 1fr) minmax(0, calc(50% - 6px));
-  grid-template-rows: auto auto auto minmax(0, 1fr);
-  /* embaixo, lado a lado: outros Pokémon (PC) à esquerda e outros movimentos à direita */
+  /* metade esquerda: o time, o resumo com os status (numa faixa), os 4 golpes e, embaixo, os
+     outros movimentos; metade direita inteira: os outros Pokémon (PC) */
+  grid-template-columns: 168px minmax(0, 1fr) minmax(0, calc(50% - 6px));
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
   grid-template-areas:
-    "party head head"
-    "party st-t mv-t"
-    "party st mv"
-    "pc pc others";
+    "party head pc"
+    "party st pc"
+    "party mv-t pc"
+    "party mv pc"
+    "others others pc";
 }
 .slots { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 52px; gap: 6px; align-content: start; min-height: 0; }
 .t-party { grid-area: party; }
 .t-head { grid-area: head; }
-.t-stats-title { grid-area: st-t; align-self: end; }
 .t-moves-title { grid-area: mv-t; align-self: end; }
-.t-stats { grid-area: st; background: var(--well); border-radius: 8px; border-collapse: separate; border-spacing: 0; }
-.stats.t-stats tr:first-child > * { padding-top: 8px; }
-.stats.t-stats tr:last-child > * { padding-bottom: 8px; }
-/* estica até a base dos 4 golpes ao lado (as linhas se espalham na altura) */
-.stats.t-stats { align-self: stretch; height: 100%; }
-.stats.t-stats th { padding-left: 10px; }
-.stats.t-stats td { padding-right: 10px; }
-.t-moves { grid-area: mv; align-self: start; }
+.t-stats {
+  grid-area: st; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px;
+  padding: 6px 4px; background: var(--well); border-radius: 8px; text-align: center;
+}
+.st-cell { display: grid; gap: 3px; min-width: 0; }
+.st-cell small { font: 7px var(--px); color: var(--muted); white-space: nowrap; }
+.st-cell b { font-size: 13px; white-space: nowrap; }
+.st-cell.up small, .st-cell.up b { color: #d1401f; }
+.st-cell.down small, .st-cell.down b { color: #3a7bd5; }
+/* os 4 golpes em 2 × 2 */
+.t-moves { grid-area: mv; align-self: start; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* (em 2 × 2 o card é estreito: o selo de tipo encolhe para o nome e os detalhes caberem) */
+.moves.t-moves .type-badge { width: 54px; font-size: 6px; padding-left: 2px; padding-right: 2px; }
+.moves.t-moves .mv-row { gap: 5px; padding: 4px 5px; }
 .t-others { grid-area: others; }
 .t-pc { grid-area: pc; }
 /* faixas embaixo (outros golpes e PC): colunas lado a lado, passadas pelas setas */
@@ -1143,8 +1149,9 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   /* no celular tudo empilha e a tela do Time rola por inteiro */
   .team-body {
     overflow-y: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: max-content;
-    grid-template-areas: "party" "head" "st-t" "st" "mv-t" "mv" "others" "pc";
+    grid-template-areas: "party" "head" "st" "mv-t" "mv" "others" "pc";
   }
+  .t-moves { grid-template-columns: minmax(0, 1fr); }
   .strip > ul.slots { grid-template-columns: none; }
   .t-pc .slots.pc { flex: none; height: 100px; }
   .t-others .moves-alt { flex: none; height: calc(2 * 50px + 6px + 2 * 6px); }
