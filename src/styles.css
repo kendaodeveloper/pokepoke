@@ -1301,3 +1301,13 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .pc-filter select { padding: 5px 24px 5px 7px; font-size: 7px; }
 .pc-filter::after { right: 8px; }
 .t-pc .strip-bar .view-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* chain de capturas: embaixo da caixa do selvagem, no canto de cima à esquerda do palco */
+.chain {
+  position: absolute; left: 3%; top: calc(6% + 50px); z-index: 1; display: flex; align-items: center; gap: 6px;
+  padding: 3px 8px 3px 4px; font: 8px var(--px); color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent); border: 2px solid var(--line); border-radius: 6px;
+}
+.chain[hidden] { display: none; }
+.chain .picon { width: 24px; height: 24px; }
+.chain-odds { color: #b8860b; }

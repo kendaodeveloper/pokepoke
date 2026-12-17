@@ -73,7 +73,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     return { mon, stats, hp: stats.hp, moves: foeMoves(mon, data), cd: {}, vol: newVol(), trainer, slow: trainer ? 1 : WILD_COOLDOWN_MULT };
   };
   // selvagem até o nível do mais forte do time (ele já entra carregando o 1º golpe)
-  const wild = () => foeOf(rollWild(sec, data, Math.random, Math.max(...player.party.map((m) => m.level)), player.bag));
+  const wild = () => foeOf(rollWild(sec, data, Math.random, Math.max(...player.party.map((m) => m.level)), player.bag, player.chain));
 
   function start(section, opts = {}) {
     stop();
@@ -105,6 +105,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <img class="me-img" id="battle-me-img" alt="">
         <div class="fx" id="battle-fx" aria-hidden="true"></div>
         <div class="speed" id="battle-speed" role="group" aria-label="Velocidade da batalha"></div>
+        <div class="chain" id="battle-chain" aria-live="polite"></div>
       </div>
       </div>
       <div class="me">
@@ -382,7 +383,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   let catching = false;
   // captura automática: ligada e já liberada pelo nível de treinador
   const autoCatchOn = () => player.auto.catch && tLevel() >= AUTO_CATCH_LEVEL;
-  const wantsCatch = (mon) => autoCatchOn() && (player.auto.catchMode === 'all' || isNewCatch(mon, player.dex));
+  // modos: novos (fora da Pokédex ou shiny novo), todos, ou chain (só a espécie da chain atual;
+  // sem chain ainda, a 1ª captura começa uma)
+  const wantsCatch = (mon) => autoCatchOn() && (player.auto.catchMode === 'all'
+    || (player.auto.catchMode === 'chain' ? !player.chain?.n || player.chain.species === mon.species : isNewCatch(mon, player.dex)));
   function autoCatch() {
     if (catching || !autoCatchOn()) return;
     const next = grays.find((g) => wantsCatch(g.mon));
@@ -417,6 +421,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       const toParty = player.party.length < PARTY_SIZE;
       (toParty ? player.party : player.pc).push(caught);
       const firstTime = isNewCatch(mon, player.dex); // espécie nova ou 1º shiny dela
+      player.chain = nextChain(player.chain, mon); // chain de capturas seguidas (shiny zera)
+      drawChain();
       markCaught(player.dex, caught);
       drawFoeInfo(); // se for a mesma espécie do selvagem atual, a pokébola aparece já
       if (firstTime) playCry(CAUGHT_SOUND); // fanfarra de captura do FireRed: só a 1ª vez
@@ -718,7 +724,21 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   function drawTrainer() {
     $('hdr-trainer').innerHTML = trainerChipHtml(player, people, data, levelCap(sec, trainers)); // no cabeçalho, com o limite da batalha
     drawSpeed(); // subir de nível pode liberar uma velocidade (e a captura automática)
+    drawChain();
     drawFoot();
+  }
+
+  // chain de capturas no palco: ícone da espécie, "Chain ×3" e a chance de shiny dela agora
+  function drawChain() {
+    const el = $('battle-chain');
+    if (!el) return;
+    const c = player.chain;
+    el.hidden = !c?.n;
+    if (!c?.n) return;
+    const sp = data.pokemon[c.species];
+    el.innerHTML = `<span class="picon" style="background-image:url(${sp.images.icon})"></span>
+      <span>Chain ×${c.n}</span><span class="chain-odds">✨ 1 em ${Math.round(1 / shinyChanceFor(c.species, c))}</span>`;
+    el.title = `${sp.display_name}: ${c.n} capturado${c.n > 1 ? 's' : ''} em sequência. Capturar outra espécie recomeça a chain; capturar o shiny zera`;
   }
 
   // velocidade escolhida, se já liberada (senão, a maior liberada)
@@ -780,6 +800,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
           <select id="catch-mode">
             <option value="new"${catchMode === 'new' ? ' selected' : ''}>Novos</option>
             <option value="all"${catchMode === 'all' ? ' selected' : ''}>Todos</option>
+            <option value="chain"${catchMode === 'chain' ? ' selected' : ''}>Chain</option>
           </select>
         </span>
       </div>`);

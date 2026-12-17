@@ -1049,6 +1049,7 @@ function withProgress(player) {
   // prioridade de Poções, remédios de status, Revives e bolas
   p.auto ??= { heal: true, catch: true, catchMode: 'new', healAt: AUTO_HEAL_AT }; // heal: Poções, Full Heal e Revives
   p.battle_speed ??= 1;
+  p.chain ??= null; // capturas seguidas da mesma espécie: { species, n } (aumenta o shiny dela)
   p.potion_prefs ??= DEFAULT_POTION_PREFS.map((x) => ({ ...x }));
   p.cure_prefs ??= DEFAULT_CURE_PREFS.map((x) => ({ ...x }));
   p.revive_prefs ??= DEFAULT_REVIVE_PREFS.map((x) => ({ ...x }));
@@ -1487,6 +1488,14 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     $('subtitle').textContent = `Pokédex · ${dex.caught.length}/${allIds.length} Pokémons capturados`; // no cabeçalho
   }
 
+  // chance de shiny da espécie agora (sobe se ela é a da chain de capturas), "1 em 256"
+  function shinyOddsHtml(id) {
+    const { chain } = withProgress(loadPlayer());
+    const n = chain?.species === id ? chain.n : 0;
+    const odds = Math.round(1 / shinyChanceFor(id, chain));
+    return `<p class="muted"><strong>Chance de shiny ✨:</strong> 1 em ${odds}${n ? ` (chain ×${n})` : ''}</p>`;
+  }
+
   function drawDexDetail() {
     const box = $('dex-detail');
     const { dex } = withProgress(loadPlayer());
@@ -1511,7 +1520,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       <span class="types">${typeIcons(p.types)}</span>
       <span class="muted">${p.genus} · ${p.height_m.toLocaleString('pt-BR')} m · ${p.weight_kg.toLocaleString('pt-BR')} kg</span>
       <p class="dex-entry">${p.dex_entry ?? ''}</p>
-      <p class="muted"><strong>Onde encontrar:</strong> ${where.length ? where.join(', ') : 'evolução'}</p>`;
+      <p class="muted"><strong>Onde encontrar:</strong> ${where.length ? where.join(', ') : 'evolução'}</p>
+      ${shinyOddsHtml(p.id)}`;
     box.querySelector('.dex-close').addEventListener('click', () => $('view-dex').classList.remove('has-detail'));
     box.querySelectorAll('[data-shiny]').forEach((b) => b.addEventListener('click', () => {
       dexShiny = b.dataset.shiny === '1';

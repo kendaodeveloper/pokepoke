@@ -4,6 +4,11 @@
 
 const MAX_LEVEL = 100;
 const SHINY_CHANCE = 1 / 512;        // por selvagem e para o inicial
+// chain: capturas seguidas da mesma espécie (player.chain = { species, n }) aumentam a chance de
+// shiny dela: +25% por captura, até ×4 (1/128) com 12 seguidas. Capturar outra espécie começa
+// outra chain; capturar o shiny dela zera
+const SHINY_CHAIN_STEP = 0.25;
+const SHINY_CHAIN_MAX = 12;
 const SHINY_STAT_MULT = 3;           // base stats × 3
 const LEGENDARY_CHANCE = 0.005;      // por selvagem, só na seção do lendário
 const MEW_CHANCE = 0.0005;           // por selvagem, em qualquer seção com selvagens
@@ -295,14 +300,14 @@ function pickMoves(species, level, data, rng = Math.random) {
 }
 
 // mesmo formato do save do inicial; usado pelo inicial, pelos selvagens e pelos capturados
-function createPokemon(species, level, data, rng = Math.random, { shiny } = {}) {
+function createPokemon(species, level, data, rng = Math.random, { shiny, shinyChance = SHINY_CHANCE } = {}) {
   return {
     uid: newId(),
     species: species.id,
     nickname: null,
     level,
     exp: data.growth[species.growth_rate][level - 1],
-    shiny: shiny ?? rng() < SHINY_CHANCE,
+    shiny: shiny ?? rng() < shinyChance,
     gender: species.gender_rate < 0 ? null : Math.floor(rng() * 8) < species.gender_rate ? 'female' : 'male',
     nature: pick(data.natures, rng).name,
     ability: pick(species.abilities, rng),
@@ -642,7 +647,15 @@ function wildTable(sec, encounters, bag = null) {
 // `bag`: sem a vara, nada da pesca dela (ver wildTable)
 // `maxLevel`: nível do Pokémon mais forte do time. Só vêm entradas que começam até ele, no
 // máximo nesse nível; se nenhuma couber, a de menor nível, no mínimo dela. Lendários: fora disso
-function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null) {
+// chance de shiny da espécie para o jogador (sobe se ela é a da chain atual)
+const shinyChanceFor = (id, chain = null) =>
+  SHINY_CHANCE * (1 + (chain?.species === id ? Math.min(chain.n, SHINY_CHAIN_MAX) * SHINY_CHAIN_STEP : 0));
+// depois de uma captura: soma na chain da espécie, começa outra (espécie diferente) ou zera (shiny)
+const nextChain = (chain, mon) => (mon.shiny ? { species: mon.species, n: 0 }
+  : chain?.species === mon.species ? { species: mon.species, n: chain.n + 1 } : { species: mon.species, n: 1 });
+
+// `chain`: a sequência de capturas do jogador (player.chain), que aumenta o shiny da espécie dela
+function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null, chain = null) {
   const all = wildTable(sec, data.encounters, bag);
   if (!all.length) return null;
   const lowest = Math.min(...all.map((x) => x.min));
@@ -663,7 +676,7 @@ function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null)
     const top = Math.max(row.min, Math.min(row.max, maxLevel));
     level = row.min + Math.floor(rng() * (top - row.min + 1));
   }
-  return createPokemon(data.pokemon[id], Math.min(level, MAX_LEVEL), data, rng);
+  return createPokemon(data.pokemon[id], Math.min(level, MAX_LEVEL), data, rng, { shinyChance: shinyChanceFor(id, chain) });
 }
 
 // --- captura e Pokédex ---
