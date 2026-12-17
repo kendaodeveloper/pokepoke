@@ -110,7 +110,7 @@ const SELL_RATE = 0.5;               // a loja paga metade do preço
 const SHOP_PRICES = {                // sem preço no items.json
   'moon-stone': 2100, 'link-cable': 2100, 'old-rod': 1000, 'good-rod': 5000, 'super-rod': 15000,
   'safari-ball': 800,                // vendida em Fuchsia (Safari Zone); vale em qualquer lugar, 1,75× (entre a Great e a Ultra)
-  'master-ball': 999999,             // só na Saffron (Silph Co.), bem cara: é o atalho para os lendários
+  'master-ball': 999999,             // só no Platô Índigo, bem cara: é o atalho para os lendários
 };
 // o Full Heal (único remédio de status) em todas as lojas; o Revive a partir das finais
 const STOCK_1 = ['poke-ball', 'potion', 'full-heal'];
@@ -119,10 +119,10 @@ const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potio
 const SHOPS = {                      // estoque de cada Poké Mart, na progressão do jogo
   MAPSEC_VIRIDIAN_CITY: STOCK_1, MAPSEC_PEWTER_CITY: STOCK_1,
   MAPSEC_CERULEAN_CITY: STOCK_2, MAPSEC_VERMILION_CITY: [...STOCK_2, 'old-rod'], MAPSEC_LAVENDER_TOWN: STOCK_2,
-  MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod', 'safari-ball'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod', 'master-ball'],
+  MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod', 'safari-ball'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod'],
   MAPSEC_CINNABAR_ISLAND: STOCK_3,
   MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable'],
-  MAPSEC_INDIGO_PLATEAU: ['great-ball', 'ultra-ball', 'super-potion', 'hyper-potion', 'max-potion', 'full-heal', 'revive', 'max-revive'],
+  MAPSEC_INDIGO_PLATEAU: ['ultra-ball', 'master-ball', 'super-potion', 'hyper-potion', 'max-potion', 'full-heal', 'revive', 'max-revive'],
 };
 // Pokémon à venda no Poké Mart (no lugar do prêmio do Game Corner); dá pra comprar vários
 const SHOP_MONS = {
