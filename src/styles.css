@@ -426,8 +426,8 @@ img, .walker { image-rendering: pixelated; }
 /* Time */
 .team-body {
   flex: 1; min-height: 0; display: grid; gap: 8px 12px;
-  /* esquerda: o resumo com os status (numa faixa), os 4 golpes e, embaixo, os outros
-     movimentos; no meio, o time (colado nos outros Pokémon, para arrastar entre os dois);
+  /* esquerda: o resumo com os status (numa faixa) e os 4 golpes; ao lado, o time (colado nos
+     outros Pokémon, para arrastar entre os dois); embaixo dos dois, os outros movimentos;
      direita inteira: os outros Pokémon (PC) */
   grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
   grid-template-rows: auto auto auto auto minmax(0, 1fr);
@@ -436,7 +436,7 @@ img, .walker { image-rendering: pixelated; }
     "st party pc"
     "mv-t party pc"
     "mv party pc"
-    "others party pc";
+    "others others pc";
 }
 .slots { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 52px; gap: 6px; align-content: start; min-height: 0; }
 .t-party { grid-area: party; }
