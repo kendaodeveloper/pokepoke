@@ -715,10 +715,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     openCell = null;
   }
 
-  // botões da aba aberta (o jogador já está nela: abrir viaja). Batalhar sempre visível
-  // (desabilitado sem selvagens). Só onde existem: Curar (Centro Pokémon ou, em Pallet, a
-  // mãe), Loja (abre o Poké Mart), Presente e Troca (desabilitados depois de feitos) e Ginásio
-  // (na Indigo Plateau vira Liga). Bloqueada: mostra o que falta e desabilita tudo
+  // botões da aba aberta (o jogador já está nela: abrir viaja). Cada um só aparece onde a ação
+  // existe: Batalhar (há selvagens, mesmo que só pescando), Curar (Centro Pokémon ou, em Pallet,
+  // a mãe), Loja (Poké Mart), Presente e Troca (desabilitados depois de feitos) e a Liga (Indigo
+  // Plateau). Existe mas ainda não dá (bloqueado, sem vara): aparece desabilitado
   function renderGo() {
     const p = withProgress(loadPlayer());
     const isHere = (p.location || kanto.start) === selected.sec;
@@ -728,8 +728,11 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const open = isUnlocked(selected.sec, p, data.growth);
     $('area-lock').hidden = open;
     $('area-lock').textContent = open ? '' : `🔒 ${lockReason(selected.sec, p, data)}${onTheWay(selected.sec, p) ? '. Siga e volte depois' : ''}.`;
+    // Batalhar só aparece onde existem selvagens; desabilitado se o lugar está bloqueado ou se
+    // só dá para pescar e falta a vara
+    $('area-fight').hidden = !wild && !needsRod;
     $('area-fight').disabled = !open || !wild;
-    $('area-fight').title = wild ? '' : needsRod ? 'Aqui só dá pra pescar: compre uma vara' : 'Nenhum Pokémon selvagem aqui';
+    $('area-fight').title = !open ? 'Lugar ainda bloqueado' : needsRod ? 'Aqui só dá pra pescar: compre uma vara' : '';
     $('area-heal').hidden = !CENTERS.includes(selected.sec);
     const hurt = p.party.some((m) => m.hp != null || m.status); // PS abaixo do máximo ou com status
     $('area-heal').disabled = !open || (isHere && !hurt);
@@ -747,23 +750,18 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-trade').title = trades.length ? trades.map((t) => `${data.pokemon[t.give].display_name} → ${data.pokemon[t.get].display_name}`).join(', ')
       : 'Você já fez as trocas daqui';
     const list = leaders[selected.sec] || [];
-    const gym = list.find((l) => l.role === 'gym');
     const league = list.some((l) => l.role === 'elite_four');
     const btn = $('area-gym');
-    btn.hidden = !gym && !league;
-    btn.dataset.kind = league ? 'league' : 'gym';
-    btn.querySelector('.btn-txt').textContent = league ? 'Liga' : 'Ginásio';
-    btn.querySelector('.btn-ico').textContent = league ? '🏆' : '🏅';
+    // o ginásio se desafia pelo botão no card do líder; o rodapé fica só para a Liga
+    btn.hidden = !league;
+    btn.dataset.kind = 'league';
+    btn.querySelector('.btn-txt').textContent = 'Liga Índigo';
+    btn.querySelector('.btn-ico').textContent = '🏆';
     if (league) {
       const ready = leagueOpen(selected.sec, p, leaders, data.growth);
       btn.disabled = !open || !ready;
       btn.title = ready ? 'Desafiar a Elite dos Quatro'
         : `Precisa do Nv. ${LEAGUE_LEVEL} de Treinador e das 8 insígnias (${p.badges.length}/8)`;
-    } else if (gym) {
-      const ready = gymChallenge(selected.sec, p, leaders);
-      btn.disabled = !open || !ready;
-      btn.title = p.badges.includes(gym.order) ? `Você já tem a ${gym.badge}`
-        : ready ? `Desafiar ${gym.name}` : `Vença antes ${gymLeader(gym.order - 1, leaders).name}`;
     }
     fitFoot();
   }
@@ -845,7 +843,14 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   });
   $('area-gym').addEventListener('click', () => {
     closeArea();
-    onChallenge(selected.sec, $('area-gym').dataset.kind);
+    onChallenge(selected.sec, 'league');
+  });
+  // botão de desafiar no card do líder de ginásio (a lista é redesenhada: o evento fica no corpo)
+  $('area-body').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-gym]');
+    if (!b || b.disabled) return;
+    closeArea();
+    onChallenge(b.dataset.gym, 'gym');
   });
   $('area-close').addEventListener('click', closeArea);
   // clique no mapa escurecido (fora do painel) só fecha o painel. Com o mapa inerte, esse
@@ -894,6 +899,16 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const team = l.team || l.teams[RIVAL_STARTER[player.starter] || 7];
     // concluído: líder com a insígnia dele no bolso; Elite 4 e Campeão, depois de vencer a Liga
     const done = l.role === 'gym' ? player.badges.includes(l.order) : player.champion;
+    // líder de ginásio: o botão de desafiar fica no próprio card (vira o ✓ depois de vencido);
+    // a Liga continua no botão do rodapé
+    let action = done ? '<span class="leader-done" role="img" aria-label="Concluído" title="Concluído">✓</span>' : '';
+    if (l.role === 'gym' && !done) {
+      const sec = Object.keys(leaders).find((k) => leaders[k].includes(base));
+      const ready = isUnlocked(sec, player, data.growth) && gymChallenge(sec, player, leaders);
+      const why = !isUnlocked(sec, player, data.growth) ? 'Lugar ainda bloqueado' : `Vença antes ${gymLeader(l.order - 1, leaders)?.name}`;
+      action = `<button type="button" class="leader-fight" data-gym="${sec}" title="${ready ? `Desafiar ${l.name}` : why}"
+        aria-label="${ready ? `Desafiar ${l.name}` : why}"${ready ? '' : ' disabled'}>🏅</button>`;
+    }
     return `<li class="leader-card${done ? ' is-done' : ''}">
       <span class="leader-pic">${portraitHtml(t)}</span>
       <span class="leader-info">
@@ -904,7 +919,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
           return `<span class="team-mon" title="${p.display_name} Nv. ${m.level}">
             <span class="picon" style="background-image:url(${p.images.icon})"></span><small>${m.level}</small></span>`;
         }).join('')}</span>
-      </span>${done ? '<span class="leader-done" role="img" aria-label="Concluído" title="Concluído">✓</span>' : ''}</li>`;
+      </span>${action}</li>`;
   };
 
   // junta as áreas de um lugar: cada Pokémon aparece uma vez por método, com a faixa de
@@ -1616,13 +1631,16 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         ...Object.keys(player.bag).filter((n) => owned(n) > 0 && data.items[n] && pocketOf(data.items[n]) === 'treasures')])]
         .map((name) => ({ name, price: sellPrice(data.items[name]), max: owned(name) }));
     const sellAll = rows.reduce((s, r) => s + r.price * r.max, 0);
+    $('subtitle').textContent = `Loja · ${data.kanto.sections[sec].name}`; // no cabeçalho
+    // abas à esquerda, o dinheiro no centro e o "Vender tudo" à direita
     $('view-shop').innerHTML = `
-      <div class="view-bar"><span class="view-title">Loja · ${data.kanto.sections[sec].name}</span>
-        <span class="view-title">₽ ${player.money.toLocaleString('pt-BR')}</span></div>
-      <div class="bag-pockets" role="tablist">
-        <button type="button" class="tab" role="tab" data-tab="buy" aria-selected="${shopTab === 'buy'}">Comprar</button>
-        <button type="button" class="tab" role="tab" data-tab="sell" aria-selected="${shopTab === 'sell'}">Vender</button>
-        ${shopTab === 'sell' ? `<button type="button" class="btn btn-ghost shop-all" data-sell-all${sellAll ? '' : ' disabled'}>Vender tudo · ₽ ${sellAll.toLocaleString('pt-BR')}</button>` : ''}
+      <div class="shop-bar">
+        <span class="bag-pockets" role="tablist">
+          <button type="button" class="tab" role="tab" data-tab="buy" aria-selected="${shopTab === 'buy'}">Comprar</button>
+          <button type="button" class="tab" role="tab" data-tab="sell" aria-selected="${shopTab === 'sell'}">Vender</button>
+        </span>
+        <span class="view-title shop-money" title="Seu dinheiro">₽ ${player.money.toLocaleString('pt-BR')}</span>
+        <span class="shop-right">${shopTab === 'sell' ? `<button type="button" class="btn btn-ghost shop-all" data-sell-all${sellAll ? '' : ' disabled'}>Vender tudo · ₽ ${sellAll.toLocaleString('pt-BR')}</button>` : ''}</span>
       </div>
       <ul class="shop-list">${rows.length ? rows.map(({ name, price, max, mon }) => {
         const it = mon ? null : data.items[name];

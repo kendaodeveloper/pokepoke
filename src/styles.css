@@ -343,7 +343,7 @@ img, .walker { image-rendering: pixelated; }
 .area-body { min-height: 0; overflow: auto; }
 /* todos os botões numa linha só (até 6 numa cidade): com texto quando cabe; senão, .compact
    (fitFoot no app.js) deixa só os ícones, dividindo a largura igual */
-.area-foot { flex: none; display: flex; justify-content: flex-end; gap: 6px; }
+.area-foot { flex: none; display: flex; justify-content: center; gap: 6px; } /* os botões centralizados */
 .area-foot .btn { flex: none; padding: 10px 8px; font-size: 8px; white-space: nowrap; }
 .area-foot .btn-ico { display: none; }
 .area-foot.compact .btn { flex: 1 1 0; min-width: 0; padding: 8px 0; font-size: 16px; line-height: 1; }
@@ -358,6 +358,14 @@ img, .walker { image-rendering: pixelated; }
 .leader-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
 .leader-name .type-badge { min-width: 0; margin-left: 4px; }
 .leader-team { display: flex; flex-wrap: wrap; gap: 2px; }
+.leader-fight {
+  flex: none; margin-left: auto; display: grid; place-items: center; width: 30px; height: 30px; padding: 0;
+  font-size: 15px; background: var(--panel); border: 3px solid var(--line); border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--shadow); cursor: pointer;
+}
+.leader-fight:hover:not(:disabled) { background: var(--tile-on); }
+.leader-fight:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; filter: grayscale(1); }
+.leader-fight:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 .leader-done { flex: none; margin-left: auto; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #2e9d5b; color: #fff; font-size: 12px; font-weight: 700; }
 .team-mon { position: relative; width: 32px; height: 32px; }
 .team-mon .picon { display: block; }
@@ -948,7 +956,11 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 
 .shop { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
 .shop .bag-pockets { align-items: center; }
-.shop-all { margin-left: auto; width: auto; padding: 6px 10px; font-size: 7px; }
+/* barra da loja: abas | dinheiro (no centro) | Vender tudo */
+.shop-bar { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; min-height: 30px; }
+.shop-right { display: flex; justify-content: flex-end; }
+.shop-money { font-size: 9px; color: var(--ink); }
+.shop-all { width: 210px; padding: 6px 10px; font-size: 7px; text-align: center; white-space: nowrap; } /* largura fixa: não muda com o valor */
 .shop-list { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; align-content: start; }
 .shop-row { display: grid; grid-template-columns: 24px 1fr auto auto; align-items: center; gap: 10px; padding: 8px 10px; background: var(--tile); border-radius: 8px; }
 .shop-row img { image-rendering: pixelated; }
