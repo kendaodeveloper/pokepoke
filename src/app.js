@@ -1151,8 +1151,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       return `<li class="slot-li"><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}" draggable="true" title="Arraste para mudar a ordem ou trocar com o ${where === 'party' ? 'PC' : 'time'}">
         <span class="picon" style="background-image:url(${p.images.icon})"></span>
         <span class="slot-name">${mon.nickname || p.display_name}${mon.shiny ? ' ✨' : ''}</span>
-        <span class="slot-lv">Nv. ${mon.level}${statusBadge(mon)}</span>
-        <span class="slot-cp">CP ${combatPower(mon, data)}</span></button>${toPc}</li>`;
+        <span class="slot-lv">Nv. ${mon.level}${statusBadge(mon)}</span></button>${toPc}</li>`;
     };
     const slots = [...Array(PARTY_SIZE)].map((_, i) =>
       player.party[i] ? slot(player.party[i], 'party', i) : '<li class="slot slot-empty" data-drop="party" aria-hidden="true"></li>').join('');
