@@ -684,6 +684,12 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   // vencidos ficam em cinza: líder com a insígnia dele; o campeão, depois de vencer a Liga
   function drawLeaders() {
     const p = withProgress(loadPlayer());
+    // cidades com desafio disponível agora (o próximo ginásio liberado, ou a Liga aberta e ainda
+    // sem o título): piscam no mapa
+    const ready = (sec) => isUnlocked(sec, p, data.growth)
+      && (!!gymChallenge(sec, p, leaders) || (!p.champion && leagueOpen(sec, p, leaders, data.growth)));
+    const open = new Set(Object.keys(leaders).filter(ready));
+    for (const c of cells) c.classList.toggle('challenge', c.dataset.secs.split(' ').some((s) => open.has(s)));
     for (const { el, l: base } of leaderEls) {
       const l = rivalFor(base, p, trainers);
       // o campeão depende do treinador do jogador: troca o sprite se mudou
