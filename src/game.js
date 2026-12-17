@@ -21,7 +21,7 @@ const EXP_SHARE = 0.5;               // fração da XP para o resto do time não
 const COOLDOWN_PER_PP = 48;          // recarga do golpe em s = COOLDOWN_PER_PP / pp (o multiplicador geral do tempo dos golpes)
 const SPEED_COOLDOWN = 200;          // recarga ÷ (1 + spe / SPEED_COOLDOWN)
 const WILD_COOLDOWN_MULT = 1.5;      // selvagens atacam mais devagar (líderes e Elite 4, não)
-const HEAL_ON_DEFEAT = 0.05;         // quem derrota um selvagem recupera 5% do HP máximo
+const HEAL_ON_DEFEAT = 0;            // fração do HP máximo que quem derrota um selvagem recupera (0 = desligado; era 0.05)
 const STRUGGLE_RECOIL = 0.25;        // Struggle tira 25% do HP máximo de quem usa
 // usado quando todos os golpes estão desligados; sem tipo (nem STAB nem efetividade)
 const STRUGGLE = {

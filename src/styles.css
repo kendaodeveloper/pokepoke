@@ -704,7 +704,7 @@ img, .walker { image-rendering: pixelated; }
 /* --- batalha ----------------------------------------------------------------------- */
 
 .battle { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; }
-.battle-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; }
+.battle-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 12px; }
 .battle-main { min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; container-type: inline-size; }
 
 /* log lateral: últimos acontecimentos, o mais novo em cima */
@@ -712,21 +712,22 @@ img, .walker { image-rendering: pixelated; }
 /* mais novo em cima; a parte de baixo vai sumindo (os mais antigos) */
 .battle-log ol {
   flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0 0 24px;
-  display: grid; gap: 4px; align-content: start; font-size: 12px;
+  display: grid; gap: 5px; align-content: start; font-size: 13px;
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
 }
 .battle-log li.log-new { animation: log-in .5s ease-out; }
 @keyframes log-in { from { translate: 0 -8px; background: var(--tile-on); } 40% { background: var(--tile-on); } }
 @media (prefers-reduced-motion: reduce) { .battle-log li.log-new { animation: none; } }
-.battle-log li { padding: 3px 6px; border-radius: 4px; background: var(--tile); }
+.battle-log li { padding: 5px 8px; border-radius: 4px; background: var(--tile); }
 .battle-log li { display: grid; gap: 1px; }
-.battle-log time { font: 7px var(--px); color: var(--muted); }
+.battle-log time { font: 8px var(--px); color: var(--muted); }
 .battle-log .log-line { display: block; }
 .log-good { box-shadow: inset 3px 0 0 #3cb371; }
 .log-bad { box-shadow: inset 3px 0 0 var(--accent); }
 .log-rare { box-shadow: inset 3px 0 0 #d9a400; font-weight: 600; }
 .log-trainer { box-shadow: inset 3px 0 0 var(--line); }
+.log-item { box-shadow: inset 3px 0 0 #e8890c; } /* cura automática (Poções, remédios, Revives): laranja */
 
 /* palco: o cenário do FireRed (240×112) com as duas plataformas; as posições em % seguem o
    jogo (selvagem centrado em x 176, jogador em x 63,5, o centro da plataforma dele; sprites de 64 px = 26.7% da largura).
