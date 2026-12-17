@@ -129,8 +129,6 @@
 
       <!-- sobre: quem fez, aviso de projeto de fã e o café (Pix) -->
       <section id="view-about" class="panel view about" aria-label="Sobre" data-i18n-aria="html.menu.about" hidden>
-        <div class="about-inner">
-        <img id="about-logo" class="about-logo" src="assets/lunarbits.png" width="570" height="900" alt="Lunar Bits">
         <div id="about-box" class="about-box">
           <p data-i18n-html="html.about.by">Projeto desenvolvido pela <strong>Lunar Bits Tecnologia</strong></p>
           <p><a href="https://www.lunarbits.com.br" target="_blank" rel="noopener">www.lunarbits.com.br</a></p>
@@ -146,7 +144,6 @@
               data-code="00020126360014br.gov.bcb.pix0114544854960001605204000053039865802BR5921LUNAR BITS TECNOLOGIA6006BRASIL62070503***63041C6C">Copiar Pix</button>
             <small class="muted" id="about-pix-status" aria-live="polite"></small>
           </div>
-        </div>
         </div>
       </section>
 
@@ -198,5 +195,7 @@
   <script src="game.js"></script>
   <script src="battle.js"></script>
   <script src="app.js"></script>
+  <!-- no celular: tocar para pegar e tocar no destino para soltar (no lugar de arrastar) -->
+  <script src="touch-tap.js"></script>
 </body>
 </html>

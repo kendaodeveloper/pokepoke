@@ -1100,8 +1100,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     if (!quiet) sound.sfx('menu'); // o mesmo som para todas as opções do menu
   }
   for (const b of buttons) b.addEventListener('click', () => showView(b.dataset.view));
-  // Sobre: a logo da esquerda com a mesma altura do texto da direita
-  new ResizeObserver(() => { $('about-logo').style.height = `${$('about-box').offsetHeight}px`; }).observe($('about-box'));
   // Sobre: copiar o Pix copia e cola (o mesmo código do QR)
   $('about-pix').addEventListener('click', async () => {
     try {

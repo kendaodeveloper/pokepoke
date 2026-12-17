@@ -926,6 +926,8 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .pref.off img, .pref.empty img { opacity: .35; filter: grayscale(1); }
 .pref.dragging { opacity: .4; }
 .pref.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; }
+/* no celular, o que foi pego com um toque (touch-tap.js) até tocar no destino */
+.held { outline: 3px solid var(--accent); outline-offset: -3px; }
 .pref:not([draggable]) { cursor: default; }
 .pref:hover { border-color: var(--line); }
 .float-heal { color: #2e9d5b; }
@@ -988,9 +990,18 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .stepper-qty { width: 3ch; text-align: center; font: 9px var(--px); }
 .stepper-max { width: auto; padding: 0 8px; font: 7px var(--px); }
 .shop-row .btn { width: 170px; padding: 6px 10px; font-size: 7px; white-space: nowrap; }
+/* no celular a quantidade e o botão ficam empilhados à direita do nome */
 @media (max-width: 720px) {
-  .shop-row { grid-template-columns: 24px 1fr; }
-  .stepper, .shop-row .btn { grid-column: 2; justify-self: start; }
+  .shop-row { grid-template-columns: 24px 1fr auto; row-gap: 6px; }
+  .shop-row > img, .shop-row > .picon, .shop-name { grid-row: span 2; }
+  .stepper, .shop-row .btn { grid-column: 3; justify-self: end; }
+  .shop-row .btn { width: 100%; }
+  /* abas à esquerda e dinheiro à direita; o "vender tudo" desce para a linha de baixo */
+  .shop-bar { grid-template-columns: auto 1fr; row-gap: 8px; }
+  .shop .bag-pockets { flex-wrap: nowrap; }
+  .shop-money { justify-self: end; }
+  .shop-right { grid-column: 1 / -1; justify-content: center; }
+  .shop-right:empty { display: none; }
 }
 
 /* --- avisos ------------------------------------------------------------------------ */
@@ -1234,10 +1245,7 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   .t-moves { grid-template-columns: minmax(0, 1fr); }
   .t-party-wrap { contain: none; }
   .t-party { grid-template-rows: none; }
-  /* Sobre no celular: a logo em cima, menor, e o texto embaixo */
-  .about { overflow-y: auto; justify-content: flex-start; }
-  .about-inner { flex-direction: column; align-items: center; gap: 16px; }
-  .about-logo { height: 140px !important; }
+  .about { overflow-y: auto; } /* Sobre no celular: rola se não couber */
   .strip > ul.slots { grid-template-columns: none; }
   .t-pc .slots.pc { flex: none; height: 100px; }
   .t-others .moves-alt { flex: none; height: calc(2 * 50px + 6px + 2 * 6px); }
@@ -1279,13 +1287,9 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .st-par { background: #c9a400; }
 .st-frz { background: #4aa8d8; }
 
-/* Sobre: texto no centro do painel */
-.about { align-items: center; justify-content: center; text-align: center; }
-/* a logo à esquerda, da mesma altura do texto à direita (pixel art: sem suavizar); fundo
-   branco para o texto preto aparecer no tema escuro */
-.about-inner { display: flex; align-items: center; gap: 40px; }
-/* a altura vem do JS (a mesma do bloco de texto); a largura, da proporção da imagem */
-.about-logo { flex: none; width: auto; height: 320px; aspect-ratio: 570 / 900; image-rendering: pixelated; background: #fff; border-radius: 12px; }
+/* Sobre: texto no centro do painel (safe: se não couber, começa do topo e rola) */
+.about { align-items: center; justify-content: safe center; text-align: center; }
+.about-box { flex: none; }
 .about-box { max-width: 520px; display: grid; gap: 10px; }
 .about-box p { margin: 0; }
 .about-box a { color: var(--accent); font-weight: 600; }
