@@ -859,17 +859,21 @@ const gymLeader = (order, leaders) =>
   Object.values(leaders).flat().find((l) => l.role === 'gym' && l.order === order);
 
 // o que falta para liberar a seção, em texto
+// (lugar que só abre bem mais à frente, como a Diglett's Cave e a Victory Road no começo do jogo:
+// o jogador passa por ele antes da hora, então o texto diz para seguir e voltar depois)
 function lockReason(sec, player, data) {
   if (POSTGAME.includes(sec)) return 'Torne-se Campeão da Liga';
   const out = [];
   const lv = trainerLevel(player.trainer_exp, data.growth);
-  if (lv < townLevel(sec)) out.push(`chegue ao Treinador Nv. ${townLevel(sec)} (você está no Nv. ${lv})`);
-  if (!hasBadgeFor(sec, player)) {
-    const l = gymLeader(badgeFor(sec), data.leaders);
-    out.push(`vença ${l.name} (${l.badge})`);
-  }
+  if (lv < townLevel(sec)) out.push(`chegue ao Treinador Nv. ${townLevel(sec)}`);
+  if (!hasBadgeFor(sec, player)) out.push(`vença ${gymLeader(badgeFor(sec), data.leaders).name}`);
   const text = out.join(' e ');
-  return text[0].toUpperCase() + text.slice(1);
+  // desvio: abre depois das duas próximas cidades do caminho (as bloqueadas de menor nível)
+  const ahead = Object.keys(TOWN_LEVELS).filter((t) => !isUnlocked(t, player, data.growth))
+    .map((t) => TOWN_LEVELS[t]).sort((a, b) => a - b);
+  const later = !TOWN_LEVELS[sec] && ahead.length >= 2 && townLevel(sec) > ahead[1]; // cidade é destino, não desvio
+  if (!text) return '';
+  return text[0].toUpperCase() + text.slice(1) + (later ? '. Siga e volte depois' : '');
 }
 
 // líder do ginásio desta seção que dá pra desafiar agora (insígnia anterior, sem a dele)
