@@ -743,15 +743,19 @@ img, .walker { image-rendering: pixelated; }
 .gray.is-new { animation: to-gray .4s ease-out; }
 @keyframes to-gray { from { translate: 120px 0; opacity: 0; } }
 /* o que sai (empurrado por um novo): desliza para a esquerda a partir de onde estava (o JS põe o left) e some */
-.gray.is-out { position: absolute; top: 0; margin: 0; pointer-events: none; animation: from-gray .4s ease-in forwards; }
+.gray.is-out { position: absolute; bottom: 0; margin: 0; pointer-events: none; animation: from-gray .4s ease-in forwards; }
 @keyframes from-gray { to { translate: -120px 0; opacity: 0; } } /* o espelho da entrada (to-gray) */
-/* tentou capturar: o card sobe sumindo, com o ✓ (verde, pegou) ou ✗ (vermelho, escapou) por cima */
-.gray.is-tried { position: absolute; top: 0; margin: 0; pointer-events: none; animation: tried .8s ease-out forwards; }
-.gray.is-tried.ok > img { filter: none; } /* pegou: ganha a cor ao subir */
+/* (os que saem ficam presos à base da lista: com a lista vazia ela não tem altura) */
+/* tentou capturar: o Pokémon some rápido e a bola, com o ✓ (verde, pegou) ou ✗ (vermelho, escapou)
+   em cima, sobe sumindo */
+.gray.is-tried { position: absolute; bottom: 0; margin: 0; pointer-events: none; animation: tried .8s ease-out forwards; }
+.gray.is-tried > img { animation: tried-img .2s ease-out forwards; } /* o Pokémon some rápido; fica a bola */
+@keyframes tried-img { to { opacity: 0; } }
 @keyframes tried { 0% { translate: 0 0; opacity: 1; } 35% { translate: 0 -6px; opacity: 1; } 100% { translate: 0 -46px; opacity: 0; } }
 .try-mark {
-  position: absolute; left: 50%; top: 8px; translate: -50% 0;
-  font: 900 22px/1 system-ui, sans-serif; text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+  /* em cima da bola (o botão de 30px na base do card), no centro do círculo */
+  position: absolute; left: 50%; bottom: 15px; translate: -50% 50%;
+  font: 900 22px/1 system-ui, sans-serif; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff;
   animation: mark-pop .25s ease-out;
 }
 .gray.is-tried.ok .try-mark { color: #2e9e4f; }

@@ -406,7 +406,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     player.bag[ball]--;
     const sp = species(mon);
     const ok = Math.random() < catchChance(sp, ball, statsOf(mon, data).hp, mon.status);
-    tried = { mon, ok }; // o próximo desenho dos cinzas anima: sobe sumindo, com ✓ verde ou ✗ vermelho
+    tried = { mon, ok }; // o próximo desenho dos cinzas anima: o Pokémon some e a bola, com ✓ verde ou ✗ vermelho, sobe sumindo
     if (ok) {
       // chega com o PS cheio e sem status (como numa Poké Ball de verdade, sem o desgaste da luta)
       const caught = { ...mon, met_at: new Date().toISOString() };
@@ -569,14 +569,22 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const htmlOf = (uid) => box.querySelector(`.gray[data-uid="${uid}"]`)?.innerHTML;
     const oldHtml = leaving && htmlOf(leaving.mon.uid);
     const triedHtml = tried && htmlOf(tried.mon.uid);
-    box.innerHTML = grays.map((g) => {
+    // só os cards de verdade são redesenhados: os que ainda estão saindo ou subindo (de um desenho
+    // anterior) continuam a animação; como a lista muda de largura (e é centralizada), eles são
+    // compensados para não pular de lugar
+    const boxLeft = box.getBoundingClientRect().left;
+    const running = [...box.querySelectorAll('.gray.is-out, .gray.is-tried')];
+    box.querySelectorAll('.gray[data-uid]').forEach((li) => li.remove());
+    box.insertAdjacentHTML('beforeend', grays.map((g) => {
       const label = `${species(g.mon).display_name} · Nv. ${g.mon.level}`;
       return `<li class="gray${g.mon.uid === newUid ? ' is-new' : ''}" data-uid="${g.mon.uid}" title="${label}">
         <img src="${sprite(g.mon)}" alt="${label}" width="48" height="48">
         <button type="button" class="gray-catch" data-catch="${g.mon.uid}" aria-label="Capturar ${label}"${ball ? '' : ' disabled'}>
           <img src="${icon}" alt="" width="24" height="24"></button>
       </li>`;
-    }).join('');
+    }).join(''));
+    const shift = boxLeft - box.getBoundingClientRect().left;
+    for (const li of running) li.style.left = `${parseFloat(li.style.left || 0) + shift}px`;
     // o que saiu (sprite + bola) desliza para a esquerda a partir de onde estava, fora do fluxo,
     // sumindo aos poucos (o espelho da entrada dos novos), e é removido no fim da animação
     // (fora do fluxo, na posição de antes; só visual: a bola dele não captura mais)
@@ -595,7 +603,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       ghost(leaving.mon, oldHtml, 'is-out');
       leaving = null;
     }
-    // tentou capturar: sobe sumindo, com ✓ verde (pegou) ou ✗ vermelho (escapou)
+    // tentou capturar: o Pokémon some e a bola sobe sumindo, com ✓ verde (pegou) ou ✗ vermelho (escapou) nela
     if (tried) {
       ghost(tried.mon, triedHtml, `is-tried ${tried.ok ? 'ok' : 'fail'}`,
         `<span class="try-mark" aria-hidden="true">${tried.ok ? '✓' : '✗'}</span>`);
