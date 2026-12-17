@@ -1060,7 +1060,7 @@ const VIEW_SUBTITLES = {
   shop: t('app.view.shop'),
   battle: t('app.view.battle'),
 };
-const STARTING_BAG = { 'poke-ball': 25, potion: 5 };
+const STARTING_BAG = { 'poke-ball': 25, potion: 10 };
 // todos os itens que dá para ter (os que as lojas vendem e os tesouros dos selvagens)
 const GAME_ITEMS = [...new Set([...Object.values(SHOPS).flat(), ...TREASURES.map((t) => t.item), ...Object.keys(STARTING_BAG), RARE_CANDY, ...BERRIES.map((b) => b.item)])];
 // itens que a mochila usa num Pokémon do time (botão Usar)

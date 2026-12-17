@@ -125,7 +125,7 @@ img, .walker { image-rendering: pixelated; }
 .btn.btn-gym { background: #8a4fbf; color: #fff; }
 .btn.btn-gift { background: #c2407a; color: #fff; }
 .btn.btn-trade { background: #138a8a; color: #fff; }
-.btn.btn-fight { background: #e8890c; color: #fff; } /* laranja: no vermelho as espadas pareciam um X de fechar */
+.btn.btn-fight { background: #2f6fd6; color: #fff; } /* azul: no vermelho as espadas pareciam um X de fechar (e o laranja é da Loja) */
 .btn:focus-visible, .pager-btn:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .actions { flex: none; display: flex; gap: var(--gap); justify-content: flex-end; }
