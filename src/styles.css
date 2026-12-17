@@ -720,7 +720,7 @@ img, .walker { image-rendering: pixelated; }
 
 /* derrotados: até 5 (MAX_GRAYS), sobrepostos, em cinza, com o botão de capturar */
 /* entre o Pokémon do jogador e a plataforma do selvagem, no chão livre */
-.grays { position: absolute; left: 50%; translate: -50% 0; bottom: calc(4.48 * 100cqw / 240); z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; }
+.grays { position: absolute; left: 50%; translate: -50% 0; bottom: calc(14 * 100cqw / 240); z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; }
 .gray { display: grid; justify-items: center; gap: 2px; width: 48px; margin-right: -14px; }
 .gray:last-child { margin-right: 0; }
 .gray > img { filter: grayscale(1) opacity(.7); image-rendering: pixelated; }
@@ -747,12 +747,12 @@ img, .walker { image-rendering: pixelated; }
 @keyframes from-gray { to { translate: -120px 0; opacity: 0; } } /* o espelho da entrada (to-gray) */
 /* (os que saem ficam presos à base da lista: com a lista vazia ela não tem altura) */
 /* tentou capturar: o Pokémon some rápido e a bola, com o ✓ (verde, pegou) ou ✗ (vermelho, escapou)
-   em cima, sobe sumindo */
+   em cima, desce sumindo */
 .gray.is-tried { position: absolute; bottom: 0; margin: 0; pointer-events: none; animation: tried .55s ease-in forwards; }
 .gray.is-tried > img { animation: tried-img .2s ease-out forwards; } /* o Pokémon some rápido; fica a bola */
 @keyframes tried-img { to { opacity: 0; } }
-/* a bola sobe até passar do topo do sprite (card de ~80px: sprite 48 + bola 30) e some */
-@keyframes tried { 0% { translate: 0 0; opacity: 1; } 25% { translate: 0 -8px; opacity: 1; } 70% { opacity: .9; } 100% { translate: 0 -96px; opacity: 0; } }
+/* a bola dá um pulinho e desce sumindo (a lista fica um pouco acima do chão, para caber a descida) */
+@keyframes tried { 0% { translate: 0 0; opacity: 1; } 20% { translate: 0 -6px; opacity: 1; } 70% { opacity: .85; } 100% { translate: 0 56px; opacity: 0; } }
 .try-mark {
   /* em cima da bola (o botão de 30px na base do card), no centro do círculo */
   position: absolute; left: 50%; bottom: 15px; translate: -50% 50%;
