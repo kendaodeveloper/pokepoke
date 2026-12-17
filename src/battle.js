@@ -2,7 +2,7 @@
 // Regras em game.js; aqui ficam o tempo, a tela e o salvamento. Usa globais do app.js
 // ($, loadPlayer, savePlayer, withProgress, playCry, toast, typeIcons) só dentro das funções.
 
-const QUEUE_SIZE = 3; // selvagem ativo + 2 esperando
+const QUEUE_SIZE = 4; // selvagem ativo + 3 esperando
 const CAUGHT_SOUND = 'assets/sfx/caught.mp3'; // mus_caught_intro, renderizado com o soundfont das músicas
 const SHINY_SOUND = 'assets/sfx/shiny.mp3';   // se_shiny (o brilho), com o mesmo soundfont
 const HEAL_SOUND = 'assets/sfx/heal.mp3';     // mus_heal (cura do Centro Pokémon), com o mesmo soundfont
@@ -557,9 +557,13 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // sobrepostos: cada um mostra só o sprite e o botão com a bola; nome e nível no tooltip
     const ball = firstUsable(player.ball_prefs, player.bag);
     const icon = data.items[ball ?? 'poke-ball'].image;
-    $('battle-grays').innerHTML = grays.map((g) => {
+    // posição de cada um antes do redesenho: quem continua na lista desliza (sprite + bola) até o
+    // lugar novo, em vez de pular (quando um sai ou é capturado, os outros andam)
+    const box = $('battle-grays');
+    const before = new Map([...box.querySelectorAll('.gray[data-uid]')].map((li) => [li.dataset.uid, li.getBoundingClientRect().left]));
+    box.innerHTML = grays.map((g) => {
       const label = `${species(g.mon).display_name} · Nv. ${g.mon.level}`;
-      return `<li class="gray${g.mon.uid === newUid ? ' is-new' : ''}" title="${label}">
+      return `<li class="gray${g.mon.uid === newUid ? ' is-new' : ''}" data-uid="${g.mon.uid}" title="${label}">
         <img src="${sprite(g.mon)}" alt="${label}" width="48" height="48">
         <button type="button" class="gray-catch" data-catch="${g.mon.uid}" aria-label="Capturar ${label}"${ball ? '' : ' disabled'}>
           <img src="${icon}" alt="" width="24" height="24"></button>
@@ -574,6 +578,12 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       li.addEventListener('animationend', () => li.remove());
       $('battle-grays').prepend(li);
       leaving = null;
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const li of box.querySelectorAll('.gray[data-uid]')) {
+      const was = before.get(li.dataset.uid);
+      const dx = was == null ? 0 : was - li.getBoundingClientRect().left;
+      if (Math.abs(dx) > 0.5) li.animate([{ translate: `${dx}px 0` }, { translate: '0 0' }], { duration: 300, easing: 'ease-out' });
     }
   }
 

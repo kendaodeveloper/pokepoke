@@ -76,7 +76,7 @@ const DEFAULT_BALL_PREFS = [
   { item: 'ultra-ball', on: true }, { item: 'master-ball', on: false },
 ];
 const PARTY_SIZE = 6;
-const MAX_GRAYS = 3;
+const MAX_GRAYS = 5;
 const BATTLE_LOG_SIZE = 100;        // acontecimentos guardados no log lateral da batalha
 const POTIONS = {                    // HP curado por cada Potion (Infinity = enche)
   potion: 20, 'super-potion': 50, 'hyper-potion': 200, 'max-potion': Infinity,

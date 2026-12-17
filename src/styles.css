@@ -718,7 +718,7 @@ img, .walker { image-rendering: pixelated; }
 .bar.hp > span { background: #3cb371; transition: width .15s; }
 .bar.cd > span { background: var(--accent); }
 
-/* derrotados: até 3, sobrepostos, em cinza, com o botão de capturar */
+/* derrotados: até 5 (MAX_GRAYS), sobrepostos, em cinza, com o botão de capturar */
 /* entre o Pokémon do jogador e a plataforma do selvagem, no chão livre */
 .grays { position: absolute; left: 45%; bottom: calc(4.48 * 100cqw / 240); z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; }
 .gray { display: grid; justify-items: center; gap: 2px; width: 48px; margin-right: -14px; }
