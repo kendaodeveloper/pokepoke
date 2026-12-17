@@ -9,6 +9,9 @@
   --tile: #eef2f7;
   --tile-on: #ffe9a8;
   --well: #dde3ec;      /* fundo rebaixado (faixas e status da tela de time), mais escuro que os cards */
+  /* fundo da página: Poké Balls em pixel, bem apagadas, repetidas em diagonal, sobre um brilho suave no topo */
+  --bg-pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges'><g transform='translate%2824 24%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.18%29' stroke='rgba%2843%2C50%2C66%2C0.07%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%2843%2C50%2C66%2C0.07%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%2843%2C50%2C66%2C0.07%29' stroke-width='2'/></g><g transform='translate%2872 72%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.18%29' stroke='rgba%2843%2C50%2C66%2C0.07%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%2843%2C50%2C66%2C0.07%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%2843%2C50%2C66%2C0.07%29' stroke-width='2'/></g></svg>");
+  --bg-glow: radial-gradient(ellipse at 50% -10%, #fffaf0 0%, transparent 60%);
   --shadow: #c9c3b0;
   --px: 'Press Start 2P', ui-monospace, monospace;
   --gap: 12px;
@@ -24,6 +27,8 @@
     --tile-on: #5a4a18;
     --well: #151922;
     --shadow: #0b0d12;
+    --bg-pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges'><g transform='translate%2824 24%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.015%29' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/></g><g transform='translate%2872 72%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.015%29' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/></g></svg>");
+    --bg-glow: radial-gradient(ellipse at 50% -10%, #232a3a 0%, transparent 60%);
   }
 }
 :root[data-theme="dark"] {
@@ -36,6 +41,8 @@
   --tile-on: #5a4a18;
   --well: #151922;
   --shadow: #0b0d12;
+  --bg-pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges'><g transform='translate%2824 24%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.015%29' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/></g><g transform='translate%2872 72%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.015%29' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/></g></svg>");
+  --bg-glow: radial-gradient(ellipse at 50% -10%, #232a3a 0%, transparent 60%);
 }
 
 /* Tela fixa: nada rola. Cada etapa ocupa exatamente a área visível. */
@@ -43,7 +50,8 @@
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--bg-pattern), var(--bg-glow), var(--bg);
+  background-attachment: fixed;
   color: var(--ink);
   font: 16px/1.4 system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;

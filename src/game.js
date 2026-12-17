@@ -662,7 +662,7 @@ function wildTable(sec, encounters, bag = null) {
 }
 
 // `bag`: sem a vara, nada da pesca dela (ver wildTable)
-// `maxLevel`: nível do Pokémon mais forte do time. Só vêm entradas que começam até ele, no
+// `maxLevel`: nível do treinador. Só vêm entradas que começam até ele, no
 // máximo nesse nível; se nenhuma couber, a de menor nível, no mínimo dela. Lendários: fora disso
 // chance de shiny da espécie para o jogador (sobe se ela é a da chain atual)
 const shinyChanceFor = (id, chain = null) =>

@@ -72,8 +72,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const stats = statsOf(mon, data);
     return { mon, stats, hp: stats.hp, moves: foeMoves(mon, data), cd: {}, vol: newVol(), trainer, slow: trainer ? 1 : WILD_COOLDOWN_MULT };
   };
-  // selvagem até o nível do mais forte do time (ele já entra carregando o 1º golpe)
-  const wild = () => foeOf(rollWild(sec, data, Math.random, Math.max(...player.party.map((m) => m.level)), player.bag, player.chain));
+  // selvagem até o nível do treinador (ele já entra carregando o 1º golpe)
+  const wild = () => foeOf(rollWild(sec, data, Math.random, tLevel(), player.bag, player.chain));
 
   function start(section, opts = {}) {
     stop();
