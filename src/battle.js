@@ -324,6 +324,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     player.trainer_exp = trainerExpAfter(player.trainer_exp, exp, data.growth, levelCap(sec, trainers));
     if (tLevel() > before) {
       parts.push(t('battle.log.trainerLevel', { level: tLevel() }));
+      good = true; // subir de nível (Pokémon ou treinador) pinta a linha de verde
       // cidades que esse nível liberou
       for (const [town, lv] of Object.entries(TOWN_LEVELS)) {
         if (lv > before && lv <= tLevel() && isUnlocked(town, player, data.growth)) big.push(t('battle.log.townUnlocked', { place: data.kanto.sections[town].name }));
