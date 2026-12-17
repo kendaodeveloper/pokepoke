@@ -3,8 +3,6 @@ const SETTINGS_KEY = 'pokepoke.settings';
 const MUSIC_VOLUME = 0.45;
 const SFX_VOLUME = 0.18;
 const DEFAULT_TRAINER = 'red';
-const STARTERS = [1, 4, 7, 25];
-const STARTER_LEVEL = 5;
 // formato de números e datas no idioma atual
 const LOCALE = LANG === 'pt' ? 'pt-BR' : 'en-US';
 // "Nv. 5" / "Lv. 5"
@@ -39,12 +37,6 @@ const SPECIAL_METHODS = {
 const VERSION_GROUPS = [{ tag: 'RBY', cls: 'rby', versions: ['red', 'blue', 'yellow'] }];
 const VERSION_TAGS = { red: 'R', blue: 'B', yellow: 'Y' };
 const LEADER_ROLES = { gym: t('app.role.gym'), elite_four: t('app.role.elite_four'), champion: t('app.role.champion') };
-// o rival escolhe o inicial com vantagem sobre o do jogador (Pikachu: fica com o Squirtle)
-const RIVAL_STARTER = { 1: 4, 4: 7, 7: 1, 25: 7 };
-// o rival (Campeão da Liga): personagem bonzinho enfrenta o Blue; maldoso (a Equipe Rocket),
-// o Red. Quem joga com o próprio Blue também enfrenta o Red (não luta contra si mesmo)
-const EVIL_TRAINERS = ['leader_giovanni', 'rocket_grunt_f', 'rocket_grunt_m'];
-const RED_RIVAL_FOR = [...EVIL_TRAINERS, 'rival_late'];
 function rivalFor(l, player, trainers) {
   if (l.role !== 'champion' || !RED_RIVAL_FOR.includes(player.trainer)) return l;
   return { ...l, trainer: 'red', name: trainers.find((t) => t.id === 'red')?.name ?? l.name };
@@ -1060,7 +1052,6 @@ const VIEW_SUBTITLES = {
   shop: t('app.view.shop'),
   battle: t('app.view.battle'),
 };
-const STARTING_BAG = { 'poke-ball': 25, potion: 10 };
 // todos os itens que dá para ter (os que as lojas vendem e os tesouros dos selvagens)
 const GAME_ITEMS = [...new Set([...Object.values(SHOPS).flat(), ...TREASURES.map((t) => t.item), ...Object.keys(STARTING_BAG), RARE_CANDY, ...BERRIES.map((b) => b.item)])];
 // itens que a mochila usa num Pokémon do time (botão Usar)
@@ -1071,18 +1062,16 @@ const usableItem = (item) => !!(POTIONS[item.name] || REVIVES[item.name] || STAT
 const BAG_ORDER = [DEFAULT_POTION_PREFS, DEFAULT_CURE_PREFS, DEFAULT_REVIVE_PREFS, DEFAULT_BALL_PREFS]
   .flatMap((prefs) => prefs.map((p) => p.item)).concat(BERRIES.map((b) => b.item), Object.keys(VITAMINS), RARE_CANDY,
     LUCKY_EGG, Object.keys(TYPE_ITEMS), TREASURES.map((t) => t.item));
-const STARTING_MONEY = 3000;
-const BADGE_COUNT = 8;
 // abas da mochila: o bolso "Itens" do jogo é separado por uso (cura — Poções, remédios e
-// Revives —, frutas, vitaminas e Rare Candy, itens de segurar e evolução)
+// Revives —, frutas, vitaminas, itens de segurar e evolução — pedras, Link Cable e Rare Candy)
 const BAG_POCKETS = {
   medicine: t('app.pocket.medicine'), berries: t('app.pocket.berries'), vitamins: t('app.pocket.vitamins'),
   held: t('app.pocket.held'), evolution: t('app.pocket.evolution'),
   poke_balls: t('app.pocket.poke_balls'), key_items: t('app.pocket.key_items'), treasures: t('app.pocket.treasures'), items: t('app.pocket.items'),
 };
 const bagPocketOf = (item) => (isBerry(item.name) ? 'berries' : POTIONS[item.name] || STATUS_CURES[item.name] || REVIVES[item.name] ? 'medicine'
-  : VITAMINS[item.name] || item.name === RARE_CANDY ? 'vitamins' : isHoldItem(item.name) ? 'held'
-    : item.category === 'evolution' ? 'evolution' : pocketOf(item));
+  : VITAMINS[item.name] ? 'vitamins' : isHoldItem(item.name) ? 'held'
+    : item.category === 'evolution' || item.name === RARE_CANDY ? 'evolution' : pocketOf(item));
 // STAT_KEYS vem do game.js
 const STAT_NAMES = Object.fromEntries(STAT_KEYS.map((k) => [k, t(`app.stat.${k}`)]));
 const STAT_SHORT = Object.fromEntries(STAT_KEYS.map((k) => [k, t(`app.statShort.${k}`)]));

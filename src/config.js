@@ -1,0 +1,307 @@
+// --- configuração do jogo: os números e tabelas de equilíbrio ----------------------------
+// Carregado antes do game.js (depois dos dicionários i18n). Para balancear o jogo (drops, preços,
+// níveis, chances, tempos), mexa só aqui; as regras que usam estes valores ficam no game.js,
+// battle.js e app.js.
+
+// --- progressão: níveis, cidades, insígnias e Liga -----------------------------------------
+
+const MAX_LEVEL = 100;
+const PLAYER_MAX_LEVEL = 100;
+const PLAYER_GROWTH = 'medium';      // curva de XP do treinador (a medium-fast dos jogos)
+const PLAYER_STAT_BONUS = 0.01;      // +1% nos atributos do time por nível do treinador
+// nível do treinador para chegar a cada cidade (fora daqui, sem exigência)
+const TOWN_LEVELS = {
+  MAPSEC_VIRIDIAN_CITY: 5, MAPSEC_PEWTER_CITY: 10, MAPSEC_CERULEAN_CITY: 16,
+  MAPSEC_VERMILION_CITY: 22, MAPSEC_LAVENDER_TOWN: 26, MAPSEC_CELADON_CITY: 28,
+  MAPSEC_FUCHSIA_CITY: 34, MAPSEC_SAFFRON_CITY: 40, MAPSEC_CINNABAR_ISLAND: 44,
+  MAPSEC_INDIGO_PLATEAU: 50,
+};
+const LEAGUE_LEVEL = 55;             // nível do treinador (e as 8 insígnias) para a Elite 4
+// rotas, cavernas e afins abrem junto com a cidade de onde se parte para elas
+const OPENS_WITH = {
+  MAPSEC_ROUTE_2: 'MAPSEC_VIRIDIAN_CITY', MAPSEC_ROUTE_22: 'MAPSEC_VIRIDIAN_CITY',
+  MAPSEC_VIRIDIAN_FOREST: 'MAPSEC_VIRIDIAN_CITY',
+  MAPSEC_ROUTE_3: 'MAPSEC_PEWTER_CITY', MAPSEC_MT_MOON: 'MAPSEC_PEWTER_CITY', MAPSEC_ROUTE_4: 'MAPSEC_PEWTER_CITY',
+  MAPSEC_ROUTE_24: 'MAPSEC_CERULEAN_CITY', MAPSEC_ROUTE_25: 'MAPSEC_CERULEAN_CITY',
+  MAPSEC_ROUTE_5: 'MAPSEC_CERULEAN_CITY', MAPSEC_ROUTE_6: 'MAPSEC_CERULEAN_CITY',
+  MAPSEC_ROUTE_9: 'MAPSEC_CERULEAN_CITY', MAPSEC_ROUTE_10: 'MAPSEC_CERULEAN_CITY',
+  MAPSEC_ROCK_TUNNEL: 'MAPSEC_CERULEAN_CITY',
+  MAPSEC_ROUTE_11: 'MAPSEC_VERMILION_CITY', MAPSEC_DIGLETTS_CAVE: 'MAPSEC_VERMILION_CITY',
+  MAPSEC_ROUTE_8: 'MAPSEC_LAVENDER_TOWN', MAPSEC_ROUTE_7: 'MAPSEC_LAVENDER_TOWN',
+  MAPSEC_POKEMON_TOWER: 'MAPSEC_LAVENDER_TOWN', MAPSEC_ROUTE_12: 'MAPSEC_LAVENDER_TOWN',
+  MAPSEC_ROUTE_13: 'MAPSEC_LAVENDER_TOWN', MAPSEC_ROUTE_14: 'MAPSEC_LAVENDER_TOWN',
+  MAPSEC_ROUTE_15: 'MAPSEC_LAVENDER_TOWN',
+  MAPSEC_ROUTE_16: 'MAPSEC_CELADON_CITY', MAPSEC_ROUTE_17: 'MAPSEC_CELADON_CITY',
+  MAPSEC_ROUTE_18: 'MAPSEC_CELADON_CITY',
+  MAPSEC_KANTO_SAFARI_ZONE: 'MAPSEC_FUCHSIA_CITY', MAPSEC_ROUTE_19: 'MAPSEC_FUCHSIA_CITY',
+  MAPSEC_ROUTE_20: 'MAPSEC_FUCHSIA_CITY', MAPSEC_SEAFOAM_ISLANDS: 'MAPSEC_FUCHSIA_CITY',
+  MAPSEC_ROUTE_21: 'MAPSEC_FUCHSIA_CITY',
+  MAPSEC_POWER_PLANT: 'MAPSEC_SAFFRON_CITY',
+  MAPSEC_POKEMON_MANSION: 'MAPSEC_CINNABAR_ISLAND', MAPSEC_ROUTE_23: 'MAPSEC_CINNABAR_ISLAND',
+  MAPSEC_KANTO_VICTORY_ROAD: 'MAPSEC_CINNABAR_ISLAND',
+};
+const POSTGAME = ['MAPSEC_CERULEAN_CAVE']; // só depois de virar Campeão
+// insígnia nº → seções que só abrem depois dela (a do último ginásio antes de cada uma)
+const BADGE_GATES = {
+  1: ['MAPSEC_ROUTE_3', 'MAPSEC_MT_MOON', 'MAPSEC_ROUTE_4', 'MAPSEC_CERULEAN_CITY', 'MAPSEC_ROUTE_24', 'MAPSEC_ROUTE_25'],
+  2: ['MAPSEC_ROUTE_5', 'MAPSEC_ROUTE_6', 'MAPSEC_VERMILION_CITY', 'MAPSEC_ROUTE_11', 'MAPSEC_DIGLETTS_CAVE'],
+  3: ['MAPSEC_ROUTE_9', 'MAPSEC_ROUTE_10', 'MAPSEC_ROCK_TUNNEL', 'MAPSEC_LAVENDER_TOWN', 'MAPSEC_ROUTE_8',
+    'MAPSEC_ROUTE_7', 'MAPSEC_CELADON_CITY'],
+  4: ['MAPSEC_POKEMON_TOWER', 'MAPSEC_ROUTE_12', 'MAPSEC_ROUTE_13', 'MAPSEC_ROUTE_14', 'MAPSEC_ROUTE_15',
+    'MAPSEC_ROUTE_16', 'MAPSEC_ROUTE_17', 'MAPSEC_ROUTE_18', 'MAPSEC_FUCHSIA_CITY', 'MAPSEC_KANTO_SAFARI_ZONE'],
+  5: ['MAPSEC_SAFFRON_CITY', 'MAPSEC_POWER_PLANT', 'MAPSEC_ROUTE_19', 'MAPSEC_ROUTE_20', 'MAPSEC_SEAFOAM_ISLANDS',
+    'MAPSEC_ROUTE_21', 'MAPSEC_CINNABAR_ISLAND', 'MAPSEC_POKEMON_MANSION'],
+  8: ['MAPSEC_ROUTE_23', 'MAPSEC_KANTO_VICTORY_ROAD', 'MAPSEC_INDIGO_PLATEAU'],
+};
+// nível máximo que o time alcança ganhando XP contra selvagens em cada seção; sobe ao longo
+// de cada trecho até o Pokémon mais forte do próximo líder. Contra treinadores, o limite é o
+// nível do mais forte deles. Os dois ganham LEVEL_CAP_BONUS de folga. Fora da tabela
+// (Cerulean Cave), sem limite
+const LEVEL_CAP_BONUS = 3;
+const LEVEL_CAPS = {
+  MAPSEC_PALLET_TOWN: 7, MAPSEC_ROUTE_1: 7, MAPSEC_VIRIDIAN_CITY: 8, MAPSEC_ROUTE_2: 9,
+  MAPSEC_ROUTE_22: 10, MAPSEC_VIRIDIAN_FOREST: 12, MAPSEC_PEWTER_CITY: 14,
+  // Brock (14)
+  MAPSEC_ROUTE_3: 15, MAPSEC_MT_MOON: 17, MAPSEC_ROUTE_4: 18, MAPSEC_CERULEAN_CITY: 20,
+  MAPSEC_ROUTE_24: 20, MAPSEC_ROUTE_25: 21,
+  // Misty (21)
+  MAPSEC_ROUTE_5: 22, MAPSEC_ROUTE_6: 23, MAPSEC_VERMILION_CITY: 24, MAPSEC_ROUTE_11: 24,
+  MAPSEC_DIGLETTS_CAVE: 24,
+  // Lt. Surge (24)
+  MAPSEC_ROUTE_9: 25, MAPSEC_ROUTE_10: 26, MAPSEC_ROCK_TUNNEL: 27, MAPSEC_LAVENDER_TOWN: 28,
+  MAPSEC_ROUTE_8: 28, MAPSEC_ROUTE_7: 29, MAPSEC_CELADON_CITY: 29,
+  // Erika (29)
+  MAPSEC_POKEMON_TOWER: 32, MAPSEC_ROUTE_12: 34, MAPSEC_ROUTE_13: 36, MAPSEC_ROUTE_14: 38,
+  MAPSEC_ROUTE_15: 40, MAPSEC_ROUTE_16: 34, MAPSEC_ROUTE_17: 37, MAPSEC_ROUTE_18: 40,
+  MAPSEC_FUCHSIA_CITY: 43, MAPSEC_KANTO_SAFARI_ZONE: 43,
+  // Koga e Sabrina (43), Blaine (47)
+  MAPSEC_SAFFRON_CITY: 43, MAPSEC_POWER_PLANT: 45, MAPSEC_ROUTE_19: 44, MAPSEC_ROUTE_20: 45,
+  MAPSEC_ROUTE_21: 45, MAPSEC_SEAFOAM_ISLANDS: 46, MAPSEC_CINNABAR_ISLAND: 47, MAPSEC_POKEMON_MANSION: 47,
+  // Giovanni (50), Liga (63)
+  MAPSEC_ROUTE_23: 52, MAPSEC_KANTO_VICTORY_ROAD: 56, MAPSEC_INDIGO_PLATEAU: 63,
+};
+const BADGE_COUNT = 8;
+
+// --- começo do jogo e rival ----------------------------------------------------------------
+
+const STARTERS = [1, 4, 7, 25];
+const STARTER_LEVEL = 5;
+const STARTING_BAG = { 'poke-ball': 25, potion: 10 };
+const STARTING_MONEY = 3000;
+// o rival escolhe o inicial com vantagem sobre o do jogador (Pikachu: fica com o Squirtle)
+const RIVAL_STARTER = { 1: 4, 4: 7, 7: 1, 25: 7 };
+// o rival (Campeão da Liga): personagem bonzinho enfrenta o Blue; maldoso (a Equipe Rocket),
+// o Red. Quem joga com o próprio Blue também enfrenta o Red (não luta contra si mesmo)
+const EVIL_TRAINERS = ['leader_giovanni', 'rocket_grunt_f', 'rocket_grunt_m'];
+const RED_RIVAL_FOR = [...EVIL_TRAINERS, 'rival_late'];
+
+// --- time e PC -----------------------------------------------------------------------------
+
+const PARTY_SIZE = 6;
+const PC_MAX = 9999;                 // vagas do PC: com o time e o PC cheios, nada mais entra
+
+// --- batalha -------------------------------------------------------------------------------
+
+const EXP_SHARE = 0.5;               // fração da XP para o resto do time não desmaiado
+const TRAINER_EXP_MULT = 1.5;        // XP contra treinadores (líderes, Elite 4)
+const PRIZE_PER_LEVEL = 100;         // prêmio = nível do último Pokémon do treinador × isto
+const CHAMPION_PRIZE_PER_LEVEL = 200;
+const COOLDOWN_PER_PP = 48;          // recarga do golpe em s = COOLDOWN_PER_PP / pp (o multiplicador geral do tempo dos golpes)
+const SPEED_COOLDOWN = 200;          // recarga ÷ (1 + spe / SPEED_COOLDOWN)
+const WILD_COOLDOWN_MULT = 1.5;      // selvagens atacam mais devagar (líderes e Elite 4, não)
+const HEAL_ON_DEFEAT = 0;            // fração do HP máximo que quem derrota um selvagem recupera (0 = desligado; era 0.05)
+const STRUGGLE_RECOIL = 0.25;        // Struggle tira 25% do HP máximo de quem usa
+const CRIT_CHANCE = 1 / 16;
+const CRIT_MULT = 1.5;
+const CRIT_RATES = [1 / 16, 1 / 8, 1 / 4, 1 / 3, 1 / 2]; // por estágio de crítico (Slash, Razor Leaf: +1)
+const MULTI_HITS = [2, 2, 2, 3, 3, 3, 4, 5]; // 2–5 acertos: 37,5% / 37,5% / 12,5% / 12,5%
+const OHKO_BASE_ACCURACY = 30;
+const OHKO_CHARGE_MULT = 1.25;
+const AUTO_HEAL_AT = 0.5;            // padrão da cura automática (HP abaixo de 50%); o jogador muda na batalha
+const AUTO_CATCH_LEVEL = 25;         // captura automática: liberada a partir deste nível de treinador
+// velocidade da batalha (tudo: cargas dos golpes dos dois lados, status, captura automática) e o
+// nível de treinador que libera cada uma
+const BATTLE_SPEEDS = [{ x: 1, level: 1 }, { x: 2, level: 50 }, { x: 3, level: 75 }];
+const MAX_GRAYS = 5;
+const BATTLE_LOG_SIZE = 100;        // acontecimentos guardados no log lateral da batalha
+const QUEUE_SIZE = 4; // selvagem ativo + 3 esperando
+const INTRO_MS = 3000; // apresentação de cada treinador (ginásio, Elite 4, Campeão) antes da luta
+
+// --- status --------------------------------------------------------------------------------
+
+const PARALYSIS_SKIP = 0.25;         // chance de perder o golpe paralisado
+const PARALYSIS_SPEED = 0.25;        // velocidade paralisado (carga mais lenta)
+const BURN_ATTACK = 0.5;             // ataque físico queimado
+const THAW_CHANCE = 0.2;             // chance de descongelar a cada golpe
+const CONFUSION_SELF = 0.5;          // chance de bater em si mesmo confuso (golpe de poder 40, sem tipo)
+const RESIDUAL = 1 / 8;              // veneno, queimadura e Leech Seed: fração do PS máximo por turno
+const TRAP_RESIDUAL = 1 / 16;        // Wrap, Bind, Fire Spin, Clamp
+const SLEEP_TURNS = [2, 5];          // sem duração no golpe (Sleep Powder, Spore…)
+const CONFUSION_TURNS = [2, 5];
+const REST_TURNS = 2;
+
+// --- captura, shiny e raros ----------------------------------------------------------------
+
+const CATCH_RATE_MULT = 0.40;        // deixa a captura mais difícil (1 = fórmula do jogo; Master Ball sempre pega)
+const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'safari-ball': 1.75, 'ultra-ball': 2, 'master-ball': Infinity };
+const CATCH_STATUS_BONUS = { slp: 2, frz: 2, psn: 1.5, tox: 1.5, brn: 1.5, par: 1.5 };
+const SHINY_CHANCE = 1 / 1024;       // por selvagem e para o inicial (no jogo é 1/8192)
+// chain: capturas seguidas da mesma espécie (player.chain = { species, n }) aumentam a chance de
+// shiny dela: ~+18,5% por captura, até 1 em 100 com 50 seguidas. Capturar outra espécie começa outra
+// chain; capturar o shiny dela conta como mais uma (não zera)
+const SHINY_CHAIN_STEP = (1024 / 100 - 1) / 50; // ≈ 0,185: com 50 seguidas, 1 em 100
+const SHINY_CHAIN_MAX = 50;
+const SHINY_STAT_MULT = 3;           // base stats × 3
+const LEGENDARY_CHANCE = 0.005;      // por selvagem, só na seção do lendário
+const MEW_CHANCE = 0.0005;           // por selvagem, em qualquer seção com selvagens
+const MEW_ID = 151;
+const LEGENDARY_HOMES = {            // seção onde cada lendário aparece
+  144: 'MAPSEC_SEAFOAM_ISLANDS', 145: 'MAPSEC_POWER_PLANT',
+  146: 'MAPSEC_KANTO_VICTORY_ROAD', 150: 'MAPSEC_CERULEAN_CAVE',
+};
+const LEGENDARY_LEVELS = { 144: 50, 145: 50, 146: 50, 150: 70, 151: 30 };
+// selvagens raros fora da tabela da seção: chance por selvagem e nível fixo
+const RARE_WILDS = [
+  { id: 143, secs: ['MAPSEC_ROUTE_12', 'MAPSEC_ROUTE_16'], chance: 0.01, level: 30 }, // Snorlax
+  // Eevee: além do presente de Celadon, raro nas rotas vizinhas (dá pra ter as 3 evoluções)
+  { id: 133, secs: ['MAPSEC_ROUTE_7', 'MAPSEC_ROUTE_8'], chance: 0.01, level: 25 },
+];
+
+// --- presentes e trocas --------------------------------------------------------------------
+
+// presentes do jogo: ganhos ao chegar no lugar pela 1ª vez. Os iniciais não escolhidos
+// vêm como no Yellow; Hitmonlee e Hitmonchan, e os três fósseis, todos (no jogo, um só)
+const GIFTS = [
+  { sec: 'MAPSEC_CERULEAN_CITY', id: 1, level: 10 },
+  { sec: 'MAPSEC_ROUTE_24', id: 4, level: 10 },
+  { sec: 'MAPSEC_VERMILION_CITY', id: 7, level: 10 },
+  { sec: 'MAPSEC_CELADON_CITY', id: 133, level: 25 },    // Eevee
+  { sec: 'MAPSEC_SAFFRON_CITY', id: 131, level: 15 },    // Lapras (Silph Co.)
+  { sec: 'MAPSEC_SAFFRON_CITY', id: 106, level: 30 },    // Hitmonlee (Dojo)
+  { sec: 'MAPSEC_SAFFRON_CITY', id: 107, level: 30 },    // Hitmonchan (Dojo)
+  { sec: 'MAPSEC_CINNABAR_ISLAND', id: 138, level: 30 }, // fósseis, revividos no laboratório
+  { sec: 'MAPSEC_CINNABAR_ISLAND', id: 140, level: 30 },
+  { sec: 'MAPSEC_CINNABAR_ISLAND', id: 142, level: 30 },
+];
+// trocas do FireRed (db/data/ingame_trades.json): `give` sai do time, `get` entra no lugar
+// dele, com o mesmo nível (como no jogo) e o apelido do NPC
+const TRADES = [
+  { id: 'mr-mime', sec: 'MAPSEC_ROUTE_2', give: 63, get: 122, nickname: 'Mimien' },
+  { id: 'jynx', sec: 'MAPSEC_CERULEAN_CITY', give: 61, get: 124, nickname: 'Zynx' },
+  { id: 'nidoran', sec: 'MAPSEC_ROUTE_5', give: 29, get: 32, nickname: 'Mr. Nido' },
+  { id: 'farfetchd', sec: 'MAPSEC_VERMILION_CITY', give: 21, get: 83, nickname: "Ch'Ding" },
+  { id: 'nidorino', sec: 'MAPSEC_ROUTE_11', give: 30, get: 33, nickname: 'Nino' },
+  { id: 'lickitung', sec: 'MAPSEC_ROUTE_18', give: 80, get: 108, nickname: 'Marc' },
+  { id: 'electrode', sec: 'MAPSEC_CINNABAR_ISLAND', give: 26, get: 101, nickname: 'Esphere' },
+  { id: 'tangela', sec: 'MAPSEC_CINNABAR_ISLAND', give: 48, get: 114, nickname: 'Tangeny' },
+  { id: 'seel', sec: 'MAPSEC_CINNABAR_ISLAND', give: 77, get: 86, nickname: 'Seelor' },
+];
+
+// --- itens: cura, evolução, segurar, vitaminas ---------------------------------------------
+
+const ITEM_MAX = 999999;             // máximo de cada item na mochila (comprando ou ganhando); item-chave: 1
+const POTIONS = {                    // HP curado por cada Potion (Infinity = enche)
+  potion: 20, 'super-potion': 50, 'hyper-potion': 200, 'max-potion': Infinity, 'full-restore': Infinity,
+  'oran-berry': 10, 'sitrus-berry': 30, // frutas: só pela mochila (a cura automática usa as Poções)
+};
+const REVIVES = { revive: 0.5, 'max-revive': 1 }; // fração do PS com que o Pokémon volta
+// o que cada remédio cura (a ordem de uso é a prioridade do jogador, cure_prefs)
+const ALL_STATUS = ['slp', 'psn', 'tox', 'brn', 'par', 'frz'];
+const STATUS_CURES = {
+  'full-heal': ALL_STATUS, 'full-restore': ALL_STATUS, // o Full Restore enche o PS e também cura
+  'cheri-berry': ['par'], 'chesto-berry': ['slp'], 'pecha-berry': ['psn', 'tox'], 'rawst-berry': ['brn'],
+  'aspear-berry': ['frz'], 'lum-berry': ALL_STATUS,
+};
+// prioridade padrão do jogador (arrastável na batalha); a Master Ball começa desligada
+const DEFAULT_POTION_PREFS = ['potion', 'super-potion', 'hyper-potion', 'max-potion'].map((item) => ({ item, on: true }));
+// remédios de status: o Full Heal e, depois, o Full Restore (cura o status e enche o PS; também
+// entra na cura de PS quando as Poções acabam)
+const DEFAULT_CURE_PREFS = ['full-heal', 'full-restore'].map((item) => ({ item, on: true }));
+const DEFAULT_REVIVE_PREFS = ['revive', 'max-revive'].map((item) => ({ item, on: true }));
+const DEFAULT_BALL_PREFS = [
+  { item: 'poke-ball', on: true }, { item: 'great-ball', on: true }, { item: 'safari-ball', on: true },
+  { item: 'ultra-ball', on: true }, { item: 'master-ball', on: false },
+];
+const TRADE_EVO_ITEM = 'link-cable'; // substitui a evolução por troca
+const RARE_CANDY = 'rare-candy';     // sobe 1 nível (usado pela mochila)
+// itens de segurar: um por Pokémon (mon.held), dado e tirado pela mochila / tela do Time
+const LUCKY_EGG = 'lucky-egg';
+const LUCKY_EGG_MULT = 1.5;          // XP de quem segura o Ovo da Sorte
+const TYPE_ITEMS = {                 // item → tipo cujos golpes ficam mais fortes
+  'silk-scarf': 'normal', 'black-belt': 'fighting', 'sharp-beak': 'flying', 'poison-barb': 'poison',
+  'soft-sand': 'ground', 'hard-stone': 'rock', 'silver-powder': 'bug', 'spell-tag': 'ghost', 'metal-coat': 'steel',
+  charcoal: 'fire', 'mystic-water': 'water', 'miracle-seed': 'grass', magnet: 'electric', 'twisted-spoon': 'psychic',
+  'never-melt-ice': 'ice', 'dragon-fang': 'dragon', 'black-glasses': 'dark',
+};
+const TYPE_ITEM_MULT = 1.2;          // +20% de dano nos golpes do tipo do item
+// vitaminas: +10 EVs no atributo, até 100 por vitamina em cada um e 510 no total (como no jogo)
+const VITAMINS = { 'hp-up': 'hp', protein: 'atk', iron: 'def', calcium: 'spa', zinc: 'spd', carbos: 'spe' };
+const VITAMIN_EVS = 10;
+const VITAMIN_EV_CAP = 100;
+const EV_TOTAL_MAX = 510;
+
+// --- drops dos selvagens derrotados --------------------------------------------------------
+
+const TREASURE_CHANCE = 0.05;        // chance de um selvagem derrotado soltar um tesouro
+const TREASURES = [                  // sorteio por peso entre os liberados pelo nível do selvagem
+  { item: 'tiny-mushroom', weight: 40, min: 1 },
+  { item: 'pearl', weight: 30, min: 1 },
+  { item: 'stardust', weight: 20, min: 10 },
+  { item: 'big-mushroom', weight: 10, min: 20 },
+  { item: 'big-pearl', weight: 6, min: 30 },
+  { item: 'star-piece', weight: 4, min: 35 },
+  { item: 'nugget', weight: 2, min: 40 },
+];
+const BERRY_CHANCE = 0.04;           // chance de um selvagem derrotado soltar uma fruta (à parte do tesouro)
+const BERRIES = [                    // sorteio por peso entre as liberadas pelo nível do selvagem
+  { item: 'oran-berry', weight: 30, min: 1 },
+  { item: 'cheri-berry', weight: 14, min: 1 },
+  { item: 'pecha-berry', weight: 14, min: 1 },
+  { item: 'chesto-berry', weight: 12, min: 1 },
+  { item: 'rawst-berry', weight: 12, min: 1 },
+  { item: 'aspear-berry', weight: 8, min: 10 },
+  { item: 'sitrus-berry', weight: 8, min: 15 },
+  { item: 'lum-berry', weight: 2, min: 30 },
+];
+const RARE_CANDY_CHANCE = 1 / 300;   // chance de um selvagem derrotado soltar um Rare Candy
+
+// --- lojas e Centros Pokémon ---------------------------------------------------------------
+
+const SELL_RATE = 0.5;               // a loja paga metade do preço
+const SHOP_PRICES = {                // sem preço no items.json
+  'moon-stone': 2100, 'link-cable': 2100, 'old-rod': 1000, 'good-rod': 5000, 'super-rod': 15000,
+  'safari-ball': 800,                // vendida em Fuchsia (Safari Zone); vale em qualquer lugar, 1,75× (entre a Great e a Ultra)
+  'bicycle': 30000,                  // Cerulean (a Bike Shop do jogo); deixa as viagens no mapa mais rápidas
+  'lucky-egg': 50000,                // Celadon (loja de departamentos), com os itens de tipo e as vitaminas
+  ...Object.fromEntries(Object.keys(TYPE_ITEMS).map((n) => [n, 10000])),
+  'master-ball': 999999,             // só no Platô Índigo, bem cara: é o atalho para os lendários
+};
+// o Full Heal (único remédio de status) em todas as lojas; o Revive a partir das finais
+const STOCK_1 = ['poke-ball', 'potion', 'full-heal'];
+const STOCK_2 = ['poke-ball', 'great-ball', 'potion', 'super-potion', 'full-heal'];
+const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potion', 'hyper-potion', 'full-heal', 'revive'];
+const SHOPS = {                      // estoque de cada Poké Mart, na progressão do jogo
+  MAPSEC_VIRIDIAN_CITY: STOCK_1, MAPSEC_PEWTER_CITY: STOCK_1,
+  MAPSEC_CERULEAN_CITY: [...STOCK_2, 'bicycle'], MAPSEC_VERMILION_CITY: [...STOCK_2, 'old-rod'], MAPSEC_LAVENDER_TOWN: STOCK_2,
+  MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod', 'safari-ball'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod'],
+  MAPSEC_CINNABAR_ISLAND: STOCK_3,
+  MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable',
+    ...Object.keys(VITAMINS), 'lucky-egg', ...Object.keys(TYPE_ITEMS)],
+  MAPSEC_INDIGO_PLATEAU: ['ultra-ball', 'master-ball', 'super-potion', 'hyper-potion', 'max-potion', 'full-restore', 'full-heal', 'revive', 'max-revive', 'rare-candy'],
+};
+// Pokémon à venda no Poké Mart (no lugar do prêmio do Game Corner); dá pra comprar vários
+const SHOP_MONS = {
+  MAPSEC_CELADON_CITY: [{ id: 137, level: 18, price: 9999 }], // Porygon (9.999 fichas no jogo)
+};
+const CENTERS = [                    // seções que curam o time e viram ponto de retorno
+  'MAPSEC_PALLET_TOWN', 'MAPSEC_VIRIDIAN_CITY', 'MAPSEC_PEWTER_CITY', 'MAPSEC_CERULEAN_CITY',
+  'MAPSEC_LAVENDER_TOWN', 'MAPSEC_VERMILION_CITY', 'MAPSEC_CELADON_CITY', 'MAPSEC_FUCHSIA_CITY',
+  'MAPSEC_CINNABAR_ISLAND', 'MAPSEC_SAFFRON_CITY', 'MAPSEC_INDIGO_PLATEAU',
+  'MAPSEC_ROUTE_4', 'MAPSEC_ROUTE_10',
+];                                   // Pallet não tem centro, mas a mãe cura
+
+// --- viagem no mapa ------------------------------------------------------------------------
+
+// viagem no mapa: o jogador anda em linha reta até o lugar; a demora é por célula do mapa
+const WALK_MS_PER_CELL = 300;
+const BIKE_MS_PER_CELL = 120;        // com a Bicicleta na mochila

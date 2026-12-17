@@ -2,8 +2,6 @@
 // Regras em game.js; aqui ficam o tempo, a tela e o salvamento. Usa globais do app.js
 // ($, loadPlayer, savePlayer, withProgress, playCry, toast, typeIcons) só dentro das funções.
 
-const QUEUE_SIZE = 4; // selvagem ativo + 3 esperando
-const INTRO_MS = 3000; // apresentação de cada treinador (ginásio, Elite 4, Campeão) antes da luta
 const CAUGHT_SOUND = 'assets/sfx/caught.mp3'; // mus_caught_intro, renderizado com o soundfont das músicas
 const SHINY_SOUND = 'assets/sfx/shiny.mp3';   // se_shiny (o brilho), com o mesmo soundfont
 const HEAL_SOUND = 'assets/sfx/heal.mp3';     // mus_heal (cura do Centro Pokémon), com o mesmo soundfont
