@@ -878,5 +878,16 @@
   "effect": "Faz evoluir os Pokémon que só evoluem por troca.",
   "description": "Um cabo de conexão. Certos POKéMON evoluem quando ligados a ele.",
   "image": "assets/items/link-cable.png"
+ },
+ {
+  "id": 427,
+  "name": "bicycle",
+  "display_name": "Bicycle",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "gameplay",
+  "effect": "Travel across the map faster.",
+  "description": "A folding bicycle that allows faster movement than walking.",
+  "image": "assets/items/bicycle.png"
  }
 ]

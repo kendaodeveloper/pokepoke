@@ -110,6 +110,10 @@ const BERRIES = [                    // sorteio por peso entre as liberadas pelo
   { item: 'sitrus-berry', weight: 8, min: 15 },
   { item: 'lum-berry', weight: 2, min: 30 },
 ];
+// viagem no mapa: o jogador anda em linha reta até o lugar; a demora é por célula do mapa
+const WALK_MS_PER_CELL = 300;
+const BIKE_MS_PER_CELL = 120;        // com a Bicicleta na mochila
+const travelMs = (cells, bag) => Math.round(cells * (bag.bicycle > 0 ? BIKE_MS_PER_CELL : WALK_MS_PER_CELL));
 const ITEM_MAX = 999999;             // máximo de cada item na mochila (comprando ou ganhando); item-chave: 1
 const TREASURES = [                  // sorteio por peso entre os liberados pelo nível do selvagem
   { item: 'tiny-mushroom', weight: 40, min: 1 },
@@ -124,6 +128,7 @@ const SELL_RATE = 0.5;               // a loja paga metade do preço
 const SHOP_PRICES = {                // sem preço no items.json
   'moon-stone': 2100, 'link-cable': 2100, 'old-rod': 1000, 'good-rod': 5000, 'super-rod': 15000,
   'safari-ball': 800,                // vendida em Fuchsia (Safari Zone); vale em qualquer lugar, 1,75× (entre a Great e a Ultra)
+  'bicycle': 30000,                  // Cerulean (a Bike Shop do jogo); deixa as viagens no mapa mais rápidas
   'master-ball': 999999,             // só no Platô Índigo, bem cara: é o atalho para os lendários
 };
 // o Full Heal (único remédio de status) em todas as lojas; o Revive a partir das finais
@@ -132,7 +137,7 @@ const STOCK_2 = ['poke-ball', 'great-ball', 'potion', 'super-potion', 'full-heal
 const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potion', 'hyper-potion', 'full-heal', 'revive'];
 const SHOPS = {                      // estoque de cada Poké Mart, na progressão do jogo
   MAPSEC_VIRIDIAN_CITY: STOCK_1, MAPSEC_PEWTER_CITY: STOCK_1,
-  MAPSEC_CERULEAN_CITY: STOCK_2, MAPSEC_VERMILION_CITY: [...STOCK_2, 'old-rod'], MAPSEC_LAVENDER_TOWN: STOCK_2,
+  MAPSEC_CERULEAN_CITY: [...STOCK_2, 'bicycle'], MAPSEC_VERMILION_CITY: [...STOCK_2, 'old-rod'], MAPSEC_LAVENDER_TOWN: STOCK_2,
   MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod', 'safari-ball'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod'],
   MAPSEC_CINNABAR_ISLAND: STOCK_3,
   MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable'],
@@ -960,9 +965,7 @@ const townLevel = (sec) => TOWN_LEVELS[townOf(sec)] ?? 0;
 const badgeFor = (sec) => Number(Object.keys(BADGE_GATES).find((n) => BADGE_GATES[n].includes(sec)) ?? 0);
 const hasBadgeFor = (sec, player) => !badgeFor(sec) || player.badges.includes(badgeFor(sec));
 
-// o lugar onde o jogador está nunca fica bloqueado (saves de antes da progressão)
 function isUnlocked(sec, player, growth) {
-  if (sec === player.location) return true;
   if (POSTGAME.includes(sec)) return !!player.champion;
   return trainerLevel(player.trainer_exp, growth) >= townLevel(sec) && hasBadgeFor(sec, player);
 }

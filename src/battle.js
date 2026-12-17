@@ -755,10 +755,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // Poções e bolas fixas, com checkbox de habilitar e arrastar para definir a prioridade;
   // cura e captura automáticas ligam/desligam. Só muda com a mochila ou as preferências
   function drawFoot() {
-    // (só os itens que o jogo usa hoje: uma lista salva antes pode ter remédios que saíram)
-    const known = (kind, item) => (kind === 'cure' ? !!STATUS_CURES[item] : !!data.items[item]);
     const row = (kind, prefs) => prefs.map((p, i) => {
-      if (!known(kind, p.item)) return '';
       const it = data.items[p.item];
       const n = player.bag[p.item] ?? 0;
       // arrastar muda a prioridade (o Full Heal está sozinho: não arrasta)

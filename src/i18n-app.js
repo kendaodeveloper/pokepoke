@@ -62,6 +62,7 @@ Object.assign(I18N.pt, {
   'app.trainer.saveFailed': 'Não deu pra salvar neste navegador.',
   // mapa e painel da área
   'app.map.here': 'Você está em {place}',
+  'app.map.going': 'A caminho de {place}…',
   'app.area.onTheWay': '. Continue sua jornada e volte depois',
   'app.area.locked': 'Lugar ainda bloqueado',
   'app.area.needRod': 'Aqui só dá pra pescar: compre uma vara',
@@ -294,6 +295,7 @@ Object.assign(I18N.en, {
   'app.trainer.saveFailed': 'Couldn\'t save in this browser.',
   // mapa e painel da área
   'app.map.here': 'You are in {place}',
+  'app.map.going': 'On the way to {place}…',
   'app.area.onTheWay': '. Continue your journey and come back later',
   'app.area.locked': 'Place still locked',
   'app.area.needRod': 'Only fishing here: buy a rod',

@@ -41,7 +41,8 @@ STONE_EFFECTS = {
     "water-stone": "Evolves an Eevee into Vaporeon, a Poliwhirl into Poliwrath, a Shellder into Cloyster, or a Staryu into Starmie.",
     "leaf-stone": "Evolves an Exeggcute into Exeggutor, a Gloom into Vileplume, or a Weepinbell into Victreebel.",
 }
-EXTRA_ITEMS = {"rare-candy", "cheri-berry", "pecha-berry", "lum-berry"}  # mochila e drops dos selvagens
+EXTRA_ITEMS = {"rare-candy", "cheri-berry", "pecha-berry", "lum-berry", "bicycle"}  # mochila, drops e a Bicicleta (loja)
+OTHER_EFFECTS = {"bicycle": "Travel across the map faster."}
 # frutas: só caem dos selvagens e se usam pela mochila (ninguém segura item)
 BERRY_EFFECTS = {
     "oran-berry": "Restores 10 HP.", "sitrus-berry": "Restores 30 HP.", "cheri-berry": "Cures paralysis.",
@@ -319,7 +320,7 @@ def main():
         items.append({
             "id": i["id"], "name": i["name"], "display_name": i["display_name"], "price": i["price"],
             "pocket": i["pocket"].removeprefix("POCKET_").lower(), "category": i["category"],
-            "effect": STONE_EFFECTS.get(i["name"]) or BERRY_EFFECTS.get(i["name"]) or text(i["effect"]),
+            "effect": STONE_EFFECTS.get(i["name"]) or BERRY_EFFECTS.get(i["name"]) or OTHER_EFFECTS.get(i["name"]) or text(i["effect"]),
             "description": BERRY_DESCRIPTION if i["name"] in BERRY_EFFECTS else text(i["description"]),
             "image": copy(img, f"assets/items/{i['name']}.png") if has_img else None,
         })

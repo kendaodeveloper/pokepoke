@@ -339,6 +339,10 @@ img, .walker { image-rendering: pixelated; }
 /* o jogador pisca no mapa, como o ícone do jogo */
 .leader.is-done { filter: grayscale(1) brightness(.85) drop-shadow(0 1px 0 rgba(0, 0, 0, .6)); opacity: .75; }
 .player { z-index: 1; animation: blink .8s ease-in-out infinite alternate; }
+/* andando até outro lugar: para de piscar e dá passinhos; o mapa espera chegar */
+.is-walking .player { animation: hop .3s steps(2) infinite; opacity: 1; }
+@keyframes hop { 50% { translate: 0 -8%; } }
+.is-walking .cell { cursor: progress; }
 @keyframes blink { to { opacity: .45; } }
 
 .area {

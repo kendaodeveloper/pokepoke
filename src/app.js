@@ -470,6 +470,8 @@ function setupStarter(data, onChosen) {
     const player = loadPlayer();
     player.party = [{ ...createPokemon(data.pokemon[selected], STARTER_LEVEL, data), gift: true }];
     player.starter = selected;
+    player.dex = { caught: [], shiny: [] };
+    markCaught(player.dex, player.party[0]);
     savePlayer(player);
     onChosen();
   });
@@ -523,7 +525,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       btn.addEventListener('focus', () => hover(btn));
       btn.dataset.cx = cx;
       btn.dataset.cy = cy;
-      btn.addEventListener('click', () => openArea(secs, btn));
+      btn.addEventListener('click', () => go(secs, btn));
       cells.push(btn);
       box.appendChild(btn);
     }
@@ -572,9 +574,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   const here = () => t('app.map.here', { place: secName(loadPlayer().location || kanto.start) });
   // no mapa, o subtítulo do cabeçalho diz onde o jogador está e, com o mouse num lugar, qual é
   let hovered = '';
+  let walking = null; // andando até outro lugar (walk): o nome dele
   const drawSubtitle = () => {
     if ($('view-map').hidden) return;
-    $('subtitle').textContent = hovered ? `${here()} · ${hovered}` : here();
+    $('subtitle').textContent = walking ? t('app.map.going', { place: walking }) : hovered ? `${here()} · ${hovered}` : here();
   };
 
   const trainerById = (id) => trainers.find((x) => x.id === id) || trainers.find((x) => x.id === DEFAULT_TRAINER);
@@ -592,10 +595,52 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       el.style.backgroundSize = `${(w / frameW) * 100}% 100%`;
       el.style.width = pct(sw, mapW);
       el.style.height = pct(sh, mapH);
-      el.style.left = pct(gx + cx * cell + cell / 2 - sw / 2 + dx, mapW);
-      el.style.top = pct(gy + cy * cell + cell / 2 + 1 - sh, mapH);
+      el.dataset.sw = sw; // para andar até outra célula (walk)
+      el.dataset.sh = sh;
+      moveSprite(el, [cx, cy], dx);
     };
     img.src = overworld;
+  }
+  function moveSprite(el, [cx, cy], dx = 0) {
+    el.style.left = pct(gx + cx * cell + cell / 2 - el.dataset.sw / 2 + dx, mapW);
+    el.style.top = pct(gy + cy * cell + cell / 2 + 1 - el.dataset.sh, mapH);
+  }
+
+  // clicar num lugar: o jogador anda até ele (em linha reta, a demora pela distância; com a
+  // Bicicleta, mais rápido) e, ao chegar, abre o painel. Lugar bloqueado, ou onde ele já está,
+  // abre na hora. Andando, outro clique no mapa não conta
+  function go(secs, btn) {
+    if (walking) return;
+    const p = withProgress(loadPlayer());
+    const at = p.location || kanto.start;
+    const sec = secs.includes(at) ? at : secs.find((s) => isUnlocked(s, p, data.growth));
+    const from = playerCell(p);
+    const to = [Number(btn.dataset.cx), Number(btn.dataset.cy)];
+    const dist = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    if (!sec || sec === at || !dist) return openArea(secs, btn);
+    walk(to, from, travelMs(dist, p.bag), secName(sec)).then(() => openArea(secs, btn));
+  }
+  function walk(to, from, ms, place) {
+    const el = $('player');
+    walking = place;
+    drawSubtitle();
+    $('map').classList.add('is-walking');
+    // virado para onde anda: de lado (o quadro olha para a esquerda; espelhado, direita), de costas ou de frente
+    const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
+    const frame = Math.abs(dx) >= Math.abs(dy) ? 2 : dy < 0 ? 1 : 0;
+    el.style.backgroundPosition = `${frame * 50}% 0`;
+    el.style.transform = frame === 2 && dx > 0 ? 'scaleX(-1)' : '';
+    el.style.transition = `left ${ms}ms linear, top ${ms}ms linear`;
+    el.getBoundingClientRect(); // a transição parte da posição atual
+    moveSprite(el, to);
+    return new Promise((done) => setTimeout(() => {
+      el.style.transition = '';
+      el.style.transform = '';
+      el.style.backgroundPosition = '';
+      $('map').classList.remove('is-walking');
+      walking = null;
+      done();
+    }, ms));
   }
 
   // posição do jogador: a célula salva (se for da seção) ou a célula principal da seção
@@ -1038,12 +1083,8 @@ function withProgress(player) {
   const p = { ...player };
   p.party ??= [];
   p.pc ??= [];
-  const owned = [...p.party, ...p.pc];
   // Pokédex: espécies capturadas e as que já teve shiny (libera a versão shiny no detalhe)
-  p.dex = {
-    caught: [...new Set([...(p.dex?.caught || []), ...owned.map((m) => m.species)])],
-    shiny: [...new Set([...(p.dex?.shiny || []), ...owned.filter((m) => m.shiny).map((m) => m.species)])],
-  };
+  p.dex ??= { caught: [], shiny: [] };
   p.bag ??= { ...STARTING_BAG };
   p.money ??= STARTING_MONEY;
   p.trainer_no ??= randInt(65536);
