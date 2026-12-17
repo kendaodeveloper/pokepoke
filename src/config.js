@@ -253,7 +253,7 @@ const TREASURES = [                  // sorteio por peso entre os liberados pelo
   { item: 'star-piece', weight: 4, min: 35 },
   { item: 'nugget', weight: 2, min: 40 },
 ];
-const BERRY_CHANCE = 0.04;           // chance de um selvagem derrotado soltar uma fruta (à parte do tesouro)
+const BERRY_CHANCE = 0.025;          // chance de um selvagem derrotado soltar uma fruta (à parte do tesouro)
 const BERRIES = [                    // sorteio por peso entre as liberadas pelo nível do selvagem
   { item: 'oran-berry', weight: 30, min: 1 },
   { item: 'cheri-berry', weight: 14, min: 1 },
