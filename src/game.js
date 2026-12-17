@@ -25,7 +25,7 @@ const HEAL_ON_DEFEAT = 0.05;         // quem derrota um selvagem recupera 5% do 
 const STRUGGLE_RECOIL = 0.25;        // Struggle tira 25% do HP máximo de quem usa
 // usado quando todos os golpes estão desligados; sem tipo (nem STAB nem efetividade)
 const STRUGGLE = {
-  name: 'struggle', display_name: 'Debater-se', type: null, damage_class: 'physical',
+  name: 'struggle', display_name: t('game.struggle'), type: null, damage_class: 'physical',
   power: 50, accuracy: null, pp: 20, // pp só define o tempo de carga (48 ÷ 20 = 2,4 s)
 };
 const TRADE_EVO_ITEM = 'link-cable'; // substitui a evolução por troca
@@ -274,12 +274,12 @@ function ivStars(mon) {
 // (respeita precisão e imunidade de tipo, sem STAB, crítico nem variação) e `label` o texto.
 // PS atual do alvo: `def.hp` no selvagem/treinador, `mon.hp` no do jogador (sem = cheio)
 const FIXED_DAMAGE = {
-  'seismic-toss': { label: 'Dano = nível', damage: (att) => att.mon.level },
-  'night-shade': { label: 'Dano = nível', damage: (att) => att.mon.level },
-  'dragon-rage': { label: 'Dano 40', damage: () => 40 },
-  'sonic-boom': { label: 'Dano 20', damage: () => 20 },
-  'super-fang': { label: 'Metade dos PS', damage: (att, def) => Math.floor((def.hp ?? def.mon.hp ?? def.stats.hp) / 2) },
-  psywave: { label: 'Dano ~nível', damage: (att, def, rng) => Math.floor((att.mon.level * (5 + Math.floor(rng() * 11))) / 10) },
+  'seismic-toss': { label: t('game.fixed.level'), damage: (att) => att.mon.level },
+  'night-shade': { label: t('game.fixed.level'), damage: (att) => att.mon.level },
+  'dragon-rage': { label: t('game.fixed.40'), damage: () => 40 },
+  'sonic-boom': { label: t('game.fixed.20'), damage: () => 20 },
+  'super-fang': { label: t('game.fixed.halfHp'), damage: (att, def) => Math.floor((def.hp ?? def.mon.hp ?? def.stats.hp) / 2) },
+  psywave: { label: t('game.fixed.psywave'), damage: (att, def, rng) => Math.floor((att.mon.level * (5 + Math.floor(rng() * 11))) / 10) },
 };
 // Low Kick: poder pelo peso do alvo (kg)
 const LOW_KICK_POWER = [[10, 20], [25, 40], [50, 60], [100, 80], [200, 100], [Infinity, 120]];
@@ -347,9 +347,9 @@ const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 // card do golpe: em cima o poder (ou "Status") com o efeito, "Poder 95 · 10% paralisa";
 // embaixo a precisão, "Prec. 100%"
 const movePower = (mv) =>
-  `${FIXED_DAMAGE[mv.name]?.label ?? (OHKO_MOVES.includes(mv.name) ? 'Nocaute' : mv.name === 'low-kick' ? 'Poder pelo peso'
-    : isDamaging(mv) ? `Poder ${mv.power}` : hasEffect(mv) ? 'Status' : 'Sem dano')}${effectLabel(mv) ? ` · ${effectLabel(mv)}` : ''}`;
-const moveAccuracy = (mv) => `Prec. ${mv.accuracy == null ? '—' : `${mv.accuracy}%`}${OHKO_MOVES.includes(mv.name) ? ' + nível' : ''}`;
+  `${FIXED_DAMAGE[mv.name]?.label ?? (OHKO_MOVES.includes(mv.name) ? t('game.move.ohko') : mv.name === 'low-kick' ? t('game.move.weight')
+    : isDamaging(mv) ? t('game.move.power', { n: mv.power }) : hasEffect(mv) ? t('game.move.status') : t('game.move.noDamage'))}${effectLabel(mv) ? ` · ${effectLabel(mv)}` : ''}`;
+const moveAccuracy = (mv) => `${t('game.move.accuracy', { n: mv.accuracy == null ? '—' : `${mv.accuracy}%` })}${OHKO_MOVES.includes(mv.name) ? t('game.move.plusLevel') : ''}`;
 // tudo numa linha (dicas)
 const moveInfo = (mv) => `${movePower(mv)} · ${moveAccuracy(mv)}`;
 
@@ -458,14 +458,11 @@ function attack(att, def, name, data, rng = Math.random) {
 // confusão, preso, Leech Seed) vale só na batalha, em `b.vol` de cada lutador.
 // A batalha é em tempo real: o "turno" de cada lado é cada vez que a carga de um golpe termina.
 
-const STATUS = {
-  slp: { label: 'DOR', name: 'Dormindo', got: 'adormeceu', cure: 'acordou' },
-  psn: { label: 'ENV', name: 'Envenenado', got: 'foi envenenado', cure: 'não está mais envenenado' },
-  tox: { label: 'ENV', name: 'Gravemente envenenado', got: 'foi gravemente envenenado', cure: 'não está mais envenenado' },
-  brn: { label: 'QUE', name: 'Queimado', got: 'foi queimado', cure: 'não está mais queimado' },
-  par: { label: 'PAR', name: 'Paralisado', got: 'foi paralisado', cure: 'não está mais paralisado' },
-  frz: { label: 'CON', name: 'Congelado', got: 'foi congelado', cure: 'descongelou' },
-};
+// sigla, nome, texto ao pegar e ao curar (game.status.<id>.*)
+const STATUS = Object.fromEntries(['slp', 'psn', 'tox', 'brn', 'par', 'frz'].map((id) => [id, {
+  label: t(`game.status.${id}.label`), name: t(`game.status.${id}.name`),
+  got: t(`game.status.${id}.got`), cure: t(`game.status.${id}.cure`),
+}]));
 const AILMENT_STATUS = { sleep: 'slp', poison: 'psn', burn: 'brn', paralysis: 'par', freeze: 'frz' };
 const BAD_POISON = ['toxic', 'poison-fang']; // envenenamento grave (dano crescente)
 // tipos imunes a cada status (3ª geração: Elétrico ainda podia ser paralisado)
@@ -482,7 +479,7 @@ const CONFUSION_TURNS = [2, 5];
 const REST_TURNS = 2;
 const CRIT_RATES = [1 / 16, 1 / 8, 1 / 4, 1 / 3, 1 / 2]; // por estágio de crítico (Slash, Razor Leaf: +1)
 const MULTI_HITS = [2, 2, 2, 3, 3, 3, 4, 5]; // 2–5 acertos: 37,5% / 37,5% / 12,5% / 12,5%
-const STAGE_LABELS = { atk: 'Atq', def: 'Def', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Vel', acc: 'Prec.', eva: 'Evasão' };
+const STAGE_LABELS = Object.fromEntries(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'].map((k) => [k, t(`game.stage.${k}`)]));
 // o que cada remédio cura (a ordem de uso é a prioridade do jogador, cure_prefs)
 const STATUS_CURES = {
   'full-heal': ['slp', 'psn', 'tox', 'brn', 'par', 'frz'],
@@ -513,24 +510,25 @@ const cureFor = (status, bag, prefs) =>
 
 // "Paralisa", "30% paralisa", "Atq −1 no alvo", "Cura 50%"… (o que o golpe faz além do dano)
 const AILMENT_LABELS = {
-  paralysis: 'paralisa', sleep: 'faz dormir', poison: 'envenena', burn: 'queima', freeze: 'congela',
-  confusion: 'confunde', trap: 'prende', 'leech-seed': 'drena PS',
+  paralysis: t('game.ailment.paralysis'), sleep: t('game.ailment.sleep'), poison: t('game.ailment.poison'),
+  burn: t('game.ailment.burn'), freeze: t('game.ailment.freeze'), confusion: t('game.ailment.confusion'),
+  trap: t('game.ailment.trap'), 'leech-seed': t('game.ailment.leech-seed'),
 };
 function effectLabel(mv) {
   const fx = mv.effects ?? {};
   const out = [];
   const chance = (c) => (c && c < 100 ? `${c}% ` : '');
-  if (mv.name === 'rest') out.push('dorme e cura tudo');
-  if (AILMENT_LABELS[fx.ailment]) out.push(chance(fx.ailment_chance) + (BAD_POISON.includes(mv.name) ? 'envenena (grave)' : AILMENT_LABELS[fx.ailment]));
+  if (mv.name === 'rest') out.push(t('game.effect.rest'));
+  if (AILMENT_LABELS[fx.ailment]) out.push(chance(fx.ailment_chance) + (BAD_POISON.includes(mv.name) ? t('game.ailment.badPoison') : AILMENT_LABELS[fx.ailment]));
   if (fx.stats) {
-    const who = fx.self ? '' : ' no alvo';
+    const who = fx.self ? '' : t('game.effect.onTarget');
     out.push(chance(fx.stat_chance) + fx.stats.map(([k, n]) => `${STAGE_LABELS[k]} ${n > 0 ? '+' : '−'}${Math.abs(n)}`).join(', ') + who);
   }
-  if (fx.drain > 0) out.push(`drena ${fx.drain}%`);
-  if (fx.drain < 0) out.push(`recuo ${-fx.drain}%`);
-  if (fx.healing) out.push(`cura ${fx.healing}%`);
+  if (fx.drain > 0) out.push(t('game.effect.drain', { n: fx.drain }));
+  if (fx.drain < 0) out.push(t('game.effect.recoil', { n: -fx.drain }));
+  if (fx.healing) out.push(t('game.effect.heal', { n: fx.healing }));
   if (fx.max_hits) out.push(fx.min_hits === fx.max_hits ? `${fx.min_hits}×` : `${fx.min_hits}–${fx.max_hits}×`);
-  if (fx.crit_rate) out.push('crítico alto');
+  if (fx.crit_rate) out.push(t('game.effect.highCrit'));
   const text = out.join(', ');
   return text && text[0].toUpperCase() + text.slice(1);
 }
@@ -552,19 +550,19 @@ function beforeMove(b, data, rng = Math.random) {
   const st = b.mon.status;
   let cured = null;
   if (st?.id === 'slp') {
-    if (--st.turns > 0) return { skip: true, text: 'Dormindo…' };
+    if (--st.turns > 0) return { skip: true, text: t('game.skip.slp') };
     b.mon.status = null;
     cured = 'slp';
   } else if (st?.id === 'frz') {
-    if (rng() >= THAW_CHANCE) return { skip: true, text: 'Congelado!' };
+    if (rng() >= THAW_CHANCE) return { skip: true, text: t('game.skip.frz') };
     b.mon.status = null;
     cured = 'frz';
-  } else if (st?.id === 'par' && rng() < PARALYSIS_SKIP) return { skip: true, text: 'Paralisado!' };
+  } else if (st?.id === 'par' && rng() < PARALYSIS_SKIP) return { skip: true, text: t('game.skip.par') };
   if (b.vol?.confused) {
     if (--b.vol.confused === 0) return { cured, unconfused: true };
     if (rng() < CONFUSION_SELF) {
       const base = Math.floor(Math.floor((Math.floor((2 * b.mon.level) / 5 + 2) * 40 * battleStat(b, 'atk')) / battleStat(b, 'def')) / 50) + 2;
-      return { skip: true, cured, text: 'Confuso!', selfHit: Math.max(1, base) };
+      return { skip: true, cured, text: t('game.skip.confused'), selfHit: Math.max(1, base) };
     }
   }
   return { cured };
@@ -893,12 +891,12 @@ const gymLeader = (order, leaders) =>
 
 // o que falta para liberar a seção, em texto
 function lockReason(sec, player, data) {
-  if (POSTGAME.includes(sec)) return 'Torne-se Campeão da Liga';
+  if (POSTGAME.includes(sec)) return t('game.lock.champion');
   const out = [];
   const lv = trainerLevel(player.trainer_exp, data.growth);
-  if (lv < townLevel(sec)) out.push(`chegue ao Nv. ${townLevel(sec)} de Treinador`);
-  if (!hasBadgeFor(sec, player)) out.push(`vença ${gymLeader(badgeFor(sec), data.leaders).name}`);
-  const text = out.join(' e ');
+  if (lv < townLevel(sec)) out.push(t('game.lock.level', { n: townLevel(sec) }));
+  if (!hasBadgeFor(sec, player)) out.push(t('game.lock.beat', { name: gymLeader(badgeFor(sec), data.leaders).name }));
+  const text = out.join(t('game.lock.and'));
   return text && text[0].toUpperCase() + text.slice(1);
 }
 

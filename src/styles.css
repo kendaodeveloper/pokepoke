@@ -1326,3 +1326,6 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .sum-cp { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .iv-stars { color: #e0a800; letter-spacing: 1px; font-size: 13px; }
 .iv-stars .off { color: var(--tile); -webkit-text-stroke: 1px var(--line); opacity: .5; }
+
+/* botão de idioma (PT/EN), junto do som */
+.lang-btn { font: 8px var(--px); }

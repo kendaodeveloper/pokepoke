@@ -54,6 +54,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   let raf = null;
   let last = 0;
   const log = [];    // últimos acontecimentos (o mais novo primeiro); dura a sessão toda
+  const locale = LANG === 'pt' ? 'pt-BR' : 'en-US'; // hora do registro e números
+  const lv = (n) => t('battle.lv', { n }); // "Nv. 5"
 
   const species = (mon) => data.pokemon[mon.species];
   const nameOf = (mon) => mon.nickname || species(mon).display_name;
@@ -104,32 +106,32 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <div class="foe" id="battle-foe"></div>
         <img class="me-img" id="battle-me-img" alt="">
         <div class="fx" id="battle-fx" aria-hidden="true"></div>
-        <div class="speed" id="battle-speed" role="group" aria-label="Velocidade da batalha"></div>
+        <div class="speed" id="battle-speed" role="group" aria-label="${t('battle.stage.speedAria')}"></div>
         <div class="chain" id="battle-chain" aria-live="polite"></div>
       </div>
       </div>
       <div class="me">
-        <span class="view-title me-title-moves">Movimentos</span>
+        <span class="view-title me-title-moves">${t('battle.me.moves')}</span>
         <ul class="me-moves" id="battle-moves"></ul>
-        <span class="view-title me-title-team">Equipe</span>
+        <span class="view-title me-title-team">${t('battle.me.team')}</span>
         <ul class="team-cards" id="battle-team"></ul>
         <div class="me-foot" id="battle-foot"></div>
       </div>
       </div>
-      <aside class="battle-log" aria-label="Acontecimentos">
-        <span class="view-title">Registro</span>
+      <aside class="battle-log" aria-label="${t('battle.log.aria')}">
+        <span class="view-title">${t('battle.log.title')}</span>
         <ol id="battle-log" aria-live="polite"></ol>
       </aside>`;
     drawLog();
     playMonCry(queue[0].mon, species(queue[0].mon));
-    if (trainers) note(`${queue[0].trainer.name} quer batalhar`, 'trainer');
-    else note(`Batalha em ${data.kanto.sections[sec].name}`);
+    if (trainers) note(t('battle.log.wantsBattle', { name: queue[0].trainer.name }), 'trainer');
+    else note(t('battle.log.battleIn', { place: data.kanto.sections[sec].name }));
     // quem já passou do nível de evoluir (capturado ou ganho acima dele) evolui agora
     let evolved = false;
     for (const m of player.party) {
       const from = logName(m);
       for (const id of autoEvolve(m, data, tLevel())) {
-        note(`${from} evoluiu para ${data.pokemon[id].display_name}${shine(m)}`, 'good');
+        note(t('battle.log.evolved', { from, to: `${data.pokemon[id].display_name}${shine(m)}` }), 'good');
         markCaught(player.dex, m);
         evolved = true;
       }
@@ -196,7 +198,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const who = (b) => (b.isMe ? logName(b.mon) : logSpecies(b.mon));
     const pre = beforeMove(att, data);
     if (pre.cured) statusNote(att, `${who(att)} ${STATUS[pre.cured].cure}`);
-    if (pre.unconfused) feedback(side, { text: 'Não está mais confuso' });
+    if (pre.unconfused) feedback(side, { text: t('battle.fx.unconfused') });
     if (pre.text) feedback(side, { text: pre.text });
     if (pre.selfHit) {
       hpSet(att, hpGet(att) - pre.selfHit);
@@ -209,15 +211,15 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       // Struggle: o próprio Pokémon perde parte do HP máximo
       if (name === STRUGGLE.name) {
         hpSet(att, hpGet(att) - Math.ceil(att.stats.hp * STRUGGLE_RECOIL));
-        feedback(side, { text: `-${Math.ceil(att.stats.hp * STRUGGLE_RECOIL)} recuo` });
+        feedback(side, { text: t('battle.fx.recoil', { n: Math.ceil(att.stats.hp * STRUGGLE_RECOIL) }) });
       }
       const fx = applyEffects(att, def, name, hit, data, att.stats.hp, { att: hpGet(att), def: hpGet(def) });
-      if (fx.failed) feedback(other, { text: 'Falhou!' });
+      if (fx.failed) feedback(other, { text: t('battle.fx.failed') });
       if (fx.status) statusNote(def, `${who(def)} ${STATUS[fx.status].got}`);
-      if (fx.rest) statusNote(att, `${who(att)} dormiu e recuperou os PS`);
-      if (fx.confused) feedback(other, { text: 'Confuso!' });
-      if (fx.trapped) feedback(other, { text: 'Preso!' });
-      if (fx.seeded) feedback(other, { text: 'Semeado!' });
+      if (fx.rest) statusNote(att, t('battle.log.rest', { name: who(att) }));
+      if (fx.confused) feedback(other, { text: t('battle.fx.confused') });
+      if (fx.trapped) feedback(other, { text: t('battle.fx.trapped') });
+      if (fx.seeded) feedback(other, { text: t('battle.fx.seeded') });
       for (const st of fx.stages) {
         feedback(st.self ? side : other, { text: `${STAGE_LABELS[st.key]} ${st.change > 0 ? '↑'.repeat(st.change) : '↓'.repeat(-st.change)}` });
       }
@@ -228,19 +230,19 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       }
       if (fx.recoil) {
         hpSet(att, hpGet(att) - fx.recoil);
-        feedback(side, { text: `-${fx.recoil} recuo` });
+        feedback(side, { text: t('battle.fx.recoil', { n: fx.recoil }) });
       }
     }
     if (hpGet(att) > 0 && hpGet(def) > 0) {
       for (const r of afterMove(att, att.stats.hp)) {
         hpSet(att, hpGet(att) - r.damage);
-        feedback(side, { damage: r.damage, eff: 1, text: `-${r.damage} ${RESIDUAL_LABELS[r.why]}` });
+        feedback(side, { damage: r.damage, eff: 1, text: `-${r.damage} ${t(RESIDUAL_LABELS[r.why])}` });
         if (r.drain && hpGet(def) > 0) hpSet(def, hpGet(def) + r.damage);
         if (hpGet(att) === 0) break;
       }
     }
   }
-  const RESIDUAL_LABELS = { psn: 'veneno', tox: 'veneno', brn: 'queimadura', trap: 'preso', seed: 'Leech Seed' };
+  const RESIDUAL_LABELS = { psn: 'battle.residual.psn', tox: 'battle.residual.psn', brn: 'battle.residual.brn', trap: 'battle.residual.trap', seed: 'battle.residual.seed' };
 
   // status que entrou ou saiu: linha no registro e redesenho de quem mostra o selo
   function statusNote(b, text) {
@@ -285,40 +287,40 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const exp = Math.floor(expYield(species(foe.mon), foe.mon.level) * (foe.trainer ? TRAINER_EXP_MULT : 1));
     const before = tLevel();
     // uma linha por derrota com tudo o que veio dela; só o que é marcante ganha linha própria
-    const parts = [`${logSpecies(foe.mon)} Nv. ${foe.mon.level} derrotado`, `+${exp} XP`];
+    const parts = [t('battle.log.defeated', { name: logSpecies(foe.mon), level: foe.mon.level }), t('battle.log.exp', { n: exp })];
     const big = [];
     let good = false;
     for (const m of player.party) {
       // quem derrubou ganha a XP mesmo se desmaiou junto (recuo do Struggle)
       if (!isAlive(m) && m !== me) continue;
       const { levels, learned } = gainExp(m, m === me ? exp : Math.floor(exp * EXP_SHARE), data, before, levelCap(sec, trainers));
-      if (levels.length) parts.push(`${logName(m)} Nv. ${m.level}`);
-      for (const n of learned) parts.push(`${logName(m)} aprendeu ${data.moves[n].display_name}`);
+      if (levels.length) parts.push(t('battle.log.monLevel', { name: logName(m), level: m.level }));
+      for (const n of learned) parts.push(t('battle.log.learned', { name: logName(m), move: data.moves[n].display_name }));
       // chegou no nível de evoluir: evolui na hora
       const from = logName(m);
       for (const id of levels.length ? autoEvolve(m, data, before) : []) {
-        big.push(`${from} evoluiu para ${data.pokemon[id].display_name}${shine(m)}`);
+        big.push(t('battle.log.evolved', { from, to: `${data.pokemon[id].display_name}${shine(m)}` }));
         markCaught(player.dex, m);
       }
       good ||= levels.length > 0;
     }
     player.trainer_exp = trainerExpAfter(player.trainer_exp, exp, data.growth, levelCap(sec, trainers));
     if (tLevel() > before) {
-      parts.push(`Nv. ${tLevel()} de Treinador`);
+      parts.push(t('battle.log.trainerLevel', { level: tLevel() }));
       // cidades que esse nível liberou
       for (const [town, lv] of Object.entries(TOWN_LEVELS)) {
-        if (lv > before && lv <= tLevel() && isUnlocked(town, player, data.growth)) big.push(`${data.kanto.sections[town].name} liberada`);
+        if (lv > before && lv <= tLevel() && isUnlocked(town, player, data.growth)) big.push(t('battle.log.townUnlocked', { place: data.kanto.sections[town].name }));
       }
     }
     if (foe.trainer) {
       // último Pokémon do treinador: prêmio (e insígnia, se for líder de ginásio)
       if (queue[0]?.trainer !== foe.trainer) {
-        const t = foe.trainer;
-        const prize = foe.mon.level * (t.role === 'champion' ? CHAMPION_PRIZE_PER_LEVEL : PRIZE_PER_LEVEL);
+        const tr = foe.trainer;
+        const prize = foe.mon.level * (tr.role === 'champion' ? CHAMPION_PRIZE_PER_LEVEL : PRIZE_PER_LEVEL);
         player.money += prize;
-        if (t.role === 'gym' && !player.badges.includes(t.order)) player.badges.push(t.order);
+        if (tr.role === 'gym' && !player.badges.includes(tr.order)) player.badges.push(tr.order);
         playCry(CAUGHT_SOUND); // a mesma fanfarra da captura: líder, cada um da Elite 4 e o Campeão
-        big.push(`Venceu ${t.name}${t.role === 'gym' ? ` · ${t.badge}` : ''} · ₽ ${prize.toLocaleString('pt-BR')}`);
+        big.push(`${t('battle.log.won', { name: tr.name })}${tr.role === 'gym' ? ` · ${tr.badge}` : ''} · ₽ ${prize.toLocaleString(locale)}`);
       }
     } else {
       // recupera um pouco a cada selvagem derrotado (contra treinadores, não)
@@ -344,7 +346,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     for (const n of big) note(n, 'good');
     // o golpe que derrubou o adversário também pode ter derrubado quem usou (recuo do Struggle)
     if (!isAlive(me)) {
-      note(`${logName(me)} desmaiou`, 'bad');
+      note(t('battle.log.fainted', { name: logName(me) }), 'bad');
       autoRevive(me);
     }
     save();
@@ -366,7 +368,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   }
 
   function faint(me) {
-    note(`${logName(me)} desmaiou`, 'bad');
+    note(t('battle.log.fainted', { name: logName(me) }), 'bad');
     autoRevive(me);
     save();
     if (!active()) {
@@ -407,7 +409,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const i = grays.findIndex((g) => g.mon.uid === uid);
     const ball = firstUsable(player.ball_prefs, player.bag);
     if (i < 0 || !ball) return;
-    if (!hasRoom(player)) return toast(`PC cheio (${PC_MAX} Pokémon): libere alguns para capturar mais.`, 'bad');
+    if (!hasRoom(player)) return toast(t('battle.toast.pcFull', { max: PC_MAX }), 'bad');
     const { mon } = grays[i];
     grays.splice(i, 1);
     player.bag[ball]--;
@@ -427,9 +429,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       markCaught(player.dex, caught);
       drawFoeInfo(); // se for a mesma espécie do selvagem atual, a pokébola aparece já
       if (firstTime) playCry(CAUGHT_SOUND); // fanfarra de captura do FireRed: só a 1ª vez
-      note(`Capturou ${logSpecies(mon)} Nv. ${mon.level}${toParty ? '' : ' (PC)'}`, 'good');
-      toast(`${sp.display_name}${mon.shiny ? ' ✨' : ''} capturado!${toParty ? '' : ' Foi para o PC.'}`, 'good');
-    } else note(`${logSpecies(mon)} Nv. ${mon.level} escapou`, 'bad');
+      note(`${t('battle.log.caught', { name: logSpecies(mon), level: mon.level })}${toParty ? '' : ' (PC)'}`, 'good');
+      toast(`${t('battle.toast.caught', { name: `${sp.display_name}${mon.shiny ? ' ✨' : ''}` })}${toParty ? '' : ` ${t('battle.toast.toPc')}`}`, 'good');
+    } else note(t('battle.log.escaped', { name: logSpecies(mon), level: mon.level }), 'bad');
     save();
     drawGrays(null);
     drawMe();
@@ -447,7 +449,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (!item) return false;
     player.bag[item]--;
     me.hp = Math.max(1, Math.floor(myStats(me).hp * REVIVES[item]));
-    note(`${data.items[item].display_name} em ${logName(me)}: voltou com ${me.hp} PS`);
+    note(t('battle.log.revived', { item: data.items[item].display_name, name: logName(me), hp: me.hp }));
     feedback('me', { heal: me.hp });
     drawMe();
     drawFoot();
@@ -470,7 +472,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       const was = me.status.id;
       me.status = null;
       player.bag[cure]--;
-      note(`${data.items[cure].display_name} em ${logName(me)}: ${STATUS[was].cure}`);
+      note(t('battle.log.cured', { item: data.items[cure].display_name, name: logName(me), cure: STATUS[was].cure }));
       save();
       drawMe();
       drawFoot();
@@ -482,7 +484,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (!potion) return;
     heal(me, POTIONS[potion]);
     player.bag[potion]--;
-    note(`${data.items[potion].display_name} em ${logName(me)}`);
+    note(t('battle.log.usedItem', { item: data.items[potion].display_name, name: logName(me) }));
     save();
     drawFoot();
   }
@@ -500,7 +502,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // fim: é uma lista. Cor: verde (good) para o que é bom de verdade (nível, evolução, captura,
   // vitória); itens (tesouro, Poção, Revive) e status só aparecem, sem pintar a linha
   function note(text, kind = '') {
-    log.unshift({ lines: [].concat(text), kind, time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) });
+    log.unshift({ lines: [].concat(text), kind, time: new Date().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }) });
     log.length = Math.min(log.length, BATTLE_LOG_SIZE);
     drawLog(true);
   }
@@ -509,10 +511,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // ganham linha; o selvagem comum já aparece na tela
   function announce() {
     const { mon, trainer } = queue[0];
-    const who = `${logSpecies(mon)} Nv. ${mon.level}`;
+    const who = t('battle.log.monLevel', { name: logSpecies(mon), level: mon.level });
     const rare = mon.shiny || species(mon).legendary;
-    if (trainer) note(`${trainer.name} enviou ${who}`, 'trainer');
-    else if (rare) note(`${who} apareceu`, 'rare');
+    if (trainer) note(t('battle.log.sentOut', { trainer: trainer.name, mon: who }), 'trainer');
+    else if (rare) note(t('battle.log.appeared', { mon: who }), 'rare');
   }
 
   // `fresh`: acabou de chegar uma linha (ela entra em cima com destaque)
@@ -534,7 +536,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     $('subtitle').textContent = (trainers
       ? `${place} · ${queue[0].trainer.name}`
       : place) +
-      (cap < MAX_LEVEL ? ` · Nv. máx. ${cap}` : '');
+      (cap < MAX_LEVEL ? ` · ${t('battle.header.levelCap', { n: cap })}` : '');
   }
 
   // `fresh`: chegou um selvagem novo (anima a entrada dele e a ida do derrotado para os cinzas)
@@ -560,8 +562,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const foe = queue[0];
     $('battle-foe-info').innerHTML = `
       <span class="fighter-name">${player.dex.caught.includes(foe.mon.species)
-        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="Já capturado" title="Já capturado" width="12" height="12">` : ''}<span>${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''}</span>
-        <span class="muted">Nv. ${foe.mon.level}</span>${statusBadge(foe.mon)}</span>
+        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('battle.foe.caught')}" title="${t('battle.foe.caught')}" width="12" height="12">` : ''}<span>${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''}</span>
+        <span class="muted">${lv(foe.mon.level)}</span>${statusBadge(foe.mon)}</span>
       <span class="bar hp"><span id="foe-hp"></span></span>`;
   }
 
@@ -585,10 +587,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const running = [...box.querySelectorAll('.gray.is-out, .gray.is-tried')];
     box.querySelectorAll('.gray[data-uid]').forEach((li) => li.remove());
     box.insertAdjacentHTML('beforeend', grays.map((g) => {
-      const label = `${species(g.mon).display_name} · Nv. ${g.mon.level}`;
+      const label = `${species(g.mon).display_name} · ${lv(g.mon.level)}`;
       return `<li class="gray${g.mon.uid === newUid ? ' is-new' : ''}" data-uid="${g.mon.uid}" title="${label}">
         <img src="${sprite(g.mon)}" alt="${label}" width="48" height="48">
-        <button type="button" class="gray-catch" data-catch="${g.mon.uid}" aria-label="Capturar ${label}"${ball && hasRoom(player) ? '' : ' disabled'}${hasRoom(player) ? '' : ` title="PC cheio (${PC_MAX})"`}>
+        <button type="button" class="gray-catch" data-catch="${g.mon.uid}" aria-label="${t('battle.grays.catch', { label })}"${ball && hasRoom(player) ? '' : ' disabled'}${hasRoom(player) ? '' : ` title="${t('battle.grays.pcFull', { max: PC_MAX })}"`}>
           <img src="${icon}" alt="" width="24" height="24"></button>
       </li>`;
     }).join(''));
@@ -650,8 +652,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       const mv = data.moves[m.name];
       // golpe com efeito ainda não implementado: bloqueado (cadeado no lugar do checkbox, nunca entra na sequência)
       if (!isUsableMove(mv)) {
-        return `<li class="mv-toggle blocked" title="${mv.display_name}: não pode ser usado na batalha" aria-disabled="true">
-        <span class="mv-lock" role="img" aria-label="Bloqueado">🔒</span>
+        return `<li class="mv-toggle blocked" title="${t('battle.move.blocked', { move: mv.display_name })}" aria-disabled="true">
+        <span class="mv-lock" role="img" aria-label="${t('battle.move.locked')}">🔒</span>
         ${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
         <span class="mv-stat">${movePower(mv)}</span><span class="mv-acc">${moveAccuracy(mv)}</span>
         <span class="bar cd"></span></li>`;
@@ -660,13 +662,13 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       // o checkbox (ou um clique em qualquer parte da linha) habilita o golpe na sequência
       // (o golpe em si não é um botão de "usar agora")
       return `<li class="mv-toggle${isDamaging(mv) ? '' : ' nodmg'}${on ? '' : ' off'}" title="${moveInfo(mv)}">
-        <input type="checkbox" data-move="${i}"${on ? ' checked' : ''} aria-label="Usar ${mv.display_name} na sequência">
+        <input type="checkbox" data-move="${i}"${on ? ' checked' : ''} aria-label="${t('battle.move.toggle', { move: mv.display_name })}">
         ${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
         <span class="mv-stat" title="${movePower(mv)}">${movePower(mv)}</span><span class="mv-acc">${moveAccuracy(mv)}</span>
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
     };
     patchHtml($('battle-moves'), [0, 1, 2, 3].map((i) => row(me.moves[i], i)).join('') + `
-      <li class="struggle-row${struggling ? '' : ' idle'}" title="${struggling ? 'Nenhum golpe ligado que dê para usar' : 'Só é usado quando não sobra golpe ligado (os bloqueados não contam)'}: perde ${Math.round(STRUGGLE_RECOIL * 100)}% dos PS a cada uso">
+      <li class="struggle-row${struggling ? '' : ' idle'}" title="${t('battle.struggle.tip', { why: t(struggling ? 'battle.struggle.active' : 'battle.struggle.idle'), n: Math.round(STRUGGLE_RECOIL * 100) })}">
         ${STRUGGLE.display_name} <span class="bar cd"><span data-cd="${STRUGGLE.name}"></span></span></li>`);
     drawTeam();
     drawTrainer();
@@ -688,18 +690,18 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       const opts = evolutionOptions(m, sp, player.bag);
       const evos = opts.map((o, k) => {
         const it = data.items[o.item];
-        const tip = `Evoluir para ${data.pokemon[o.id].display_name} (${it?.display_name ?? o.item})`;
+        const tip = t('battle.team.evolveTo', { to: data.pokemon[o.id].display_name, item: it?.display_name ?? o.item });
         return `<button type="button" class="evo-tag" data-evolve="${m.uid}" data-arg="${k}" title="${tip}" aria-label="${tip}">
-          ${it?.image ? `<img src="${it.image}" alt="" width="12" height="12">` : ''}${opts.length === 1 ? 'evoluir' : ''}</button>`;
+          ${it?.image ? `<img src="${it.image}" alt="" width="12" height="12">` : ''}${opts.length === 1 ? t('battle.team.evolve') : ''}</button>`;
       }).join('');
       // card compacto (6 numa linha): nome e PS vão na dica; no li também, porque o botão
       // desabilitado (quem luta, desmaiado) não mostra dica em alguns navegadores
-      const tip = `${nameOf(m)}${m.shiny ? ' ✨' : ''} Nv. ${m.level} · PS ${hpOf(m)}/${max}${isAlive(m) ? (on ? ' (lutando)' : ' · clique para trocar') : ' (desmaiado)'}`;
+      const tip = `${nameOf(m)}${m.shiny ? ' ✨' : ''} ${lv(m.level)} · ${t('battle.team.hp', { hp: hpOf(m), max })}${isAlive(m) ? (on ? ` ${t('battle.team.fighting')}` : ` · ${t('battle.team.clickSwap')}`) : ` ${t('battle.team.fainted')}`}`;
       return `<li class="team-slot" title="${tip}"><button type="button" class="team-card${on ? ' on' : ''}${isAlive(m) ? '' : ' out'}" data-swap="${m.uid}"
         title="${tip}" aria-label="${tip}"${on || !isAlive(m) ? ' disabled' : ''}>
         <span class="picon" style="background-image:url(${sp.images.icon})"></span>
         <span class="tc-name">${nameOf(m)}${m.shiny ? ' ✨' : ''}</span>
-        <span class="tc-lv">Nv. ${m.level}<span class="tc-hp"> · <span data-hp-text="${m.uid}">${hpOf(m)}/${max}</span></span>${statusBadge(m)}</span>
+        <span class="tc-lv">${lv(m.level)}<span class="tc-hp"> · <span data-hp-text="${m.uid}">${hpOf(m)}/${max}</span></span>${statusBadge(m)}</span>
         <span class="bar hp"><span data-hp="${m.uid}" style="width:${pct(hpOf(m), max)}"></span></span>
         ${xpBar(monCapped(m, data, levelCap(sec, trainers)), hi > lo ? pct(m.exp - lo, hi - lo) : '100%', 'Exp.', ' xp')}
       </button>${evos ? `<span class="evo-tags">${evos}</span>` : ''}</li>`;
@@ -738,15 +740,15 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const waiting = !c?.n && autoCatchOn() && player.auto.catchMode === 'chain';
     el.hidden = !c?.n && !waiting;
     if (waiting) {
-      el.innerHTML = '<span>Sequência: capture um Pokémon para começar</span>';
-      el.title = 'No modo Sequência, a captura automática só continua uma sequência: capture o primeiro à mão';
+      el.innerHTML = `<span>${t('battle.chain.waiting')}</span>`;
+      el.title = t('battle.chain.waitingTip');
       return;
     }
     if (!c?.n) return;
     const sp = data.pokemon[c.species];
     el.innerHTML = `<span class="picon" style="background-image:url(${sp.images.icon})"></span>
-      <span>Sequência ×${c.n}</span>`;
-    el.title = `${sp.display_name}: ${c.n} capturado${c.n > 1 ? 's' : ''} em sequência (mais chance de brilhante dele). Capturar outra espécie recomeça a sequência`;
+      <span>${t('battle.chain.badge', { n: c.n })}</span>`;
+    el.title = tn(c.n, 'battle.chain.tipOne', 'battle.chain.tipMany', { name: sp.display_name });
   }
 
   // velocidade escolhida, se já liberada (senão, a maior liberada)
@@ -760,7 +762,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     patchHtml(el, BATTLE_SPEEDS.map(({ x, level }) => {
       const ok = speedOk(x);
       return `<button type="button" class="speed-btn" data-speed="${x}" aria-pressed="${speed() === x}"${ok ? '' : ' disabled'}
-        title="${ok ? `Velocidade ×${x}` : `Libera no Nv. ${level} de Treinador`}">×${x}</button>`;
+        title="${ok ? t('battle.speed.title', { x }) : t('battle.speed.locked', { level })}">×${x}</button>`;
     }).join(''));
   }
 
@@ -776,39 +778,39 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       // arrastar muda a prioridade (o Full Heal está sozinho: não arrasta)
       const drag = kind !== 'cure';
       return `<li class="pref${p.on ? '' : ' off'}${n ? '' : ' empty'}"${drag ? ' draggable="true"' : ''} data-kind="${kind}" data-i="${i}"
-        title="${it.display_name} ×${n}${drag ? ' · arraste para mudar a prioridade' : ''}">
-        <input type="checkbox" data-pref="${kind}" data-i="${i}"${p.on ? ' checked' : ''} aria-label="Usar ${it.display_name}">
+        title="${it.display_name} ×${n}${drag ? ` · ${t('battle.foot.drag')}` : ''}">
+        <input type="checkbox" data-pref="${kind}" data-i="${i}"${p.on ? ' checked' : ''} aria-label="${t('battle.foot.use', { item: it.display_name })}">
         <img src="${it.image}" alt="" width="24" height="24"><span class="pref-qty">×${n}</span></li>`;
     }).join('');
     const { heal, catch: auto, catchMode, healAt } = player.auto;
     const catchOpen = tLevel() >= AUTO_CATCH_LEVEL;
     const pctOpts = [10, 20, 30, 40, 50, 60, 70, 80, 90].map((n) =>
-      `<option value="${n}"${Math.round(healAt * 100) === n ? ' selected' : ''}>PS &lt; ${n}%</option>`).join('');
+      `<option value="${n}"${Math.round(healAt * 100) === n ? ' selected' : ''}>${t('battle.foot.healAt', { n })}</option>`).join('');
     patchHtml($('battle-foot'), `
       <div class="auto-row${heal ? '' : ' off'}">
-        <label class="auto-toggle" title="Cura automática do Pokémon que está lutando: a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(healAt * 100)}%, o Full Heal quando pega status e o 1º Revive habilitado quando desmaia">
-          <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> Auto Cura</label>
+        <label class="auto-toggle" title="${t('battle.foot.healTip', { n: Math.round(healAt * 100) })}">
+          <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> ${t('battle.foot.autoHeal')}</label>
         <span class="pref-groups">
-          <ol class="prefs" aria-label="Poções, em ordem de prioridade">${row('potion', player.potion_prefs)}</ol>
-          <ol class="prefs" aria-label="Remédio de status">${row('cure', player.cure_prefs)}</ol>
-          <ol class="prefs" aria-label="Revives, em ordem de prioridade">${row('revive', player.revive_prefs)}</ol>
+          <ol class="prefs" aria-label="${t('battle.foot.potionsAria')}">${row('potion', player.potion_prefs)}</ol>
+          <ol class="prefs" aria-label="${t('battle.foot.cureAria')}">${row('cure', player.cure_prefs)}</ol>
+          <ol class="prefs" aria-label="${t('battle.foot.revivesAria')}">${row('revive', player.revive_prefs)}</ol>
         </span>
         <span class="select auto-mode">
-          <label class="sr-only" for="heal-at">Curar quando os PS caírem abaixo de</label>
+          <label class="sr-only" for="heal-at">${t('battle.foot.healAtLabel')}</label>
           <select id="heal-at">${pctOpts}</select>
         </span>
       </div>
       <div class="auto-row${auto && catchOpen ? '' : ' off'}${catchOpen ? '' : ' locked'}">
-        <label class="auto-toggle" title="${catchOpen ? 'Captura automática: joga a 1ª bola habilitada nos derrotados'
-          : `Captura automática: libera no Nv. ${AUTO_CATCH_LEVEL} de Treinador (a captura manual já funciona)`}">
-          <input type="checkbox" data-auto="catch"${auto && catchOpen ? ' checked' : ''}${catchOpen ? '' : ' disabled'}> Auto Captura${catchOpen ? '' : ' 🔒'}</label>
-        <ol class="prefs" aria-label="Bolas, em ordem de prioridade">${row('ball', player.ball_prefs)}</ol>
+        <label class="auto-toggle" title="${catchOpen ? t('battle.foot.catchTip')
+          : t('battle.foot.catchLockedTip', { level: AUTO_CATCH_LEVEL })}">
+          <input type="checkbox" data-auto="catch"${auto && catchOpen ? ' checked' : ''}${catchOpen ? '' : ' disabled'}> ${t('battle.foot.autoCatch')}${catchOpen ? '' : ' 🔒'}</label>
+        <ol class="prefs" aria-label="${t('battle.foot.ballsAria')}">${row('ball', player.ball_prefs)}</ol>
         <span class="select auto-mode">
-          <label class="sr-only" for="catch-mode">O que capturar</label>
+          <label class="sr-only" for="catch-mode">${t('battle.foot.catchModeLabel')}</label>
           <select id="catch-mode">
-            <option value="new"${catchMode === 'new' ? ' selected' : ''}>Novos</option>
-            <option value="all"${catchMode === 'all' ? ' selected' : ''}>Todos</option>
-            <option value="chain"${catchMode === 'chain' ? ' selected' : ''}>Sequência</option>
+            <option value="new"${catchMode === 'new' ? ' selected' : ''}>${t('battle.foot.modeNew')}</option>
+            <option value="all"${catchMode === 'all' ? ' selected' : ''}>${t('battle.foot.modeAll')}</option>
+            <option value="chain"${catchMode === 'chain' ? ' selected' : ''}>${t('battle.foot.modeChain')}</option>
           </select>
         </span>
       </div>`);
@@ -878,9 +880,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const words = [];
     if (hit.text) words.push(hit.text);
     else if (hit.heal) words.push(`+${hit.heal}`);
-    else if (hit.miss) words.push('Errou!');
-    else if (hit.eff === 0) words.push('Não afetou...');
-    else words.push(`${hit.ohko ? 'Nocaute! ' : ''}-${hit.damage}${hit.hits > 1 ? ` (${hit.hits}×)` : ''}`);
+    else if (hit.miss) words.push(t('battle.fx.miss'));
+    else if (hit.eff === 0) words.push(t('battle.fx.noEffect'));
+    else words.push(`${hit.ohko ? `${t('battle.fx.ohko')} ` : ''}-${hit.damage}${hit.hits > 1 ? ` (${hit.hits}×)` : ''}`);
     // a cor diz o tipo do acerto: crítico, forte (super eficaz), fraco (pouco eficaz) ou normal
     const hitKind = hit.damage > 0 ? (hit.crit ? ' hit-crit' : hit.eff > 1 ? ' hit-strong' : hit.eff < 1 ? ' hit-weak' : ' hit-normal') : '';
     const el = document.createElement('span');
