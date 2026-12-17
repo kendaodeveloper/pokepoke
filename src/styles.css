@@ -53,7 +53,7 @@ img, .walker { image-rendering: pixelated; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .app {
-  position: relative; /* o menu (.side) fica no cabeçalho, à direita do título */
+  position: relative; /* o menu (.side) e o treinador ficam no cabeçalho, sobre o título */
   height: 100vh;
   height: 100dvh;
   max-width: 1200px;
@@ -261,25 +261,38 @@ img, .walker { image-rendering: pixelated; }
 /* --- 3. mapa ------------------------------------------------------------------------- */
 
 .step-map { flex-direction: row; }
-.side { flex: 0 0 120px; display: flex; flex-direction: column; gap: 10px; }
+/* menu em ícones no centro do cabeçalho e os dados do treinador à direita (os dois fora do
+   fluxo, na altura do título + subtítulo: 56px) */
+.side, .hdr-trainer {
+  position: absolute; top: max(16px, env(safe-area-inset-top)); height: 56px;
+  display: flex; align-items: center;
+}
+.side { left: 50%; translate: -50% 0; gap: 8px; }
+.hdr-trainer { right: max(16px, env(safe-area-inset-right)); margin: 0; }
+.hdr-trainer:empty { display: none; }
+/* o subtítulo (onde o jogador está, lugar sob o mouse) não passa por baixo do menu do centro */
+@media (min-width: 721px) {
+  .title p { max-width: calc(50% - 150px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 .side-btn {
   font: 8px/1.5 var(--px);
   color: var(--ink);
   background: var(--panel);
   border: 3px solid var(--line);
   border-radius: 8px;
-  padding: 12px 6px;
+  padding: 0;
+  width: 44px;
+  height: 40px;
+  display: grid;
+  place-items: center;
   cursor: pointer;
   box-shadow: 3px 3px 0 var(--shadow);
 }
+.side-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
 .side-btn:disabled { opacity: .4; cursor: default; box-shadow: none; }
 .side-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .map-panel { flex: 1; display: flex; flex-direction: column; padding: 10px; gap: 8px; }
-.map-bar { flex: none; display: flex; align-items: center; gap: 12px; justify-content: space-between; font: 8px/1.5 var(--px); color: var(--muted); min-height: 12px; }
-.map-bar .trainer-chip { margin-left: 0; }
-.map-here, .map-hover { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.map-hover { color: var(--ink); text-align: right; }
 .map-area { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
 /* maior tamanho 4:3 que cabe na área, sem rolagem */
 .map { position: relative; width: min(100cqw, 100cqh * 4 / 3); aspect-ratio: 4 / 3; }
@@ -1057,13 +1070,9 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 }
 /* resetar o jogo: canto inferior direito (espelha o áudio); em telas menores, no rodapé à direita */
 .app-foot { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.reset-btn {
-  flex: none; padding: 8px 10px;
-  font: 7px var(--px); color: var(--muted); background: var(--panel);
-  border: 3px solid var(--line); border-radius: 8px; box-shadow: 2px 2px 0 var(--shadow); cursor: pointer;
-}
+/* botão de ícone (o mesmo visual dos de som); no hover, a cor de alerta */
+.reset-btn { flex: none; color: var(--muted); }
 .reset-btn:hover { color: var(--accent); border-color: var(--accent); }
-.reset-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (min-width: 1200px) {
   /* som e resetar ficam fixos nos cantos: a página deixa as laterais livres para eles */
   .app { max-width: min(1200px, calc(100vw - 220px)); }
@@ -1072,14 +1081,6 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 }
 /* telas largas: o menu sai da lateral e vai para o cabeçalho, à direita do título; o painel
    fica com a largura toda */
-@media (min-width: 900px) {
-  .step-map .side {
-    /* centrado na altura do título + subtítulo (56px) com os botões (38px): (56 − 38) / 2 = 9px */
-    position: absolute; top: calc(max(16px, env(safe-area-inset-top)) + 9px); right: max(16px, env(safe-area-inset-right));
-    flex-direction: row; gap: 8px;
-  }
-  .step-map .side-btn { padding: 10px 12px; }
-}
 
 /* --- celular / telas baixas ----------------------------------------------------------- */
 
@@ -1132,8 +1133,10 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 
 
   .step-map { flex-direction: column; }
-  .side { flex: none; flex-direction: row; }
-  .side-btn { flex: 1; padding: 9px 4px; font-size: 8px; }
+  /* no celular o menu e o treinador voltam ao fluxo, cada um numa linha em cima do painel */
+  .side { position: static; translate: none; height: auto; flex: none; }
+  .side-btn { flex: 1; width: auto; }
+  .hdr-trainer { position: static; height: auto; justify-content: flex-end; }
   .map-panel { padding: 6px; }
   .area { width: calc(100% - 12px); }
   .view { padding: 8px; }

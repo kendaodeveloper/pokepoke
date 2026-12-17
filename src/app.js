@@ -522,10 +522,17 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       }
     }
     for (const c of cells) c.classList.toggle('is-hover', lit.has(c));
-    $('map-hover').textContent = btn ? btn.dataset.secs.split(' ').map(secName).join(' · ') : '';
+    hovered = btn ? btn.dataset.secs.split(' ').map(secName).join(' · ') : '';
+    drawSubtitle();
   }
 
   const here = () => `Você está em ${secName(loadPlayer().location || kanto.start)}`;
+  // no mapa, o subtítulo do cabeçalho diz onde o jogador está e, com o mouse num lugar, qual é
+  let hovered = '';
+  const drawSubtitle = () => {
+    if ($('view-map').hidden) return;
+    $('subtitle').textContent = hovered ? `${here()} · ${hovered}` : here();
+  };
 
   const trainerById = (id) => trainers.find((x) => x.id === id) || trainers.find((x) => x.id === DEFAULT_TRAINER);
 
@@ -558,8 +565,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   function placePlayer() {
     const player = loadPlayer();
     placeSprite($('player'), trainerById(player.trainer).overworld, playerCell(player));
-    $('map-here').textContent = here();
-    $('map-trainer').innerHTML = trainerChipHtml(withProgress(player), trainers, data);
+    drawSubtitle();
+    $('hdr-trainer').innerHTML = trainerChipHtml(withProgress(player), trainers, data);
     drawLocks();
     drawLeaders();
   }
@@ -1011,11 +1018,12 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
 
   function showView(name, quiet = false) {
     if (current === 'battle' && name !== 'battle') onLeaveBattle();
-    else if (name === 'map') onShowMap(); // voltou ao mapa: o painel do lugar pode estar velho
     current = name;
     for (const v of views) $(`view-${v}`).hidden = v !== name;
     for (const b of buttons) b.toggleAttribute('aria-current', b.dataset.view === name);
     $('subtitle').textContent = VIEW_SUBTITLES[name];
+    // voltou ao mapa: o painel do lugar pode estar velho, e o subtítulo diz onde o jogador está
+    if (name === 'map') onShowMap();
     if (name === 'team') renderTeam();
     if (name === 'dex') renderDex();
     if (name === 'bag') renderBag();

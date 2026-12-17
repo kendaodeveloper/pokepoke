@@ -511,10 +511,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   }
 
   // lugar e progresso da área (selvagens) ou o treinador da vez
+  // (no subtítulo do cabeçalho, no lugar do texto fixo da batalha)
   function drawHeader() {
     const place = data.kanto.sections[sec].name;
     const cap = levelCap(sec, trainers);
-    $('battle-place').textContent = (trainers
+    $('subtitle').textContent = (trainers
       ? `${place} · ${queue[0].trainer.name}`
       : place) +
       (cap < MAX_LEVEL ? ` · Nv. máx. ${cap}` : '');
@@ -660,7 +661,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // treinador no cabeçalho: retrato, nível e XP até o próximo nível
   function drawTrainer() {
-    $('battle-trainer').innerHTML = trainerChipHtml(player, people, data, levelCap(sec, trainers));
+    $('hdr-trainer').innerHTML = trainerChipHtml(player, people, data, levelCap(sec, trainers)); // no cabeçalho, com o limite da batalha
   }
 
   // Poções e bolas fixas, com checkbox de habilitar e arrastar para definir a prioridade;
