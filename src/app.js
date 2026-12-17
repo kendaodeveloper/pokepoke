@@ -1096,9 +1096,10 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   }
   let teamUid = null;
 
-  // nas faixas cabem só colunas inteiras (--cols, cada uma com pelo menos a largura mínima); o PC
-  // empilha quantas linhas couberem na altura que sobra
+  // nas faixas cabem só colunas inteiras (--cols, cada uma com pelo menos a largura mínima) e
+  // quantas linhas couberem na altura que sobra (--rows)
   const PC_ROW = 44;
+  const MOVE_ROW = 48; // altura de um golpe (nome + 2 linhas)
   const STRIP_GAP = 6;
   const STRIP_PAD = 6; // margem interna do fundo da faixa (também deixa o contorno de "soltar aqui" inteiro)
   const STRIP_MIN = { 't-others': 240, 't-pc': 150 };
@@ -1108,7 +1109,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       const ul = $('view-team').querySelector(`.${cls} > ul`);
       if (!ul) return;
       ul.style.setProperty('--cols', fit(ul.clientWidth, min));
-      if (cls === 't-pc') ul.style.setProperty('--rows', fit(ul.clientHeight, PC_ROW));
+      ul.style.setProperty('--rows', cls === 't-pc' ? fit(ul.clientHeight, PC_ROW) : Math.max(2, fit(ul.clientHeight, MOVE_ROW)));
       syncStrip(ul);
     }
   }
