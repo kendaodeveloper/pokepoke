@@ -720,8 +720,9 @@ img, .walker { image-rendering: pixelated; }
 
 /* derrotados: até 5 (MAX_GRAYS), sobrepostos, em cinza, com o botão de capturar */
 /* entre o Pokémon do jogador e a plataforma do selvagem, no chão livre */
-/* a base da lista fica um pouco acima do chão: o bastante para a bola descer na captura (38px) */
-.grays { position: absolute; left: 50%; translate: -50% 0; bottom: max(calc(13 * 100cqw / 240), 42px); z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; }
+/* a base da lista fica 46px acima do chão: a bola tentada desce 38px (a bola de 30 + 8 de respiro)
+   e para com os mesmos 8px até o fim do cenário */
+.grays { position: absolute; left: 50%; translate: -50% 0; bottom: 46px; z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; }
 .gray { display: grid; justify-items: center; gap: 2px; width: 48px; margin-right: -14px; }
 .gray:last-child { margin-right: 0; }
 .gray > img { filter: grayscale(1) opacity(.7); image-rendering: pixelated; }
