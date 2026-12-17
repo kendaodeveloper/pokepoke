@@ -1608,9 +1608,10 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const treasure = TREASURES.find((t) => t.item === bagSel);
     const shopList = shops.length === Object.keys(SHOPS).length ? t('app.bag.allShops')
       : shops.map((sec) => data.kanto.sections[sec].name).join(', ');
-    const where = shops.length ? `<p class="muted"><strong>${t('app.bag.whereBuy')}</strong> ${shopList}</p>`
-      : treasure ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.dropped')}${treasure.min > 1 ? t('app.bag.fromLv', { lv: treasure.min }) : ''}</p>`
-        : bagSel === RARE_CANDY ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.droppedRare')}</p>` : '';
+    // o Rare Candy é vendido (Índigo) e também cai dos selvagens: mostra os dois
+    const where = (shops.length ? `<p class="muted"><strong>${t('app.bag.whereBuy')}</strong> ${shopList}</p>`
+      : treasure ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.dropped')}${treasure.min > 1 ? t('app.bag.fromLv', { lv: treasure.min }) : ''}</p>` : '')
+      + (bagSel === RARE_CANDY ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.droppedRare')}</p>` : '');
     // Usar: abre a escolha entre os Pokémon do time; quem não pode receber o item fica desabilitado
     const tLv = trainerLevel(player.trainer_exp, data.growth);
     const useBtn = it && usableItem(it) && !bagUse
@@ -1634,7 +1635,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       ? `<div class="bag-title">${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
         <strong>${it.display_name}</strong></div><p>${it.description ?? ''}</p>
         <p class="muted">${it.effect ?? ''}</p>${pocketOf(it) === 'treasures'
-          ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it) })}</p>` : priceOf(it) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it) })}</p>` : ''}${where}${useBtn}${picker}`
+          ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it).toLocaleString(LOCALE) })}</p>` : priceOf(it) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it).toLocaleString(LOCALE) })}</p>` : ''}${where}${useBtn}${picker}`
       : `<p class="muted">${t('app.bag.pick')}</p>`;
     const detail = $('bag-detail');
     detail.querySelector('[data-use-open]')?.addEventListener('click', () => {
