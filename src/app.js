@@ -1475,11 +1475,19 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       renderBag();
     }));
     const it = data.items[bagSel];
+    // onde conseguir: as lojas que vendem (na ordem do jogo) ou, tesouro, os selvagens derrotados
+    const shops = it ? Object.keys(SHOPS).filter((sec) => SHOPS[sec].includes(bagSel))
+      .sort((x, y) => townLevel(x) - townLevel(y)) : [];
+    const treasure = TREASURES.find((t) => t.item === bagSel);
+    const shopList = shops.length === Object.keys(SHOPS).length ? 'todas as lojas'
+      : shops.map((sec) => data.kanto.sections[sec].name).join(', ');
+    const where = shops.length ? `<p class="muted"><strong>Onde comprar:</strong> ${shopList}</p>`
+      : treasure ? `<p class="muted"><strong>Onde conseguir:</strong> deixado por selvagens derrotados${treasure.min > 1 ? ` (a partir do Nv. ${treasure.min})` : ''}</p>` : '';
     $('bag-detail').innerHTML = it
       ? `<div class="bag-title">${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
         <strong>${it.display_name}</strong></div><p>${it.description ?? ''}</p>
         <p class="muted">${it.effect ?? ''}</p>${pocketOf(it) === 'treasures'
-          ? `<p class="muted">Venda: ₽ ${sellPrice(it)}</p>` : priceOf(it) ? `<p class="muted">Preço: ₽ ${priceOf(it)}</p>` : ''}`
+          ? `<p class="muted">Venda: ₽ ${sellPrice(it)}</p>` : priceOf(it) ? `<p class="muted">Preço: ₽ ${priceOf(it)}</p>` : ''}${where}`
       : '<p class="muted">Escolha um item.</p>';
   }
 
