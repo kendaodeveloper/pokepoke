@@ -47,7 +47,7 @@ Object.assign(I18N.pt, {
   'battle.residual.psn': 'veneno',
   'battle.residual.brn': 'queimadura',
   'battle.residual.trap': 'preso',
-  'battle.residual.seed': 'Leech Seed',
+  'battle.residual.seed': 'Semente Sanguessuga',
   // avisos
   'battle.toast.pcFull': 'PC cheio ({max} Pokémon): libere alguns para capturar mais.',
   'battle.toast.caught': '{name} capturado!',

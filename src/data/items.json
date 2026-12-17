@@ -50,7 +50,7 @@
   "price": 0,
   "pocket": "poke_balls",
   "category": "standard-balls",
-  "effect": "Tries to catch a wild Pokémon in the Great Marsh or Safari Zone. Success rate is 1.5×.",
+  "effect": "Tries to catch a wild Pokémon. Success rate is 1.75×.",
   "description": "A special BALL that is used only in the SAFARI ZONE. It is finished in a camouflage pattern.",
   "image": "assets/items/safari-ball.png"
  },
@@ -1018,8 +1018,8 @@
   "price": 0,
   "pocket": "items",
   "category": "evolution",
-  "effect": "Faz evoluir os Pokémon que só evoluem por troca.",
-  "description": "Um cabo de conexão. Certos POKéMON evoluem quando ligados a ele.",
+  "effect": "Evolves Pokémon that only evolve by trading.",
+  "description": "A link cable. Certain POKéMON evolve when connected to it.",
   "image": "assets/items/link-cable.png"
  },
  {

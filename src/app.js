@@ -652,7 +652,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
 
   function placePlayer() {
     const player = loadPlayer();
-    placeSprite($('player'), trainerById(player.trainer).overworld, playerCell(player));
+    // andando (walk), o sprite está a caminho: o save só muda na chegada
+    if (!walking) placeSprite($('player'), trainerById(player.trainer).overworld, playerCell(player));
     drawSubtitle();
     $('hdr-trainer').innerHTML = trainerChipHtml(withProgress(player), trainers, data);
     drawLocks();
@@ -777,11 +778,13 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-fight').disabled = !open || !wild;
     $('area-fight').title = !open ? t('app.area.locked') : needsRod ? t('app.area.needRod') : '';
     $('area-heal').hidden = !CENTERS.includes(selected.sec);
-    const hurt = p.party.some((m) => m.hp != null || m.status); // PS abaixo do máximo ou com status
+    const tLv = trainerLevel(p.trainer_exp, data.growth);
+    const hurt = p.party.some((m) => (m.hp != null && m.hp < statsOf(m, data, tLv).hp) || m.status); // PS abaixo do máximo ou com status
     $('area-heal').disabled = !open || (isHere && !hurt);
     $('area-heal').title = isHere && !hurt ? t('app.area.healed') : t('app.area.heal');
     $('area-shop').hidden = !SHOPS[selected.sec];
     $('area-shop').disabled = !open;
+    $('area-shop').title = '';
     const gifts = giftsAt(selected.sec, p);
     $('area-gift').hidden = !GIFTS.some((g) => g.sec === selected.sec && g.id !== p.starter);
     $('area-gift').disabled = !open || !gifts.length;
@@ -799,6 +802,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     btn.hidden = !league;
     btn.dataset.kind = 'league';
     btn.querySelector('.btn-txt').textContent = t('app.area.league');
+    // lugar bloqueado: a dica dos botões diz isso (não o que fariam)
+    if (!open) for (const id of ['area-heal', 'area-shop', 'area-gift', 'area-trade']) $(id).title = t('app.area.locked');
     if (league) {
       const ready = leagueOpen(selected.sec, p, leaders, data.growth);
       btn.disabled = !open || !ready;
@@ -1160,11 +1165,12 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   // purgar: os do PC que saem — os repetidos mais fracos de cada espécie. Fica o de maior CP de cada
   // uma (contando a equipe, que nunca sai), todos os shinies e os presentes/trocas
   const cpOf = (m) => combatPower(m, data);
-  const strength = cpOf; // o mais forte de cada espécie: o de maior CP
+  // o mais forte de cada espécie: o de maior CP; empatado (o CP tem piso), o de maior nível e depois mais estrelas
+  const stronger = (a, b) => (cpOf(a) - cpOf(b) || a.level - b.level || ivStars(a) - ivStars(b)) > 0;
   function purgeList(player) {
     const best = {};
     for (const m of [...player.party, ...player.pc]) {
-      if (!best[m.species] || strength(m) > strength(best[m.species])) best[m.species] = m;
+      if (!best[m.species] || stronger(m, best[m.species])) best[m.species] = m;
     }
     return player.pc.filter((m) => !m.shiny && !m.gift && best[m.species] !== m);
   }
@@ -1449,8 +1455,9 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     }
     if (act === 'take') { // tira o item que o selecionado segura (volta para a mochila)
       const mon = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i];
-      const old = mon && takeItem(mon, player.bag, data);
-      if (!old) return;
+      if (!mon?.held) return;
+      const old = takeItem(mon, player.bag, data);
+      if (!old) return toast(t('app.hold.full', { item: data.items[mon.held].display_name }), 'bad');
       savePlayer(player);
       sound.sfx('click');
       toast(t('app.hold.back', { item: data.items[old].display_name }));
@@ -1643,7 +1650,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       const qty = bag[name] ?? 0;
       return `<li><button type="button" class="bag-item${qty ? '' : ' none'}" data-item="${name}" aria-pressed="${name === bagSel}">
           ${it.image ? `<img src="${it.image}" alt="" width="24" height="24">` : '<span></span>'}
-          <span class="bag-name">${it.display_name}</span><span class="bag-qty">×${qty}</span></button></li>`;
+          <span class="bag-name">${it.display_name}</span><span class="bag-qty">×${qty.toLocaleString(LOCALE)}</span></button></li>`;
     }).join('');
     $('bag-list').querySelectorAll('[data-item]').forEach((b) => b.addEventListener('click', () => {
       bagSel = b.dataset.item;
@@ -1683,7 +1690,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           <span class="bag-mon-name">${m.nickname || sp.display_name}${m.shiny ? ' ✨' : ''}</span>
           <span class="bag-mon-lv">${lvText(m.level)}${statusBadge(m)}${heldIt ? `<img class="held-icon" src="${heldIt.image}" alt="" width="16" height="16">` : ''}</span>
           <span class="bar hp"><span style="width:${Math.round((hp / max) * 100)}%"></span></span>
-          <button type="button" class="btn bag-mon-use" data-use="${i}"${ok ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button></li>`;
+          ${it && usableItem(it) ? `<button type="button" class="btn bag-mon-use" data-use="${i}"${ok ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button>` : ''}</li>`;
     }).join('');
     $('bag-detail').innerHTML = `<div class="bag-info">${it
       ? `<div class="bag-title">${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
@@ -1726,6 +1733,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const mon = player.party[i];
     const res = mon && holdItem(mon, bagSel, player.bag, data);
     if (!res) return;
+    if (res.full) return toast(t('app.hold.full', { item: data.items[res.full].display_name }), 'bad');
     const name = mon.nickname || data.pokemon[mon.species].display_name;
     savePlayer(player);
     sound.sfx('menu');
@@ -1816,7 +1824,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         return `<li class="shop-row${none ? ' none' : ''}">
           ${mon ? `<span class="picon" style="background-image:url(${sp.images.icon})"></span>` : `<img src="${it.image}" alt="" width="24" height="24">`}
           <span class="shop-name">${mon ? `${sp.display_name} ${lvText(mon.level)}` : it.display_name}<small class="muted">₽ ${price.toLocaleString(LOCALE)} · ${mon
-            ? t('app.shop.ownedMons', { n: monsOwned(mon.id) }) : t('app.shop.inBag', { n: owned(name) })}</small></span>
+            ? t('app.shop.ownedMons', { n: monsOwned(mon.id) }) : t('app.shop.inBag', { n: owned(name).toLocaleString(LOCALE) })}</small></span>
           <span class="stepper">
             <button type="button" class="pager-btn" data-step="-1" data-item="${name}" aria-label="${t('app.shop.less')}"${qty <= 1 ? ' disabled' : ''}>−</button>
             <span class="stepper-qty">${qty}</span>
@@ -1825,7 +1833,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
               aria-label="${t('app.shop.maxAria', { n: top })}"${qty === top ? ' disabled' : ''}>${t('app.shop.max')}</button>
           </span>
           <button type="button" class="btn" data-deal="${name}" data-qty="${qty}"${can ? '' : ' disabled'}>
-            ${had ? t('app.shop.owned') : t(shopTab === 'buy' ? 'app.shop.buyFor' : 'app.shop.sellFor', { total: total.toLocaleString(LOCALE) })}</button>
+            ${had ? t('app.shop.owned') : full ? t('app.shop.full') : t(shopTab === 'buy' ? 'app.shop.buyFor' : 'app.shop.sellFor', { total: total.toLocaleString(LOCALE) })}</button>
         </li>`;
       }).join('') : `<li class="muted">${shopTab === 'buy' ? t('app.shop.none') : t('app.shop.noTreasure')}</li>`}</ul>`;
     const view = $('view-shop');
@@ -2014,16 +2022,8 @@ async function main() {
     },
     // venceu o ginásio (a insígnia já foi salva pela batalha) ou a Liga inteira
     onVictory: (beaten) => {
-      const p = withProgress(loadPlayer());
-      if (beaten.some((t) => t.role === 'champion')) {
-        p.champion = true;
-        p.hall_of_fame.push({
-          date: new Date().toISOString(),
-          team: p.party.map((m) => ({ species: m.species, level: m.level, shiny: m.shiny })),
-        });
-        savePlayer(p);
-        toast(t('app.toast.champion'), 'good');
-      }
+      // (o título de Campeão e o Hall da Fama a batalha já salvou)
+      if (beaten.some((t) => t.role === 'champion')) toast(t('app.toast.champion'), 'good');
       const gym = beaten.find((t) => t.role === 'gym');
       if (gym) toast(t('app.toast.gymWon', { name: gym.name, badge: gym.badge }), 'good');
       menu.showView('map', true);

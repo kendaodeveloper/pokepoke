@@ -316,7 +316,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         big.push(t('battle.log.evolved', { from, to: `${data.pokemon[id].display_name}${shine(m)}` }));
         markCaught(player.dex, m);
         evolvedNow = true;
-        if (m === me) evolveFx(); // quem está lutando: a animação no palco
+        if (m === me && isAlive(me)) evolveFx(); // quem está lutando (e de pé): a animação no palco
       }
       good ||= levels.length > 0;
     }
@@ -335,6 +335,14 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         const prize = foe.mon.level * (tr.role === 'champion' ? CHAMPION_PRIZE_PER_LEVEL : PRIZE_PER_LEVEL);
         player.money += prize;
         if (tr.role === 'gym' && !player.badges.includes(tr.order)) player.badges.push(tr.order);
+        // Campeão vencido: o título e o Hall da Fama já ficam salvos (sair durante o cartão não perde)
+        if (tr.role === 'champion') {
+          player.champion = true;
+          player.hall_of_fame.push({
+            date: new Date().toISOString(),
+            team: player.party.map((m) => ({ species: m.species, level: m.level, shiny: m.shiny })),
+          });
+        }
         playCry(CAUGHT_SOUND); // a mesma fanfarra da captura: líder, cada um da Elite 4 e o Campeão
         beaten = { tr, prize };
         big.push(`${t('battle.log.won', { name: tr.name })}${tr.role === 'gym' ? ` · ${tr.badge}` : ''} · ₽ ${prize.toLocaleString(locale)}`);
@@ -893,6 +901,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   function drawBars() {
     const me = active();
     const foe = queue[0];
+    if (!foe) return; // acabou (cartão de vitória na tela): nada a desenhar
     const max = myStats(me).hp;
     $('foe-hp').style.width = pct(foe.hp, foe.stats.hp);
     // o PS do que está lutando muda a cada golpe: só o card dele é atualizado
@@ -968,6 +977,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // troca o Pokémon que está lutando (o que sai guarda a carga do golpe dele)
   function switchTo(uid) {
+    if (!queue.length) return; // a batalha acabou (cartão de vitória)
     const prev = active();
     const next = player.party.find((m) => m.uid === uid);
     if (!next || next === prev || !isAlive(next)) return;
@@ -983,6 +993,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // liga/desliga um golpe no meio da batalha; a sequência recomeça do primeiro ligado
   function toggleMove(i) {
+    if (!queue.length) return; // a batalha acabou (cartão de vitória)
     const me = active();
     const m = me.moves[i];
     if (!m || !isUsableMove(data.moves[m.name])) return; // bloqueado: não liga nem desliga

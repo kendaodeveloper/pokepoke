@@ -42,7 +42,7 @@ STONE_EFFECTS = {
     "leaf-stone": "Evolves an Exeggcute into Exeggutor, a Gloom into Vileplume, or a Weepinbell into Victreebel.",
 }
 EXTRA_ITEMS = {"rare-candy", "cheri-berry", "pecha-berry", "lum-berry", "bicycle"}  # mochila, drops e a Bicicleta (loja)
-OTHER_EFFECTS = {"bicycle": "Travel across the map faster."}
+OTHER_EFFECTS = {"bicycle": "Travel across the map faster.", "safari-ball": "Tries to catch a wild Pokémon. Success rate is 1.75×."}
 # frutas: só caem dos selvagens e se usam pela mochila (ninguém segura item)
 BERRY_EFFECTS = {
     "oran-berry": "Restores 10 HP.", "sitrus-berry": "Restores 30 HP.", "cheri-berry": "Cures paralysis.",
@@ -327,8 +327,8 @@ def main():
     # Link Cable: não existe no jogo; substitui a evolução por troca (ícone do Itemfinder)
     items.append({
         "id": 237, "name": "link-cable", "display_name": "Link Cable", "price": 0, "pocket": "items",
-        "category": "evolution", "effect": "Faz evoluir os Pokémon que só evoluem por troca.",
-        "description": "Um cabo de conexão. Certos POKéMON evoluem quando ligados a ele.",
+        "category": "evolution", "effect": "Evolves Pokémon that only evolve by trading.",
+        "description": "A link cable. Certain POKéMON evolve when connected to it.",
         "image": copy("assets/images/items/itemfinder.png", "assets/items/link-cable.png"),
     })
 

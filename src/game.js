@@ -833,7 +833,7 @@ function gainExp(mon, amount, data, trainerLv = 1, cap = MAX_LEVEL) {
   while (mon.level < top && mon.exp >= table[mon.level]) {
     const before = statsOf(mon, data, trainerLv).hp;
     mon.level++;
-    if (mon.hp != null) mon.hp += statsOf(mon, data, trainerLv).hp - before;
+    if (mon.hp) mon.hp += statsOf(mon, data, trainerLv).hp - before; // desmaiado (0) continua desmaiado
     levels.push(mon.level);
     for (const [lv, name] of sp.learnset.level) {
       if (lv === mon.level && data.moves[name] && learnMove(mon, name, data)) learned.push(name);
@@ -932,7 +932,7 @@ function useItem(name, mon, data, bag, trainerLv = 1) {
     mon.evs = { ...mon.evs };
     const total = STAT_KEYS.reduce((s, k) => s + (mon.evs[k] ?? 0), 0);
     mon.evs[stat] = (mon.evs[stat] ?? 0) + Math.min(VITAMIN_EVS, VITAMIN_EV_CAP - (mon.evs[stat] ?? 0), EV_TOTAL_MAX - total);
-    if (stat === 'hp' && mon.hp != null) mon.hp += statsOf(mon, data, trainerLv).hp - max; // o PS novo entra cheio
+    if (stat === 'hp' && mon.hp) mon.hp += statsOf(mon, data, trainerLv).hp - max; // o PS novo entra cheio (desmaiado continua desmaiado)
     bag[name]--;
     return { stat };
   }
@@ -942,19 +942,20 @@ function useItem(name, mon, data, bag, trainerLv = 1) {
 }
 
 // dá o item para o Pokémon segurar; o que ele segurava volta para a mochila (devolve qual era)
+// (sem lugar na mochila para o antigo, que já está no máximo: não troca, devolve { full })
 function holdItem(mon, name, bag, data) {
   if (!bag[name] || mon.held === name) return null;
   const old = mon.held ?? null;
-  if (old) addItem(bag, old, 1, data);
+  if (old && !addItem(bag, old, 1, data)) return { full: old };
   bag[name]--;
   mon.held = name;
   return { old };
 }
 // tira o item que o Pokémon segura e põe na mochila (devolve qual era, ou null)
+// (mochila já no máximo dele: o item fica com o Pokémon e devolve null)
 function takeItem(mon, bag, data) {
   const old = mon.held;
-  if (!old) return null;
-  addItem(bag, old, 1, data);
+  if (!old || !addItem(bag, old, 1, data)) return null;
   delete mon.held;
   return old;
 }
