@@ -648,10 +648,13 @@ img, .walker { image-rendering: pixelated; }
 /* o cartão fica centralizado com largura de cartão, em vez de esticar na tela toda */
 #view-trainer { align-items: center; justify-content: center; }
 #view-trainer > * { width: min(620px, 100%); }
+/* o cartão em si: moldura com cabeçalho (título e ID), dados + retrato e as insígnias */
+.tcard { flex: none; display: grid; gap: 14px; padding: 16px; border: 3px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 4px 4px 0 var(--shadow); }
 .card-body { flex: none; min-height: 0; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
-.card-info { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-content: center; }
-.card-info dt { font: 8px/2 var(--px); color: var(--muted); text-transform: uppercase; }
-.card-info dd { margin: 0; font: 16px/1 var(--px); }
+/* rótulo e valor centralizados na mesma linha (sem caixa alta: a fonte pixel não tem É/Í maiúsculos) */
+.card-info { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center; align-content: center; }
+.card-info dt { font: 8px/1 var(--px); color: var(--muted); }
+.card-info dd { margin: 0; font: 14px/1 var(--px); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card-pic { width: 160px; height: 160px; display: grid; place-items: center; border-radius: 8px; background: radial-gradient(circle at 50% 70%, var(--tile-on), var(--tile) 70%); }
 .card-pic img { width: 128px; height: 128px; }
 .badges { list-style: none; margin: 0; padding: 10px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; background: var(--tile); border-radius: 8px; }
@@ -1266,10 +1269,15 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   /* fica no canto (o conteúdo é centralizado na altura) */
   .dex-close { display: grid; place-items: center; position: absolute; top: 8px; right: 8px; }
   .bag-body { grid-template-rows: 1fr auto; }
-  .card-body { grid-template-columns: 1fr; justify-items: center; }
-  .card-pic { width: 112px; height: 112px; }
-  .card-pic img { width: 96px; height: 96px; }
-  .card-info dd { font-size: 8px; line-height: 2; }
+  /* no celular o retrato fica menor, ainda à direita dos dados */
+  .tcard { padding: 12px; gap: 12px; }
+  .card-body { gap: 10px; }
+  .card-pic { width: 96px; height: 96px; }
+  .card-pic img { width: 80px; height: 80px; }
+  .card-info { gap: 12px 10px; }
+  .card-info dd { font-size: 9px; }
+  .badges { padding: 8px 4px; gap: 2px; }
+  .badge img { width: 28px; height: 28px; }
   .area-head { font-size: 8px; }
 }
 @media (max-height: 680px) {

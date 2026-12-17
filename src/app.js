@@ -1638,6 +1638,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         <img src="${g.badge_icon}" alt="${g.badge}" width="16" height="16"></li>`;
     }).join('');
     $('view-trainer').innerHTML = `
+      <div class="tcard">
       <div class="view-bar"><span class="view-title">${t('app.card.title')}</span>
         <span class="view-title">${t('app.card.idNo', { n: String(player.trainer_no).padStart(5, '0') })}</span></div>
       <div class="card-body">
@@ -1651,6 +1652,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         <div class="card-pic">${portraitHtml(tr, true)}</div>
       </div>
       <ul class="badges">${badges}</ul>
+      </div>
       ${player.champion ? `<div class="hof"><span class="view-title">${t('app.card.hof')}</span>
         ${player.hall_of_fame.slice(-3).reverse().map((h) => `<p class="hof-row">
           <span class="muted">${new Date(h.date).toLocaleDateString(LOCALE)}</span>
