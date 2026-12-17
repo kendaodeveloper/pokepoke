@@ -1614,7 +1614,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   // --- Mochila: bolsos, lista de itens e descrição ---
   let pocket = 'medicine';
   let bagSel = null;
-  let bagUse = false; // escolhendo em qual Pokémon usar o item selecionado
   function renderBag() {
     const player = withProgress(loadPlayer());
     const { bag, money } = player;
@@ -1627,7 +1626,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     $('bag-pockets').querySelectorAll('[data-pocket]').forEach((b) => b.addEventListener('click', () => {
       pocket = b.dataset.pocket;
       bagSel = null;
-      bagUse = false;
       sound.sfx('click');
       renderBag();
     }));
@@ -1649,9 +1647,10 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     }).join('');
     $('bag-list').querySelectorAll('[data-item]').forEach((b) => b.addEventListener('click', () => {
       bagSel = b.dataset.item;
-      bagUse = false;
       sound.sfx('click');
       renderBag();
+      // no celular (tudo numa coluna) rola até a descrição e o time
+      if (matchMedia('(max-width: 720px)').matches) $('bag-detail').scrollIntoView({ block: 'start', behavior: 'smooth' });
     }));
     const it = data.items[bagSel];
     // onde conseguir: as lojas que vendem (na ordem do jogo) ou, tesouro, os selvagens derrotados
@@ -1664,48 +1663,36 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const where = (shops.length ? `<p class="muted"><strong>${t('app.bag.whereBuy')}</strong> ${shopList}</p>`
       : treasure ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.dropped')}${treasure.min > 1 ? t('app.bag.fromLv', { lv: treasure.min }) : ''}</p>` : '')
       + (bagSel === RARE_CANDY ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.droppedRare')}</p>` : '');
-    // Usar: abre a escolha entre os Pokémon do time; quem não pode receber o item fica desabilitado
+    // embaixo, os 6 do time (3×2), cada um com o botão do item selecionado: Usar (ou Segurar),
+    // habilitado só em quem pode receber agora (regras do item: canUseItem / quem já segura)
     const tLv = trainerLevel(player.trainer_exp, data.growth);
-    // item de segurar: o botão é Segurar (quem já segura este mesmo fica desabilitado)
     const hold = it && isHoldItem(bagSel);
-    const useBtn = it && usableItem(it) && !bagUse
-      ? `<button type="button" class="btn bag-use" data-use-open${bag[bagSel] > 0 ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button>` : '';
-    const picker = it && bagUse ? `<div class="use-pick">
-        <span class="view-title">${t(hold ? 'app.bag.holdOn' : 'app.bag.useOn')}</span>
-        <ul class="use-mons">${player.party.map((m, i) => {
-          const sp = data.pokemon[m.species];
-          const max = statsOf(m, data, tLv).hp;
-          const hp = m.hp ?? max;
-          const ok = hold ? m.held !== bagSel : canUseItem(bagSel, m, data, bag, tLv);
-          const heldIt = m.held && data.items[m.held];
-          const tip = `${m.nickname || sp.display_name} ${lvText(m.level)} · ${t('app.bag.hp', { hp, max })}${heldIt ? ` · ${t('app.team.holding')}: ${heldIt.display_name}` : ''}${ok ? '' : ` · ${t(hold ? 'app.bag.alreadyHolds' : 'app.bag.cantUse')}`}`;
-          return `<li><button type="button" class="use-mon${isAlive(m) ? '' : ' out'}" data-use="${i}" title="${tip}"${ok ? '' : ' disabled'}>
-            <span class="picon" style="background-image:url(${sp.images.icon})"></span>
-            <span class="use-name">${m.nickname || sp.display_name}${m.shiny ? ' ✨' : ''}${heldIt ? `<img class="held-icon" src="${heldIt.image}" alt="" width="16" height="16">` : ''}</span>
-            <span class="use-lv">${lvText(m.level)}${statusBadge(m)}</span>
-            <span class="bar hp"><span style="width:${Math.round((hp / max) * 100)}%"></span></span></button></li>`;
-        }).join('')}</ul>
-        <button type="button" class="btn btn-ghost" data-use-cancel>${t('app.bag.cancel')}</button></div>` : '';
-    $('bag-detail').innerHTML = it
+    const usable = it && usableItem(it) && bag[bagSel] > 0;
+    const party = [...Array(PARTY_SIZE)].map((_, i) => {
+      const m = player.party[i];
+      if (!m) return '<li class="bag-mon empty" aria-hidden="true"></li>';
+      const sp = data.pokemon[m.species];
+      const max = statsOf(m, data, tLv).hp;
+      const hp = m.hp ?? max;
+      const ok = usable && (hold ? m.held !== bagSel : canUseItem(bagSel, m, data, bag, tLv));
+      const heldIt = m.held && data.items[m.held];
+      const why = !it || !usableItem(it) ? '' : !usable ? '' : ok ? '' : ` · ${t(hold ? 'app.bag.alreadyHolds' : 'app.bag.cantUse')}`;
+      const tip = `${m.nickname || sp.display_name} ${lvText(m.level)} · ${t('app.bag.hp', { hp, max })}${heldIt ? ` · ${t('app.team.holding')}: ${heldIt.display_name}` : ''}${why}`;
+      return `<li class="bag-mon${isAlive(m) ? '' : ' out'}" title="${tip}">
+          <span class="picon" style="background-image:url(${sp.images.icon})"></span>
+          <span class="bag-mon-name">${m.nickname || sp.display_name}${m.shiny ? ' ✨' : ''}</span>
+          <span class="bag-mon-lv">${lvText(m.level)}${statusBadge(m)}${heldIt ? `<img class="held-icon" src="${heldIt.image}" alt="" width="16" height="16">` : ''}</span>
+          <span class="bar hp"><span style="width:${Math.round((hp / max) * 100)}%"></span></span>
+          <button type="button" class="btn bag-mon-use" data-use="${i}"${ok ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button></li>`;
+    }).join('');
+    $('bag-detail').innerHTML = `<div class="bag-info">${it
       ? `<div class="bag-title">${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
         <strong>${it.display_name}</strong></div><p>${it.description ?? ''}</p>
         <p class="muted">${it.effect ?? ''}</p>${pocketOf(it) === 'treasures'
-          ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it).toLocaleString(LOCALE) })}</p>` : priceOf(it) && !isBerry(it.name) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it).toLocaleString(LOCALE) })}</p>` : ''}${where}${useBtn}${picker}`
-      : `<p class="muted">${t('app.bag.pick')}</p>`;
-    const detail = $('bag-detail');
-    detail.querySelector('[data-use-open]')?.addEventListener('click', () => {
-      bagUse = true;
-      sound.sfx('click');
-      renderBag();
-    });
-    detail.querySelector('[data-use-cancel]')?.addEventListener('click', () => {
-      bagUse = false;
-      sound.sfx('click');
-      renderBag();
-    });
-    detail.querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => (hold ? holdOn : useOn)(Number(b.dataset.use))));
-    // no celular o detalhe é baixo: rola até a escolha do Pokémon
-    detail.querySelector('.use-pick')?.scrollIntoView({ block: 'nearest' });
+          ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it).toLocaleString(LOCALE) })}</p>` : priceOf(it) && !isBerry(it.name) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it).toLocaleString(LOCALE) })}</p>` : ''}${where}`
+      : `<p class="muted">${t('app.bag.pick')}</p>`}</div>
+      <ul class="bag-party" aria-label="${t('app.team.party')}">${party}</ul>`;
+    $('bag-detail').querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => (hold ? holdOn : useOn)(Number(b.dataset.use))));
   }
 
   // usa o item selecionado no Pokémon `i` do time e conta o que aconteceu
@@ -1729,7 +1716,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       playCry(data.pokemon[mon.species].cry);
     } else sound.sfx('menu');
     savePlayer(player);
-    bagUse = false;
     toast(msgs.join(' '), 'good');
     renderBag();
   }
@@ -1742,7 +1728,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     if (!res) return;
     const name = mon.nickname || data.pokemon[mon.species].display_name;
     savePlayer(player);
-    bagUse = false;
     sound.sfx('menu');
     toast(t('app.hold.done', { name, item: data.items[bagSel].display_name })
       + (res.old ? ` ${t('app.hold.back', { item: data.items[res.old].display_name })}` : ''), 'good');

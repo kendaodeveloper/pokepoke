@@ -477,6 +477,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       const was = me.status.id;
       me.status = null;
       player.bag[cure]--;
+      if (POTIONS[cure]) heal(me, POTIONS[cure]); // Full Restore: enche o PS junto
       note(t('battle.log.cured', { item: data.items[cure].display_name, name: logName(me), cure: STATUS[was].cure }));
       save();
       drawMe();
@@ -485,7 +486,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (!player.auto.heal) return;
     const max = myStats(me).hp;
     if (hpOf(me) >= max * player.auto.healAt) return;
-    const potion = firstUsable(player.potion_prefs, player.bag); // 1ª habilitada que tiver
+    // 1ª Poção habilitada que tiver; sem nenhuma, um remédio que também cura PS (Full Restore)
+    const potion = firstUsable(player.potion_prefs, player.bag) || firstUsable(player.cure_prefs.filter((p) => POTIONS[p.item]), player.bag);
     if (!potion) return;
     heal(me, POTIONS[potion]);
     player.bag[potion]--;
@@ -759,10 +761,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const row = (kind, prefs) => prefs.map((p, i) => {
       const it = data.items[p.item];
       const n = player.bag[p.item] ?? 0;
-      // arrastar muda a prioridade (o Full Heal está sozinho: não arrasta)
-      const drag = kind !== 'cure';
-      return `<li class="pref${p.on ? '' : ' off'}${n ? '' : ' empty'}"${drag ? ' draggable="true"' : ''} data-kind="${kind}" data-i="${i}"
-        title="${it.display_name} ×${n}${drag ? ` · ${t('battle.foot.drag')}` : ''}">
+      // arrastar muda a prioridade
+      return `<li class="pref${p.on ? '' : ' off'}${n ? '' : ' empty'}" draggable="true" data-kind="${kind}" data-i="${i}"
+        title="${it.display_name} ×${n} · ${t('battle.foot.drag')}">
         <input type="checkbox" data-pref="${kind}" data-i="${i}"${p.on ? ' checked' : ''} aria-label="${t('battle.foot.use', { item: it.display_name })}">
         <img src="${it.image}" alt="" width="24" height="24"><span class="pref-qty">×${n}</span></li>`;
     }).join('');

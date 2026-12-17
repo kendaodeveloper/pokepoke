@@ -627,18 +627,18 @@ img, .walker { image-rendering: pixelated; }
 .dex-close { display: none; align-self: flex-end; width: 28px; height: 28px; }
 
 /* barras de rolagem discretas, no tema */
-.dex-grid, .bag-list, .bag-detail, .dex-detail, .area-body { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.dex-grid, .bag-list, .bag-info, .dex-detail, .area-body { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 
 /* Mochila */
 .bag-pockets { flex: none; display: flex; flex-wrap: wrap; gap: 6px; }
 .bag-pockets { align-items: center; }
 .bag-money { margin-left: auto; }
-.bag-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 300px; gap: 12px; }
+.bag-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 340px; gap: 12px; }
 .bag-list { list-style: none; margin: 0; padding: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
 /* item que não tem: fica na lista, apagado (dá para ver o que é e quanto custa) */
 .bag-item.none { opacity: .45; filter: grayscale(1); }
 /* sem item escolhido: o aviso do painel também fica no centro (como na Pokédex) */
-.bag-detail > p.muted:only-child { margin: 0; }
+.bag-info > p.muted:only-child { margin: 0; }
 .bag-item {
   width: 100%;
   display: grid;
@@ -657,28 +657,25 @@ img, .walker { image-rendering: pixelated; }
 .bag-item[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
 .bag-item img, .bag-icon { width: 24px; height: 24px; image-rendering: pixelated; }
 .bag-qty { font: 8px var(--px); color: var(--muted); }
-/* conteúdo (ou o aviso, sem item escolhido) no centro do painel, como na Pokédex */
-.bag-detail { display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center; min-height: 0; overflow: auto; padding: 10px; background: var(--tile); border-radius: 8px; font-size: 13px; }
-.bag-detail p { margin: 6px 0 0; }
+/* painel da direita: em cima a descrição (no centro, como na Pokédex); embaixo o time */
+.bag-detail { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; }
+.bag-info { display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center; min-height: 0; overflow: auto; padding: 10px; background: var(--tile); border-radius: 8px; font-size: 13px; }
+.bag-info p { margin: 6px 0 0; }
 /* nome do item centralizado na altura do ícone */
 .bag-title { display: flex; align-items: center; justify-content: center; gap: 8px; }
-/* Usar: o botão no fim do detalhe e, aberto, os Pokémon do time para escolher (2 por linha) */
-.bag-use { width: auto; margin-top: 12px; padding: 8px 18px; font-size: 8px; }
-.use-pick { width: 100%; margin-top: 12px; display: grid; gap: 8px; justify-items: center; }
-.use-mons { width: 100%; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.use-mon {
-  width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 1px 6px;
-  align-items: center; padding: 4px 6px; text-align: left; font: inherit; color: var(--ink);
-  background: var(--panel); border: 2px solid var(--line); border-radius: 6px; cursor: pointer;
+/* os 6 do time (3×2), cada um com o botão do item selecionado (Usar ou Segurar) */
+.bag-party { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.bag-mon {
+  min-width: 0; display: grid; justify-items: center; gap: 3px; padding: 6px 4px;
+  background: var(--tile); border-radius: 8px; text-align: center;
 }
-.use-mon .picon { grid-row: 1 / 4; }
-.use-mon:hover:not(:disabled) { background: var(--tile-on); }
-.use-mon:disabled { opacity: .4; cursor: not-allowed; border-color: transparent; }
-.use-mon:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
-.use-name { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.use-lv { font: 7px var(--px); color: var(--muted); white-space: nowrap; overflow: hidden; }
-.use-lv .status-badge { margin-left: 2px; }
-.use-pick .btn { width: auto; padding: 6px 14px; font-size: 7px; }
+.bag-mon.empty { background: transparent; border: 2px dashed var(--tile); min-height: 96px; }
+.bag-mon.out .picon { filter: grayscale(1); opacity: .6; }
+.bag-mon-name { max-width: 100%; font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bag-mon-lv { font: 7px var(--px); color: var(--muted); white-space: nowrap; }
+.bag-mon-lv .status-badge { margin-left: 2px; }
+.bag-mon .bar { width: 100%; }
+.bag-mon-use { width: 100%; padding: 5px 0; font-size: 7px; box-shadow: 2px 2px 0 var(--shadow); }
 
 /* Cartão de treinador */
 /* o cartão fica centralizado com largura de cartão, em vez de esticar na tela toda */
@@ -1302,8 +1299,14 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   .view-dex.has-detail .dex-detail, #view-dex.has-detail .dex-detail { display: flex; }
   /* fica no canto (o conteúdo é centralizado na altura) */
   .dex-close { display: grid; place-items: center; position: absolute; top: 8px; right: 8px; }
-  .bag-body { grid-template-rows: minmax(96px, 1fr) auto; }
-  .bag-detail { max-height: 55dvh; } /* com a escolha do Pokémon aberta, a lista continua aparecendo */
+  /* no celular a mochila rola por inteiro: lista, descrição e o time (em cards menores) */
+  .bag-body { display: flex; flex-direction: column; overflow-y: auto; }
+  .bag-list, .bag-info { flex: none; overflow: visible; }
+  .bag-detail { display: flex; flex-direction: column; }
+  .bag-mon { padding: 4px 2px; gap: 2px; }
+  .bag-mon-name { font-size: 11px; }
+  .bag-mon-use { padding: 4px 0; }
+  .bag-mon.empty { min-height: 72px; }
   /* no celular o retrato fica menor, ainda à direita dos dados */
   .tcard { padding: 12px; gap: 12px; }
   .card-body { gap: 10px; }
