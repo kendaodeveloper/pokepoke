@@ -275,7 +275,7 @@ function trainerChipHtml(player, trainers, data, cap = levelCap(player.location 
   const hi = table[Math.min(lv, table.length - 1)];
   const fill = hi > lo ? Math.min(100, ((exp - lo) / (hi - lo)) * 100) : 100;
   return `${t.front ? `<img src="${t.front}" alt="" width="28" height="28">` : ''}
-    <span class="tc-info"><span>Treinador Nv. ${lv}</span>
+    <span class="tc-info"><span>Nv. ${lv} de Treinador</span>
       ${xpBar(trainerCapped(exp, data.growth, cap), `${fill}%`, `${exp.toLocaleString('pt-BR')} XP`)}
       <span class="muted">${exp.toLocaleString('pt-BR')} XP</span></span>`;
 }
@@ -458,6 +458,24 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   const secName = (sec) => kanto.sections[sec].name;
   const cellSecs = (cx, cy) =>
     [kanto.layers.map[cy][cx], kanto.layers.dungeon[cy][cx]].filter((s) => s !== 'MAPSEC_NONE');
+  // lugar bloqueado no meio do caminho (como a Diglett's Cave ao lado da Rota 2): não é cidade e
+  // encosta (no mapa) num lugar já liberado. O aviso dele diz para seguir e voltar depois
+  const onTheWay = (sec, p) => {
+    if (TOWN_LEVELS[sec]) return false; // cidade é destino, não desvio
+    if (badgeFor(sec) === 8) return false; // Rota 23 e Victory Road: o caminho final para a Liga, não desvio
+    for (let cy = 0; cy < rows; cy++) {
+      for (let cx = 0; cx < cols; cx++) {
+        if (!cellSecs(cx, cy).includes(sec)) continue;
+        for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
+          const x = cx + dx;
+          const y = cy + dy;
+          if (x < 0 || y < 0 || x >= cols || y >= rows) continue;
+          if (cellSecs(x, y).some((n) => n !== sec && isUnlocked(n, p, data.growth))) return true;
+        }
+      }
+    }
+    return false;
+  };
 
   // células clicáveis: uma por quadradinho da grade que tenha alguma seção
   const box = $('cells');
@@ -691,7 +709,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const needsRod = !wild && wildTable(selected.sec, encounters).length > 0;
     const open = isUnlocked(selected.sec, p, data.growth);
     $('area-lock').hidden = open;
-    $('area-lock').textContent = open ? '' : `🔒 ${lockReason(selected.sec, p, data)}.`;
+    $('area-lock').textContent = open ? '' : `🔒 ${lockReason(selected.sec, p, data)}${onTheWay(selected.sec, p) ? '. Siga e volte depois' : ''}.`;
     $('area-fight').disabled = !open || !wild;
     $('area-fight').title = wild ? '' : needsRod ? 'Aqui só dá pra pescar: compre uma vara' : 'Nenhum Pokémon selvagem aqui';
     $('area-heal').hidden = !CENTERS.includes(selected.sec);
@@ -722,7 +740,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       const ready = leagueOpen(selected.sec, p, leaders, data.growth);
       btn.disabled = !open || !ready;
       btn.title = ready ? 'Desafiar a Elite dos Quatro'
-        : `Precisa do Treinador Nv. ${LEAGUE_LEVEL} (você está no Nv. ${trainerLevel(p.trainer_exp, data.growth)}) e das 8 insígnias (${p.badges.length}/8)`;
+        : `Precisa do Nv. ${LEAGUE_LEVEL} de Treinador e das 8 insígnias (${p.badges.length}/8)`;
     } else if (gym) {
       const ready = gymChallenge(selected.sec, p, leaders);
       btn.disabled = !open || !ready;
