@@ -3,10 +3,12 @@
 // ($, loadPlayer, savePlayer, withProgress, playCry, toast, typeIcons) só dentro das funções.
 
 const QUEUE_SIZE = 4; // selvagem ativo + 3 esperando
+const INTRO_MS = 3000; // apresentação de cada treinador (ginásio, Elite 4, Campeão) antes da luta
 const CAUGHT_SOUND = 'assets/sfx/caught.mp3'; // mus_caught_intro, renderizado com o soundfont das músicas
 const SHINY_SOUND = 'assets/sfx/shiny.mp3';   // se_shiny (o brilho), com o mesmo soundfont
 const HEAL_SOUND = 'assets/sfx/heal.mp3';     // mus_heal (cura do Centro Pokémon), com o mesmo soundfont
 const DEFEAT_SOUND = 'assets/sfx/defeat.mp3'; // mus_too_bad (derrota: time todo desmaiado), com o mesmo soundfont
+const EVOLVED_SOUND = 'assets/sfx/evolved.mp3'; // mus_evolved (evoluiu: batalha, Rare Candy, pedra), com o mesmo soundfont
 
 // troca o conteúdo de `el` por `html` mexendo só no que mudou. Os elementos continuam os
 // mesmos, então um clique não se perde quando a tela é redesenhada entre apertar e soltar
@@ -53,6 +55,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   let vols = {};     // estágios, confusão, preso e Leech Seed de cada um do time, por uid (só na batalha)
   let raf = null;
   let last = 0;
+  let intro = null;  // apresentação do treinador na tela: a batalha espera (timer para fechar)
   const log = [];    // últimos acontecimentos (o mais novo primeiro); dura a sessão toda
   const locale = LANG === 'pt' ? 'pt-BR' : 'en-US'; // hora do registro e números
   const lv = (n) => t('battle.lv', { n }); // "Nv. 5"
@@ -108,6 +111,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <div class="fx" id="battle-fx" aria-hidden="true"></div>
         <div class="speed" id="battle-speed" role="group" aria-label="${t('battle.stage.speedAria')}"></div>
         <div class="chain" id="battle-chain" aria-live="polite"></div>
+        <div class="intro" id="battle-intro" hidden></div>
       </div>
       </div>
       <div class="me">
@@ -123,7 +127,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <ol id="battle-log" aria-live="polite"></ol>
       </aside>`;
     drawLog();
-    playMonCry(queue[0].mon, species(queue[0].mon));
+    if (trainers) showIntro(queue[0].trainer); // o grito do 1º Pokémon vem no fim da apresentação
+    else playMonCry(queue[0].mon, species(queue[0].mon));
     if (trainers) note(t('battle.log.wantsBattle', { name: queue[0].trainer.name }), 'trainer');
     else note(t('battle.log.battleIn', { place: data.kanto.sections[sec].name }));
     // quem já passou do nível de evoluir (capturado ou ganho acima dele) evolui agora
@@ -136,7 +141,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         evolved = true;
       }
     }
-    if (evolved) save();
+    if (evolved) {
+      save();
+      playCry(EVOLVED_SOUND);
+    }
     announce();
     drawField(false);
     drawMe();
@@ -148,6 +156,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   }
 
   function stop() {
+    clearTimeout(intro);
+    intro = null;
     if (!raf) return;
     cancelAnimationFrame(raf);
     raf = null;
@@ -258,6 +268,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     raf = requestAnimationFrame(tick);
     const dt = Math.max(0, Math.min((now - last) / 1000, 0.25)) * speed();
     last = now;
+    if (intro) return; // apresentando o treinador: ninguém age ainda
     const me = active();
     const foe = queue[0];
     if (!me) { // segurança: ninguém de pé (não deveria acontecer) é derrota, não tela travada
@@ -290,6 +301,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const parts = [t('battle.log.defeated', { name: logSpecies(foe.mon), level: foe.mon.level }), t('battle.log.exp', { n: exp })];
     const big = [];
     let good = false;
+    let evolvedNow = false;
+    let beaten = null; // treinador vencido agora (o último Pokémon dele): { tr, prize }
     for (const m of player.party) {
       // quem derrubou ganha a XP mesmo se desmaiou junto (recuo do Struggle)
       if (!isAlive(m) && m !== me) continue;
@@ -302,6 +315,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       for (const id of levels.length ? autoEvolve(m, data, before) : []) {
         big.push(t('battle.log.evolved', { from, to: `${data.pokemon[id].display_name}${shine(m)}` }));
         markCaught(player.dex, m);
+        evolvedNow = true;
+        if (m === me) evolveFx(); // quem está lutando: a animação no palco
       }
       good ||= levels.length > 0;
     }
@@ -321,6 +336,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         player.money += prize;
         if (tr.role === 'gym' && !player.badges.includes(tr.order)) player.badges.push(tr.order);
         playCry(CAUGHT_SOUND); // a mesma fanfarra da captura: líder, cada um da Elite 4 e o Campeão
+        beaten = { tr, prize };
         big.push(`${t('battle.log.won', { name: tr.name })}${tr.role === 'gym' ? ` · ${tr.badge}` : ''} · ₽ ${prize.toLocaleString(locale)}`);
       }
     } else {
@@ -349,22 +365,26 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     }
     note(parts, good ? 'good' : '');
     for (const n of big) note(n, 'good');
+    if (evolvedNow && !beaten) playCry(EVOLVED_SOUND); // (vencendo um treinador, a fanfarra dele já toca)
     // o golpe que derrubou o adversário também pode ter derrubado quem usou (recuo do Struggle)
     if (!isAlive(me)) {
       note(t('battle.log.fainted', { name: logName(me) }), 'bad');
       autoRevive(me);
     }
     save();
+    // treinador vencido: o cartão de vitória antes de seguir (próximo treinador ou fim da Liga)
     if (!queue.length) {
-      stop();
-      return onVictory(trainers);
+      const end = () => { stop(); onVictory(trainers); };
+      return beaten ? showWin(beaten, end) : end();
     }
     if (!active()) {
       stop();
       return onWipe(queue[0].trainer?.name ?? null);
     }
     autoHeal(active()); // quem entra no lugar de um desmaiado pode estar com pouco HP
-    playMonCry(queue[0].mon, species(queue[0].mon));
+    // próximo treinador (Elite 4, Campeão): a vitória sobre o anterior e a apresentação dele
+    if (beaten) showWin(beaten, () => showIntro(queue[0].trainer));
+    else playMonCry(queue[0].mon, species(queue[0].mon));
     announce();
     drawHeader();
     drawField(true);
@@ -517,6 +537,75 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     log.unshift({ lines: [].concat(text), kind, time: new Date().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }) });
     log.length = Math.min(log.length, BATTLE_LOG_SIZE);
     drawLog(true);
+  }
+
+  // apresentação do treinador sobre o palco: retrato, cargo, nome e quantos Pokémon ele tem.
+  // A batalha espera INTRO_MS (ou um clique nela) e então segue, com o grito do 1º Pokémon
+  // evolução de quem está lutando: o sprite antigo vira um brilho branco e some, e o novo
+  // (posto pelo drawMe logo depois) aparece do branco. Web Animations, para não brigar com as
+  // animações de golpe (classes CSS) do mesmo <img>
+  const EVOLVE_MS = 1800;
+  function evolveFx() {
+    const img = $('battle-me-img');
+    const ghost = img.cloneNode(); // ainda com o sprite de antes
+    ghost.removeAttribute('id');
+    ghost.alt = '';
+    ghost.classList.add('evo-ghost');
+    img.after(ghost);
+    const white = 'brightness(0) invert(1)';
+    const plain = 'brightness(1) invert(0)';
+    ghost.animate([{ filter: plain }, { filter: white, offset: 0.3 }, { filter: white, opacity: 1, offset: 0.5 }, { filter: white, opacity: 0 }],
+      { duration: EVOLVE_MS, easing: 'ease-in-out' }).onfinish = () => ghost.remove();
+    img.animate([{ filter: white, opacity: 0 }, { filter: white, opacity: 0, offset: 0.45 }, { filter: white, opacity: 1, offset: 0.75 }, { filter: plain, opacity: 1 }],
+      { duration: EVOLVE_MS, easing: 'ease-in-out' });
+  }
+
+  const picOf = (tr) => people.find((p) => p.id === tr.trainer)?.front;
+  function showIntro(tr) {
+    const pic = picOf(tr);
+    const n = queue.filter((q) => q.trainer === tr).length;
+    overlay(`<div class="intro-band">
+        ${pic ? `<img class="intro-pic" src="${pic}" alt="">` : ''}
+        <div class="intro-text">
+          <span class="intro-role">${t(`app.role.${tr.role}`)}${tr.role === 'gym' && tr.badge ? ` · ${tr.badge}` : ''}</span>
+          <strong class="intro-name">${tr.name}</strong>
+          <span class="intro-balls" aria-label="${t('battle.intro.mons', { n })}">${'<span class="intro-ball"></span>'.repeat(n)}</span>
+        </div>
+      </div>
+      <span class="intro-skip">${t('battle.intro.skip')}</span>`, () => playMonCry(queue[0].mon, species(queue[0].mon)));
+  }
+  // vitória sobre um líder / Elite 4 / Campeão: retrato, "Você venceu…", a insígnia e o prêmio
+  function showWin({ tr, prize }, then) {
+    const pic = picOf(tr);
+    overlay(`<div class="intro-band intro-win">
+        ${pic ? `<img class="intro-pic" src="${pic}" alt="">` : ''}
+        <div class="intro-text">
+          <span class="intro-role">${t('battle.win.title')}</span>
+          <strong class="intro-name">${t('battle.win.beat', { name: tr.name })}</strong>
+          <span class="intro-prize">${tr.role === 'gym' && tr.badge_icon ? `<img src="${tr.badge_icon}" alt="" width="24" height="24"> ${tr.badge} · ` : ''}₽ ${prize.toLocaleString(locale)}</span>
+        </div>
+      </div>
+      <span class="intro-skip">${t('battle.win.skip')}</span>`, then);
+  }
+  // cartão sobre o palco (apresentação, vitória): a batalha espera INTRO_MS ou um clique; depois, `then`
+  function overlay(html, then) {
+    const el = $('battle-intro');
+    el.innerHTML = html;
+    el.classList.remove('out');
+    el.hidden = false;
+    const close = () => {
+      if (intro !== timer) return; // já fechou (ou outro cartão entrou)
+      clearTimeout(timer);
+      intro = null;
+      el.classList.add('out');
+      setTimeout(() => { if (!intro) el.hidden = true; }, 300);
+      last = performance.now();
+      then?.();
+    };
+    el.onclick = close;
+    clearTimeout(intro);
+    const timer = setTimeout(close, INTRO_MS);
+    intro = timer;
   }
 
   // quem entrou agora na frente da fila: só treinador ou selvagem raro (shiny, lendário)

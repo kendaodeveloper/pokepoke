@@ -1,5 +1,10 @@
 // textos de battle.js em pt e en (ver i18n.js)
 Object.assign(I18N.pt, {
+  'battle.intro.skip': 'Clique para começar',
+  'battle.intro.mons': '{n} Pokémon',
+  'battle.win.title': 'Vitória!',
+  'battle.win.beat': 'Você venceu {name}!',
+  'battle.win.skip': 'Clique para continuar',
   'battle.lv': 'Nv. {n}',
   // palco e títulos
   'battle.stage.speedAria': 'Velocidade da batalha',
@@ -91,6 +96,11 @@ Object.assign(I18N.pt, {
   'battle.foot.modeChain': 'Sequência',
 });
 Object.assign(I18N.en, {
+  'battle.intro.skip': 'Click to start',
+  'battle.intro.mons': '{n} Pokémon',
+  'battle.win.title': 'Victory!',
+  'battle.win.beat': 'You defeated {name}!',
+  'battle.win.skip': 'Click to continue',
   'battle.lv': 'Lv. {n}',
   // palco e títulos
   'battle.stage.speedAria': 'Battle speed',

@@ -1713,7 +1713,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     if (res.evolved?.length) {
       markCaught(player.dex, mon);
       msgs.push(t('app.use.evolved', { name, to: data.pokemon[mon.species].display_name }));
-      playCry(data.pokemon[mon.species].cry);
+      playCry(EVOLVED_SOUND); // a fanfarra da evolução
     } else sound.sfx('menu');
     savePlayer(player);
     toast(msgs.join(' '), 'good');

@@ -823,6 +823,7 @@ img, .walker { image-rendering: pixelated; }
 @keyframes mark-pop { from { scale: .3; opacity: 0; } }
 
 .foe-img, .me-img, .queue img { image-rendering: pixelated; }
+.evo-ghost { pointer-events: none; z-index: 1; } /* sprite de antes da evolução, por cima até sumir */
 .foe-img.is-new { animation: enter .35s ease-out; }
 @keyframes enter { from { translate: 80px 0; opacity: 0; } }
 
@@ -1365,6 +1366,34 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .t-pc .strip-bar .view-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* chain de capturas: embaixo da caixa do selvagem, no canto de cima à esquerda do palco */
+/* apresentação do treinador (ginásio, Elite 4, Campeão) sobre o palco: a faixa abre do centro,
+   o retrato entra pela direita e o texto pela esquerda; some no fim (ou com um clique) */
+.intro { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: rgba(15, 18, 26, .55); cursor: pointer; animation: intro-fade .25s ease-out; }
+.intro.out { opacity: 0; transition: opacity .3s; }
+.intro-band {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 24px; padding: 12px 0;
+  background: linear-gradient(90deg, transparent, rgba(20, 23, 31, .94) 15%, rgba(20, 23, 31, .94) 85%, transparent);
+  border-block: 3px solid var(--accent); animation: intro-band .4s ease-out;
+}
+.intro-pic { width: 112px; height: 112px; image-rendering: pixelated; animation: intro-pic .5s ease-out; }
+.intro-text { display: grid; gap: 8px; color: #fff; animation: intro-text .5s ease-out; }
+.intro-role { font: 8px var(--px); color: #ffd54a; }
+.intro-name { font: 16px var(--px); }
+.intro-balls { display: flex; gap: 4px; }
+.intro-ball { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(#e3350d 50%, #fff 50%); border: 2px solid #1f2430; }
+.intro-win { border-color: #ffd54a; } /* vitória: faixa dourada */
+.intro-prize { display: flex; align-items: center; gap: 6px; font: 9px var(--px); color: #ffd54a; }
+.intro-prize img { image-rendering: pixelated; }
+.intro-skip { position: absolute; bottom: 8px; font: 7px var(--px); color: rgba(255, 255, 255, .7); }
+@keyframes intro-fade { from { opacity: 0; } }
+@keyframes intro-band { from { clip-path: inset(0 50%); } }
+@keyframes intro-pic { from { translate: 60px 0; opacity: 0; } }
+@keyframes intro-text { from { translate: -60px 0; opacity: 0; } }
+@media (max-width: 720px) {
+  .intro-band { gap: 12px; padding: 8px 0; }
+  .intro-pic { width: 72px; height: 72px; }
+  .intro-name { font-size: 11px; }
+}
 .chain {
   position: absolute; left: 3%; top: calc(6% + 50px); z-index: 1; display: flex; align-items: center; gap: 6px;
   padding: 3px 8px 3px 4px; font: 8px var(--px); color: var(--ink);
