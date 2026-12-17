@@ -56,7 +56,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   let raf = null;
   let last = 0;
   let intro = null;  // apresentação do treinador na tela: a batalha espera (timer para fechar)
-  const log = [];    // últimos acontecimentos (o mais novo primeiro); dura a sessão toda
+  const log = [];    // acontecimentos desta batalha (o mais novo primeiro); zera a cada batalha nova
   const locale = LANG === 'pt' ? 'pt-BR' : 'en-US'; // hora do registro e números
   const lv = (n) => t('battle.lv', { n }); // "Nv. 5"
 
@@ -95,6 +95,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     vols = {};
     player.party.forEach(calmPoison);
     chosen = null;
+    log.length = 0; // batalha nova: o registro começa do zero
     drawHeader();
 
     // palco com o cenário: o selvagem na plataforma de cima, o do jogador na de baixo; ao
@@ -308,7 +309,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       if (!isAlive(m) && m !== me) continue;
       const share = (m === me ? exp : Math.floor(exp * EXP_SHARE)) * (m.held === LUCKY_EGG ? LUCKY_EGG_MULT : 1); // Ovo da Sorte: +50%
       const { levels, learned } = gainExp(m, Math.floor(share), data, before, levelCap(sec, trainers));
-      if (levels.length) parts.push(t('battle.log.monLevel', { name: logName(m), level: m.level }));
+      if (levels.length) parts.push(t('battle.log.grew', { name: logName(m), level: m.level }));
       for (const n of learned) parts.push(t('battle.log.learned', { name: logName(m), move: data.moves[n].display_name }));
       // chegou no nível de evoluir: evolui na hora
       const from = logName(m);
