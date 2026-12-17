@@ -264,7 +264,7 @@ const BERRIES = [                    // sorteio por peso entre as liberadas pelo
   { item: 'sitrus-berry', weight: 8, min: 15 },
   { item: 'lum-berry', weight: 2, min: 30 },
 ];
-const RARE_CANDY_CHANCE = 1 / 300;   // chance de um selvagem derrotado soltar um Rare Candy
+const RARE_CANDY_CHANCE = 1 / 500;   // chance de um selvagem derrotado soltar um Rare Candy
 
 // --- lojas e Centros Pokémon ---------------------------------------------------------------
 
