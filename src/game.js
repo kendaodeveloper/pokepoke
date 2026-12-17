@@ -82,7 +82,7 @@ const POTIONS = {                    // HP curado por cada Potion (Infinity = en
   potion: 20, 'super-potion': 50, 'hyper-potion': 200, 'max-potion': Infinity,
 };
 const AUTO_HEAL_AT = 0.5;            // padrão da cura automática (HP abaixo de 50%); o jogador muda na batalha
-const TREASURE_CHANCE = 0.15;        // chance de um selvagem derrotado soltar um tesouro
+const TREASURE_CHANCE = 0.1;         // chance de um selvagem derrotado soltar um tesouro
 const TREASURES = [                  // sorteio por peso entre os liberados pelo nível do selvagem
   { item: 'tiny-mushroom', weight: 40, min: 1 },
   { item: 'pearl', weight: 30, min: 1 },
