@@ -413,7 +413,8 @@ img, .walker { image-rendering: pixelated; }
 /* Time */
 .team-body {
   flex: 1; min-height: 0; display: grid; gap: 8px 12px;
-  grid-template-columns: 200px minmax(150px, 200px) minmax(0, 1fr);
+  /* status (e o PC embaixo) até o meio; movimentos (e outros movimentos) na outra metade */
+  grid-template-columns: 200px minmax(150px, 1fr) minmax(0, calc(50% - 6px));
   grid-template-rows: auto auto auto minmax(0, 1fr);
   /* embaixo, lado a lado: outros Pokémon (PC) à esquerda e outros movimentos à direita */
   grid-template-areas:
