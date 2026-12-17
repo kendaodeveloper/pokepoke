@@ -108,7 +108,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       </div>
       </div>
       <div class="me">
+        <span class="view-title me-title-moves">Movimentos</span>
         <ul class="me-moves" id="battle-moves"></ul>
+        <span class="view-title me-title-team">Equipe</span>
         <ul class="team-cards" id="battle-team"></ul>
         <div class="me-foot" id="battle-foot"></div>
       </div>
@@ -757,7 +759,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     patchHtml($('battle-foot'), `
       <div class="auto-row${heal ? '' : ' off'}">
         <label class="auto-toggle" title="Cura automática do Pokémon que está lutando: a 1ª Poção habilitada quando os PS caem abaixo de ${Math.round(healAt * 100)}%, o Full Heal quando pega status e o 1º Revive habilitado quando desmaia">
-          <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> Cura</label>
+          <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> Auto Cura</label>
         <span class="pref-groups">
           <ol class="prefs" aria-label="Poções, em ordem de prioridade">${row('potion', player.potion_prefs)}</ol>
           <ol class="prefs" aria-label="Remédio de status">${row('cure', player.cure_prefs)}</ol>
@@ -771,7 +773,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       <div class="auto-row${auto && catchOpen ? '' : ' off'}${catchOpen ? '' : ' locked'}">
         <label class="auto-toggle" title="${catchOpen ? 'Captura automática: joga a 1ª bola habilitada nos derrotados'
           : `Captura automática: libera no Nv. ${AUTO_CATCH_LEVEL} de Treinador (a captura manual já funciona)`}">
-          <input type="checkbox" data-auto="catch"${auto && catchOpen ? ' checked' : ''}${catchOpen ? '' : ' disabled'}> Captura${catchOpen ? '' : ' 🔒'}</label>
+          <input type="checkbox" data-auto="catch"${auto && catchOpen ? ' checked' : ''}${catchOpen ? '' : ' disabled'}> Auto Captura${catchOpen ? '' : ' 🔒'}</label>
         <ol class="prefs" aria-label="Bolas, em ordem de prioridade">${row('ball', player.ball_prefs)}</ol>
         <span class="select auto-mode">
           <label class="sr-only" for="catch-mode">O que capturar</label>
