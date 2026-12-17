@@ -48,6 +48,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   let queue = [];    // adversários: { mon, stats, hp, cd, trainer }
   let grays = [];    // derrotados que ainda dá pra capturar: { mon }
   let leaving = null; // o cinza que acabou de sair da lista (anima a saída no próximo desenho)
+  let tried = null;   // o cinza em que acabou de jogar a bola: { mon, ok } (sobe sumindo com ✓ ou ✗)
   let cds = {};      // golpe da vez de cada um do time, por uid: { i: slot, t: s até usar }
   let vols = {};     // estágios, confusão, preso e Leech Seed de cada um do time, por uid (só na batalha)
   let raf = null;
@@ -404,7 +405,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     grays.splice(i, 1);
     player.bag[ball]--;
     const sp = species(mon);
-    if (Math.random() < catchChance(sp, ball, statsOf(mon, data).hp, mon.status)) {
+    const ok = Math.random() < catchChance(sp, ball, statsOf(mon, data).hp, mon.status);
+    tried = { mon, ok }; // o próximo desenho dos cinzas anima: sobe sumindo, com ✓ verde ou ✗ vermelho
+    if (ok) {
       // chega com o PS cheio e sem status (como numa Poké Ball de verdade, sem o desgaste da luta)
       const caught = { ...mon, met_at: new Date().toISOString() };
       delete caught.hp;
@@ -561,9 +564,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // lugar novo, em vez de pular (quando um sai ou é capturado, os outros andam)
     const box = $('battle-grays');
     const before = new Map([...box.querySelectorAll('.gray[data-uid]')].map((li) => [li.dataset.uid, li.getBoundingClientRect().left]));
-    // o que está saindo: o card dele (sprite + bola) e onde estava, para sair dali deslizando
-    const old = leaving && box.querySelector(`.gray[data-uid="${leaving.mon.uid}"]`);
-    const oldHtml = old?.innerHTML;
+    // os que saem (empurrado por um novo, ou tentado com a bola): o card (sprite + bola), para
+    // animar a saída a partir de onde estava
+    const htmlOf = (uid) => box.querySelector(`.gray[data-uid="${uid}"]`)?.innerHTML;
+    const oldHtml = leaving && htmlOf(leaving.mon.uid);
+    const triedHtml = tried && htmlOf(tried.mon.uid);
     box.innerHTML = grays.map((g) => {
       const label = `${species(g.mon).display_name} · Nv. ${g.mon.level}`;
       return `<li class="gray${g.mon.uid === newUid ? ' is-new' : ''}" data-uid="${g.mon.uid}" title="${label}">
@@ -574,17 +579,27 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     }).join('');
     // o que saiu (sprite + bola) desliza para a esquerda a partir de onde estava, fora do fluxo,
     // sumindo aos poucos (o espelho da entrada dos novos), e é removido no fim da animação
-    if (leaving) {
+    // (fora do fluxo, na posição de antes; só visual: a bola dele não captura mais)
+    const ghost = (mon, html, cls, mark = '') => {
       const li = document.createElement('li');
-      li.className = 'gray is-out';
+      li.className = `gray ${cls}`;
       li.setAttribute('aria-hidden', 'true');
-      li.innerHTML = oldHtml ?? `<img src="${sprite(leaving.mon)}" alt="" width="48" height="48">`;
+      li.innerHTML = (html ?? `<img src="${sprite(mon)}" alt="" width="48" height="48">`) + mark;
       li.querySelectorAll('button').forEach((b) => { b.tabIndex = -1; delete b.dataset.catch; });
-      li.addEventListener('animationend', () => li.remove());
+      li.addEventListener('animationend', (e) => { if (e.target === li) li.remove(); });
       box.prepend(li);
-      const was = before.get(leaving.mon.uid);
+      const was = before.get(mon.uid);
       li.style.left = was == null ? '-34px' : `${was - box.getBoundingClientRect().left}px`;
+    };
+    if (leaving) {
+      ghost(leaving.mon, oldHtml, 'is-out');
       leaving = null;
+    }
+    // tentou capturar: sobe sumindo, com ✓ verde (pegou) ou ✗ vermelho (escapou)
+    if (tried) {
+      ghost(tried.mon, triedHtml, `is-tried ${tried.ok ? 'ok' : 'fail'}`,
+        `<span class="try-mark" aria-hidden="true">${tried.ok ? '✓' : '✗'}</span>`);
+      tried = null;
     }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     for (const li of box.querySelectorAll('.gray[data-uid]')) {

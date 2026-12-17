@@ -720,7 +720,7 @@ img, .walker { image-rendering: pixelated; }
 
 /* derrotados: até 5 (MAX_GRAYS), sobrepostos, em cinza, com o botão de capturar */
 /* entre o Pokémon do jogador e a plataforma do selvagem, no chão livre */
-.grays { position: absolute; left: 45%; bottom: calc(4.48 * 100cqw / 240); z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; }
+.grays { position: absolute; left: 50%; translate: -50% 0; bottom: calc(4.48 * 100cqw / 240); z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; }
 .gray { display: grid; justify-items: center; gap: 2px; width: 48px; margin-right: -14px; }
 .gray:last-child { margin-right: 0; }
 .gray > img { filter: grayscale(1) opacity(.7); image-rendering: pixelated; }
@@ -745,6 +745,18 @@ img, .walker { image-rendering: pixelated; }
 /* o que sai (empurrado por um novo): desliza para a esquerda a partir de onde estava (o JS põe o left) e some */
 .gray.is-out { position: absolute; top: 0; margin: 0; pointer-events: none; animation: from-gray .4s ease-in forwards; }
 @keyframes from-gray { to { translate: -120px 0; opacity: 0; } } /* o espelho da entrada (to-gray) */
+/* tentou capturar: o card sobe sumindo, com o ✓ (verde, pegou) ou ✗ (vermelho, escapou) por cima */
+.gray.is-tried { position: absolute; top: 0; margin: 0; pointer-events: none; animation: tried .8s ease-out forwards; }
+.gray.is-tried.ok > img { filter: none; } /* pegou: ganha a cor ao subir */
+@keyframes tried { 0% { translate: 0 0; opacity: 1; } 35% { translate: 0 -6px; opacity: 1; } 100% { translate: 0 -46px; opacity: 0; } }
+.try-mark {
+  position: absolute; left: 50%; top: 8px; translate: -50% 0;
+  font: 900 22px/1 system-ui, sans-serif; text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+  animation: mark-pop .25s ease-out;
+}
+.gray.is-tried.ok .try-mark { color: #2e9e4f; }
+.gray.is-tried.fail .try-mark { color: #d63b2a; }
+@keyframes mark-pop { from { scale: .3; opacity: 0; } }
 
 .foe-img, .me-img, .queue img { image-rendering: pixelated; }
 .foe-img.is-new { animation: enter .35s ease-out; }
@@ -859,7 +871,7 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 @keyframes float-foe { to { translate: -50% -28px; opacity: 0; } }
 @keyframes float-me { to { translate: -50% -28px; opacity: 0; } }
 
-@media (prefers-reduced-motion: reduce) { .gray.is-out { display: none; } .gray.is-new, .foe-img.is-new, .float, .lunge-me, .lunge-foe, .shake { animation: none; } .burst { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gray.is-out, .gray.is-tried { display: none; } .gray.is-new, .foe-img.is-new, .float, .lunge-me, .lunge-foe, .shake { animation: none; } .burst { display: none; } }
 
 /* rodapé da batalha: cura e captura automáticas + Poções/bolas fixas (checkbox e prioridade) */
 .me-foot { flex-direction: column; align-items: stretch; gap: 6px; }
