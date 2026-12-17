@@ -1207,7 +1207,7 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
    branco para o texto preto aparecer no tema escuro */
 .about-inner { display: flex; align-items: center; gap: 40px; }
 /* a altura vem do JS (a mesma do bloco de texto); a largura, da proporção da imagem */
-.about-logo { flex: none; width: auto; height: 320px; aspect-ratio: 720 / 1200; image-rendering: pixelated; background: #fff; border-radius: 12px; }
+.about-logo { flex: none; width: auto; height: 320px; aspect-ratio: 570 / 900; image-rendering: pixelated; background: #fff; border-radius: 12px; }
 .about-box { max-width: 520px; display: grid; gap: 10px; }
 .about-box p { margin: 0; }
 .about-box a { color: var(--accent); font-weight: 600; }
