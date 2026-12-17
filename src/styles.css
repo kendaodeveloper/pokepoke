@@ -1182,12 +1182,12 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   .me > .me-title-team, .me > .me-title-moves { grid-column: 1; grid-row: auto; }
   .battle-body { grid-template-columns: 1fr; grid-auto-rows: auto; overflow-y: auto; }
   /* min-height: auto — com 0 (herdado do desktop) as linhas da grade encolhem abaixo do
-     conteúdo e o log fica por cima dos golpes */
+     conteúdo */
   .battle-main { overflow: visible; min-height: auto; }
   /* no celular a tela rola: o palco volta a ter a proporção do cenário, na largura toda */
   .stage-wrap { flex: none; container-type: inline-size; }
   .stage { width: 100%; height: auto; aspect-ratio: 240 / 112; }
-  .battle-log { min-height: auto; max-height: 160px; padding-left: 0; border-left: 0; }
+  .battle-log { display: none; } /* no celular o log não aparece: o espaço fica para a batalha */
   :root { --gap: 10px; }
   .app { padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
   .title h1 { font-size: 16px; margin-bottom: 4px; }
@@ -1217,10 +1217,12 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 
 
   .step-map { flex-direction: column; }
-  /* no celular o menu e o treinador voltam ao fluxo, cada um numa linha em cima do painel */
+  /* no celular o menu volta ao fluxo, numa linha em cima do painel; o treinador segue à
+     direita do título (o subtítulo corta antes de chegar nele) */
   .side { position: static; translate: none; height: auto; flex: none; }
   .side-btn { flex: 1; width: auto; }
-  .hdr-trainer { position: static; height: auto; justify-content: flex-end; }
+  .hdr-trainer { height: 40px; }
+  .app:has(#step-map:not([hidden])) .title p { max-width: calc(100% - 190px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .map-panel { padding: 6px; }
   .area { width: calc(100% - 12px); }
   .view { padding: 8px; }
