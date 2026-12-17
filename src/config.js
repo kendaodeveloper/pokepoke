@@ -175,6 +175,7 @@ const GIFTS = [
   { sec: 'MAPSEC_CERULEAN_CITY', id: 1, level: 10 },
   { sec: 'MAPSEC_ROUTE_24', id: 4, level: 10 },
   { sec: 'MAPSEC_VERMILION_CITY', id: 7, level: 10 },
+  { sec: 'MAPSEC_ROUTE_4', id: 129, level: 5 },          // Magikarp (no jogo, o vendedor do Centro da Rota 4: ₽ 500)
   { sec: 'MAPSEC_CELADON_CITY', id: 133, level: 25 },    // Eevee
   { sec: 'MAPSEC_SAFFRON_CITY', id: 131, level: 15 },    // Lapras (Silph Co.)
   { sec: 'MAPSEC_SAFFRON_CITY', id: 106, level: 30 },    // Hitmonlee (Dojo)
