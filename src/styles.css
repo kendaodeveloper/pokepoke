@@ -968,30 +968,41 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   .stepper, .shop-row .btn { grid-column: 2; justify-self: start; }
 }
 
-/* --- aviso curto ------------------------------------------------------------------- */
+/* --- avisos ------------------------------------------------------------------------ */
 
-.toast {
-  position: fixed;
-  left: 50%;
-  top: 16px;
-  z-index: 20;
-  max-width: min(420px, calc(100vw - 32px));
-  padding: 8px 12px;
-  font: 8px/1.6 var(--px);
-  color: var(--ink);
-  background: var(--panel);
-  border: 3px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 2px 2px 0 var(--shadow);
-  /* escondido até receber .is-on: some com fade e, só depois, sai de vez (visibility) */
-  opacity: 0;
-  visibility: hidden;
-  translate: -50% -8px;
-  pointer-events: none;
-  transition: opacity .25s ease, translate .25s ease, visibility 0s linear .25s;
+/* empilhados no centro, logo abaixo do cabeçalho (por cima do topo do painel); o novo em cima */
+.toasts {
+  position: fixed; left: 50%; top: 88px; translate: -50% 0; z-index: 20;
+  width: min(440px, calc(100vw - 32px)); display: grid; gap: 8px; pointer-events: none;
 }
-.toast.is-on { opacity: 1; visibility: visible; translate: -50% 0; transition: opacity .25s ease, translate .25s ease; }
-@media (prefers-reduced-motion: reduce) { .toast, .toast.is-on { translate: -50% 0; } }
+.toast {
+  position: relative; overflow: hidden; pointer-events: auto; cursor: pointer;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px;
+  padding: 10px 14px 12px; font: 9px/1.6 var(--px); color: var(--ink);
+  background: var(--panel); border: 3px solid var(--line); border-left-width: 8px; border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--shadow);
+  animation: toast-in .3s cubic-bezier(.2, 1.4, .5, 1);
+}
+.toast-icon {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  font: 900 13px/1 system-ui, sans-serif; color: #fff; background: var(--muted);
+}
+.toast-good { border-left-color: #2e9e4f; }
+.toast-good .toast-icon { background: #2e9e4f; }
+.toast-bad { border-left-color: var(--accent); }
+.toast-bad .toast-icon { background: var(--accent); }
+/* barrinha do tempo que falta, na base */
+.toast::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+  background: currentColor; opacity: .18; transform-origin: left;
+  animation: toast-life var(--life, 4s) linear forwards;
+}
+.toast.is-out { animation: toast-out .25s ease-in forwards; }
+@keyframes toast-in { from { opacity: 0; translate: 0 -14px; scale: .96; } }
+@keyframes toast-out { to { opacity: 0; translate: 0 -10px; } }
+@keyframes toast-life { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .toast, .toast.is-out { animation: none; } .toast::after { animation: none; } }
+@media (max-width: 720px) { .toasts { top: 12px; } }
 
 /* --- áudio ------------------------------------------------------------------------- */
 

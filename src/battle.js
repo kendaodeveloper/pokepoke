@@ -419,7 +419,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       drawFoeInfo(); // se for a mesma espécie do selvagem atual, a pokébola aparece já
       if (firstTime) playCry(CAUGHT_SOUND); // fanfarra de captura do FireRed: só a 1ª vez
       note(`Capturou ${logSpecies(mon)} Nv. ${mon.level}${toParty ? '' : ' (PC)'}`, 'good');
-      toast(`${sp.display_name}${mon.shiny ? ' ✨' : ''} capturado!${toParty ? '' : ' Foi para o PC.'}`);
+      toast(`${sp.display_name}${mon.shiny ? ' ✨' : ''} capturado!${toParty ? '' : ' Foi para o PC.'}`, 'good');
     } else note(`${logSpecies(mon)} Nv. ${mon.level} escapou`, 'bad');
     save();
     drawGrays(null);

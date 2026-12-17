@@ -77,13 +77,29 @@ function showStep(name) {
 }
 
 // aviso curto que some sozinho (level up, captura, time desmaiado…)
-let toastTimer;
-function toast(text) {
-  const el = $('toast');
-  el.textContent = text;
-  el.classList.add('is-on'); // aparece e some com fade (transição no CSS)
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('is-on'), 3500);
+// avisos empilhados logo abaixo do cabeçalho: cada um com a cor do tipo (good: verde, bad:
+// vermelho, info: neutro), um ícone e o tempo pelo tamanho do texto; clicar fecha. Os novos
+// entram em cima; no máximo TOAST_MAX na tela (o mais antigo sai)
+const TOAST_MAX = 4;
+const TOAST_ICONS = { good: '✓', bad: '!', info: 'i' };
+function toast(text, kind = 'info') {
+  const box = $('toasts');
+  const el = document.createElement('div');
+  el.className = `toast toast-${kind}`;
+  el.setAttribute('role', kind === 'bad' ? 'alert' : 'status');
+  el.innerHTML = `<span class="toast-icon" aria-hidden="true">${TOAST_ICONS[kind] ?? 'i'}</span><span class="toast-text"></span>`;
+  el.querySelector('.toast-text').textContent = text;
+  const ms = Math.min(7000, 3000 + text.length * 45);
+  el.style.setProperty('--life', `${ms}ms`);
+  const close = () => {
+    if (el.classList.contains('is-out')) return;
+    el.classList.add('is-out');
+    setTimeout(() => el.remove(), 250);
+  };
+  el.addEventListener('click', close);
+  setTimeout(close, ms);
+  box.prepend(el);
+  [...box.children].slice(TOAST_MAX).forEach((old) => old.remove());
 }
 
 function playCry(src) {
@@ -770,7 +786,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     savePlayer(p);
     closeArea();
     playCry(HEAL_SOUND); // o jingle do Centro Pokémon
-    toast('Seu time foi curado!');
+    toast('Seu time foi curado!', 'good');
   });
   $('area-shop').addEventListener('click', () => {
     closeArea();
@@ -791,7 +807,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     if (!got.length) return;
     savePlayer(p);
     playCry(CAUGHT_SOUND);
-    toast(`Ganhou: ${got.join(', ')}!`);
+    toast(`Ganhou: ${got.join(', ')}!`, 'good');
     refreshArea(); // sem presentes, o botão desabilita; a lista marca os novos como capturados
   });
   // trocas do lugar: o 1º do time da espécie pedida sai e o recebido entra no mesmo lugar,
@@ -806,7 +822,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const need = missing.map((t) => `um ${name(t.give)}`).join(', ').replace(/, ([^,]*)$/, ' ou $1');
     if (missing.length === pending.length) {
       sound.sfx('click');
-      return toast(`Troca não feita: tenha ${need} no time.`);
+      return toast(`Troca não feita: tenha ${need} no time.`, 'bad');
     }
     const p = withProgress(loadPlayer());
     const done = [];
@@ -822,7 +838,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     }
     savePlayer(p);
     playCry(CAUGHT_SOUND);
-    toast(`Trocou ${done.join(' e ')}!${missing.length ? ` Para ${missing.length > 1 ? 'as outras trocas' : 'a outra troca'}, leve ${need} no time.` : ''}`);
+    toast(`Trocou ${done.join(' e ')}!${missing.length ? ` Para ${missing.length > 1 ? 'as outras trocas' : 'a outra troca'}, leve ${need} no time.` : ''}`, 'good');
     refreshArea(); // sem trocas pendentes, o botão desabilita; a lista marca os novos como capturados
   });
   $('area-gym').addEventListener('click', () => {
@@ -1348,7 +1364,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       evolve(mon, opt, data, player.bag, trainerLevel(player.trainer_exp, data.growth));
       markCaught(player.dex, mon);
       playCry(data.pokemon[mon.species].cry);
-      toast(`Evoluiu para ${data.pokemon[mon.species].display_name}!`);
+      toast(`Evoluiu para ${data.pokemon[mon.species].display_name}!`, 'good');
     } else return;
     savePlayer(player);
     sound.sfx('click');
@@ -1653,7 +1669,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     view.querySelector('[data-sell-all]')?.addEventListener('click', () => {
       for (const r of rows) deal(r.name, r.max, true);
       sound.sfx('click');
-      toast(`Vendeu todos os tesouros por ₽ ${sellAll.toLocaleString('pt-BR')}.`);
+      toast(`Vendeu todos os tesouros por ₽ ${sellAll.toLocaleString('pt-BR')}.`, 'good');
       renderShop();
     });
   }
@@ -1669,13 +1685,13 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       if (cost > player.money) return;
       player.money -= cost;
       player.bag[name] = (player.bag[name] ?? 0) + qty;
-      toast(`Comprou ${qty}× ${it.display_name}.`);
+      toast(`Comprou ${qty}× ${it.display_name}.`, 'good');
     } else {
       qty = Math.min(qty, player.bag[name] ?? 0);
       if (!qty) return;
       player.bag[name] -= qty;
       player.money += sellPrice(it) * qty;
-      if (!quiet) toast(`Vendeu ${qty}× ${it.display_name} por ₽ ${(sellPrice(it) * qty).toLocaleString('pt-BR')}.`);
+      if (!quiet) toast(`Vendeu ${qty}× ${it.display_name} por ₽ ${(sellPrice(it) * qty).toLocaleString('pt-BR')}.`, 'good');
     }
     savePlayer(player);
     if (quiet) return; // vender tudo: um som e um redesenho só, no fim
@@ -1698,7 +1714,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     }
     savePlayer(player);
     playCry(first ? CAUGHT_SOUND : data.pokemon[id].cry);
-    toast(`Comprou ${qty}× ${data.pokemon[id].display_name}${toPc ? ` (${toPc} no PC)` : ''}.`);
+    toast(`Comprou ${qty}× ${data.pokemon[id].display_name}${toPc ? ` (${toPc} no PC)` : ''}.`, 'good');
     renderShop();
   }
 
@@ -1765,7 +1781,7 @@ async function main() {
     savePlayer(p);
     if (!fight || !wildTable(sec, encounters, p.bag).length) return sound.setScene('map', sec);
     if (!p.party.some(isAlive)) {
-      toast('Seu time precisa de um Centro Pokémon.');
+      toast('Seu time precisa de um Centro Pokémon.', 'bad');
       return sound.setScene('map', sec);
     }
     menu.showView('battle', true);
@@ -1775,7 +1791,7 @@ async function main() {
   // ginásio da cidade ou Liga (Elite 4 + Campeão, em sequência): os times dos treinadores
   const challenge = (sec, kind) => {
     const p = withProgress(loadPlayer());
-    if (!p.party.some(isAlive)) return toast('Seu time precisa de um Centro Pokémon.');
+    if (!p.party.some(isAlive)) return toast('Seu time precisa de um Centro Pokémon.', 'bad');
     const { starter } = p;
     const list = kind === 'gym'
       ? [gymChallenge(sec, p, leaders)]
@@ -1800,7 +1816,7 @@ async function main() {
       healParty(p.party);
       savePlayer({ ...p, location: p.center, cell: null });
       const place = kanto.sections[p.center].name;
-      toast(`${lostTo ? `Você perdeu para ${lostTo}…` : 'Seu time desmaiou…'} voltando ${p.center === 'MAPSEC_PALLET_TOWN' ? 'para casa' : `para o Centro Pokémon de ${place}`}.`);
+      toast(`${lostTo ? `Você perdeu para ${lostTo}…` : 'Seu time desmaiou…'} voltando ${p.center === 'MAPSEC_PALLET_TOWN' ? 'para casa' : `para o Centro Pokémon de ${place}`}.`, 'bad');
       menu.showView('map', true);
       map.show();
     },
@@ -1814,16 +1830,16 @@ async function main() {
           team: p.party.map((m) => ({ species: m.species, level: m.level, shiny: m.shiny })),
         });
         savePlayer(p);
-        toast('Parabéns! Você é o novo Campeão da Liga Pokémon!');
+        toast('Parabéns! Você é o novo Campeão da Liga Pokémon!', 'good');
       }
       const gym = beaten.find((t) => t.role === 'gym');
-      if (gym) toast(`Você venceu ${gym.name} e ganhou a ${gym.badge}!`);
+      if (gym) toast(`Você venceu ${gym.name} e ganhou a ${gym.badge}!`, 'good');
       menu.showView('map', true);
       map.show();
     },
     // o jogo mudou em outra aba: a batalha parou sem salvar; volta ao mapa com o save de lá
     onElsewhere: () => {
-      toast('O jogo foi aberto em outra aba. A batalha parou aqui.');
+      toast('O jogo foi aberto em outra aba. A batalha parou aqui.', 'bad');
       menu.showView('map', true);
       map.show();
     },
