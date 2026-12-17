@@ -1076,6 +1076,9 @@ function withProgress(player) {
 const PC_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v9H2zM4 4v5h8V4zM6 12h4v1h2v1H4v-1h2z"/></svg>';
 // ícone de X do botão de liberar um Pokémon do PC (duas barras cruzadas, preenchidas como o do PC)
 const RELEASE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2 8 6.5 12.5 2 14 3.5 9.5 8 14 12.5 12.5 14 8 9.5 3.5 14 2 12.5 6.5 8 2 3.5z"/></svg>';
+// purge: duas cópias sobrepostas, com um X na da frente (tira os repetidos)
+const PURGE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6">'
+  + '<path d="M4 10.5H1.5v-9h9V4"/><rect x="5.5" y="5.5" width="9" height="9" rx="1"/><path d="M8 8l4 4M12 8l-4 4"/></g></svg>';
 
 const pad3 = (n) => String(n).padStart(3, '0');
 
@@ -1172,7 +1175,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     `<option value="${k}"${k === pcFilter ? ' selected' : ''}>${f.label}</option>`).join('')}</select></span>
       <button type="button" class="pager-btn pc-purge" data-act="purge"${purgeN ? '' : ' disabled'}
         title="${purgeN ? tn(purgeN, 'app.pc.purgeOne', 'app.pc.purgeMany') : t('app.pc.purgeNone')}"
-        aria-label="${t('app.pc.purgeAria')}">${RELEASE_ICON}</button>`;
+        aria-label="${t('app.pc.purgeAria')}">${PURGE_ICON}</button>`;
     const mon = lists[teamSel.where][teamSel.i];
     const sum = summaryParts(mon, player);
     // faixa com rolagem lateral pelas setas (desligadas quando não há o que passar)
