@@ -721,7 +721,7 @@ img, .walker { image-rendering: pixelated; }
 @media (prefers-reduced-motion: reduce) { .battle-log li.log-new { animation: none; } }
 .battle-log li { padding: 5px 8px; border-radius: 4px; background: var(--tile); }
 .battle-log li { display: grid; gap: 1px; }
-.battle-log time { font: 8px var(--px); color: var(--muted); }
+.battle-log time { justify-self: start; padding: 2px 5px; border-radius: 3px; font: 8px var(--px); color: var(--ink); background: color-mix(in srgb, var(--line) 22%, var(--tile)); } /* a hora numa etiqueta mais escura */
 .battle-log .log-line { display: block; }
 .log-good { box-shadow: inset 3px 0 0 #3cb371; }
 .log-bad { box-shadow: inset 3px 0 0 var(--accent); }
