@@ -384,9 +384,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // captura automática: ligada e já liberada pelo nível de treinador
   const autoCatchOn = () => player.auto.catch && tLevel() >= AUTO_CATCH_LEVEL;
   // modos: novos (fora da Pokédex ou shiny novo), todos, ou chain (só a espécie da chain atual;
-  // sem chain ainda, a 1ª captura começa uma)
+  // sem chain, não pega nada: espera o jogador capturar um à mão para começar)
   const wantsCatch = (mon) => autoCatchOn() && (player.auto.catchMode === 'all'
-    || (player.auto.catchMode === 'chain' ? !player.chain?.n || player.chain.species === mon.species : isNewCatch(mon, player.dex)));
+    || (player.auto.catchMode === 'chain' ? player.chain?.n > 0 && player.chain.species === mon.species : isNewCatch(mon, player.dex)));
   function autoCatch() {
     if (catching || !autoCatchOn()) return;
     const next = grays.find((g) => wantsCatch(g.mon));
@@ -733,7 +733,14 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const el = $('battle-chain');
     if (!el) return;
     const c = player.chain;
-    el.hidden = !c?.n;
+    // sem chain e com a captura automática no modo chain: avisa que ela espera a 1ª captura
+    const waiting = !c?.n && autoCatchOn() && player.auto.catchMode === 'chain';
+    el.hidden = !c?.n && !waiting;
+    if (waiting) {
+      el.innerHTML = '<span>Chain: capture um Pokémon para começar</span>';
+      el.title = 'No modo Chain, a captura automática só continua uma chain: capture o primeiro à mão';
+      return;
+    }
     if (!c?.n) return;
     const sp = data.pokemon[c.species];
     el.innerHTML = `<span class="picon" style="background-image:url(${sp.images.icon})"></span>
@@ -943,7 +950,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // checkbox de cada golpe (sequência), da cura/captura automática e de cada Poção/bola
   $('battle-body').addEventListener('change', (e) => {
     if (e.target.matches('[data-move], [data-auto]')) pressFx(e.target.closest('.mv-toggle, .auto-row'));
-    if (e.target.id === 'catch-mode') { // o que a captura automática pega: só novos ou todos
+    if (e.target.id === 'catch-mode') { // o que a captura automática pega: novos, todos ou a chain
       player.auto.catchMode = e.target.value;
       return prefsChanged();
     }
@@ -1010,6 +1017,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     sound.sfx('click');
     drawFoot();
     drawGrays(null); // o ícone e o botão de captura dependem da 1ª bola habilitada
+    drawChain(); // o aviso de "capture um para começar" depende do modo da captura automática
     autoCatch();
     if (raf) autoHeal(active());
   }
