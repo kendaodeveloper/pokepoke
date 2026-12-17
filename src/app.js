@@ -303,6 +303,8 @@ let TYPE_LABELS = {};
 // etiqueta colorida do tipo, com o nome em português (as imagens do jogo têm o texto em inglês)
 const typeBadge = (t) => `<span class="type-badge t-${t}">${TYPE_LABELS[t] ?? t}</span>`;
 const typeIcons = (types) => types.map(typeBadge).join('');
+// "★★★☆☆" da qualidade dos IVs (a nota de 1 a 5)
+const starsHtml = (n) => `<span class="iv-stars" title="Qualidade (IVs): ${n} de 5" aria-label="${n} de 5 estrelas">${'★'.repeat(n)}<span class="off">${'★'.repeat(5 - n)}</span></span>`;
 // selo do status (DOR, ENV, QUE, PAR, CON), que fica no Pokémon até o Centro ou um item
 const statusBadge = (mon) => (mon.status
   ? ` <span class="status-badge st-${mon.status.id}" title="${STATUS[mon.status.id].name}">${STATUS[mon.status.id].label}</span>` : '');
@@ -1105,9 +1107,10 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   // --- Time: em cima, o time, os atributos e os golpes lado a lado (com o resumo do selecionado
   // sobre os dois últimos); embaixo, a faixa dos outros golpes e o PC ocupando o resto ---
   let teamSel = { where: 'party', i: 0 };
-  // purgar: os do PC que saem — os repetidos mais fracos de cada espécie. Fica o mais forte de cada
+  // purgar: os do PC que saem — os repetidos mais fracos de cada espécie. Fica o de maior CP de cada
   // uma (contando a equipe, que nunca sai), todos os shinies e os presentes/trocas
-  const strength = (m) => m.level * 1000 + Object.values(m.ivs ?? {}).reduce((a, b) => a + b, 0);
+  const cpOf = (m) => combatPower(m, data);
+  const strength = cpOf; // o mais forte de cada espécie: o de maior CP
   function purgeList(player) {
     const best = {};
     for (const m of [...player.party, ...player.pc]) {
@@ -1122,6 +1125,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     oldest: { label: 'Mais antigos', sort: (a, b) => a.i - b.i },
     'level-desc': { label: 'Maior nível', sort: (a, b) => b.m.level - a.m.level || b.i - a.i },
     'level-asc': { label: 'Menor nível', sort: (a, b) => a.m.level - b.m.level || b.i - a.i },
+    cp: { label: 'Maior CP', sort: (a, b) => cpOf(b.m) - cpOf(a.m) || b.i - a.i },
+    stars: { label: 'Mais estrelas', sort: (a, b) => ivStars(b.m) - ivStars(a.m) || cpOf(b.m) - cpOf(a.m) },
     dex: { label: 'Nº da Pokédex', sort: (a, b) => a.m.species - b.m.species || b.m.level - a.m.level },
     name: { label: 'Nome (A–Z)', sort: (a, b, name) => name(a.m).localeCompare(name(b.m), 'pt-BR') },
     shiny: { label: 'Só shinies ✨', keep: (m) => m.shiny, sort: (a, b) => b.i - a.i },
@@ -1146,7 +1151,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       return `<li class="slot-li"><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}" draggable="true" title="Arraste para mudar a ordem ou trocar com o ${where === 'party' ? 'PC' : 'time'}">
         <span class="picon" style="background-image:url(${p.images.icon})"></span>
         <span class="slot-name">${mon.nickname || p.display_name}${mon.shiny ? ' ✨' : ''}</span>
-        <span class="slot-lv">Nv. ${mon.level}${statusBadge(mon)}</span></button>${toPc}</li>`;
+        <span class="slot-lv">Nv. ${mon.level}${statusBadge(mon)}</span>
+        <span class="slot-cp">CP ${combatPower(mon, data)}</span></button>${toPc}</li>`;
     };
     const slots = [...Array(PARTY_SIZE)].map((_, i) =>
       player.party[i] ? slot(player.party[i], 'party', i) : '<li class="slot slot-empty" data-drop="party" aria-hidden="true"></li>').join('');
@@ -1160,7 +1166,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       <select id="pc-filter">${Object.entries(PC_FILTERS).map(([k, f]) =>
     `<option value="${k}"${k === pcFilter ? ' selected' : ''}>${f.label}</option>`).join('')}</select></span>
       <button type="button" class="pager-btn pc-purge" data-act="purge"${purgeN ? '' : ' disabled'}
-        title="${purgeN ? `Purgar: liberar ${purgeN} repetido${purgeN > 1 ? 's' : ''} mais fraco${purgeN > 1 ? 's' : ''} (fica o mais forte de cada espécie, os shinies e os presentes)` : 'Nada para purgar: nenhum repetido mais fraco'}"
+        title="${purgeN ? `Purgar: liberar ${purgeN} repetido${purgeN > 1 ? 's' : ''} mais fraco${purgeN > 1 ? 's' : ''} (fica o de maior CP de cada espécie, os shinies e os presentes)` : 'Nada para purgar: nenhum repetido mais fraco'}"
         aria-label="Purgar repetidos mais fracos">🧹</button>`;
     const mon = lists[teamSel.where][teamSel.i];
     const sum = summaryParts(mon, player);
@@ -1363,7 +1369,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       const out = new Set(purgeList(player));
       if (!out.size) return;
       if (!confirm(`Liberar ${out.size} Pokémon repetido${out.size > 1 ? 's' : ''} mais fraco${out.size > 1 ? 's' : ''} do PC?\n`
-        + 'Ficam o mais forte de cada espécie, todos os shinies e os presentes/trocas. Não dá para desfazer.')) return;
+        + 'Ficam o de maior CP de cada espécie, todos os shinies e os presentes/trocas. Não dá para desfazer.')) return;
       const selUid = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i]?.uid;
       player.pc = player.pc.filter((m) => !out.has(m));
       if (teamSel.where === 'pc') {
@@ -1461,6 +1467,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           <strong class="sum-name">${mon.nickname || p.display_name} ${gender}</strong>
           <span class="types">${typeIcons(p.types)}</span>
           <span class="muted">Nv. ${mon.level} · ${nature?.display_name ?? ''}${statusBadge(mon)}</span>
+          <span class="sum-cp"><strong>CP ${combatPower(mon, data)}</strong> ${starsHtml(ivStars(mon))}</span>
           ${xpBar(monCapped(mon, data, levelCap(player.location || data.kanto.start, null)), `${expPct}%`, `Exp. ${mon.exp} (próximo nível: ${hi})`)}
           <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong>${ability?.description ? ` <span class="muted">· ${ability.description}</span>` : ''}</p>
         </div>

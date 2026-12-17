@@ -254,6 +254,20 @@ function calcStats(mon, species, nature, trainerLevel = 1) {
 const statsOf = (mon, data, trainerLevel = 1) =>
   calcStats(mon, data.pokemon[mon.species], data.natures.find((n) => n.name === mon.nature), trainerLevel);
 
+// CP (Poder de Combate, como no Pokémon GO): um número só com a força do Pokémon, pelos status
+// dele (nível, IVs, natureza e EVs; sem o bônus do treinador). O melhor ataque (físico ou
+// especial) pesa mais; defesas e PS entram pela raiz; a velocidade dá um pouco a mais
+function combatPower(mon, data) {
+  const s = statsOf(mon, data);
+  return Math.max(10, Math.floor((Math.max(s.atk, s.spa) * Math.sqrt((s.def + s.spd) / 2) * Math.sqrt(s.hp) * (1 + s.spe / 500)) / 20));
+}
+// qualidade dos IVs de 1 a 5 estrelas (a "avaliação"): pela soma deles, de 0 a 186 (31 × 6)
+const IV_STARS = [0.375, 0.485, 0.6, 0.73]; // % dos IVs para 2★, 3★, 4★, 5★ (fica ~15/30/35/17/3% de 1★ a 5★)
+function ivStars(mon) {
+  const pct = STAT_KEYS.reduce((sum, k) => sum + (mon.ivs?.[k] ?? 0), 0) / (31 * STAT_KEYS.length);
+  return 1 + IV_STARS.filter((t) => pct >= t).length;
+}
+
 // --- golpes e criação ---
 
 // golpes sem `power` nos dados que causam dano por outra regra (3ª geração): `damage` dá o dano
