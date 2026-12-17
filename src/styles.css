@@ -1157,8 +1157,9 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   }
   .t-moves { grid-template-columns: minmax(0, 1fr); }
   /* Sobre no celular: a logo em cima, menor, e o texto embaixo */
-  .about { flex-direction: column; gap: 16px; overflow-y: auto; }
-  .about-logo { height: 140px; }
+  .about { overflow-y: auto; justify-content: flex-start; }
+  .about-inner { flex-direction: column; align-items: center; gap: 16px; }
+  .about-logo { height: 140px !important; }
   .strip > ul.slots { grid-template-columns: none; }
   .t-pc .slots.pc { flex: none; height: 100px; }
   .t-others .moves-alt { flex: none; height: calc(2 * 50px + 6px + 2 * 6px); }
@@ -1201,9 +1202,12 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .st-frz { background: #4aa8d8; }
 
 /* Sobre: texto no centro do painel */
-.about { flex-direction: row; align-items: center; justify-content: center; gap: 40px; text-align: center; }
-/* a logo à esquerda (pixel art: sem suavizar); fundo branco para o texto preto aparecer no tema escuro */
-.about-logo { flex: none; width: auto; height: min(320px, 60%); aspect-ratio: 720 / 1200; image-rendering: pixelated; background: #fff; border-radius: 12px; }
+.about { align-items: center; justify-content: center; text-align: center; }
+/* a logo à esquerda, da mesma altura do texto à direita (pixel art: sem suavizar); fundo
+   branco para o texto preto aparecer no tema escuro */
+.about-inner { display: flex; align-items: center; gap: 40px; }
+/* a altura vem do JS (a mesma do bloco de texto); a largura, da proporção da imagem */
+.about-logo { flex: none; width: auto; height: 320px; aspect-ratio: 720 / 1200; image-rendering: pixelated; background: #fff; border-radius: 12px; }
 .about-box { max-width: 520px; display: grid; gap: 10px; }
 .about-box p { margin: 0; }
 .about-box a { color: var(--accent); font-weight: 600; }
