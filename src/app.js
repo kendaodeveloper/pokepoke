@@ -478,11 +478,9 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   const secName = (sec) => kanto.sections[sec].name;
   const cellSecs = (cx, cy) =>
     [kanto.layers.map[cy][cx], kanto.layers.dungeon[cy][cx]].filter((s) => s !== 'MAPSEC_NONE');
-  // lugar bloqueado no meio do caminho (como a Diglett's Cave ao lado da Rota 2): não é cidade e
-  // encosta (no mapa) num lugar já liberado. O aviso dele diz para seguir e voltar depois
+  // lugar bloqueado ao redor do jogador: encosta (no mapa) num lugar que ele já pode acessar, mas
+  // ainda não dá para ir. O aviso dele diz para continuar a jornada e voltar depois
   const onTheWay = (sec, p) => {
-    if (TOWN_LEVELS[sec]) return false; // cidade é destino, não desvio
-    if (badgeFor(sec) === 8) return false; // Rota 23 e Victory Road: o caminho final para a Liga, não desvio
     for (let cy = 0; cy < rows; cy++) {
       for (let cx = 0; cx < cols; cx++) {
         if (!cellSecs(cx, cy).includes(sec)) continue;
@@ -729,7 +727,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const needsRod = !wild && wildTable(selected.sec, encounters).length > 0;
     const open = isUnlocked(selected.sec, p, data.growth);
     $('area-lock').hidden = open;
-    $('area-lock').textContent = open ? '' : `🔒 ${lockReason(selected.sec, p, data)}${onTheWay(selected.sec, p) ? '. Siga e volte depois' : ''}.`;
+    $('area-lock').textContent = open ? '' : `🔒 ${lockReason(selected.sec, p, data)}${onTheWay(selected.sec, p) ? '. Continue sua jornada e volte depois' : ''}.`;
     // Batalhar só aparece onde existem selvagens; desabilitado se o lugar está bloqueado ou se
     // só dá para pescar e falta a vara
     $('area-fight').hidden = !wild && !needsRod;
