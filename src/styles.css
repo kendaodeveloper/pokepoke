@@ -125,6 +125,7 @@ img, .walker { image-rendering: pixelated; }
 .btn.btn-gym { background: #8a4fbf; color: #fff; }
 .btn.btn-gift { background: #c2407a; color: #fff; }
 .btn.btn-trade { background: #138a8a; color: #fff; }
+.btn.btn-fight { background: #e8890c; color: #fff; } /* laranja: no vermelho as espadas pareciam um X de fechar */
 .btn:focus-visible, .pager-btn:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .actions { flex: none; display: flex; gap: var(--gap); justify-content: flex-end; }
@@ -676,6 +677,7 @@ img, .walker { image-rendering: pixelated; }
 .bag-mon-lv .status-badge { margin-left: 2px; }
 .bag-mon .bar { width: 100%; }
 .bag-mon-use { width: 100%; padding: 5px 0; font-size: 7px; box-shadow: 2px 2px 0 var(--shadow); }
+.bag-mon-use.is-off { visibility: hidden; } /* sem item (ou item que não se usa): o lugar do botão fica reservado */
 
 /* Cartão de treinador */
 /* o cartão fica centralizado com largura de cartão, em vez de esticar na tela toda */

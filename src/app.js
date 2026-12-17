@@ -1690,7 +1690,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           <span class="bag-mon-name">${m.nickname || sp.display_name}${m.shiny ? ' ✨' : ''}</span>
           <span class="bag-mon-lv">${lvText(m.level)}${statusBadge(m)}${heldIt ? `<img class="held-icon" src="${heldIt.image}" alt="" width="16" height="16">` : ''}</span>
           <span class="bar hp"><span style="width:${Math.round((hp / max) * 100)}%"></span></span>
-          ${it && usableItem(it) ? `<button type="button" class="btn bag-mon-use" data-use="${i}"${ok ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button>` : ''}</li>`;
+          ${it && usableItem(it) ? `<button type="button" class="btn bag-mon-use" data-use="${i}"${ok ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button>`
+    : `<span class="btn bag-mon-use is-off" aria-hidden="true">${t('app.bag.use')}</span>`}</li>`;
     }).join('');
     $('bag-detail').innerHTML = `<div class="bag-info">${it
       ? `<div class="bag-title">${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
