@@ -1038,9 +1038,9 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   $('about-pix').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText($('about-pix').dataset.code);
-      $('about-pix-status').textContent = 'código copiado! cole no app do banco (Pix copia e cola)';
+      $('about-pix-status').textContent = 'Código copiado! Cole no app do banco (Pix copia e cola).';
     } catch {
-      $('about-pix-status').textContent = 'não deu para copiar: use o QR Code';
+      $('about-pix-status').textContent = 'Não foi possível copiar, use o QR Code.';
     }
   });
 
