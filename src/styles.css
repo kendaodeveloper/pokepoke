@@ -733,7 +733,7 @@ img, .walker { image-rendering: pixelated; }
   background: var(--panel);
   border: 3px solid var(--line);
   border-radius: 50%;
-  box-shadow: 2px 2px 0 var(--shadow);
+  box-shadow: 0 2px 0 var(--shadow); /* reta para baixo: a bola não parece deslocada para o lado */
   cursor: pointer;
 }
 .gray-catch img { image-rendering: pixelated; }
@@ -742,9 +742,9 @@ img, .walker { image-rendering: pixelated; }
 .gray-catch:disabled { opacity: .45; cursor: not-allowed; }
 .gray.is-new { animation: to-gray .4s ease-out; }
 @keyframes to-gray { from { translate: 120px 0; opacity: 0; } }
-/* o mais antigo, empurrado para fora: sai pela esquerda de onde estava (um lugar antes do 1º) */
-.gray.is-out { position: absolute; left: -34px; top: 0; pointer-events: none; animation: from-gray .4s ease-in forwards; }
-@keyframes from-gray { to { translate: -80px 0; opacity: 0; } }
+/* o que sai (empurrado por um novo): desliza para a esquerda a partir de onde estava (o JS põe o left) e some */
+.gray.is-out { position: absolute; top: 0; margin: 0; pointer-events: none; animation: from-gray .4s ease-in forwards; }
+@keyframes from-gray { to { translate: -120px 0; opacity: 0; } } /* o espelho da entrada (to-gray) */
 
 .foe-img, .me-img, .queue img { image-rendering: pixelated; }
 .foe-img.is-new { animation: enter .35s ease-out; }

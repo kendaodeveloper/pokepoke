@@ -561,6 +561,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // lugar novo, em vez de pular (quando um sai ou é capturado, os outros andam)
     const box = $('battle-grays');
     const before = new Map([...box.querySelectorAll('.gray[data-uid]')].map((li) => [li.dataset.uid, li.getBoundingClientRect().left]));
+    // o que está saindo: o card dele (sprite + bola) e onde estava, para sair dali deslizando
+    const old = leaving && box.querySelector(`.gray[data-uid="${leaving.mon.uid}"]`);
+    const oldHtml = old?.innerHTML;
     box.innerHTML = grays.map((g) => {
       const label = `${species(g.mon).display_name} · Nv. ${g.mon.level}`;
       return `<li class="gray${g.mon.uid === newUid ? ' is-new' : ''}" data-uid="${g.mon.uid}" title="${label}">
@@ -569,14 +572,18 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
           <img src="${icon}" alt="" width="24" height="24"></button>
       </li>`;
     }).join('');
-    // o que saiu desliza para a esquerda, fora do fluxo, e some no fim da animação
+    // o que saiu (sprite + bola) desliza para a esquerda a partir de onde estava, fora do fluxo,
+    // sumindo aos poucos (o espelho da entrada dos novos), e é removido no fim da animação
     if (leaving) {
       const li = document.createElement('li');
       li.className = 'gray is-out';
       li.setAttribute('aria-hidden', 'true');
-      li.innerHTML = `<img src="${sprite(leaving.mon)}" alt="" width="48" height="48">`;
+      li.innerHTML = oldHtml ?? `<img src="${sprite(leaving.mon)}" alt="" width="48" height="48">`;
+      li.querySelectorAll('button').forEach((b) => { b.tabIndex = -1; delete b.dataset.catch; });
       li.addEventListener('animationend', () => li.remove());
-      $('battle-grays').prepend(li);
+      box.prepend(li);
+      const was = before.get(leaving.mon.uid);
+      li.style.left = was == null ? '-34px' : `${was - box.getBoundingClientRect().left}px`;
       leaving = null;
     }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
