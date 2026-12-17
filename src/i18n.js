@@ -15,6 +15,13 @@ const LANG = (() => {
   return (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en';
 })();
 document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : 'en';
+// depois de trocar o idioma, a tela volta aparecendo aos poucos (ver setLang)
+try {
+  if (sessionStorage.getItem(LANG_KEY)) {
+    sessionStorage.removeItem(LANG_KEY);
+    document.documentElement.classList.add('lang-in');
+  }
+} catch {}
 
 const I18N = { pt: {}, en: {} };
 
@@ -26,10 +33,11 @@ function t(key, vars = {}) {
 // plural simples: t(n === 1 ? um : vários)
 const tn = (n, one, many, vars = {}) => t(n === 1 ? one : many, { n, ...vars });
 
-// troca o idioma (guarda e recarrega a página já no novo)
+// troca o idioma (guarda e recarrega a página já no novo): a tela some antes e reaparece depois
 function setLang(lang) {
-  try { localStorage.setItem(LANG_KEY, lang); } catch {}
-  location.reload();
+  try { localStorage.setItem(LANG_KEY, lang); sessionStorage.setItem(LANG_KEY, '1'); } catch {}
+  document.documentElement.classList.add('lang-out');
+  setTimeout(() => location.reload(), 220);
 }
 
 // textos fixos do HTML: data-i18n (conteúdo), data-i18n-title, data-i18n-aria (aria-label),

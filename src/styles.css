@@ -1329,3 +1329,7 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 
 /* botão de idioma (PT/EN), junto do som */
 .lang-btn { font: 8px var(--px); }
+/* troca de idioma: a tela some, recarrega e reaparece */
+.lang-out .app { opacity: 0; transition: opacity .2s ease-in; }
+.lang-in .app { animation: lang-in .35s ease-out; }
+@keyframes lang-in { from { opacity: 0; } }
