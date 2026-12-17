@@ -1024,7 +1024,7 @@ const BADGE_COUNT = 8;
 // abas da mochila: o bolso "Itens" do jogo é separado por uso (Poções, remédios, Revives, evolução)
 const BAG_POCKETS = {
   potions: 'Poções', cures: 'Remédios', revives: 'Reviver', evolution: 'Evolução',
-  poke_balls: 'Poké Balls', key_items: 'Itens-chave', treasures: 'Tesouros', items: 'Outros',
+  poke_balls: 'Poké Bolas', key_items: 'Itens-chave', treasures: 'Tesouros', items: 'Outros',
 };
 const bagPocketOf = (item) => (POTIONS[item.name] ? 'potions' : STATUS_CURES[item.name] ? 'cures'
   : REVIVES[item.name] ? 'revives' : item.category === 'evolution' ? 'evolution' : pocketOf(item));
@@ -1129,7 +1129,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     stars: { label: 'Mais estrelas', sort: (a, b) => ivStars(b.m) - ivStars(a.m) || cpOf(b.m) - cpOf(a.m) },
     dex: { label: 'Nº da Pokédex', sort: (a, b) => a.m.species - b.m.species || b.m.level - a.m.level },
     name: { label: 'Nome (A–Z)', sort: (a, b, name) => name(a.m).localeCompare(name(b.m), 'pt-BR') },
-    shiny: { label: 'Só shinies ✨', keep: (m) => m.shiny, sort: (a, b) => b.i - a.i },
+    shiny: { label: 'Só brilhantes ✨', keep: (m) => m.shiny, sort: (a, b) => b.i - a.i },
   };
   function renderTeam() {
     const player = withProgress(loadPlayer());
@@ -1165,7 +1165,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       <select id="pc-filter">${Object.entries(PC_FILTERS).map(([k, f]) =>
     `<option value="${k}"${k === pcFilter ? ' selected' : ''}>${f.label}</option>`).join('')}</select></span>
       <button type="button" class="pager-btn pc-purge" data-act="purge"${purgeN ? '' : ' disabled'}
-        title="${purgeN ? `Purgar: liberar ${purgeN} repetido${purgeN > 1 ? 's' : ''} mais fraco${purgeN > 1 ? 's' : ''} (fica o de maior CP de cada espécie, os shinies e os presentes)` : 'Nada para purgar: nenhum repetido mais fraco'}"
+        title="${purgeN ? `Purgar: liberar ${purgeN} repetido${purgeN > 1 ? 's' : ''} mais fraco${purgeN > 1 ? 's' : ''} (fica o de maior CP de cada espécie, os brilhantes e os presentes)` : 'Nada para purgar: nenhum repetido mais fraco'}"
         aria-label="Purgar repetidos mais fracos">🧹</button>`;
     const mon = lists[teamSel.where][teamSel.i];
     const sum = summaryParts(mon, player);
@@ -1368,7 +1368,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       const out = new Set(purgeList(player));
       if (!out.size) return;
       if (!confirm(`Liberar ${out.size} Pokémon repetido${out.size > 1 ? 's' : ''} mais fraco${out.size > 1 ? 's' : ''} do PC?\n`
-        + 'Ficam o de maior CP de cada espécie, todos os shinies e os presentes/trocas. Não dá para desfazer.')) return;
+        + 'Ficam o de maior CP de cada espécie, todos os brilhantes e os presentes/trocas. Não dá para desfazer.')) return;
       const selUid = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i]?.uid;
       player.pc = player.pc.filter((m) => !out.has(m));
       if (teamSel.where === 'pc') {
@@ -1543,9 +1543,9 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const toggle = `<div class="seg" role="group" aria-label="Versão">
           <button type="button" class="tab" data-shiny="0" aria-pressed="${!shiny}">Normal</button>
           <button type="button" class="tab" data-shiny="1" aria-pressed="${shiny}"${hasShiny ? ''
-            : ' disabled title="Capture um shiny desta espécie para ver"'}>Brilhante</button></div>`;
+            : ' disabled title="Capture um brilhante desta espécie para ver"'}>Brilhante</button></div>`;
     box.innerHTML = `<button type="button" class="pager-btn dex-close" aria-label="Fechar">✕</button>
-      <img class="dex-sprite" src="${shiny ? p.images.shiny : p.images.front}" alt="${p.display_name}${shiny ? ' (shiny)' : ''}" width="64" height="64">
+      <img class="dex-sprite" src="${shiny ? p.images.shiny : p.images.front}" alt="${p.display_name}${shiny ? ' (brilhante)' : ''}" width="64" height="64">
       ${toggle}
       <span class="dex-no">Nº ${pad3(p.id)}</span>
       <strong class="dex-name">${p.display_name}</strong>

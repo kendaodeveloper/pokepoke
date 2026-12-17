@@ -738,15 +738,15 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const waiting = !c?.n && autoCatchOn() && player.auto.catchMode === 'chain';
     el.hidden = !c?.n && !waiting;
     if (waiting) {
-      el.innerHTML = '<span>Chain: capture um Pokémon para começar</span>';
-      el.title = 'No modo Chain, a captura automática só continua uma chain: capture o primeiro à mão';
+      el.innerHTML = '<span>Sequência: capture um Pokémon para começar</span>';
+      el.title = 'No modo Sequência, a captura automática só continua uma sequência: capture o primeiro à mão';
       return;
     }
     if (!c?.n) return;
     const sp = data.pokemon[c.species];
     el.innerHTML = `<span class="picon" style="background-image:url(${sp.images.icon})"></span>
-      <span>Chain ×${c.n}</span>`;
-    el.title = `${sp.display_name}: ${c.n} capturado${c.n > 1 ? 's' : ''} em sequência (mais chance de shiny dele). Capturar outra espécie recomeça a chain`;
+      <span>Sequência ×${c.n}</span>`;
+    el.title = `${sp.display_name}: ${c.n} capturado${c.n > 1 ? 's' : ''} em sequência (mais chance de brilhante dele). Capturar outra espécie recomeça a sequência`;
   }
 
   // velocidade escolhida, se já liberada (senão, a maior liberada)
@@ -808,7 +808,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
           <select id="catch-mode">
             <option value="new"${catchMode === 'new' ? ' selected' : ''}>Novos</option>
             <option value="all"${catchMode === 'all' ? ' selected' : ''}>Todos</option>
-            <option value="chain"${catchMode === 'chain' ? ' selected' : ''}>Chain</option>
+            <option value="chain"${catchMode === 'chain' ? ' selected' : ''}>Sequência</option>
           </select>
         </span>
       </div>`);
