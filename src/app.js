@@ -1201,7 +1201,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       return `<li class="slot-li"><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}" draggable="true" title="${t(where === 'party' ? 'app.team.dragParty' : 'app.team.dragPc')}">
         <span class="picon" style="background-image:url(${p.images.icon})"></span>
         <span class="slot-name">${mon.nickname || p.display_name}${mon.shiny ? ' ✨' : ''}</span>
-        <span class="slot-lv">${lvText(mon.level)}${statusBadge(mon)}</span>${mon.held ? `<img class="slot-held" src="${data.items[mon.held].image}" alt="" width="16" height="16" title="${data.items[mon.held].display_name}">` : ''}</button>${toPc}</li>`;
+        <span class="slot-lv">${lvText(mon.level)}${statusBadge(mon)}</span></button>${toPc}</li>`;
     };
     const slots = [...Array(PARTY_SIZE)].map((_, i) =>
       player.party[i] ? slot(player.party[i], 'party', i) : '<li class="slot slot-empty" data-drop="party" aria-hidden="true"></li>').join('');

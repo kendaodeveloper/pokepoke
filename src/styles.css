@@ -574,13 +574,11 @@ img, .walker { image-rendering: pixelated; }
 .stats tr.down th, .stats tr.down td { color: #3a7bd5; }
 /* habilidade embaixo da barra de exp: nome · descrição na mesma linha */
 .sum-ability { margin: 0; font-size: 13px; }
-/* item segurado: no resumo (com o botão de tirar), no canto do slot e na escolha da mochila */
+/* item segurado: no resumo (com o botão de tirar) e na escolha da mochila */
 .sum-held { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; }
-.sum-held img, .slot-held, .held-icon { image-rendering: pixelated; }
+.sum-held img, .held-icon { image-rendering: pixelated; }
 .sum-take { width: 22px; height: 22px; padding: 0; display: grid; place-items: center; }
 .sum-take svg { width: 10px; height: 10px; fill: currentColor; }
-.slot { position: relative; }
-.slot-held { position: absolute; left: 2px; bottom: 2px; width: 14px; height: 14px; pointer-events: none; }
 .held-icon { width: 14px; height: 14px; margin-left: 3px; vertical-align: -2px; }
 .moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .moves li { display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: var(--tile); border-radius: 6px; font-size: 13px; }
