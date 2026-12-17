@@ -362,14 +362,11 @@ img, .walker { image-rendering: pixelated; }
 .area-head .pager-btn { width: 30px; height: 30px; font-size: 12px; flex: none; }
 .area-select { flex: none; max-width: 360px; }
 .area-body { min-height: 0; overflow: auto; }
-/* todos os botões numa linha só (até 6 numa cidade): com texto quando cabe; senão, .compact
-   (fitFoot no app.js) deixa só os ícones, dividindo a largura igual */
-.area-foot { flex: none; display: flex; justify-content: center; gap: 6px; } /* os botões centralizados */
-.area-foot .btn { flex: none; padding: 10px 8px; font-size: 8px; white-space: nowrap; }
-.area-foot .btn-ico { display: none; }
-.area-foot.compact .btn { flex: 1 1 0; min-width: 0; padding: 8px 0; font-size: 16px; line-height: 1; }
-.area-foot.compact .btn-ico { display: inline; }
-.area-foot.compact .btn-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* botões só com ícone, centralizados; o texto fica escondido (leitor de tela) */
+.area-foot { flex: none; display: flex; justify-content: center; gap: 8px; }
+.area-foot .btn { flex: none; display: grid; place-items: center; width: 48px; height: 40px; padding: 0; }
+.area-foot .btn-ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.area-foot .btn-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .leaders { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .leader-card { display: flex; gap: 8px; align-items: center; padding: 4px 6px; background: var(--tile); border-radius: 6px; }
@@ -381,9 +378,10 @@ img, .walker { image-rendering: pixelated; }
 .leader-team { display: flex; flex-wrap: wrap; gap: 2px; }
 .leader-fight {
   flex: none; margin-left: auto; display: grid; place-items: center; width: 30px; height: 30px; padding: 0;
-  font-size: 15px; background: var(--panel); border: 3px solid var(--line); border-radius: 8px;
+  color: var(--ink); background: var(--panel); border: 3px solid var(--line); border-radius: 8px;
   box-shadow: 2px 2px 0 var(--shadow); cursor: pointer;
 }
+.leader-fight svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .leader-fight:hover:not(:disabled) { background: var(--tile-on); }
 .leader-fight:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; filter: grayscale(1); }
 .leader-fight:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }

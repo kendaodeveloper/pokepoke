@@ -693,21 +693,12 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const at = opts.findIndex((o) => o.sec === (p.location || kanto.start));
     show(at >= 0 ? at : Math.max(0, opts.findIndex((o) => isUnlocked(o.sec, p, data.growth))));
     $('area').hidden = false;
-    fitFoot();
   }
 
-  // todos os botões numa linha: se o texto não cabe, ficam só os ícones (o texto vira sr-only)
-  function fitFoot() {
-    const foot = $('area-foot');
-    if ($('area').hidden) return;
-    foot.classList.remove('compact');
-    // soma as larguras (o excesso de um flex alinhado à direita não entra no scrollWidth)
-    const btns = [...foot.children].filter((b) => !b.hidden);
-    const gap = parseFloat(getComputedStyle(foot).columnGap) || 0;
-    const need = btns.reduce((w, b) => w + b.offsetWidth, 0) + gap * (btns.length - 1);
-    foot.classList.toggle('compact', need > foot.clientWidth);
+  // botões só com ícone: sem dica própria (motivo de estar desabilitado etc.), a dica é o nome
+  function footTips() {
+    for (const b of $('area-foot').children) if (!b.title) b.title = b.querySelector('.btn-txt').textContent;
   }
-  addEventListener('resize', fitFoot);
 
   const refreshArea = () => {
     renderArea(selected);
@@ -763,14 +754,13 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     btn.hidden = !league;
     btn.dataset.kind = 'league';
     btn.querySelector('.btn-txt').textContent = t('app.area.league');
-    btn.querySelector('.btn-ico').textContent = '🏆';
     if (league) {
       const ready = leagueOpen(selected.sec, p, leaders, data.growth);
       btn.disabled = !open || !ready;
       btn.title = ready ? t('app.area.challengeE4')
         : t('app.area.leagueNeeds', { lv: LEAGUE_LEVEL, n: p.badges.length });
     }
-    fitFoot();
+    footTips();
   }
   // viaja para a área aberta, se estiver liberada e o jogador não estiver nela (chegar num
   // lugar com centro já cura: onArrive)
@@ -919,7 +909,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       const ready = isUnlocked(sec, player, data.growth) && gymChallenge(sec, player, leaders);
       const why = !isUnlocked(sec, player, data.growth) ? t('app.area.locked') : t('app.leader.beatFirst', { name: gymLeader(l.order - 1, leaders)?.name });
       action = `<button type="button" class="leader-fight" data-gym="${sec}" title="${ready ? t('app.leader.challenge', { name: l.name }) : why}"
-        aria-label="${ready ? t('app.leader.challenge', { name: l.name }) : why}"${ready ? '' : ' disabled'}>🏅</button>`;
+        aria-label="${ready ? t('app.leader.challenge', { name: l.name }) : why}"${ready ? '' : ' disabled'}>${FIGHT_ICON}</button>`;
     }
     return `<li class="leader-card${done ? ' is-done' : ''}">
       <span class="leader-pic">${portraitHtml(tr)}</span>
@@ -1083,6 +1073,8 @@ const RELEASE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 
 const PURGE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6">'
   + '<path d="M4 10.5H1.5v-9h9V4"/><rect x="5.5" y="5.5" width="9" height="9" rx="1"/><path d="M8 8l4 4M12 8l-4 4"/></g></svg>';
 
+// desafiar o líder (as mesmas espadas do botão Batalhar)
+const FIGHT_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5l8.5 8.5M13.5 2.5L5 11M9.5 12.5l3-3M3.5 9.5l3 3M12 12l1.8 1.8M4 12l-1.8 1.8"/></svg>';
 const pad3 = (n) => String(n).padStart(3, '0');
 
 function setupMenu(trainers, data, onLeaveBattle, onShowMap) {

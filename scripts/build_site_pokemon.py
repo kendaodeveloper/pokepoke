@@ -33,6 +33,14 @@ GENERATIONS = ["generation-i", "generation-ii", "generation-iii", "generation-iv
 EVO_ITEMS = {"fire-stone", "water-stone", "thunder-stone", "leaf-stone", "moon-stone"}
 ITEM_CATEGORIES = {"healing", "status-cures", "revival", "pp-recovery"}
 RODS = {"old-rod", "good-rod", "super-rod"}  # vendidas nas lojas; liberam a pesca
+# efeito das pedras só com os 151 (o da PokéAPI cita Skitty, Munna, Pansear…)
+STONE_EFFECTS = {
+    "moon-stone": "Evolves a Clefairy into Clefable, a Jigglypuff into Wigglytuff, a Nidorina into Nidoqueen, or a Nidorino into Nidoking.",
+    "fire-stone": "Evolves an Eevee into Flareon, a Growlithe into Arcanine, or a Vulpix into Ninetales.",
+    "thunder-stone": "Evolves an Eevee into Jolteon or a Pikachu into Raichu.",
+    "water-stone": "Evolves an Eevee into Vaporeon, a Poliwhirl into Poliwrath, a Shellder into Cloyster, or a Staryu into Starmie.",
+    "leaf-stone": "Evolves an Exeggcute into Exeggutor, a Gloom into Vileplume, or a Weepinbell into Victreebel.",
+}
 EXTRA_ITEMS = {"rare-candy"}  # usado pela mochila; selvagens derrotados soltam (bem raro)
 STAT_KEYS = {"hp": "hp", "attack": "atk", "defense": "def",
              "special-attack": "spa", "special-defense": "spd", "speed": "spe"}
@@ -304,7 +312,7 @@ def main():
         items.append({
             "id": i["id"], "name": i["name"], "display_name": i["display_name"], "price": i["price"],
             "pocket": i["pocket"].removeprefix("POCKET_").lower(), "category": i["category"],
-            "effect": text(i["effect"]), "description": text(i["description"]),
+            "effect": STONE_EFFECTS.get(i["name"]) or text(i["effect"]), "description": text(i["description"]),
             "image": copy(img, f"assets/items/{i['name']}.png") if has_img else None,
         })
     # Link Cable: não existe no jogo; substitui a evolução por troca (ícone do Itemfinder)
