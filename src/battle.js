@@ -293,7 +293,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     for (const m of player.party) {
       // quem derrubou ganha a XP mesmo se desmaiou junto (recuo do Struggle)
       if (!isAlive(m) && m !== me) continue;
-      const { levels, learned } = gainExp(m, m === me ? exp : Math.floor(exp * EXP_SHARE), data, before, levelCap(sec, trainers));
+      const share = (m === me ? exp : Math.floor(exp * EXP_SHARE)) * (m.held === LUCKY_EGG ? LUCKY_EGG_MULT : 1); // Ovo da Sorte: +50%
+      const { levels, learned } = gainExp(m, Math.floor(share), data, before, levelCap(sec, trainers));
       if (levels.length) parts.push(t('battle.log.monLevel', { name: logName(m), level: m.level }));
       for (const n of learned) parts.push(t('battle.log.learned', { name: logName(m), move: data.moves[n].display_name }));
       // chegou no nível de evoluir: evolui na hora

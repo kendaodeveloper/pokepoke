@@ -114,6 +114,22 @@ const BERRIES = [                    // sorteio por peso entre as liberadas pelo
 const WALK_MS_PER_CELL = 300;
 const BIKE_MS_PER_CELL = 120;        // com a Bicicleta na mochila
 const travelMs = (cells, bag) => Math.round(cells * (bag.bicycle > 0 ? BIKE_MS_PER_CELL : WALK_MS_PER_CELL));
+// itens de segurar: um por Pokémon (mon.held), dado e tirado pela mochila / tela do Time
+const LUCKY_EGG = 'lucky-egg';
+const LUCKY_EGG_MULT = 1.5;          // XP de quem segura o Ovo da Sorte
+const TYPE_ITEMS = {                 // item → tipo cujos golpes ficam mais fortes
+  'silk-scarf': 'normal', 'black-belt': 'fighting', 'sharp-beak': 'flying', 'poison-barb': 'poison',
+  'soft-sand': 'ground', 'hard-stone': 'rock', 'silver-powder': 'bug', 'spell-tag': 'ghost', 'metal-coat': 'steel',
+  charcoal: 'fire', 'mystic-water': 'water', 'miracle-seed': 'grass', magnet: 'electric', 'twisted-spoon': 'psychic',
+  'never-melt-ice': 'ice', 'dragon-fang': 'dragon', 'black-glasses': 'dark',
+};
+const TYPE_ITEM_MULT = 1.2;          // +20% de dano nos golpes do tipo do item
+const isHoldItem = (name) => name === LUCKY_EGG || !!TYPE_ITEMS[name];
+// vitaminas: +10 EVs no atributo, até 100 por vitamina em cada um e 510 no total (como no jogo)
+const VITAMINS = { 'hp-up': 'hp', protein: 'atk', iron: 'def', calcium: 'spa', zinc: 'spd', carbos: 'spe' };
+const VITAMIN_EVS = 10;
+const VITAMIN_EV_CAP = 100;
+const EV_TOTAL_MAX = 510;
 const ITEM_MAX = 999999;             // máximo de cada item na mochila (comprando ou ganhando); item-chave: 1
 const TREASURES = [                  // sorteio por peso entre os liberados pelo nível do selvagem
   { item: 'tiny-mushroom', weight: 40, min: 1 },
@@ -128,7 +144,9 @@ const SELL_RATE = 0.5;               // a loja paga metade do preço
 const SHOP_PRICES = {                // sem preço no items.json
   'moon-stone': 2100, 'link-cable': 2100, 'old-rod': 1000, 'good-rod': 5000, 'super-rod': 15000,
   'safari-ball': 800,                // vendida em Fuchsia (Safari Zone); vale em qualquer lugar, 1,75× (entre a Great e a Ultra)
-  'bicycle': 30000,                  // Cerulean (a Bike Shop do jogo); deixa as viagens no mapa mais rápidas
+  'bicycle': 30000,
+  'lucky-egg': 50000,                // Celadon (loja de departamentos), com os itens de tipo e as vitaminas
+  ...Object.fromEntries(Object.keys(TYPE_ITEMS).map((n) => [n, 10000])),                  // Cerulean (a Bike Shop do jogo); deixa as viagens no mapa mais rápidas
   'master-ball': 999999,             // só no Platô Índigo, bem cara: é o atalho para os lendários
 };
 // o Full Heal (único remédio de status) em todas as lojas; o Revive a partir das finais
@@ -140,7 +158,8 @@ const SHOPS = {                      // estoque de cada Poké Mart, na progress�
   MAPSEC_CERULEAN_CITY: [...STOCK_2, 'bicycle'], MAPSEC_VERMILION_CITY: [...STOCK_2, 'old-rod'], MAPSEC_LAVENDER_TOWN: STOCK_2,
   MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod', 'safari-ball'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod'],
   MAPSEC_CINNABAR_ISLAND: STOCK_3,
-  MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable'],
+  MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable',
+    ...Object.keys(VITAMINS), 'lucky-egg', ...Object.keys(TYPE_ITEMS)],
   MAPSEC_INDIGO_PLATEAU: ['ultra-ball', 'master-ball', 'super-potion', 'hyper-potion', 'max-potion', 'full-restore', 'full-heal', 'revive', 'max-revive', 'rare-candy'],
 };
 // Pokémon à venda no Poké Mart (no lugar do prêmio do Game Corner); dá pra comprar vários
@@ -440,7 +459,8 @@ function attack(att, def, name, data, rng = Math.random) {
     const c = rng() < CRIT_RATES[Math.min(mv.effects?.crit_rate ?? 0, CRIT_RATES.length - 1)];
     const base = Math.floor(Math.floor((Math.floor((2 * att.mon.level) / 5 + 2) * power * a) / d) / 50) + 2;
     const roll = (85 + Math.floor(rng() * 16)) / 100; // 85–100%
-    const mult = stab(mv, data.pokemon[att.mon.species].types) * eff * (c ? CRIT_MULT : 1) * roll;
+    const held = TYPE_ITEMS[att.mon.held] === mv.type ? TYPE_ITEM_MULT : 1; // item de tipo segurado
+    const mult = stab(mv, data.pokemon[att.mon.species].types) * eff * (c ? CRIT_MULT : 1) * roll * held;
     damage += Math.max(1, Math.floor(base * mult));
     crit ||= c;
   }
@@ -866,6 +886,11 @@ function canUseItem(name, mon, data, bag, trainerLv = 1) {
   if (REVIVES[name]) return !isAlive(mon);
   if (STATUS_CURES[name]) return isAlive(mon) && !!mon.status && STATUS_CURES[name].includes(mon.status.id);
   if (name === RARE_CANDY) return mon.level < MAX_LEVEL;
+  if (VITAMINS[name]) {
+    const evs = mon.evs ?? {};
+    const total = STAT_KEYS.reduce((s, k) => s + (evs[k] ?? 0), 0);
+    return (evs[VITAMINS[name]] ?? 0) < VITAMIN_EV_CAP && total < EV_TOTAL_MAX;
+  }
   return evolutionOptions(mon, data.pokemon[mon.species], bag).some((o) => o.item === name);
 }
 
@@ -902,9 +927,36 @@ function useItem(name, mon, data, bag, trainerLv = 1) {
     bag[name]--;
     return { levels, learned, evolved: autoEvolve(mon, data, trainerLv) };
   }
+  if (VITAMINS[name]) {
+    const stat = VITAMINS[name];
+    mon.evs = { ...mon.evs };
+    const total = STAT_KEYS.reduce((s, k) => s + (mon.evs[k] ?? 0), 0);
+    mon.evs[stat] = (mon.evs[stat] ?? 0) + Math.min(VITAMIN_EVS, VITAMIN_EV_CAP - (mon.evs[stat] ?? 0), EV_TOTAL_MAX - total);
+    if (stat === 'hp' && mon.hp != null) mon.hp += statsOf(mon, data, trainerLv).hp - max; // o PS novo entra cheio
+    bag[name]--;
+    return { stat };
+  }
   const opt = evolutionOptions(mon, data.pokemon[mon.species], bag).find((o) => o.item === name);
   evolve(mon, opt, data, bag, trainerLv);
   return { evolved: [opt.id] };
+}
+
+// dá o item para o Pokémon segurar; o que ele segurava volta para a mochila (devolve qual era)
+function holdItem(mon, name, bag, data) {
+  if (!bag[name] || mon.held === name) return null;
+  const old = mon.held ?? null;
+  if (old) addItem(bag, old, 1, data);
+  bag[name]--;
+  mon.held = name;
+  return { old };
+}
+// tira o item que o Pokémon segura e põe na mochila (devolve qual era, ou null)
+function takeItem(mon, bag, data) {
+  const old = mon.held;
+  if (!old) return null;
+  addItem(bag, old, 1, data);
+  delete mon.held;
+  return old;
 }
 
 // --- fundo da batalha (cenários do FireRed, em assets/battle) ---

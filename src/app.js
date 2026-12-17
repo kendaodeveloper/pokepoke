@@ -876,6 +876,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       const i = inParty(p, tr);
       if (i < 0) continue;
       const old = p.party[i];
+      takeItem(old, p.bag, data); // o que segurava fica com o jogador
       const mon = { ...createPokemon(data.pokemon[tr.get], old.level, data), nickname: tr.nickname, met_at: new Date().toISOString(), gift: true };
       p.party[i] = mon;
       markCaught(p.dex, mon);
@@ -1058,22 +1059,25 @@ const STARTING_BAG = { 'poke-ball': 25, potion: 5 };
 // todos os itens que dá para ter (os que as lojas vendem e os tesouros dos selvagens)
 const GAME_ITEMS = [...new Set([...Object.values(SHOPS).flat(), ...TREASURES.map((t) => t.item), ...Object.keys(STARTING_BAG), RARE_CANDY, ...BERRIES.map((b) => b.item)])];
 // itens que a mochila usa num Pokémon do time (botão Usar)
-const usableItem = (item) => !!(POTIONS[item.name] || REVIVES[item.name] || STATUS_CURES[item.name]
-  || item.name === RARE_CANDY || item.category === 'evolution');
+const usableItem = (item) => !!(POTIONS[item.name] || REVIVES[item.name] || STATUS_CURES[item.name] || VITAMINS[item.name]
+  || item.name === RARE_CANDY || item.category === 'evolution' || isHoldItem(item.name));
 // ordem na mochila: Poções, remédios de status, Revives e bolas como na batalha; tesouros do
 // mais barato ao mais caro; o resto (pedras, varas…) na ordem do jogo
 const BAG_ORDER = [DEFAULT_POTION_PREFS, DEFAULT_CURE_PREFS, DEFAULT_REVIVE_PREFS, DEFAULT_BALL_PREFS]
-  .flatMap((prefs) => prefs.map((p) => p.item)).concat(BERRIES.map((b) => b.item), TREASURES.map((t) => t.item));
+  .flatMap((prefs) => prefs.map((p) => p.item)).concat(BERRIES.map((b) => b.item), Object.keys(VITAMINS), RARE_CANDY,
+    LUCKY_EGG, Object.keys(TYPE_ITEMS), TREASURES.map((t) => t.item));
 const STARTING_MONEY = 3000;
 const BADGE_COUNT = 8;
 // abas da mochila: o bolso "Itens" do jogo é separado por uso (cura — Poções, remédios e
-// Revives —, frutas e evolução)
+// Revives —, frutas, vitaminas e Rare Candy, itens de segurar e evolução)
 const BAG_POCKETS = {
-  medicine: t('app.pocket.medicine'), berries: t('app.pocket.berries'), evolution: t('app.pocket.evolution'),
+  medicine: t('app.pocket.medicine'), berries: t('app.pocket.berries'), vitamins: t('app.pocket.vitamins'),
+  held: t('app.pocket.held'), evolution: t('app.pocket.evolution'),
   poke_balls: t('app.pocket.poke_balls'), key_items: t('app.pocket.key_items'), treasures: t('app.pocket.treasures'), items: t('app.pocket.items'),
 };
 const bagPocketOf = (item) => (isBerry(item.name) ? 'berries' : POTIONS[item.name] || STATUS_CURES[item.name] || REVIVES[item.name] ? 'medicine'
-  : item.category === 'evolution' ? 'evolution' : pocketOf(item));
+  : VITAMINS[item.name] || item.name === RARE_CANDY ? 'vitamins' : isHoldItem(item.name) ? 'held'
+    : item.category === 'evolution' ? 'evolution' : pocketOf(item));
 // STAT_KEYS vem do game.js
 const STAT_NAMES = Object.fromEntries(STAT_KEYS.map((k) => [k, t(`app.stat.${k}`)]));
 const STAT_SHORT = Object.fromEntries(STAT_KEYS.map((k) => [k, t(`app.statShort.${k}`)]));
@@ -1197,7 +1201,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       return `<li class="slot-li"><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}" draggable="true" title="${t(where === 'party' ? 'app.team.dragParty' : 'app.team.dragPc')}">
         <span class="picon" style="background-image:url(${p.images.icon})"></span>
         <span class="slot-name">${mon.nickname || p.display_name}${mon.shiny ? ' ✨' : ''}</span>
-        <span class="slot-lv">${lvText(mon.level)}${statusBadge(mon)}</span></button>${toPc}</li>`;
+        <span class="slot-lv">${lvText(mon.level)}${statusBadge(mon)}</span>${mon.held ? `<img class="slot-held" src="${data.items[mon.held].image}" alt="" width="16" height="16" title="${data.items[mon.held].display_name}">` : ''}</button>${toPc}</li>`;
     };
     const slots = [...Array(PARTY_SIZE)].map((_, i) =>
       player.party[i] ? slot(player.party[i], 'party', i) : '<li class="slot slot-empty" data-drop="party" aria-hidden="true"></li>').join('');
@@ -1416,6 +1420,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       if (!confirm(`${tn(out.size, 'app.confirm.purgeOne', 'app.confirm.purgeMany')}\n${t('app.confirm.purgeKeep')}`)) return;
       const selUid = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i]?.uid;
       player.pc = player.pc.filter((m) => !out.has(m));
+      for (const m of out) takeItem(m, player.bag, data); // o que seguravam volta para a mochila
       if (teamSel.where === 'pc') {
         const at = player.pc.findIndex((m) => m.uid === selUid);
         teamSel = at >= 0 ? { where: 'pc', i: at } : { where: 'party', i: 0 };
@@ -1433,12 +1438,22 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       if (!confirm(t('app.confirm.release', { name, lv: mon.level }))) return;
       const selUid = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i]?.uid;
       player.pc.splice(i, 1);
+      takeItem(mon, player.bag, data); // o que segurava volta para a mochila
       // a seleção acompanha quem estava selecionado (ou volta para o 1º do time)
       const at = player.pc.findIndex((m) => m.uid === selUid);
       if (teamSel.where === 'pc') teamSel = at >= 0 ? { where: 'pc', i: at } : { where: 'party', i: 0 };
       savePlayer(player);
       sound.sfx('click');
       toast(t('app.toast.released', { name }));
+      return renderTeam();
+    }
+    if (act === 'take') { // tira o item que o selecionado segura (volta para a mochila)
+      const mon = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i];
+      const old = mon && takeItem(mon, player.bag, data);
+      if (!old) return;
+      savePlayer(player);
+      sound.sfx('click');
+      toast(t('app.hold.back', { item: data.items[old].display_name }));
       return renderTeam();
     }
     if (act === 'to-pc') { // `arg`: posição no time (botão de ícone do slot)
@@ -1498,6 +1513,9 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           <span class="sum-cp"><strong>CP ${combatPower(mon, data)}</strong> ${starsHtml(ivStars(mon))}</span>
           ${xpBar(monCapped(mon, data, levelCap(player.location || data.kanto.start, null)), `${expPct}%`, t('app.team.exp', { exp: mon.exp, next: hi }))}
           <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong>${ability?.description ? ` <span class="muted">· ${ability.description}</span>` : ''}</p>
+          ${mon.held ? `<p class="sum-held"><span class="muted">${t('app.team.holding')}:</span>
+            <img src="${data.items[mon.held].image}" alt="" width="20" height="20"><strong>${data.items[mon.held].display_name}</strong>
+            <button type="button" class="pager-btn sum-take" data-act="take" title="${t('app.team.take')}" aria-label="${t('app.team.take')}">${RELEASE_ICON}</button></p>` : ''}
         </div>
       </div>`,
       stats: `<div class="t-stats" role="group" aria-label="${t('app.team.stats')}">${statCells}</div>`,
@@ -1648,19 +1666,22 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       + (bagSel === RARE_CANDY ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.droppedRare')}</p>` : '');
     // Usar: abre a escolha entre os Pokémon do time; quem não pode receber o item fica desabilitado
     const tLv = trainerLevel(player.trainer_exp, data.growth);
+    // item de segurar: o botão é Segurar (quem já segura este mesmo fica desabilitado)
+    const hold = it && isHoldItem(bagSel);
     const useBtn = it && usableItem(it) && !bagUse
-      ? `<button type="button" class="btn bag-use" data-use-open${bag[bagSel] > 0 ? '' : ' disabled'}>${t('app.bag.use')}</button>` : '';
+      ? `<button type="button" class="btn bag-use" data-use-open${bag[bagSel] > 0 ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button>` : '';
     const picker = it && bagUse ? `<div class="use-pick">
-        <span class="view-title">${t('app.bag.useOn')}</span>
+        <span class="view-title">${t(hold ? 'app.bag.holdOn' : 'app.bag.useOn')}</span>
         <ul class="use-mons">${player.party.map((m, i) => {
           const sp = data.pokemon[m.species];
           const max = statsOf(m, data, tLv).hp;
           const hp = m.hp ?? max;
-          const ok = canUseItem(bagSel, m, data, bag, tLv);
-          const tip = `${m.nickname || sp.display_name} ${lvText(m.level)} · ${t('app.bag.hp', { hp, max })}${ok ? '' : ` · ${t('app.bag.cantUse')}`}`;
+          const ok = hold ? m.held !== bagSel : canUseItem(bagSel, m, data, bag, tLv);
+          const heldIt = m.held && data.items[m.held];
+          const tip = `${m.nickname || sp.display_name} ${lvText(m.level)} · ${t('app.bag.hp', { hp, max })}${heldIt ? ` · ${t('app.team.holding')}: ${heldIt.display_name}` : ''}${ok ? '' : ` · ${t(hold ? 'app.bag.alreadyHolds' : 'app.bag.cantUse')}`}`;
           return `<li><button type="button" class="use-mon${isAlive(m) ? '' : ' out'}" data-use="${i}" title="${tip}"${ok ? '' : ' disabled'}>
             <span class="picon" style="background-image:url(${sp.images.icon})"></span>
-            <span class="use-name">${m.nickname || sp.display_name}${m.shiny ? ' ✨' : ''}</span>
+            <span class="use-name">${m.nickname || sp.display_name}${m.shiny ? ' ✨' : ''}${heldIt ? `<img class="held-icon" src="${heldIt.image}" alt="" width="16" height="16">` : ''}</span>
             <span class="use-lv">${lvText(m.level)}${statusBadge(m)}</span>
             <span class="bar hp"><span style="width:${Math.round((hp / max) * 100)}%"></span></span></button></li>`;
         }).join('')}</ul>
@@ -1682,7 +1703,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       sound.sfx('click');
       renderBag();
     });
-    detail.querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => useOn(Number(b.dataset.use))));
+    detail.querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => (hold ? holdOn : useOn)(Number(b.dataset.use))));
     // no celular o detalhe é baixo: rola até a escolha do Pokémon
     detail.querySelector('.use-pick')?.scrollIntoView({ block: 'nearest' });
   }
@@ -1699,6 +1720,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     if (res.healed) msgs.push(t('app.use.healed', { name, n: res.healed }));
     if (res.revived != null) msgs.push(t('app.use.revived', { name, hp: res.revived }));
     if (res.cured) msgs.push(t('app.use.cured', { name, cure: STATUS[res.cured].cure }));
+    if (res.stat) msgs.push(t('app.use.vitamin', { name, stat: STAT_NAMES[res.stat] }));
     if (res.levels?.length) msgs.push(t('app.use.level', { name, level: mon.level }));
     for (const n of res.learned ?? []) msgs.push(t('app.use.learned', { name, move: data.moves[n].display_name }));
     if (res.evolved?.length) {
@@ -1709,6 +1731,21 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     savePlayer(player);
     bagUse = false;
     toast(msgs.join(' '), 'good');
+    renderBag();
+  }
+
+  // dá o item selecionado para o Pokémon `i` do time segurar (o que ele tinha volta para a mochila)
+  function holdOn(i) {
+    const player = withProgress(loadPlayer());
+    const mon = player.party[i];
+    const res = mon && holdItem(mon, bagSel, player.bag, data);
+    if (!res) return;
+    const name = mon.nickname || data.pokemon[mon.species].display_name;
+    savePlayer(player);
+    bagUse = false;
+    sound.sfx('menu');
+    toast(t('app.hold.done', { name, item: data.items[bagSel].display_name })
+      + (res.old ? ` ${t('app.hold.back', { item: data.items[res.old].display_name })}` : ''), 'good');
     renderBag();
   }
 

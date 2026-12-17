@@ -440,6 +440,61 @@
   "image": "assets/items/sacred-ash.png"
  },
  {
+  "id": 45,
+  "name": "hp-up",
+  "display_name": "HP Up",
+  "price": 9800,
+  "pocket": "items",
+  "category": "vitamins",
+  "effect": "Raises the base HP of a Pokémon (+10 EVs, up to 100).",
+  "description": "A nutritious drink for POKéMON. It raises the base HP of one POKéMON.",
+  "image": "assets/items/hp-up.png"
+ },
+ {
+  "id": 46,
+  "name": "protein",
+  "display_name": "Protein",
+  "price": 9800,
+  "pocket": "items",
+  "category": "vitamins",
+  "effect": "Raises the base Attack of a Pokémon (+10 EVs, up to 100).",
+  "description": "A nutritious drink for POKéMON. It raises the base ATTACK stat of one POKéMON.",
+  "image": "assets/items/protein.png"
+ },
+ {
+  "id": 47,
+  "name": "iron",
+  "display_name": "Iron",
+  "price": 9800,
+  "pocket": "items",
+  "category": "vitamins",
+  "effect": "Raises the base Defense of a Pokémon (+10 EVs, up to 100).",
+  "description": "A nutritious drink for POKéMON. It raises the base DEFENSE stat of one POKéMON.",
+  "image": "assets/items/iron.png"
+ },
+ {
+  "id": 48,
+  "name": "carbos",
+  "display_name": "Carbos",
+  "price": 9800,
+  "pocket": "items",
+  "category": "vitamins",
+  "effect": "Raises the base Speed of a Pokémon (+10 EVs, up to 100).",
+  "description": "A nutritious drink for POKéMON. It raises the base SPEED stat of one POKéMON.",
+  "image": "assets/items/carbos.png"
+ },
+ {
+  "id": 49,
+  "name": "calcium",
+  "display_name": "Calcium",
+  "price": 9800,
+  "pocket": "items",
+  "category": "vitamins",
+  "effect": "Raises the base Sp. Atk of a Pokémon (+10 EVs, up to 100).",
+  "description": "A nutritious drink for POKéMON. It raises the base SP. ATK stat of one POKéMON.",
+  "image": "assets/items/calcium.png"
+ },
+ {
   "id": 50,
   "name": "rare-candy",
   "display_name": "Rare Candy",
@@ -449,6 +504,17 @@
   "effect": "Raises a Pokémon's level by one.",
   "description": "A candy that is packed with energy. It raises the level of a POKéMON by one.",
   "image": "assets/items/rare-candy.png"
+ },
+ {
+  "id": 52,
+  "name": "zinc",
+  "display_name": "Zinc",
+  "price": 9800,
+  "pocket": "items",
+  "category": "vitamins",
+  "effect": "Raises the base Sp. Def of a Pokémon (+10 EVs, up to 100).",
+  "description": "A nutritious drink for POKéMON. It raises the base SP. DEF stat of one POKéMON.",
+  "image": "assets/items/zinc.png"
  },
  {
   "id": 81,
@@ -677,7 +743,7 @@
   "price": 100,
   "pocket": "items",
   "category": "type-enhancement",
-  "effect": "Held: Bug-Type moves from holder do 20% more damage.",
+  "effect": "Held: Bug-type moves deal 20% more damage.",
   "description": "An item to be held by a POKéMON. A shiny silver powder that boosts the power of BUG-type moves.",
   "image": "assets/items/silver-powder.png"
  },
@@ -699,9 +765,20 @@
   "price": 200,
   "pocket": "items",
   "category": "training",
-  "effect": "Held: Increases EXP earned in battle by 50%.",
+  "effect": "Held: gains 50% more EXP in battle.",
   "description": "An item to be held by a POKéMON. An egg filled with happiness that earns extra EXP. points in battle.",
   "image": "assets/items/lucky-egg.png"
+ },
+ {
+  "id": 210,
+  "name": "metal-coat",
+  "display_name": "Metal Coat",
+  "price": 100,
+  "pocket": "items",
+  "category": "type-enhancement",
+  "effect": "Held: Steel-type moves deal 20% more damage.",
+  "description": "An item to be held by a POKéMON. A special metallic film that boosts the power of STEEL-type moves.",
+  "image": "assets/items/metal-coat.png"
  },
  {
   "id": 214,
@@ -710,7 +787,7 @@
   "price": 100,
   "pocket": "items",
   "category": "type-enhancement",
-  "effect": "Held: Ground-Type moves from holder do 20% more damage.",
+  "effect": "Held: Ground-type moves deal 20% more damage.",
   "description": "An item to be held by a POKéMON. A loose, silky sand that boosts the power of GROUND-type moves.",
   "image": "assets/items/soft-sand.png"
  },
@@ -721,9 +798,42 @@
   "price": 100,
   "pocket": "items",
   "category": "type-enhancement",
-  "effect": "Held: Rock-Type moves from holder do 20% more damage.",
+  "effect": "Held: Rock-type moves deal 20% more damage.",
   "description": "An item to be held by a POKéMON. An unbreakable stone that boosts the power of ROCK-type moves.",
   "image": "assets/items/hard-stone.png"
+ },
+ {
+  "id": 216,
+  "name": "miracle-seed",
+  "display_name": "Miracle Seed",
+  "price": 100,
+  "pocket": "items",
+  "category": "type-enhancement",
+  "effect": "Held: Grass-type moves deal 20% more damage.",
+  "description": "An item to be held by a POKéMON. A seed imbued with life that boosts the power of GRASS-type moves.",
+  "image": "assets/items/miracle-seed.png"
+ },
+ {
+  "id": 217,
+  "name": "black-glasses",
+  "display_name": "Black Glasses",
+  "price": 100,
+  "pocket": "items",
+  "category": "type-enhancement",
+  "effect": "Held: Dark-type moves deal 20% more damage.",
+  "description": "An item to be held by a POKéMON. A shady-looking pair of glasses that boosts DARK-type moves.",
+  "image": "assets/items/black-glasses.png"
+ },
+ {
+  "id": 218,
+  "name": "black-belt",
+  "display_name": "Black Belt",
+  "price": 100,
+  "pocket": "items",
+  "category": "type-enhancement",
+  "effect": "Held: Fighting-type moves deal 20% more damage.",
+  "description": "An item to be held by a POKéMON. A belt that boosts determination and FIGHTING-type moves.",
+  "image": "assets/items/black-belt.png"
  },
  {
   "id": 219,
@@ -732,9 +842,20 @@
   "price": 100,
   "pocket": "items",
   "category": "type-enhancement",
-  "effect": "Held: Electric-Type moves from holder do 20% more damage.",
+  "effect": "Held: Electric-type moves deal 20% more damage.",
   "description": "An item to be held by a POKéMON. A powerful magnet that boosts the power of ELECTRIC-type moves.",
   "image": "assets/items/magnet.png"
+ },
+ {
+  "id": 220,
+  "name": "mystic-water",
+  "display_name": "Mystic Water",
+  "price": 100,
+  "pocket": "items",
+  "category": "type-enhancement",
+  "effect": "Held: Water-type moves deal 20% more damage.",
+  "description": "An item to be held by a POKéMON. A teardrop-shaped gem that boosts the power of WATER-type moves.",
+  "image": "assets/items/mystic-water.png"
  },
  {
   "id": 221,
@@ -743,7 +864,7 @@
   "price": 100,
   "pocket": "items",
   "category": "type-enhancement",
-  "effect": "Held: Flying-Type moves from holder do 20% more damage.",
+  "effect": "Held: Flying-type moves deal 20% more damage.",
   "description": "An item to be held by a POKéMON. A long, sharp beak that boosts the power of FLYING-type moves.",
   "image": "assets/items/sharp-beak.png"
  },
@@ -754,7 +875,7 @@
   "price": 100,
   "pocket": "items",
   "category": "type-enhancement",
-  "effect": "Held: Poison-Type moves from holder do 20% more damage.",
+  "effect": "Held: Poison-type moves deal 20% more damage.",
   "description": "An item to be held by a POKéMON. A small, poisonous barb that boosts the power of POISON-type moves.",
   "image": "assets/items/poison-barb.png"
  },
@@ -765,7 +886,7 @@
   "price": 100,
   "pocket": "items",
   "category": "type-enhancement",
-  "effect": "Held: Ice-Type moves from holder do 20% more damage.",
+  "effect": "Held: Ice-type moves deal 20% more damage.",
   "description": "An item to be held by a POKéMON. A piece of ice that repels heat and boosts ICE-type moves.",
   "image": "assets/items/never-melt-ice.png"
  },
@@ -776,7 +897,7 @@
   "price": 100,
   "pocket": "items",
   "category": "type-enhancement",
-  "effect": "Held: Ghost-Type moves from holder do 20% more damage.",
+  "effect": "Held: Ghost-type moves deal 20% more damage.",
   "description": "An item to be held by a POKéMON. A sinister, eerie tag that boosts GHOST-type moves.",
   "image": "assets/items/spell-tag.png"
  },
@@ -787,9 +908,20 @@
   "price": 100,
   "pocket": "items",
   "category": "type-enhancement",
-  "effect": "Held: Psychic-Type moves from holder do 20% more damage.",
+  "effect": "Held: Psychic-type moves deal 20% more damage.",
   "description": "An item to be held by a POKéMON. A spoon imbued with telekinetic power boosts PSYCHIC-type moves.",
   "image": "assets/items/twisted-spoon.png"
+ },
+ {
+  "id": 226,
+  "name": "charcoal",
+  "display_name": "Charcoal",
+  "price": 9800,
+  "pocket": "items",
+  "category": "type-enhancement",
+  "effect": "Held: Fire-type moves deal 20% more damage.",
+  "description": "An item to be held by a POKéMON. A combustible fuel that boosts the power of FIRE-type moves.",
+  "image": "assets/items/charcoal.png"
  },
  {
   "id": 227,
@@ -798,9 +930,20 @@
   "price": 100,
   "pocket": "items",
   "category": "type-enhancement",
-  "effect": "Held: Dragon-Type moves from holder do 20% more damage.",
+  "effect": "Held: Dragon-type moves deal 20% more damage.",
   "description": "An item to be held by a POKéMON. A hard and sharp fang that boosts the power of DRAGON-type moves.",
   "image": "assets/items/dragon-fang.png"
+ },
+ {
+  "id": 228,
+  "name": "silk-scarf",
+  "display_name": "Silk Scarf",
+  "price": 100,
+  "pocket": "items",
+  "category": "type-enhancement",
+  "effect": "Held: Normal-type moves deal 20% more damage.",
+  "description": "An item to be held by a POKéMON. A sumptuous scarf that boosts the power of NORMAL-type moves.",
+  "image": "assets/items/silk-scarf.png"
  },
  {
   "id": 234,
