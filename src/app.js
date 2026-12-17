@@ -1015,6 +1015,7 @@ function withProgress(player) {
   // automáticos da batalha (healAt: fração do PS abaixo da qual a cura usa Poção) e a
   // prioridade de Poções, remédios de status, Revives e bolas
   p.auto ??= { heal: true, catch: true, catchMode: 'new', healAt: AUTO_HEAL_AT }; // heal: Poções, Full Heal e Revives
+  p.battle_speed ??= 1;
   p.potion_prefs ??= DEFAULT_POTION_PREFS.map((x) => ({ ...x }));
   p.cure_prefs ??= DEFAULT_CURE_PREFS.map((x) => ({ ...x }));
   p.revive_prefs ??= DEFAULT_REVIVE_PREFS.map((x) => ({ ...x }));

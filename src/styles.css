@@ -1231,3 +1231,16 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .about-pix { width: auto; padding: 8px 14px; font-size: 7px; }
 /* a mensagem de copiado já tem o espaço reservado: o layout não pula quando ela aparece */
 #about-pix-status { display: block; min-height: 1.5em; }
+
+/* velocidade da batalha: no canto de baixo à direita do palco */
+.speed { position: absolute; right: 2%; bottom: 4%; z-index: 2; display: flex; gap: 3px; }
+.speed-btn {
+  padding: 4px 6px; font: 7px var(--px); color: var(--ink); background: color-mix(in srgb, var(--panel) 85%, transparent);
+  border: 2px solid var(--line); border-radius: 5px; cursor: pointer;
+}
+.speed-btn[aria-pressed="true"] { background: var(--tile-on); }
+.speed-btn:disabled { opacity: .45; cursor: not-allowed; }
+.speed-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* captura automática ainda bloqueada pelo nível: o rótulo apagado */
+.auto-row.locked { cursor: default; }
+.auto-row.locked .auto-toggle, .auto-row.locked .auto-toggle input { cursor: not-allowed; }

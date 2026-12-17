@@ -103,6 +103,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <div class="foe" id="battle-foe"></div>
         <img class="me-img" id="battle-me-img" alt="">
         <div class="fx" id="battle-fx" aria-hidden="true"></div>
+        <div class="speed" id="battle-speed" role="group" aria-label="Velocidade da batalha"></div>
       </div>
       </div>
       <div class="me">
@@ -249,7 +250,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // rAF para sozinho com a aba escondida; ao voltar, o salto de tempo é limitado (sem compensar)
   function tick(now) {
     raf = requestAnimationFrame(tick);
-    const dt = Math.max(0, Math.min((now - last) / 1000, 0.25));
+    const dt = Math.max(0, Math.min((now - last) / 1000, 0.25)) * speed();
     last = now;
     const me = active();
     const foe = queue[0];
@@ -376,9 +377,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // captura automática: logo depois do derrotado virar cinza (todos ou só os novos)
   // (também os cinzas que já estavam esperando, do mais antigo ao mais novo, um por vez)
   let catching = false;
-  const wantsCatch = (mon) => player.auto.catch && (player.auto.catchMode === 'all' || isNewCatch(mon, player.dex));
+  // captura automática: ligada e já liberada pelo nível de treinador
+  const autoCatchOn = () => player.auto.catch && tLevel() >= AUTO_CATCH_LEVEL;
+  const wantsCatch = (mon) => autoCatchOn() && (player.auto.catchMode === 'all' || isNewCatch(mon, player.dex));
   function autoCatch() {
-    if (catching || !player.auto.catch) return;
+    if (catching || !autoCatchOn()) return;
     const next = grays.find((g) => wantsCatch(g.mon));
     if (!next) return;
     catching = true;
@@ -389,7 +392,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       // nesse caso segue para o próximo pendente em vez de parar até a próxima derrota
       if (grays.includes(next) && wantsCatch(next.mon)) capture(next.mon.uid);
       autoCatch(); // o próximo pendente, se houver
-    }, 450);
+    }, 450 / speed());
   }
 
   // gasta a 1ª bola habilitada (na ordem de prioridade) que o jogador tem
@@ -663,6 +666,23 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // treinador no cabeçalho: retrato, nível e XP até o próximo nível
   function drawTrainer() {
     $('hdr-trainer').innerHTML = trainerChipHtml(player, people, data, levelCap(sec, trainers)); // no cabeçalho, com o limite da batalha
+    drawSpeed(); // subir de nível pode liberar uma velocidade (e a captura automática)
+    drawFoot();
+  }
+
+  // velocidade escolhida, se já liberada (senão, a maior liberada)
+  const speedOk = (x) => tLevel() >= (BATTLE_SPEEDS.find((s) => s.x === x)?.level ?? Infinity);
+  const speed = () => (speedOk(player.battle_speed) ? player.battle_speed
+    : Math.max(...BATTLE_SPEEDS.filter((s) => speedOk(s.x)).map((s) => s.x)));
+  // botões x1/x2/x3 no canto do palco; os bloqueados mostram o nível que libera
+  function drawSpeed() {
+    const el = $('battle-speed');
+    if (!el) return;
+    patchHtml(el, BATTLE_SPEEDS.map(({ x, level }) => {
+      const ok = speedOk(x);
+      return `<button type="button" class="speed-btn" data-speed="${x}" aria-pressed="${speed() === x}"${ok ? '' : ' disabled'}
+        title="${ok ? `Velocidade ×${x}` : `Libera no Nv. ${level} de Treinador`}">×${x}</button>`;
+    }).join(''));
   }
 
   // Poções e bolas fixas, com checkbox de habilitar e arrastar para definir a prioridade;
@@ -682,6 +702,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <img src="${it.image}" alt="" width="24" height="24"><span class="pref-qty">×${n}</span></li>`;
     }).join('');
     const { heal, catch: auto, catchMode, healAt } = player.auto;
+    const catchOpen = tLevel() >= AUTO_CATCH_LEVEL;
     const pctOpts = [10, 20, 30, 40, 50, 60, 70, 80, 90].map((n) =>
       `<option value="${n}"${Math.round(healAt * 100) === n ? ' selected' : ''}>PS &lt; ${n}%</option>`).join('');
     patchHtml($('battle-foot'), `
@@ -698,9 +719,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
           <select id="heal-at">${pctOpts}</select>
         </span>
       </div>
-      <div class="auto-row${auto ? '' : ' off'}">
-        <label class="auto-toggle" title="Captura automática: joga a 1ª bola habilitada nos derrotados">
-          <input type="checkbox" data-auto="catch"${auto ? ' checked' : ''}> Captura</label>
+      <div class="auto-row${auto && catchOpen ? '' : ' off'}${catchOpen ? '' : ' locked'}">
+        <label class="auto-toggle" title="${catchOpen ? 'Captura automática: joga a 1ª bola habilitada nos derrotados'
+          : `Captura automática: libera no Nv. ${AUTO_CATCH_LEVEL} de Treinador (a captura manual já funciona)`}">
+          <input type="checkbox" data-auto="catch"${auto && catchOpen ? ' checked' : ''}${catchOpen ? '' : ' disabled'}> Captura${catchOpen ? '' : ' 🔒'}</label>
         <ol class="prefs" aria-label="Bolas, em ordem de prioridade">${row('ball', player.ball_prefs)}</ol>
         <span class="select auto-mode">
           <label class="sr-only" for="catch-mode">O que capturar</label>
@@ -831,6 +853,13 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (evo) return evolveMon(evo.dataset.evolve, Number(evo.dataset.arg));
     const sw = e.target.closest('[data-swap]');
     if (sw) return switchTo(sw.dataset.swap);
+    const sp = e.target.closest('[data-speed]');
+    if (sp && !sp.disabled) {
+      player.battle_speed = Number(sp.dataset.speed);
+      save();
+      sound.sfx('click');
+      return drawSpeed();
+    }
   });
   // efeito de clique na linha do golpe e na faixa da cura/captura automática: afunda de leve.
   // Vai por animate() porque o patchHtml apagaria uma classe posta no elemento
