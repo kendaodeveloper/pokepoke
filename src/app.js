@@ -77,9 +77,10 @@ function showStep(name) {
 }
 
 // aviso curto que some sozinho (level up, captura, time desmaiado…)
-// avisos empilhados logo abaixo do cabeçalho: cada um com a cor do tipo (good: verde, bad:
-// vermelho, info: neutro), um ícone e o tempo pelo tamanho do texto; clicar fecha. Os novos
-// entram em cima; no máximo TOAST_MAX na tela (o mais antigo sai)
+// avisos na linha dos ícones do menu: cada um com a cor do tipo (good: verde, bad: vermelho,
+// info: neutro), um ícone e o tempo pelo tamanho do texto; clicar fecha. Vários ao mesmo tempo
+// ficam sobrepostos no mesmo lugar, o mais novo por cima (some e aparece o de baixo); no máximo
+// TOAST_MAX guardados (o mais antigo sai)
 const TOAST_MAX = 4;
 const TOAST_ICONS = { good: '✓', bad: '!', info: 'i' };
 function toast(text, kind = 'info') {
@@ -89,6 +90,7 @@ function toast(text, kind = 'info') {
   el.setAttribute('role', kind === 'bad' ? 'alert' : 'status');
   el.innerHTML = `<span class="toast-icon" aria-hidden="true">${TOAST_ICONS[kind] ?? 'i'}</span><span class="toast-text"></span>`;
   el.querySelector('.toast-text').textContent = text;
+  el.title = text; // o texto inteiro, se não couber nas 2 linhas
   const ms = Math.min(7000, 3000 + text.length * 45);
   el.style.setProperty('--life', `${ms}ms`);
   const close = () => {
@@ -98,8 +100,8 @@ function toast(text, kind = 'info') {
   };
   el.addEventListener('click', close);
   setTimeout(close, ms);
-  box.prepend(el);
-  [...box.children].slice(TOAST_MAX).forEach((old) => old.remove());
+  box.append(el); // o último na ordem é o que fica por cima
+  [...box.children].slice(0, -TOAST_MAX).forEach((old) => old.remove());
 }
 
 function playCry(src) {
