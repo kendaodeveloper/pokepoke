@@ -679,7 +679,7 @@ img, .walker { image-rendering: pixelated; }
 .log-trainer { box-shadow: inset 3px 0 0 var(--line); }
 
 /* palco: o cenário do FireRed (240×112) com as duas plataformas; as posições em % seguem o
-   jogo (selvagem centrado em x 176, jogador em x 72; sprites de 64 px = 26.7% da largura).
+   jogo (selvagem centrado em x 176, jogador em x 63,5, o centro da plataforma dele; sprites de 64 px = 26.7% da largura).
    Ocupa todo o espaço que sobra na coluna da batalha (.stage-wrap): com pouca altura, encolhe
    mantendo a proporção; com altura sobrando, fica com a largura toda e cresce para cima, com o
    céu (1ª linha do cenário, de uma cor só) esticado atrás. Por isso tudo é medido a partir da
@@ -713,7 +713,8 @@ img, .walker { image-rendering: pixelated; }
    Referências: Pidgey de frente (13) e Charmander de costas (10) */
 .stage .foe { position: absolute; left: 60%; bottom: calc((46.44 - var(--pad, 13)) * 100cqw / 240); width: 26.7%; }
 .stage .foe-img { display: block; width: 100%; height: auto; }
-.stage .me-img { position: absolute; left: 16.6%; bottom: calc((-0.08 - var(--pad, 10)) * 100cqw / 240); width: 26.7%; height: auto; }
+/* centro do sprite (64px) no centro da plataforma do jogador no cenário: x 63,5 de 240 → left (63,5 − 32) / 240 */
+.stage .me-img { position: absolute; left: 13.125%; bottom: calc((-0.08 - var(--pad, 10)) * 100cqw / 240); width: 26.7%; height: auto; }
 .foe-info {
   position: absolute; left: 3%; top: 6%; z-index: 1;
   display: grid; gap: 4px; min-width: 34%; padding: 5px 8px;
@@ -753,7 +754,7 @@ img, .walker { image-rendering: pixelated; }
 .gray.is-new { animation: to-gray .4s ease-out; }
 @keyframes to-gray { from { translate: 120px 0; opacity: 0; } }
 /* o que sai (empurrado por um novo): desliza para a esquerda a partir de onde estava (o JS põe o left) e some */
-.gray.is-out { position: absolute; margin: 0; pointer-events: none; animation: from-gray .4s ease-in forwards; } /* no palco (o JS põe left/top), atrás do sprite do jogador */
+.gray.is-out { position: absolute; z-index: 1; margin: 0; pointer-events: none; animation: from-gray .4s ease-in forwards; } /* no palco (o JS põe left/top), na frente do sprite do jogador, como a lista */
 @keyframes from-gray { to { translate: -120px 0; opacity: 0; } } /* o espelho da entrada (to-gray) */
 /* (os que saem ficam presos à base da lista: com a lista vazia ela não tem altura) */
 /* tentou capturar: o Pokémon some rápido e a bola, com o ✓ (verde, pegou) ou ✗ (vermelho, escapou)

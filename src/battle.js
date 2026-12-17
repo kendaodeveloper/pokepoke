@@ -590,7 +590,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // o que saiu (sprite + bola) desliza para a esquerda a partir de onde estava, fora do fluxo,
     // sumindo aos poucos (o espelho da entrada dos novos), e é removido no fim da animação
     // (fora do fluxo, na posição de antes; só visual: a bola dele não captura mais)
-    // `behind`: vai direto no palco, antes do sprite do jogador (por trás dele), em vez de na lista
+    // `behind`: vai direto no palco (fora da lista, que é redesenhada), na frente do sprite do jogador
     const ghost = (mon, html, cls, mark = '', behind = false) => {
       const li = document.createElement(behind ? 'div' : 'li');
       li.className = `gray ${cls}`;
@@ -602,7 +602,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       if (behind) {
         const stage = $('battle-stage');
         const st = stage.getBoundingClientRect();
-        stage.insertBefore(li, $('battle-me-img'));
+        stage.appendChild(li);
         li.style.left = `${(was?.left ?? box.getBoundingClientRect().left) - st.left - stage.clientLeft}px`;
         li.style.top = `${(was?.top ?? box.getBoundingClientRect().top) - st.top - stage.clientTop}px`;
         return;
@@ -611,7 +611,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       li.style.left = was == null ? '-34px' : `${was.left - box.getBoundingClientRect().left}px`;
     };
     if (leaving) {
-      ghost(leaving.mon, oldHtml, 'is-out', '', true); // sai deslizando por trás do Pokémon do jogador
+      ghost(leaving.mon, oldHtml, 'is-out', '', true); // sai deslizando para a esquerda, na frente do Pokémon do jogador
       leaving = null;
     }
     // tentou capturar: o Pokémon some e a bola desce, para e some, com ✓ verde (pegou) ou ✗ vermelho (escapou) nela
