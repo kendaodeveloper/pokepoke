@@ -1089,7 +1089,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     teamUid = mon.uid;
     $('view-team').innerHTML = `
       <div class="team-body">
-        <ul class="slots t-party">${slots}</ul>
+        <div class="t-party-wrap"><span class="view-title">Equipe</span><ul class="slots t-party">${slots}</ul></div>
         ${sum.head}
         <span class="view-title t-moves-title">Movimentos</span>
         ${sum.stats}
@@ -1407,14 +1407,14 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       t.setAttribute('aria-pressed', String(id === dexSel));
       t.title = caught ? p.display_name : '???';
     }
-    $('subtitle').textContent = `Pokédex · ${dex.caught.length}/${allIds.length} capturados`; // no cabeçalho
+    $('subtitle').textContent = `Pokédex · ${dex.caught.length}/${allIds.length} Pokémons capturados`; // no cabeçalho
   }
 
   function drawDexDetail() {
     const box = $('dex-detail');
     const { dex } = withProgress(loadPlayer());
     if (!dexSel || !dex.caught.includes(dexSel)) {
-      box.innerHTML = '<p class="muted">Escolha um Pokémon capturado.</p>';
+      box.innerHTML = '<p class="muted">Escolha um Pokémon.</p>';
       return;
     }
     const p = data.pokemon[dexSel];

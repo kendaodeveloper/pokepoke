@@ -439,7 +439,11 @@ img, .walker { image-rendering: pixelated; }
     "others others pc";
 }
 .slots { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 52px; gap: 6px; align-content: start; min-height: 0; }
-.t-party { grid-area: party; }
+/* "Equipe" em cima dos 6; quem define a altura são as linhas ao lado (contain: size): os
+   slots se espremem nela */
+.t-party-wrap { grid-area: party; display: flex; flex-direction: column; gap: 6px; min-height: 0; contain: size; }
+.t-party-wrap > .view-title { flex: none; }
+.t-party { flex: 1; grid-auto-rows: auto; grid-template-rows: repeat(6, minmax(0, 52px)); }
 .t-head { grid-area: head; }
 .t-moves-title { grid-area: mv-t; align-self: end; }
 .t-stats {
@@ -1156,6 +1160,8 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
     grid-template-areas: "party" "head" "st" "mv-t" "mv" "others" "pc";
   }
   .t-moves { grid-template-columns: minmax(0, 1fr); }
+  .t-party-wrap { contain: none; }
+  .t-party { grid-template-rows: none; }
   /* Sobre no celular: a logo em cima, menor, e o texto embaixo */
   .about { overflow-y: auto; justify-content: flex-start; }
   .about-inner { flex-direction: column; align-items: center; gap: 16px; }
