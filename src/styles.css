@@ -15,6 +15,11 @@
   --shadow: #c9c3b0;
   --px: 'Press Start 2P', ui-monospace, monospace;
   --gap: 12px;
+  /* fundo do cartão de treinador: normal, com as 8 insígnias e Campeão */
+  --card-normal: linear-gradient(135deg, #e3eefc, #c9dcf5);
+  --card-badges: linear-gradient(135deg, #f4f6f9, #cfd5de);
+  --card-champion: linear-gradient(135deg, #fff3c4, #f2c94c);
+  --card-inset: rgba(255, 255, 255, .55); /* retrato e insígnias sobre a cor do cartão */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -29,6 +34,10 @@
     --shadow: #0b0d12;
     --bg-pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges'><g transform='translate%2824 24%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.015%29' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/></g><g transform='translate%2872 72%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.015%29' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/></g></svg>");
     --bg-glow: radial-gradient(ellipse at 50% -10%, #232a3a 0%, transparent 60%);
+    --card-normal: linear-gradient(135deg, #22324d, #1a2538);
+    --card-badges: linear-gradient(135deg, #454b56, #2c3038);
+    --card-champion: linear-gradient(135deg, #6b5418, #3f3110);
+    --card-inset: rgba(0, 0, 0, .22);
   }
 }
 :root[data-theme="dark"] {
@@ -43,6 +52,10 @@
   --shadow: #0b0d12;
   --bg-pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges'><g transform='translate%2824 24%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.015%29' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/></g><g transform='translate%2872 72%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.015%29' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/></g></svg>");
   --bg-glow: radial-gradient(ellipse at 50% -10%, #232a3a 0%, transparent 60%);
+  --card-normal: linear-gradient(135deg, #22324d, #1a2538);
+  --card-badges: linear-gradient(135deg, #454b56, #2c3038);
+  --card-champion: linear-gradient(135deg, #6b5418, #3f3110);
+  --card-inset: rgba(0, 0, 0, .22);
 }
 
 /* Tela fixa: nada rola. Cada etapa ocupa exatamente a área visível. */
@@ -649,7 +662,11 @@ img, .walker { image-rendering: pixelated; }
 #view-trainer { align-items: center; justify-content: center; }
 #view-trainer > * { width: min(620px, 100%); }
 /* o cartão em si: moldura com cabeçalho (título e ID), dados + retrato e as insígnias */
-.tcard { flex: none; display: grid; gap: 14px; padding: 16px; border: 3px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 4px 4px 0 var(--shadow); }
+.tcard { flex: none; display: grid; gap: 14px; padding: 16px; border: 3px solid var(--line); border-radius: 12px; background: var(--card-normal); box-shadow: 4px 4px 0 var(--shadow); }
+.tcard-badges { background: var(--card-badges); }
+.tcard-champion { background: var(--card-champion); }
+.tcard .badges { background: var(--card-inset); }
+.tcard .card-pic { background: radial-gradient(circle at 50% 70%, var(--tile-on), var(--card-inset) 70%); }
 .card-body { flex: none; min-height: 0; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
 /* rótulo e valor centralizados na mesma linha (sem caixa alta: a fonte pixel não tem É/Í maiúsculos) */
 .card-info { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center; align-content: center; }
@@ -1336,7 +1353,8 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .chain .picon { width: 24px; height: 24px; }
 
 /* purgar (ao lado do filtro do PC) */
-.pc-purge { flex: none; width: 30px; height: 30px; padding: 0; font-size: 14px; line-height: 1; }
+.pc-purge { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; }
+.pc-purge svg { width: 12px; height: 12px; fill: currentColor; }
 
 /* CP e estrelas (qualidade dos IVs) no resumo da tela de time */
 .sum-cp { display: flex; align-items: center; gap: 8px; font-size: 13px; }

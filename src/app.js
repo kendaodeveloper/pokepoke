@@ -1172,7 +1172,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     `<option value="${k}"${k === pcFilter ? ' selected' : ''}>${f.label}</option>`).join('')}</select></span>
       <button type="button" class="pager-btn pc-purge" data-act="purge"${purgeN ? '' : ' disabled'}
         title="${purgeN ? tn(purgeN, 'app.pc.purgeOne', 'app.pc.purgeMany') : t('app.pc.purgeNone')}"
-        aria-label="${t('app.pc.purgeAria')}">🧹</button>`;
+        aria-label="${t('app.pc.purgeAria')}">${RELEASE_ICON}</button>`;
     const mon = lists[teamSel.where][teamSel.i];
     const sum = summaryParts(mon, player);
     // faixa com rolagem lateral pelas setas (desligadas quando não há o que passar)
@@ -1638,7 +1638,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         <img src="${g.badge_icon}" alt="${g.badge}" width="16" height="16"></li>`;
     }).join('');
     $('view-trainer').innerHTML = `
-      <div class="tcard">
+      <div class="tcard${player.champion ? ' tcard-champion' : player.badges.length >= BADGE_COUNT ? ' tcard-badges' : ''}">
       <div class="view-bar"><span class="view-title">${t('app.card.title')}</span>
         <span class="view-title">${t('app.card.idNo', { n: String(player.trainer_no).padStart(5, '0') })}</span></div>
       <div class="card-body">
