@@ -675,7 +675,8 @@ img, .walker { image-rendering: pixelated; }
   border: 2px solid var(--line); border-radius: 6px;
 }
 .foe-info .muted { font: 8px var(--px); }
-.fighter-name { font: 9px/1.5 var(--px); }
+.fighter-name { display: flex; align-items: center; gap: 6px; font: 9px/1.5 var(--px); }
+.fighter-name .status-badge { margin-left: auto; } /* status no fim, à direita */
 .bar.hp > span { background: #3cb371; transition: width .15s; }
 .bar.cd > span { background: var(--accent); }
 
@@ -795,7 +796,7 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .tc-info { display: grid; gap: 2px; width: 140px; font: 7px var(--px); }
 .tc-info .muted { font: 7px var(--px); }
 
-.caught-icon { vertical-align: -1px; margin-left: 4px; image-rendering: pixelated; }
+.caught-icon { flex: none; image-rendering: pixelated; }
 
 /* dano e avisos flutuando sobre quem apanhou */
 .fx { position: absolute; inset: 0; pointer-events: none; }

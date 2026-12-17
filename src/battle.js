@@ -537,12 +537,14 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     drawGrays(fresh ? grays[grays.length - 1]?.mon.uid : null);
   }
 
-  // caixinha do selvagem: pokébola (espécie já capturada), nome, nível e HP
+  // caixinha do selvagem: pokébola (espécie já capturada), nome, brilho, nível e, no fim à
+  // direita, o status; embaixo o HP
   function drawFoeInfo() {
     const foe = queue[0];
     $('battle-foe-info').innerHTML = `
-      <span class="fighter-name">${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''}${player.dex.caught.includes(foe.mon.species)
-        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="Já capturado" title="Já capturado" width="12" height="12">` : ''} <span class="muted">Nv. ${foe.mon.level}</span>${statusBadge(foe.mon)}</span>
+      <span class="fighter-name">${player.dex.caught.includes(foe.mon.species)
+        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="Já capturado" title="Já capturado" width="12" height="12">` : ''}<span>${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''}</span>
+        <span class="muted">Nv. ${foe.mon.level}</span>${statusBadge(foe.mon)}</span>
       <span class="bar hp"><span id="foe-hp"></span></span>`;
   }
 
