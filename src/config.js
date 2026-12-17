@@ -243,7 +243,7 @@ const EV_TOTAL_MAX = 510;
 
 // --- drops dos selvagens derrotados --------------------------------------------------------
 
-const TREASURE_CHANCE = 0.05;        // chance de um selvagem derrotado soltar um tesouro
+const TREASURE_CHANCE = 0.075;       // chance de um selvagem derrotado soltar um tesouro
 const TREASURES = [                  // sorteio por peso entre os liberados pelo nível do selvagem
   { item: 'tiny-mushroom', weight: 40, min: 1 },
   { item: 'pearl', weight: 30, min: 1 },
