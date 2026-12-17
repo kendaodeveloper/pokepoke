@@ -6,6 +6,7 @@ const QUEUE_SIZE = 3; // selvagem ativo + 2 esperando
 const CAUGHT_SOUND = 'assets/sfx/caught.mp3'; // mus_caught_intro, renderizado com o soundfont das músicas
 const SHINY_SOUND = 'assets/sfx/shiny.mp3';   // se_shiny (o brilho), com o mesmo soundfont
 const HEAL_SOUND = 'assets/sfx/heal.mp3';     // mus_heal (cura do Centro Pokémon), com o mesmo soundfont
+const DEFEAT_SOUND = 'assets/sfx/defeat.mp3'; // mus_too_bad (derrota: time todo desmaiado), com o mesmo soundfont
 
 // troca o conteúdo de `el` por `html` mexendo só no que mudou. Os elementos continuam os
 // mesmos, então um clique não se perde quando a tela é redesenhada entre apertar e soltar

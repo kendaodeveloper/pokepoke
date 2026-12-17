@@ -1751,6 +1751,7 @@ async function main() {
     trainers,
     // time todo desmaiado: volta para o último Pokémon Center (em Pallet, para casa), curado
     onWipe: (lostTo) => {
+      playCry(DEFEAT_SOUND); // o jingle de derrota (selvagens, ginásio ou Liga)
       const p = withProgress(loadPlayer());
       healParty(p.party);
       savePlayer({ ...p, location: p.center, cell: null });

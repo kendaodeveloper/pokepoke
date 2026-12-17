@@ -647,7 +647,7 @@ img, .walker { image-rendering: pixelated; }
 
 .battle { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; }
 .battle-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; }
-.battle-main { min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+.battle-main { min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; container-type: inline-size; }
 
 /* log lateral: últimos acontecimentos, o mais novo em cima */
 .battle-log { min-height: 0; display: flex; flex-direction: column; gap: 6px; padding-left: 12px; border-left: 2px solid var(--tile); }
@@ -677,6 +677,15 @@ img, .walker { image-rendering: pixelated; }
    céu (1ª linha do cenário, de uma cor só) esticado atrás. Por isso tudo é medido a partir da
    base, em px do cenário: 1 px = 100cqw / 240 (largura do palco) */
 .stage-wrap { flex: 1 1 0; min-height: 140px; container-type: size; display: flex; justify-content: center; }
+/* teto: a proporção do cenário na largura toda (+ a borda); em tela alta o palco para aí e a
+   altura que sobra vai para os golpes e o time (.me cresce); o registro já ocupa a coluna dele */
+@media (min-width: 721px) {
+  /* o palco tem prioridade no espaço (flex-grow alto): só o que passar do teto dele vai para .me */
+  .stage-wrap { flex-grow: 1000; max-height: calc((100cqw - 6px) * 112 / 240 + 6px); }
+  .me { flex: 1 0 auto; grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; }
+  .me > .me-moves { align-self: stretch; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .me-moves > li:not(.struggle-row) { align-content: center; }
+}
 .stage {
   position: relative;
   flex: none;
