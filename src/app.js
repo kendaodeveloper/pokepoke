@@ -17,7 +17,7 @@ const GROUP_LABELS = {
 const SUBTITLES = {
   trainer: 'Escolha seu nome e seu treinador.',
   starter: 'Agora escolha seu primeiro Pokémon.',
-  map: 'Kanto · escolha um lugar no mapa.',
+  map: 'Escolha um lugar no mapa.',
 };
 const METHODS = {
   grass: 'Grama',
@@ -448,7 +448,7 @@ function setupStarter(data, onChosen) {
   });
 }
 
-// --- 3. mapa de Kanto -----------------------------------------------------------------
+// --- 3. mapa -----------------------------------------------------------------
 
 function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   const { kanto, encounters, leaders } = data;
@@ -949,7 +949,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
 const VIEW_SUBTITLES = {
   map: SUBTITLES.map,
   team: 'Seu time.',
-  dex: 'Pokédex de Kanto.',
+  dex: 'Pokédex.',
   bag: 'Mochila.',
   trainer: 'Cartão de treinador.',
   about: 'Sobre o projeto.',
@@ -1407,7 +1407,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       t.setAttribute('aria-pressed', String(id === dexSel));
       t.title = caught ? p.display_name : '???';
     }
-    $('subtitle').textContent = `Pokédex de Kanto · ${dex.caught.length}/${allIds.length} capturados`; // no cabeçalho
+    $('subtitle').textContent = `Pokédex · ${dex.caught.length}/${allIds.length} capturados`; // no cabeçalho
   }
 
   function drawDexDetail() {
