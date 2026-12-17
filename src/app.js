@@ -76,7 +76,7 @@ function savePlayer(player) {
 }
 
 function showStep(name) {
-  $('reset-map').hidden = name !== 'map'; // resetar só faz sentido com o jogo começado
+  $('reset-map').disabled = name !== 'map'; // resetar só faz sentido com o jogo começado
   for (const s of ['trainer', 'starter', 'map']) $(`step-${s}`).hidden = s !== name;
   $('subtitle').textContent = SUBTITLES[name];
   if (name !== 'map') sound.setScene('intro');

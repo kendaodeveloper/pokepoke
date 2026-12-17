@@ -1149,16 +1149,18 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   border-radius: 2px;
   transform: rotate(-45deg);
 }
-/* resetar o jogo: canto inferior direito (espelha o áudio); em telas menores, no rodapé à direita */
+/* idioma e resetar o jogo: canto inferior direito (espelha o áudio); em telas menores, no rodapé à direita */
 .app-foot { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 /* botão de ícone (o mesmo visual dos de som); no hover, a cor de alerta */
+.foot-right { flex: none; display: flex; gap: 6px; }
 .reset-btn { flex: none; color: var(--muted); }
-.reset-btn:hover { color: var(--accent); border-color: var(--accent); }
+.reset-btn:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.reset-btn:disabled { opacity: .4; cursor: default; box-shadow: none; transform: none; }
 @media (min-width: 1200px) {
   /* som e resetar ficam fixos nos cantos: a página deixa as laterais livres para eles */
   .app { max-width: min(1200px, calc(100vw - 220px)); }
   .audio { position: fixed; left: 16px; bottom: 16px; }
-  .reset-btn { position: fixed; right: 16px; bottom: 16px; }
+  .foot-right { position: fixed; right: 16px; bottom: 16px; }
 }
 /* telas largas: o menu sai da lateral e vai para o cabeçalho, à direita do título; o painel
    fica com a largura toda */
