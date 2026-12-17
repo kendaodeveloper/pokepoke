@@ -1061,11 +1061,6 @@ function withProgress(player) {
   p.cure_prefs ??= DEFAULT_CURE_PREFS.map((x) => ({ ...x }));
   p.revive_prefs ??= DEFAULT_REVIVE_PREFS.map((x) => ({ ...x }));
   p.ball_prefs ??= DEFAULT_BALL_PREFS.map((x) => ({ ...x }));
-  // item novo numa lista padrão (o Full Restore) entra no fim da lista de quem já jogava
-  for (const [key, defs] of [['potion_prefs', DEFAULT_POTION_PREFS], ['cure_prefs', DEFAULT_CURE_PREFS],
-    ['revive_prefs', DEFAULT_REVIVE_PREFS], ['ball_prefs', DEFAULT_BALL_PREFS]]) {
-    for (const d of defs) if (!p[key].some((x) => x.item === d.item)) p[key] = [...p[key], { ...d }];
-  }
   p.champion ??= false;
   p.hall_of_fame ??= [];
   return p;
