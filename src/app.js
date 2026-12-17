@@ -796,18 +796,21 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   $('area-gift').addEventListener('click', () => {
     const sec = selected.sec;
     const p = withProgress(loadPlayer());
-    const got = giftsAt(sec, p).map((g) => {
+    // sem vaga (time e PC cheios), o presente que não coube fica para depois
+    const got = [];
+    for (const g of giftsAt(sec, p)) {
+      if (!hasRoom(p)) break;
       const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString(), gift: true };
       const toParty = p.party.length < PARTY_SIZE;
       (toParty ? p.party : p.pc).push(mon);
       markCaught(p.dex, mon);
       p.gifts.push(g.id);
-      return `${data.pokemon[g.id].display_name} Nv. ${g.level}${mon.shiny ? ' ✨' : ''}${toParty ? '' : ' (PC)'}`;
-    });
-    if (!got.length) return;
+      got.push(`${data.pokemon[g.id].display_name} Nv. ${g.level}${mon.shiny ? ' ✨' : ''}${toParty ? '' : ' (PC)'}`);
+    }
+    if (!got.length) return toast(`PC cheio (${PC_MAX} Pokémon): libere alguns para receber o presente.`, 'bad');
     savePlayer(p);
     playCry(CAUGHT_SOUND);
-    toast(`Ganhou: ${got.join(', ')}!`, 'good');
+    toast(`Ganhou: ${got.join(', ')}!${giftsAt(sec, p).length ? ' O resto não coube: PC cheio.' : ''}`, 'good');
     refreshArea(); // sem presentes, o botão desabilita; a lista marca os novos como capturados
   });
   // trocas do lugar: o 1º do time da espécie pedida sai e o recebido entra no mesmo lugar,
@@ -1102,6 +1105,16 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   // --- Time: em cima, o time, os atributos e os golpes lado a lado (com o resumo do selecionado
   // sobre os dois últimos); embaixo, a faixa dos outros golpes e o PC ocupando o resto ---
   let teamSel = { where: 'party', i: 0 };
+  // purgar: os do PC que saem — os repetidos mais fracos de cada espécie. Fica o mais forte de cada
+  // uma (contando a equipe, que nunca sai), todos os shinies e os presentes/trocas
+  const strength = (m) => m.level * 1000 + Object.values(m.ivs ?? {}).reduce((a, b) => a + b, 0);
+  function purgeList(player) {
+    const best = {};
+    for (const m of [...player.party, ...player.pc]) {
+      if (!best[m.species] || strength(m) > strength(best[m.species])) best[m.species] = m;
+    }
+    return player.pc.filter((m) => !m.shiny && !m.gift && best[m.species] !== m);
+  }
   // filtro/ordem dos outros Pokémon (PC); só muda o que aparece: a ordem guardada é a de chegada
   let pcFilter = 'recent';
   const PC_FILTERS = {
@@ -1142,9 +1155,13 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const filter = PC_FILTERS[pcFilter];
     const pc = player.pc.map((m, i) => ({ m, i })).filter(({ m }) => !filter.keep || filter.keep(m))
       .sort((a, b) => filter.sort(a, b, pcName)).map(({ m, i }) => slot(m, 'pc', i)).join('');
+    const purgeN = purgeList(player).length;
     const pcSelect = `<span class="select pc-filter"><label class="sr-only" for="pc-filter">Mostrar os outros Pokémon por</label>
       <select id="pc-filter">${Object.entries(PC_FILTERS).map(([k, f]) =>
-    `<option value="${k}"${k === pcFilter ? ' selected' : ''}>${f.label}</option>`).join('')}</select></span>`;
+    `<option value="${k}"${k === pcFilter ? ' selected' : ''}>${f.label}</option>`).join('')}</select></span>
+      <button type="button" class="pager-btn pc-purge" data-act="purge"${purgeN ? '' : ' disabled'}
+        title="${purgeN ? `Purgar: liberar ${purgeN} repetido${purgeN > 1 ? 's' : ''} mais fraco${purgeN > 1 ? 's' : ''} (fica o mais forte de cada espécie, os shinies e os presentes)` : 'Nada para purgar: nenhum repetido mais fraco'}"
+        aria-label="Purgar repetidos mais fracos">🧹</button>`;
     const mon = lists[teamSel.where][teamSel.i];
     const sum = summaryParts(mon, player);
     // faixa com rolagem lateral pelas setas (desligadas quando não há o que passar)
@@ -1342,6 +1359,22 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   // ações fora da batalha por botão: mandar para o PC, liberar, evoluir (o resto é arrastar e soltar)
   function teamAction(act, arg) {
     const player = withProgress(loadPlayer());
+    if (act === 'purge') { // libera de uma vez os repetidos mais fracos do PC
+      const out = new Set(purgeList(player));
+      if (!out.size) return;
+      if (!confirm(`Liberar ${out.size} Pokémon repetido${out.size > 1 ? 's' : ''} mais fraco${out.size > 1 ? 's' : ''} do PC?\n`
+        + 'Ficam o mais forte de cada espécie, todos os shinies e os presentes/trocas. Não dá para desfazer.')) return;
+      const selUid = (teamSel.where === 'party' ? player.party : player.pc)[teamSel.i]?.uid;
+      player.pc = player.pc.filter((m) => !out.has(m));
+      if (teamSel.where === 'pc') {
+        const at = player.pc.findIndex((m) => m.uid === selUid);
+        teamSel = at >= 0 ? { where: 'pc', i: at } : { where: 'party', i: 0 };
+      }
+      savePlayer(player);
+      sound.sfx('click');
+      toast(`Você liberou ${out.size} Pokémon repetido${out.size > 1 ? 's' : ''}.`);
+      return renderTeam();
+    }
     if (act === 'release') { // `arg`: posição no PC; libera sem ganhar nada
       const i = Number(arg);
       const mon = player.pc[i];
@@ -1724,7 +1757,9 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   // Pokémon comprado: vai para o time ou, cheio, para o PC (como os presentes)
   function buyMon(player, id, qty) {
     const offer = (SHOP_MONS[player.location || data.kanto.start] || []).find((m) => m.id === id);
+    const room = PARTY_SIZE - player.party.length + PC_MAX - player.pc.length; // vagas no time + PC
     if (!offer || offer.price * qty > player.money) return;
+    if (qty > room) return toast(room ? `Só cabem mais ${room} Pokémon (PC cheio).` : `PC cheio (${PC_MAX} Pokémon): libere alguns para comprar.`, 'bad');
     player.money -= offer.price * qty;
     const first = !player.dex.caught.includes(id); // 1ª vez com a espécie: fanfarra
     let toPc = 0;

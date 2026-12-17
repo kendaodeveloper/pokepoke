@@ -1310,3 +1310,6 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 }
 .chain[hidden] { display: none; }
 .chain .picon { width: 24px; height: 24px; }
+
+/* purgar (ao lado do filtro do PC) */
+.pc-purge { flex: none; width: 30px; height: 30px; padding: 0; font-size: 14px; line-height: 1; }

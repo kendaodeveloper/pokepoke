@@ -388,7 +388,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   const wantsCatch = (mon) => autoCatchOn() && (player.auto.catchMode === 'all'
     || (player.auto.catchMode === 'chain' ? player.chain?.n > 0 && player.chain.species === mon.species : isNewCatch(mon, player.dex)));
   function autoCatch() {
-    if (catching || !autoCatchOn()) return;
+    if (catching || !autoCatchOn() || !hasRoom(player)) return; // PC cheio: a captura automática para
     const next = grays.find((g) => wantsCatch(g.mon));
     if (!next) return;
     catching = true;
@@ -407,6 +407,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const i = grays.findIndex((g) => g.mon.uid === uid);
     const ball = firstUsable(player.ball_prefs, player.bag);
     if (i < 0 || !ball) return;
+    if (!hasRoom(player)) return toast(`PC cheio (${PC_MAX} Pokémon): libere alguns para capturar mais.`, 'bad');
     const { mon } = grays[i];
     grays.splice(i, 1);
     player.bag[ball]--;
@@ -587,7 +588,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       const label = `${species(g.mon).display_name} · Nv. ${g.mon.level}`;
       return `<li class="gray${g.mon.uid === newUid ? ' is-new' : ''}" data-uid="${g.mon.uid}" title="${label}">
         <img src="${sprite(g.mon)}" alt="${label}" width="48" height="48">
-        <button type="button" class="gray-catch" data-catch="${g.mon.uid}" aria-label="Capturar ${label}"${ball ? '' : ' disabled'}>
+        <button type="button" class="gray-catch" data-catch="${g.mon.uid}" aria-label="Capturar ${label}"${ball && hasRoom(player) ? '' : ' disabled'}${hasRoom(player) ? '' : ` title="PC cheio (${PC_MAX})"`}>
           <img src="${icon}" alt="" width="24" height="24"></button>
       </li>`;
     }).join(''));
