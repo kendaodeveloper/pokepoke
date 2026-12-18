@@ -155,6 +155,7 @@ Object.assign(I18N.pt, {
   'game.lock.level': 'chegue ao Nv. {n} de Treinador',
   'game.lock.beat': 'vença {name}',
   'game.lock.and': ' e ',
+  'game.lock.hm': 'tenha a {item}',
 });
 Object.assign(I18N.en, {
   'game.special.belly-drum': "pays half HP, maxes Atk",
@@ -305,4 +306,5 @@ Object.assign(I18N.en, {
   'game.lock.level': 'reach Trainer Lv. {n}',
   'game.lock.beat': 'defeat {name}',
   'game.lock.and': ' and ',
+  'game.lock.hm': 'have {item}',
 });

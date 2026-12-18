@@ -183,7 +183,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // tempo que o golpe da vez carrega (selvagens, mais devagar)
   const chargeOf = (att, name) => moveCooldown(data.moves[name], battleStat(att, 'spe')) * (att.slow ?? 1);
   // o lutador do jogador (refeito a cada quadro; a carga e os estágios ficam em cds/vols)
-  const mineOf = (me) => ({ mon: me, moves: activeMoves(me, data), stats: myStats(me), cd: (cds[me.uid] ??= {}), vol: (vols[me.uid] ??= newVol()), field, isMe: true });
+  // caverna escura sem a MO05 Flash: os golpes do time acertam menos (DARK_ACCURACY)
+  const isDark = () => DARK_CAVES.includes(sec) && !(player.bag.hm05 > 0);
+  const mineOf = (me) => ({ mon: me, moves: activeMoves(me, data), stats: myStats(me), cd: (cds[me.uid] ??= {}), vol: (vols[me.uid] ??= newVol()), field, dark: isDark(), isMe: true });
   // PS de um lado: o do jogador fica no Pokémon (salvo); o do adversário, no lutador
   const hpGet = (b) => (b.isMe ? hpOf(b.mon) : b.hp);
   const hpSet = (b, v) => {
@@ -753,7 +755,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     $('subtitle').textContent = (trainers
       ? `${place} · ${queue[0].trainer.name}`
       : place) +
-      (cap < MAX_LEVEL ? ` · ${t('battle.header.levelCap', { n: cap })}` : '');
+      (cap < MAX_LEVEL ? ` · ${t('battle.header.levelCap', { n: cap })}` : '') +
+      (isDark() ? ` · ${t('battle.header.dark')}` : '');
   }
 
   // `fresh`: chegou um selvagem novo (anima a entrada dele e a ida do derrotado para os cinzas)

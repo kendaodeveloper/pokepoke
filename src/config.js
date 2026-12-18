@@ -41,6 +41,19 @@ const OPENS_WITH = {
   MAPSEC_KANTO_VICTORY_ROAD: 'MAPSEC_CINNABAR_ISLAND',
 };
 const POSTGAME = ['MAPSEC_CERULEAN_CAVE']; // só depois de virar Campeão
+// MOs que o lugar exige na mochila (como no FRLG; não precisa ensinar). Corte (a árvore da Rota 9):
+// tudo a partir da 3ª insígnia; Surfar: o mar, Cinnabar, a Usina, a Rota 23 e o que vem depois dela,
+// a Cerulean Cave; Força: as pedras da Victory Road (e o Platô depois dela) e de Seafoam
+const HM_FROM_BADGE = { hm01: 3 };
+const HM_GATES = {
+  hm03: ['MAPSEC_ROUTE_19', 'MAPSEC_ROUTE_20', 'MAPSEC_ROUTE_21', 'MAPSEC_SEAFOAM_ISLANDS', 'MAPSEC_CINNABAR_ISLAND',
+    'MAPSEC_POKEMON_MANSION', 'MAPSEC_POWER_PLANT', 'MAPSEC_ROUTE_23', 'MAPSEC_KANTO_VICTORY_ROAD', 'MAPSEC_INDIGO_PLATEAU',
+    'MAPSEC_CERULEAN_CAVE'],
+  hm04: ['MAPSEC_KANTO_VICTORY_ROAD', 'MAPSEC_INDIGO_PLATEAU', 'MAPSEC_SEAFOAM_ISLANDS'],
+};
+// cavernas escuras: sem a MO05 Flash na mochila, os golpes do time acertam menos
+const DARK_CAVES = ['MAPSEC_ROCK_TUNNEL'];
+const DARK_ACCURACY = 0.8;           // precisão × isto no escuro
 // insígnia nº → seções que só abrem depois dela (a do último ginásio antes de cada uma)
 const BADGE_GATES = {
   1: ['MAPSEC_ROUTE_3', 'MAPSEC_MT_MOON', 'MAPSEC_ROUTE_4', 'MAPSEC_CERULEAN_CITY', 'MAPSEC_ROUTE_24', 'MAPSEC_ROUTE_25'],

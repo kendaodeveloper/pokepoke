@@ -241,7 +241,7 @@ function useMoveRaw(att, def, name, data, rng) {
 
 // o golpe acerta? precisão do golpe × estágios de precisão (atacante) e evasão (alvo)
 const hits = (mv, att, def, rng) => mv.accuracy == null || !!att.vol?.lockOn // Mind Reader / Lock-On
-  || rng() * 100 < mv.accuracy * accStageMult(stage(att, 'acc') - stage(def, 'eva'));
+  || rng() * 100 < mv.accuracy * accStageMult(stage(att, 'acc') - stage(def, 'eva')) * (att.dark ? DARK_ACCURACY : 1); // caverna escura sem Flash
 
 // dano da 3ª geração; físico/especial vem do golpe (divisão da 4ª geração). Golpes de vários
 // acertos somam o dano de cada um (`hits`)
@@ -1053,7 +1053,13 @@ const townLevel = (sec) => TOWN_LEVELS[townOf(sec)] ?? 0;
 const badgeFor = (sec) => Number(Object.keys(BADGE_GATES).find((n) => BADGE_GATES[n].includes(sec)) ?? 0);
 const hasBadgeFor = (sec, player) => !badgeFor(sec) || player.badges.includes(badgeFor(sec));
 
+// MOs que a seção exige (HM_GATES e, a partir de uma insígnia, HM_FROM_BADGE) e as que faltam
+const hmsFor = (sec) => [...Object.entries(HM_FROM_BADGE).filter(([, n]) => badgeFor(sec) >= n).map(([hm]) => hm),
+  ...Object.keys(HM_GATES).filter((hm) => HM_GATES[hm].includes(sec))];
+const missingHms = (sec, player) => hmsFor(sec).filter((hm) => !(player.bag?.[hm] > 0));
+
 function isUnlocked(sec, player, growth) {
+  if (missingHms(sec, player).length) return false;
   if (POSTGAME.includes(sec)) return !!player.champion;
   return trainerLevel(player.trainer_exp, growth) >= townLevel(sec) && hasBadgeFor(sec, player);
 }
@@ -1064,11 +1070,12 @@ const gymLeader = (order, leaders) =>
 
 // o que falta para liberar a seção, em texto
 function lockReason(sec, player, data) {
-  if (POSTGAME.includes(sec)) return t('game.lock.champion');
   const out = [];
+  if (POSTGAME.includes(sec)) out.push(t('game.lock.champion'));
   const lv = trainerLevel(player.trainer_exp, data.growth);
   if (lv < townLevel(sec)) out.push(t('game.lock.level', { n: townLevel(sec) }));
-  if (!hasBadgeFor(sec, player)) out.push(t('game.lock.beat', { name: gymLeader(badgeFor(sec), data.leaders).name }));
+  if (!POSTGAME.includes(sec) && !hasBadgeFor(sec, player)) out.push(t('game.lock.beat', { name: gymLeader(badgeFor(sec), data.leaders).name }));
+  for (const hm of missingHms(sec, player)) out.push(t('game.lock.hm', { item: data.items[hm].display_name }));
   const text = out.join(t('game.lock.and'));
   return text && text[0].toUpperCase() + text.slice(1);
 }
