@@ -369,6 +369,7 @@ img, .walker { image-rendering: pixelated; }
 }
 .area-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 16px/1.5 var(--px); }
 .area-head .pager-btn { width: 30px; height: 30px; font-size: 12px; flex: none; }
+.area-head .area-select { flex: 1; min-width: 0; max-width: none; }
 .area-select { flex: none; max-width: 360px; }
 .area-body { min-height: 0; overflow: auto; }
 /* botões só com ícone, centralizados; o texto fica escondido (leitor de tela) */

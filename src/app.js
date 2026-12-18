@@ -719,6 +719,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('map').inert = true; // com o painel aberto o mapa não recebe clique, hover nem foco
     const opts = options(secs);
     $('area-title').textContent = secs.map(secName).join(' · ');
+    $('area-title').hidden = opts.length > 1; // várias áreas: o select (ao lado do ✕) faz de título
     // áreas do mesmo lugar (cidade, rota, caverna, andares) num select; some se houver só uma
     const pick = $('area-option');
     $('area-pick').hidden = opts.length < 2;

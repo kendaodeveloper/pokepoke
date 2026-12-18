@@ -84,13 +84,14 @@
           </div>
           <div id="area" class="area" role="dialog" aria-modal="false" aria-labelledby="area-title" hidden>
             <div class="area-head">
+              <!-- várias áreas no lugar (cidade, caverna, andares): o select fica no lugar do título -->
               <strong id="area-title"></strong>
+              <span id="area-pick" class="select area-select">
+                <label class="sr-only" for="area-option" data-i18n="html.areaOption">Área</label>
+                <select id="area-option"></select>
+              </span>
               <button id="area-close" class="pager-btn" type="button" aria-label="Fechar" data-i18n-aria="html.close">✕</button>
             </div>
-            <span id="area-pick" class="select area-select">
-              <label class="sr-only" for="area-option" data-i18n="html.areaOption">Área</label>
-              <select id="area-option"></select>
-            </span>
             <div id="area-body" class="area-body"></div>
             <p id="area-lock" class="area-lock" hidden></p>
             <!-- botões só com ícone (o texto fica para leitores de tela e na dica) -->
