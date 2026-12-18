@@ -1773,6 +1773,12 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const where = (shops.length ? `<p class="muted"><strong>${t('app.bag.whereBuy')}</strong> ${shopList}</p>`
       : treasure ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.dropped')}${treasure.min > 1 ? t('app.bag.fromLv', { lv: treasure.min }) : ''}</p>` : '')
       + (bagSel === RARE_CANDY ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.droppedRare')}</p>` : '');
+    // pedra de evolução / Link Cable (no lugar da troca): quem evolui com ele, "de → para"
+    const monChip = (p) => `<span class="bag-evo-mon"><span class="picon" style="background-image:url(${p.images.icon})"></span>${p.display_name}</span>`;
+    const evos = Object.values(data.pokemon).flatMap((p) => p.evolution.to
+      .filter((e) => e.trigger !== 'level-up' && (e.trigger === 'trade' ? TRADE_EVO_ITEM : e.item) === bagSel && data.pokemon[e.id])
+      .map((e) => `<li>${monChip(p)}<span aria-hidden="true">→</span>${monChip(data.pokemon[e.id])}</li>`));
+    const evolves = evos.length ? `<p class="muted"><strong>${t('app.bag.evolves')}</strong></p><ul class="bag-evos">${evos.join('')}</ul>` : '';
     // embaixo, os 6 do time (3×2), cada um com o botão do item selecionado: Usar (ou Segurar),
     // habilitado só em quem pode receber agora (regras do item: canUseItem / quem já segura)
     const tLv = trainerLevel(player.trainer_exp, data.growth);
@@ -1797,11 +1803,16 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           ${it && usableItem(it) ? `<button type="button" class="btn bag-mon-use" data-use="${i}"${ok ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button>`
     : `<span class="btn bag-mon-use is-off" aria-hidden="true">${t('app.bag.use')}</span>`}</li>`;
     }).join('');
+    // MT/MO: o golpe que ensina — tipo, poder (ou Status) com o efeito, e precisão
+    const machineMove = (item) => {
+      const mv = MACHINES[item.name] && data.moves[MACHINES[item.name]];
+      return mv ? `<p class="bag-move">${typeIcons([mv.type])}<span>${moveInfo(mv)}</span></p>` : '';
+    };
     $('bag-detail').innerHTML = `<div class="bag-info">${it
       ? `<div class="bag-title">${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
-        <strong>${it.display_name}</strong></div><p>${it.description ?? ''}</p>
+        <strong>${it.display_name}</strong></div><p>${it.description ?? ''}</p>${machineMove(it)}
         <p class="muted">${it.effect ?? ''}</p>${pocketOf(it) === 'treasures'
-          ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it).toLocaleString(LOCALE) })}</p>` : priceOf(it) && !isBerry(it.name) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it).toLocaleString(LOCALE) })}</p>` : ''}${where}`
+          ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it).toLocaleString(LOCALE) })}</p>` : priceOf(it) && !isBerry(it.name) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it).toLocaleString(LOCALE) })}</p>` : ''}${where}${evolves}`
       : `<p class="muted">${t('app.bag.pick')}</p>`}</div>
       <ul class="bag-party" aria-label="${t('app.team.party')}">${party}</ul>`;
     $('bag-detail').querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => (hold ? holdOn : useOn)(Number(b.dataset.use))));
