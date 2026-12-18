@@ -1103,7 +1103,7 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
    mesma altura: 40px); vários ao mesmo tempo ficam sobrepostos no mesmo lugar, o novo por cima */
 .toasts {
   position: fixed; left: 50%; top: calc(max(16px, env(safe-area-inset-top)) + 8px); translate: -50% 0; z-index: 20;
-  width: min(440px, calc(100vw - 32px)); display: grid; pointer-events: none;
+  width: min(640px, calc(100vw - 32px)); display: grid; pointer-events: none;
 }
 .toasts > .toast { grid-area: 1 / 1; align-self: start; }
 .toast {
