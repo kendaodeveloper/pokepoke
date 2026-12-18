@@ -95,7 +95,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     player = withProgress(loadPlayer());
     queue = trainers
       ? trainers.flatMap((t) => t.team.map((m) =>
-        foeOf(createPokemon(data.pokemon[m.id], m.level, data, Math.random, { shiny: false }), t)))
+        foeOf(createPokemon(data.pokemon[m.id], m.level, data, Math.random, { shiny: !!m.shiny }), t)))
       : Array.from({ length: QUEUE_SIZE }, wild);
     grays = [];
     leaving = null;
@@ -716,7 +716,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     overlay(`<div class="intro-band">
         ${pic ? `<img class="intro-pic" src="${pic}" alt="">` : ''}
         <div class="intro-text">
-          <span class="intro-role">${t(`app.role.${tr.role}`)}${tr.role === 'gym' && tr.badge ? ` · ${tr.badge}` : ''}</span>
+          <span class="intro-role">${t(`app.role.${tr.role}`)}${tr.role === 'gym' && tr.badge ? ` · ${tr.badge}` : ''}${tr.rematch ? ` · ${t('battle.intro.rematch')}` : ''}</span>
           <strong class="intro-name">${tr.name}</strong>
           <span class="intro-balls" aria-label="${t('battle.intro.mons', { n })}">${'<span class="intro-ball"></span>'.repeat(n)}</span>
         </div>

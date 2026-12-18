@@ -891,7 +891,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     if (league) {
       const ready = leagueOpen(selected.sec, p, leaders, data.growth);
       btn.disabled = !open || !ready;
-      btn.title = ready ? t('app.area.challengeE4')
+      btn.title = ready ? t(p.champion ? 'app.area.rematchE4' : 'app.area.challengeE4')
         : t('app.area.leagueNeeds', { lv: LEAGUE_LEVEL, n: p.badges.length });
     }
     footTips();
@@ -2121,9 +2121,13 @@ async function main() {
     const list = kind === 'gym'
       ? [gymChallenge(sec, p, leaders)]
       : leaders[sec].filter((l) => l.role !== 'gym').sort((a, b) => a.order - b.order);
+    // Liga depois do título: revanche, com os mesmos times mais fortes (REMATCH_LEVEL_BONUS) e todos shiny
+    const rematch = kind !== 'gym' && p.champion;
+    const teamOf = (l) => (l.team || l.teams[RIVAL_STARTER[starter] || 7])
+      .map((m) => (rematch ? { ...m, level: Math.min(MAX_LEVEL, m.level + REMATCH_LEVEL_BONUS), shiny: true } : m));
     lockBattle(p, true);
     menu.showView('battle', true);
-    battle.start(sec, { trainers: list.map((l) => ({ ...rivalFor(l, p, trainers), team: l.team || l.teams[RIVAL_STARTER[starter] || 7] })) });
+    battle.start(sec, { trainers: list.map((l) => ({ ...rivalFor(l, p, trainers), team: teamOf(l), rematch })) });
     sound.setScene('battle', sec);
   };
   const map = setupMap(trainers, data, { onArrive: arrive, onShop: () => menu.showView('shop'), onChallenge: challenge });
@@ -2142,7 +2146,8 @@ async function main() {
     onVictory: (beaten) => {
       unlockBattle();
       // (o título de Campeão e o Hall da Fama a batalha já salvou)
-      if (beaten.some((t) => t.role === 'champion')) toast(t('app.toast.champion'), 'good');
+      const champ = beaten.find((t) => t.role === 'champion');
+      if (champ) toast(t(champ.rematch ? 'app.toast.rematchWon' : 'app.toast.champion'), 'good');
       const gym = beaten.find((t) => t.role === 'gym');
       if (gym) toast(t('app.toast.gymWon', { name: gym.name, badge: gym.badge }), 'good');
       menu.showView('map', true);
