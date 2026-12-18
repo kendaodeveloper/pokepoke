@@ -784,16 +784,16 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (me.hp > before) feedback('me', { heal: me.hp - before });
   }
 
-  // o item que a cura automática usa agora (um por carga), na ordem das linhas: Revive no 1º
-  // desmaiado do time; Poção em quem está lutando, com os PS abaixo do limite (player.auto.healAt;
-  // sem Poção, um remédio que também cura PS, o Full Restore); remédio para o status dele. null: nada
+  // o item que a cura automática usa agora (um por carga), na ordem da linha: Revive no 1º
+  // desmaiado do time; com os PS de quem está lutando abaixo do limite (player.auto.healAt), o Full
+  // Restore (cura o status junto) e, sem ele, a Poção; por fim, o remédio para o status. null: nada
   function healPlan(me) {
     if (!me || !player.auto.heal) return null;
     const down = player.party.find((m) => !isAlive(m));
     const revive = down && firstUsable(player.revive_prefs, player.bag);
     if (revive) return { kind: 'revive', item: revive, mon: down };
     const potion = hpOf(me) < myStats(me).hp * player.auto.healAt
-      && (firstUsable(player.potion_prefs, player.bag) || firstUsable(player.cure_prefs.filter((p) => POTIONS[p.item]), player.bag));
+      && (firstUsable(player.restore_prefs, player.bag) || firstUsable(player.potion_prefs, player.bag));
     if (potion) return { kind: 'potion', item: potion, mon: me };
     const cure = me.status && cureFor(me.status.id, player.bag, player.cure_prefs);
     return cure ? { kind: 'cure', item: cure, mon: me } : null;
@@ -824,7 +824,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     } else {
       const was = mon.status.id;
       mon.status = null;
-      if (POTIONS[item]) heal(mon, POTIONS[item]); // Full Restore: enche o PS junto
       note(t('battle.log.cured', { item: data.items[item].display_name, name: logName(mon), cure: STATUS[was].cure }), 'item');
     }
     save();
@@ -1204,6 +1203,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
           <span class="heal-charge" aria-hidden="true"><span id="battle-heal-charge"></span></span></label>
         <span class="pref-groups">
           <ol class="prefs" aria-label="${t('battle.foot.revivesAria')}">${row('revive', player.revive_prefs)}</ol>
+          <ol class="prefs" aria-label="${t('battle.foot.restoreAria')}">${row('restore', player.restore_prefs)}</ol>
           <ol class="prefs" aria-label="${t('battle.foot.potionsAria')}">${row('potion', player.potion_prefs)}</ol>
           <ol class="prefs" aria-label="${t('battle.foot.cureAria')}">${row('cure', player.cure_prefs)}</ol>
         </span>
@@ -1438,7 +1438,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     drawFoot();
   });
 
-  const prefsOf = (kind) => ({ potion: player.potion_prefs, cure: player.cure_prefs, revive: player.revive_prefs, ball: player.ball_prefs })[kind];
+  const prefsOf = (kind) => ({ restore: player.restore_prefs, potion: player.potion_prefs, cure: player.cure_prefs, revive: player.revive_prefs, ball: player.ball_prefs })[kind];
   // vale na hora: ligar uma bola retoma a captura dos cinzas pendentes, e mudar a cura (ou as
   // Poções) já cura quem está lutando, se ficou abaixo do limite
   function prefsChanged() {

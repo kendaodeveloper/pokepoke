@@ -332,9 +332,10 @@ const STATUS_CURES = {
 };
 // prioridade padrão do jogador (arrastável na batalha); a Master Ball começa desligada
 const DEFAULT_POTION_PREFS = ['potion', 'super-potion', 'hyper-potion', 'max-potion'].map((item) => ({ item, on: true }));
-// remédios de status: o Full Heal e, depois, o Full Restore (cura o status e enche o PS; também
-// entra na cura de PS quando as Poções acabam)
-const DEFAULT_CURE_PREFS = ['full-heal', 'full-restore'].map((item) => ({ item, on: true }));
+// Full Restore sozinho na linha: na cura de PS, antes das Poções (enche o PS e cura o status junto)
+const DEFAULT_RESTORE_PREFS = [{ item: 'full-restore', on: true }];
+// remédio de status: o Full Heal sozinho, por último na linha
+const DEFAULT_CURE_PREFS = [{ item: 'full-heal', on: true }];
 const DEFAULT_REVIVE_PREFS = ['revive', 'max-revive'].map((item) => ({ item, on: true }));
 const DEFAULT_BALL_PREFS = [
   { item: 'poke-ball', on: true }, { item: 'great-ball', on: true }, { item: 'safari-ball', on: true },

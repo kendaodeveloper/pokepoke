@@ -1255,9 +1255,9 @@ const GAME_ITEMS = [...new Set([...Object.values(SHOPS).flat(), ...TREASURES.map
 // itens que a mochila usa num Pokémon do time (botão Usar)
 const usableItem = (item) => !!(POTIONS[item.name] || REVIVES[item.name] || STATUS_CURES[item.name] || VITAMINS[item.name]
   || item.name === RARE_CANDY || item.category === 'evolution' || isHoldItem(item.name) || !!MACHINES[item.name]);
-// ordem na mochila: Poções, remédios de status, Revives e bolas como na batalha; tesouros do
-// mais barato ao mais caro; o resto (pedras, varas…) na ordem do jogo
-const BAG_ORDER = [DEFAULT_POTION_PREFS, DEFAULT_CURE_PREFS, DEFAULT_REVIVE_PREFS, DEFAULT_BALL_PREFS]
+// ordem na mochila: Revives, Full Restore, Poções, remédios de status e bolas como na batalha;
+// tesouros do mais barato ao mais caro; o resto (pedras, varas…) na ordem do jogo
+const BAG_ORDER = [DEFAULT_REVIVE_PREFS, DEFAULT_RESTORE_PREFS, DEFAULT_POTION_PREFS, DEFAULT_CURE_PREFS, DEFAULT_BALL_PREFS]
   .flatMap((prefs) => prefs.map((p) => p.item)).concat(BERRIES.map((b) => b.item), Object.keys(VITAMINS), RARE_CANDY,
     LUCKY_EGG, Object.keys(TYPE_ITEMS), TREASURES.map((t) => t.item), Object.keys(MACHINES).sort());
 // abas da mochila: o bolso "Itens" do jogo é separado por uso (cura — Poções, remédios e
@@ -1296,6 +1296,7 @@ function withProgress(player) {
   p.auto ??= { heal: true, catch: true, catchMode: 'new', healAt: AUTO_HEAL_AT }; // heal: Poções, Full Heal e Revives
   p.battle_speed ??= 1;
   p.chain ??= null; // capturas seguidas da mesma espécie: { species, n } (aumenta o shiny dela)
+  p.restore_prefs ??= DEFAULT_RESTORE_PREFS.map((x) => ({ ...x }));
   p.potion_prefs ??= DEFAULT_POTION_PREFS.map((x) => ({ ...x }));
   p.cure_prefs ??= DEFAULT_CURE_PREFS.map((x) => ({ ...x }));
   p.revive_prefs ??= DEFAULT_REVIVE_PREFS.map((x) => ({ ...x }));
