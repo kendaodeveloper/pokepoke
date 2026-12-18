@@ -59,6 +59,14 @@ const ABILITY_NOTES = ['illuminate', 'stench', 'run-away', 'arena-trap', 'pressu
 const abilityOf = (b) => b.vol?.ability ?? b.mon.ability;
 // status que cada habilidade impede
 const ABILITY_IMMUNE = { limber: ['par'], insomnia: ['slp'], 'vital-spirit': ['slp'], immunity: ['psn', 'tox'], 'water-veil': ['brn'] };
+// habilidade nova na batalha (Trace, Transform, Role Play, Skill Swap) que impede o status atual: cura
+// na hora, como na 3ª geração. Devolve o status curado (ou null)
+function immuneCure(b) {
+  const id = b.mon.status?.id;
+  if (!id || !ABILITY_IMMUNE[abilityOf(b)]?.includes(id)) return null;
+  b.mon.status = null;
+  return id;
+}
 // golpe de dano de um tipo que a habilidade anula: Levitate (Terrestre), Water/Volt Absorb (cura 1/4), Flash Fire (Fogo mais forte)
 const ABILITY_ABSORB = { levitate: 'ground', 'water-absorb': 'water', 'volt-absorb': 'electric', 'flash-fire': 'fire' };
 // com 1/3 dos PS ou menos, golpes do tipo ×1,5
@@ -989,6 +997,7 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
       a.transform = { species: def.mon.species, stats: { ...def.stats }, moves: (def.moves ?? []).map((m) => ({ name: m.name })) };
       a.stages = { ...d.stages };
       a.ability = abilityOf(def); // copia a habilidade também
+      out.cured = immuneCure(att);
       delete a.types;
       out.transformed = true;
       say('att', 'transformed');
@@ -1008,7 +1017,11 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
       const [mine, theirs] = [abilityOf(att), abilityOf(def)];
       if (blocked || mine === theirs) return fail();
       a.ability = theirs;
-      if (name === 'skill-swap') d.ability = mine;
+      out.cured = immuneCure(att);
+      if (name === 'skill-swap') {
+        d.ability = mine;
+        out.defCured = immuneCure(def);
+      }
       out.fx.push({ who: 'att', text: t(name === 'skill-swap' ? 'game.fx.skillSwap' : 'game.fx.rolePlay',
         { ability: data.abilities?.[theirs]?.display_name ?? theirs }) });
       return out;

@@ -221,6 +221,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (abilityOf(b) === 'trace' && abilityOf(other) !== 'trace') {
       b.vol.ability = abilityOf(other);
       feedback(side, { text: `${abilityName('trace')}: ${abilityName(b.vol.ability)}` });
+      const cured = immuneCure(b); // copiou Limber, Insomnia…: o status que ela impede sai
+      if (cured) statusNote(b, `${b.isMe ? yours(b.mon) : foeName(b)} ${STATUS[cured].cure}`);
     }
     if (abilityOf(b) === 'intimidate' && !other.vol.mist && !keepsStat(other, 'atk') && stage(other, 'atk') > -6) {
       other.vol.stages.atk = stage(other, 'atk') - 1;
