@@ -212,8 +212,11 @@ function createPokemon(species, level, data, rng = Math.random, { shiny, shinyCh
 // --- combate ---
 
 // tempo (s) que um golpe carrega antes de ser usado: menos PP = golpe mais forte = espera maior
-const moveCooldown = (move, spe) =>
-  (COOLDOWN_PER_PP / move.pp / (1 + spe / SPEED_COOLDOWN)) * (OHKO_MOVES.includes(move.name) ? OHKO_CHARGE_MULT : 1);
+const moveCooldown = (move, spe, weather = null) =>
+  (COOLDOWN_PER_PP / move.pp / (1 + spe / SPEED_COOLDOWN)) * (OHKO_MOVES.includes(move.name) ? OHKO_CHARGE_MULT : 1)
+  * (CHARGE_MOVES.includes(move.name) && !(move.name === 'solar-beam' && weather === 'sun') ? CHARGE_MOVE_MULT : 1);
+// golpes de 2 turnos: o turno de preparo vira carga mais longa (CHARGE_MOVE_MULT); Solar Beam no sol carrega normal
+const CHARGE_MOVES = ['solar-beam', 'sky-attack', 'dig', 'bounce', 'future-sight', 'fly', 'dive', 'skull-bash', 'focus-punch'];
 
 const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 
@@ -384,8 +387,8 @@ const sportMult = (att, def, type) => ((type === 'electric' && (att.vol?.mudSpor
 //   Mist valem para quem usou, não para o time; Protect bloqueia o próximo golpe; Return e
 //   Frustration têm poder 102, sem amizade; Stockpile também sobe Def e Df.Esp, como na 4ª geração)
 // - Causam dano, mas sem a parte especial (fica como golpe comum):
-//   carga/2 turnos (acertam na hora): solar-beam, sky-attack, dig, bounce, future-sight, fly,
-//     dive, skull-bash; focus-punch (não falha ao apanhar antes)
+//   carga/2 turnos (CHARGE_MOVES: carga mais longa, sem o turno de preparo): focus-punch não falha ao
+//     apanhar antes; fly/dig/bounce/dive não deixam quem usa fora de alcance
 //   recarga: hyper-beam
 //   (Thrash/Petal Dance/Outrage, Rollout/Fury Cutter e Uproar não prendem quem usa no golpe)
 //   outros: pursuit, knock-off, covet, thief (não roubam item), secret-power (sem o efeito do terreno),
@@ -445,6 +448,7 @@ function effectLabel(mv) {
   const out = [];
   const chance = (c) => (c && c < 100 ? `${c}% ` : '');
   if (mv.name === 'rest') out.push(t('game.effect.rest'));
+  if (CHARGE_MOVES.includes(mv.name)) out.push(t(mv.name === 'solar-beam' ? 'game.effect.chargeSun' : 'game.effect.charge', { n: CHARGE_MOVE_MULT }));
   if (FLINCH_CHANCE[mv.name] && mv.name !== 'fake-out') out.push(t('game.effect.flinch', { n: FLINCH_CHANCE[mv.name] }));
   if (MOVE_NOTES.includes(mv.name)) out.push(t(`game.note.${mv.name}`, { n: PAY_DAY_PER_LEVEL }));
   if (SPECIAL_MOVES.includes(mv.name)) out.push(t(`game.special.${mv.name}`));

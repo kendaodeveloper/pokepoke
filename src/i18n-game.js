@@ -168,6 +168,8 @@ Object.assign(I18N.pt, {
   'game.note.rage': 'Atq sobe a cada golpe recebido',
   'game.note.uproar': 'ninguém dorme por um tempo',
   'game.effect.flinch': '{n}% recua',
+  'game.effect.charge': 'carga {n}× mais lenta',
+  'game.effect.chargeSun': 'carga {n}× mais lenta (no sol, normal)',
   'game.note.explosion': 'quem usa desmaia; Def do alvo pela metade',
   // dano fixo
   'game.fixed.level': 'Dano = nível',
@@ -354,6 +356,8 @@ Object.assign(I18N.en, {
   'game.note.rage': 'Atk rises each time it\'s hit',
   'game.note.uproar': 'no one sleeps for a while',
   'game.effect.flinch': '{n}% flinch',
+  'game.effect.charge': '{n}× slower charge',
+  'game.effect.chargeSun': '{n}× slower charge (normal in sun)',
   'game.note.explosion': 'the user faints; halves target Def',
   'game.fixed.level': 'Damage = level',
   'game.fixed.40': 'Damage 40',

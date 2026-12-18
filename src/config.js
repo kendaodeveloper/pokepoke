@@ -140,6 +140,7 @@ const CRIT_RATES = [1 / 16, 1 / 8, 1 / 4, 1 / 3, 1 / 2]; // por estágio de crí
 const MULTI_HITS = [2, 2, 2, 3, 3, 3, 4, 5]; // 2–5 acertos: 37,5% / 37,5% / 12,5% / 12,5%
 const OHKO_BASE_ACCURACY = 30;
 const OHKO_CHARGE_MULT = 1.25;
+const CHARGE_MOVE_MULT = 2;          // golpes de 2 turnos (Fly, Dig, Solar Beam…): a carga leva este × mais (Solar Beam no sol, não)
 // cura automática: o item carrega antes de ser usado (como um golpe), em s: de ITEM_CHARGE_START no
 // Nv. 1 de treinador até ITEM_CHARGE_END no Nv. máximo, em linha reta (Nv. 50: ~7,5 s)
 const ITEM_CHARGE_START = 10;

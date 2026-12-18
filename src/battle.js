@@ -187,7 +187,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   });
 
   // tempo que o golpe da vez carrega (selvagens, mais devagar)
-  const chargeOf = (att, name) => moveCooldown(data.moves[name], battleStat(att, 'spe')) * (att.slow ?? 1);
+  const chargeOf = (att, name) => moveCooldown(data.moves[name], battleStat(att, 'spe'), att.field?.weather?.kind) * (att.slow ?? 1);
   // o lutador do jogador (refeito a cada quadro; a carga e os estágios ficam em cds/vols)
   // caverna escura sem a MO05 Flash: os golpes do time acertam menos (DARK_ACCURACY)
   const isDark = () => DARK_CAVES.includes(sec) && !(player.bag.hm05 > 0);
