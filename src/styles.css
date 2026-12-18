@@ -1425,7 +1425,9 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   background: color-mix(in srgb, var(--panel) 88%, transparent); border: 2px solid var(--line); border-radius: 6px;
 }
 .chain[hidden] { display: none; }
-.chain .picon { width: 24px; height: 24px; }
+/* ícone menor (24px): a folha (2 quadros) e o passo da animação na mesma escala, senão aparece só metade */
+.chain .picon { width: 24px; height: 24px; background-size: 24px 48px; animation-name: picon-24; }
+@keyframes picon-24 { 50% { background-position: 0 -24px; } }
 
 /* purgar (ao lado do filtro do PC) */
 .pc-purge { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; }
