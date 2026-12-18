@@ -760,7 +760,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     return { el, l }; // o sprite é posto em drawLeaders (o campeão depende do jogador)
   });
   // segredo: depois da revanche da Liga, a silhueta do treinador secreto nas montanhas (SECRET_CELL);
-  // clicar voa até lá (em linha reta, como com a MO02) e começa a batalha com ele
+  // clicar voa até lá (em linha reta, como com a MO02) e abre o painel dele (openSecret)
   const secretEl = document.createElement('div');
   secretEl.className = 'leader silhouette';
   $('map').insertBefore(secretEl, $('player'));
@@ -781,9 +781,9 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const from = playerCell(p);
     const [dx, dy] = [SECRET_CELL[0] - from[0], SECRET_CELL[1] - from[1]];
     walk([{ to: SECRET_CELL, dir: [dx, dy], ms: Math.round(Math.hypot(dx, dy) * TRAVEL_MS_PER_CELL.fly), mode: 'fly' }], '?')
-      .then(() => onChallenge(null, 'secret'));
+      .then(openSecret);
   });
-  placeSprite(secretEl, trainerById(SECRET_TRAINER).overworld, SECRET_CELL);
+  placeSprite(secretEl, trainerById(SECRET_TRAINER).overworld, SECRET_CELL, cell / 2); // à direita, como os líderes
 
   // vencidos ficam em cinza: líder com a insígnia dele; o campeão, depois de vencer a Liga
   function drawLeaders() {
@@ -852,15 +852,52 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   }
 
   const refreshArea = () => {
+    if (selected?.secret) return renderSecret();
     renderArea(selected);
     renderGo();
   };
+
+  // painel do lugar secreto: o título "?", o card do treinador (só a silhueta; o time, 6 bolas) e,
+  // no rodapé, só o Batalhar
+  function openSecret() {
+    openCell?.classList.remove('is-open');
+    openCell = secretBtn;
+    secretBtn.classList.add('is-open');
+    $('map-area').classList.add('is-dim');
+    $('map').inert = true;
+    $('area-title').textContent = '?';
+    $('area-title').hidden = false;
+    $('area-pick').hidden = true;
+    selected = { secret: true };
+    renderSecret();
+    $('area').hidden = false;
+    footTips();
+  }
+  function renderSecret() {
+    const p = withProgress(loadPlayer());
+    const pic = trainerById(SECRET_TRAINER).front;
+    const ball = `<img src="${data.items['poke-ball'].image}" alt="" width="24" height="24">`;
+    $('area-body').innerHTML = `<ul class="leaders"><li class="leader-card${p.secret_beaten ? ' is-done' : ''}">
+      <span class="leader-pic"><img class="silhouette" src="${pic}" alt="" width="64" height="64"></span>
+      <span class="leader-info">
+        <span class="leader-name">?</span>
+        <span class="mon-info">${t('app.role.secret')}</span>
+        <span class="leader-team secret-team">${ball.repeat(SECRET_TEAM.length)}</span>
+      </span>${p.secret_beaten ? `<span class="leader-done" role="img" aria-label="${t('app.leader.done')}" title="${t('app.leader.done')}">✓</span>` : ''}</li></ul>`;
+    $('area-lock').hidden = true;
+    for (const id of ['area-heal', 'area-shop', 'area-gift', 'area-trade', 'area-gym']) $(id).hidden = true;
+    $('area-fight').hidden = false;
+    $('area-fight').disabled = false;
+    $('area-fight').title = t('app.leader.challenge', { name: '?' });
+  }
 
   function closeArea() {
     $('area').hidden = true;
     $('map-area').classList.remove('is-dim');
     $('map').inert = false;
     openCell?.classList.remove('is-open');
+    // saindo do lugar secreto (não é uma seção): o sprite volta para onde o jogador está salvo
+    if (openCell === secretBtn) placePlayer();
     openCell = null;
   }
 
@@ -936,6 +973,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   }
   $('area-fight').addEventListener('click', () => {
     closeArea();
+    if (selected.secret) return onChallenge(null, 'secret'); // o treinador secreto
     onArrive(selected.sec, { fight: true, moved: false });
   });
   $('area-heal').addEventListener('click', () => {
