@@ -1608,7 +1608,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     // item segurado, no canto de cima à direita (sempre: sem item, o espaço vazio dele)
     const heldIt = mon.held && data.items[mon.held];
     const heldHtml = `<p class="sum-held"><span class="muted">${t('app.team.holding')}:</span>${heldIt
-      ? `<img src="${heldIt.image}" alt="" width="20" height="20"><strong>${heldIt.display_name}</strong>
+      ? `<img src="${heldIt.image}" alt="${heldIt.display_name}" title="${heldIt.display_name}" width="20" height="20">
         <button type="button" class="pager-btn sum-take" data-act="take" title="${t('app.team.take')}" aria-label="${t('app.team.take')}">${RELEASE_ICON}</button>`
       : `<span class="held-slot" role="img" title="${t('app.team.holdingNone')}" aria-label="${t('app.team.holdingNone')}"></span>`}</p>`;
     return {

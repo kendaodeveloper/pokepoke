@@ -592,7 +592,6 @@ img, .walker { image-rendering: pixelated; }
 /* 1ª linha do resumo: o nº da Pokédex e, no canto direito, o item segurado (com o botão de tirar) */
 .sum-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
 .sum-held { margin: 0; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; }
-.sum-held strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sum-held img, .held-slot img { flex: none; image-rendering: pixelated; }
 .sum-take { flex: none; width: 22px; height: 22px; padding: 0; display: grid; place-items: center; }
 .sum-take svg { width: 10px; height: 10px; fill: currentColor; }
