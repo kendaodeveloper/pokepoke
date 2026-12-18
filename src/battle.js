@@ -228,8 +228,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       feedback(otherSide, { text: `${STAGE_LABELS.atk} ↓` });
     }
   }
-  // quem sai da batalha: Natural Cure cura o status
-  const leave = (mon) => { if (mon.ability === 'natural-cure') delete mon.status; };
+  // quem sai da batalha: Natural Cure cura o status (a da batalha: copiada pelo Trace, trocada pelo Skill Swap…)
+  const leave = (mon) => { if (abilityOf({ mon, vol: vols[mon.uid] }) === 'natural-cure') delete mon.status; };
   // fora de alcance agora? O golpe da vez é Fly/Bounce/Dig/Dive e a carga já passou da parte
   // normal (a que sobra é o turno de preparo, CHARGE_MOVE_MULT). Dormindo ou congelado, não sai do lugar
   const awayOf = (b) => {
@@ -491,6 +491,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       if (foe.trainer) {
         const j = queue.findIndex((q, k) => k > 0 && q.trainer === foe.trainer);
         if (j < 0) return void feedback('foe', { text: t('battle.fx.failed') });
+        // quem sai perde o que era só da batalha (estágios, Transform, habilidade copiada…), como o do jogador
+        Object.assign(foe, { vol: newVol(), cd: {}, stats: statsOf(foe.mon, data), moves: foeMoves(foe.mon, data) });
+        calmPoison(foe.mon);
         [queue[0], queue[j]] = [queue[j], queue[0]];
       } else return wildFlees();
       playMonCry(queue[0].mon, species(queue[0].mon));

@@ -339,7 +339,7 @@ function trackUse(att, name, out, rng) {
   v.rampage ??= { n: 0, end: between([2, 3], rng) };
   if (++v.rampage.n < v.rampage.end) return;
   v.rampage = null;
-  if (!v.confused) out.selfConfused = !!(v.confused = between(CONFUSION_TURNS, rng) + 1);
+  if (!v.confused && abilityOf(att) !== 'own-tempo') out.selfConfused = !!(v.confused = between(CONFUSION_TURNS, rng) + 1);
 }
 // o golpe que Sleep Talk, Metronome ou Mirror Move chamam (ou null: falha)
 function callMove(att, def, name, data, rng = Math.random) {
@@ -357,6 +357,11 @@ function useMoveRaw(att, def, name, data, rng) {
   const onSelf = mv.target === 'user' || mv.effects?.self;
   if (onSelf) return { damage: 0, miss: false, crit: false, eff: 1, status: true };
   if (!hits(mv, att, def, rng)) return { damage: 0, miss: true, crit: false, eff: 1, status: true };
+  // Flash Fire: golpe de Fogo sem dano (Will-O-Wisp) também é anulado e ativa a habilidade
+  if (mv.type === 'fire' && abilityOf(def) === 'flash-fire') {
+    def.vol.flashFire = true;
+    return { damage: 0, miss: false, crit: false, eff: 0, ability: 'def', status: true };
+  }
   // golpes de status ignoram a imunidade de tipo, menos o Thunder Wave (Terrestre não é paralisado)
   const immune = mv.name === 'thunder-wave' && effectiveness(mv.type, typesOf(def, data), data.types) === 0;
   return { damage: 0, miss: false, crit: false, eff: immune ? 0 : 1, status: true };
@@ -377,6 +382,7 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
   const mv = name === 'hidden-power' ? { ...data.moves[name], type: hiddenPower(att.mon).type } : data.moves[name];
   if (OHKO_MOVES.includes(name)) {
     if (abilityOf(def) === 'sturdy') return { damage: 0, miss: false, crit: false, eff: 1, failed: true, ability: 'def' }; // Sturdy
+    if (ABILITY_ABSORB[abilityOf(def)] === mv.type) return { damage: 0, miss: false, crit: false, eff: 0, ability: 'def' }; // Fissure x Levitate
     const diff = att.mon.level - def.mon.level;
     if (diff < 0 || (!att.vol?.lockOn && rng() * 100 >= (OHKO_BASE_ACCURACY + diff) * (att.dark ? DARK_ACCURACY : 1))) return { damage: 0, miss: true, crit: false, eff: 1 };
     if (effectiveness(mv.type, typesVs(def, mv.type, data), data.types) === 0) return { damage: 0, miss: false, crit: false, eff: 0 };
@@ -697,9 +703,11 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
   const grace = abilityOf(att) === 'serene-grace' ? 2 : 1; // Serene Grace: chance dos efeitos ×2
   const roll = (c) => !c || rng() * 100 < c * grace;
   const targetTypes = typesOf(def, data);
-  // substituto: o alvo não recebe status nem perde atributos; Shield Dust: nem os efeitos extras de golpes de dano
-  const targetUp = hp.def > 0 && !(def.vol?.sub > 0) && !(abilityOf(def) === 'shield-dust' && isDamaging(mv));
-  const flinchable = targetUp && abilityOf(def) !== 'inner-focus'; // Inner Focus: não recua
+  // substituto: o alvo não recebe status nem perde atributos; Shield Dust: nem os efeitos extras de golpes de
+  // dano (prender, do Wrap e afins, não é extra)
+  const targetUp = hp.def > 0 && !(def.vol?.sub > 0);
+  const extraUp = targetUp && !(abilityOf(def) === 'shield-dust' && isDamaging(mv));
+  const flinchable = extraUp && abilityOf(def) !== 'inner-focus'; // Inner Focus: não recua
   // golpe de Fogo descongela o alvo
   if (mv.type === 'fire' && hit.damage > 0 && def.mon.status?.id === 'frz') {
     def.mon.status = null;
@@ -714,7 +722,7 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
     }
   }
   // Secret Power: 30% de um efeito que depende do terreno
-  if (name === 'secret-power' && hit.damage > 0 && targetUp && roll(SECRET_POWER_CHANCE)) {
+  if (name === 'secret-power' && hit.damage > 0 && extraUp && roll(SECRET_POWER_CHANCE)) {
     const { fx: what } = terrainOf(att.terrain);
     if (what === 'flinch') out.flinch = flinchable;
     else if (what === 'atk' || what === 'spe') {
@@ -739,7 +747,7 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
     out.spun = true;
   }
   if (FLINCH_CHANCE[name] && hit.damage > 0 && flinchable && roll(FLINCH_CHANCE[name])) out.flinch = true;
-  if (fx.ailment && targetUp && roll(fx.ailment_chance) && (hit.damage > 0 || !isDamaging(mv))) {
+  if (fx.ailment && (fx.ailment === 'trap' ? targetUp : extraUp) && roll(fx.ailment_chance) && (hit.damage > 0 || !isDamaging(mv))) {
     const id = BAD_POISON.includes(name) ? 'tox' : name === 'tri-attack' ? pick(['brn', 'par', 'frz'], rng) : AILMENT_STATUS[fx.ailment];
     if (id) {
       if (inflict(def, id, data, rng, fx)) {
@@ -757,7 +765,7 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
       else out.failed = true;
     }
   }
-  if (fx.stats && (fx.self || targetUp) && roll(fx.stat_chance)) {
+  if (fx.stats && (fx.self || extraUp) && roll(fx.stat_chance)) {
     const who = fx.self ? att : def;
     for (const [key, n] of fx.stats) {
       if (!fx.self && n < 0 && (def.vol?.mist || keepsStat(def, key))) continue; // Mist, Clear Body, Hyper Cutter, Keen Eye
@@ -867,7 +875,7 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
       say('att', 'mist');
       return out;
     case 'yawn':
-      if (blocked || def.mon.status || d.yawn || d.safeguard) return fail();
+      if (blocked || def.mon.status || d.yawn || d.safeguard || ABILITY_IMMUNE[abilityOf(def)]?.includes('slp')) return fail(); // Insomnia, Vital Spirit
       d.yawn = 2;
       say('def', 'yawn');
       return out;
