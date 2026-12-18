@@ -1823,9 +1823,10 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     $('bag-list').innerHTML = names.map((name) => {
       const it = data.items[name];
       const qty = bag[name] ?? 0;
+      const mv = MACHINES[name] && data.moves[MACHINES[name]]; // MT/MO: o tipo do golpe antes do nome
       return `<li><button type="button" class="bag-item${qty ? '' : ' none'}" data-item="${name}" aria-pressed="${name === bagSel}">
           ${it.image ? `<img src="${it.image}" alt="" width="24" height="24">` : '<span></span>'}
-          <span class="bag-name">${it.display_name}</span><span class="bag-qty">×${qty.toLocaleString(LOCALE)}</span></button></li>`;
+          <span class="bag-name">${mv ? typeIcons([mv.type]) : ''}${it.display_name}</span><span class="bag-qty">×${qty.toLocaleString(LOCALE)}</span></button></li>`;
     }).join('');
     $('bag-list').querySelectorAll('[data-item]').forEach((b) => b.addEventListener('click', () => {
       bagSel = b.dataset.item;

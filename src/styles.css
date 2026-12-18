@@ -679,6 +679,8 @@ img, .walker { image-rendering: pixelated; }
   text-align: left;
 }
 .bag-item[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
+/* MT/MO: o tipo do golpe antes do nome, com largura fixa para os nomes ficarem alinhados */
+.bag-name .type-badge { min-width: 64px; margin-right: 6px; }
 .bag-item img, .bag-icon { width: 24px; height: 24px; image-rendering: pixelated; }
 .bag-qty { font: 8px var(--px); color: var(--muted); }
 /* painel da direita: em cima a descrição (no centro, como na Pokédex); embaixo o time */
