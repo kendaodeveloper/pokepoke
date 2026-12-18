@@ -791,7 +791,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       <img class="foe-img${fresh ? ' is-new' : ''}" src="${sprite(foe.mon)}" alt="${species(foe.mon).display_name}" width="64" height="64">${
       !foe.trainer && foe.mon.shiny ? '<span class="shiny-star" aria-hidden="true"></span>' : ''}`;
     drawFoeInfo();
-    $('battle-queue').innerHTML = queue.slice(1).map((w) =>
+    // próximos da fila: os selvagens, ou só os do treinador da vez (na Liga, não os dos próximos)
+    $('battle-queue').innerHTML = queue.slice(1).filter((w) => w.trainer === foe.trainer).map((w) =>
       `<li><img src="${sprite(w.mon)}" alt="" width="32" height="32"></li>`).join('');
     drawGrays(fresh ? grays[grays.length - 1]?.mon.uid : null);
   }
