@@ -353,7 +353,7 @@ function setupTrainer(trainers, onContinue) {
         btn.className = 'tile';
         btn.title = t.name;
         btn.innerHTML = `${portraitHtml(t)}<span>${t.name}</span>`;
-        btn.addEventListener('click', () => select(t.id));
+        btn.addEventListener('click', () => { sound.sfx('click'); select(t.id); });
         tiles[t.id] = btn;
       }
       tiles[t.id].setAttribute('aria-pressed', String(t.id === selected));
@@ -480,6 +480,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   const secName = (sec) => kanto.sections[sec].name;
   const cellSecs = (cx, cy) =>
     [kanto.layers.map[cy][cx], kanto.layers.dungeon[cy][cx]].filter((s) => s !== 'MAPSEC_NONE');
+  // no lugar secreto (que não é uma seção) fica salvo só a célula dele; a seção segue a de antes
+  const atSecret = (player) => player.cell?.[0] === SECRET_CELL[0] && player.cell?.[1] === SECRET_CELL[1];
   // lugar bloqueado ao redor do jogador: encosta (no mapa) num lugar que ele já pode acessar, mas
   // ainda não dá para ir. O aviso dele diz para continuar a jornada e voltar depois
   const onTheWay = (sec, p) => {
@@ -564,7 +566,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     drawSubtitle();
   }
 
-  const here = () => t('app.map.here', { place: secName(loadPlayer().location || kanto.start) });
+  const here = () => {
+    const p = loadPlayer();
+    return t('app.map.here', { place: atSecret(p) ? '?' : secName(p.location || kanto.start) });
+  };
   // no mapa, o subtítulo do cabeçalho diz onde o jogador está e, com o mouse num lugar, qual é
   let hovered = '';
   let walking = null; // andando até outro lugar (walk): o nome dele
@@ -609,7 +614,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const sec = secs.includes(at) ? at : secs.find((s) => isUnlocked(s, p, data.growth));
     const from = playerCell(p);
     const to = [Number(btn.dataset.cx), Number(btn.dataset.cy)];
-    if (!sec || sec === at || (to[0] === from[0] && to[1] === from[1])) return openArea(secs, btn);
+    if (!sec || (sec === at && !atSecret(p)) || (to[0] === from[0] && to[1] === from[1])) return openArea(secs, btn);
     walk(legs(from, to, p), secName(sec)).then(() => openArea(secs, btn));
   }
 
@@ -694,8 +699,9 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     walking = null;
   }
 
-  // posição do jogador: a célula salva (se for da seção) ou a célula principal da seção
+  // posição do jogador: a célula salva (se for da seção, ou o lugar secreto) ou a célula principal da seção
   const playerCell = (player) => {
+    if (atSecret(player)) return SECRET_CELL;
     const sec = player.location || kanto.start;
     const c = player.cell;
     return c && cellSecs(c[0], c[1]).includes(sec) ? c : kanto.sections[sec].cell;
@@ -771,8 +777,18 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('map').insertBefore(el, $('player'));
     return { el, l }; // o sprite é posto em drawLeaders (o campeão depende do jogador)
   });
-  // segredo: depois da revanche da Liga, a silhueta do treinador secreto nas montanhas (SECRET_CELL);
-  // clicar voa até lá (em linha reta, como com a MO02) e abre o painel dele (openSecret)
+  // segredo: depois da revanche da Liga, a silhueta do treinador secreto nas montanhas (SECRET_CELL),
+  // sobre um círculo de cidade; clicar voa até lá (em linha reta, como com a MO02), o jogador fica lá
+  // (como nos outros lugares) e abre o painel dele (openSecret)
+  const secretTown = document.createElement('img');
+  secretTown.className = 'secret-town';
+  secretTown.src = 'assets/map/town.png';
+  secretTown.alt = '';
+  secretTown.style.left = pct(gx + SECRET_CELL[0] * cell, mapW);
+  secretTown.style.top = pct(gy + SECRET_CELL[1] * cell, mapH);
+  secretTown.style.width = pct(cell, mapW);
+  secretTown.style.height = pct(cell, mapH);
+  $('cells').before(secretTown);
   const secretEl = document.createElement('div');
   secretEl.className = 'leader silhouette';
   $('map').insertBefore(secretEl, $('player'));
@@ -790,17 +806,22 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     if (walking) return;
     const p = withProgress(loadPlayer());
     if (!p.party.some(isAlive)) return toast(t('app.toast.needCenter'), 'bad');
+    if (atSecret(p)) return openSecret();
     const from = playerCell(p);
     const [dx, dy] = [SECRET_CELL[0] - from[0], SECRET_CELL[1] - from[1]];
     walk([{ to: SECRET_CELL, dir: [dx, dy], ms: Math.round(Math.hypot(dx, dy) * TRAVEL_MS_PER_CELL.fly), mode: 'fly' }], '?')
-      .then(openSecret);
+      .then(() => {
+        savePlayer({ ...withProgress(loadPlayer()), cell: SECRET_CELL });
+        placePlayer();
+        openSecret();
+      });
   });
   placeSprite(secretEl, trainerById(SECRET_TRAINER).overworld, SECRET_CELL, cell / 2); // à direita, como os líderes
 
   // vencidos ficam em cinza: líder com a insígnia dele; o campeão, depois de vencer a revanche da Liga
   function drawLeaders() {
     const p = withProgress(loadPlayer());
-    secretEl.hidden = secretBtn.hidden = !p.league_rematch;
+    secretTown.hidden = secretEl.hidden = secretBtn.hidden = !p.league_rematch;
     secretEl.classList.toggle('is-done', p.secret_beaten);
     // cidades com desafio disponível agora (o próximo ginásio liberado, ou a Liga aberta e ainda
     // sem o título): piscam no mapa
@@ -910,8 +931,6 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('map-area').classList.remove('is-dim');
     $('map').inert = false;
     openCell?.classList.remove('is-open');
-    // saindo do lugar secreto (não é uma seção): o sprite volta para onde o jogador está salvo
-    if (openCell === secretBtn) placePlayer();
     openCell = null;
   }
 
@@ -984,7 +1003,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   function travel() {
     const sec = selected.sec;
     const p = withProgress(loadPlayer());
-    if ((p.location || kanto.start) === sec || !isUnlocked(sec, p, data.growth)) return;
+    if (((p.location || kanto.start) === sec && !atSecret(p)) || !isUnlocked(sec, p, data.growth)) return;
     savePlayer({ ...p, location: sec, cell: [Number(openCell.dataset.cx), Number(openCell.dataset.cy)] });
     placePlayer();
     onArrive(sec, { fight: false, moved: true });
@@ -1395,9 +1414,9 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         : `<button type="button" class="slot-pc" data-act="release" data-arg="${i}"
             title="${mon.gift ? t('app.team.cantRelease') : t('app.team.release')}"
             aria-label="${t('app.team.releaseAria', { name: mon.nickname || p.display_name })}"${mon.gift ? ' disabled' : ''}>${RELEASE_ICON}</button>`;
-      return `<li class="slot-li"><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}" data-where="${where}" data-i="${i}" aria-pressed="${on}" draggable="true" title="${t(where === 'party' ? 'app.team.dragParty' : 'app.team.dragPc')}">
+      return `<li class="slot-li"><button type="button" class="slot${isAlive(mon) ? '' : ' fainted'}${mon.shiny ? ' is-shiny' : ''}" data-where="${where}" data-i="${i}" aria-pressed="${on}" draggable="true" title="${t(where === 'party' ? 'app.team.dragParty' : 'app.team.dragPc')}">
         <span class="picon" style="background-image:url(${p.images.icon})"></span>
-        <span class="slot-name">${mon.nickname || p.display_name}${mon.shiny ? ' ✨' : ''}</span>
+        <span class="slot-name">${mon.nickname || p.display_name}</span>
         <span class="slot-lv">${lvText(mon.level)}${statusBadge(mon)}</span></button>${toPc}</li>`;
     };
     const slots = [...Array(PARTY_SIZE)].map((_, i) =>
@@ -1702,7 +1721,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const otherMoves = others.map((n) => moveLi(data.moves[n], `data-move="${n}" draggable="true" title="${t('app.team.dragOther')}"`)).join('');
     // item segurado, no canto de cima à direita (sempre: sem item, o espaço vazio dele)
     const heldIt = mon.held && data.items[mon.held];
-    const heldHtml = `<p class="sum-held"><span class="muted">${t('app.team.holding')}:</span>${heldIt
+    const heldHtml = `<p class="sum-held">${heldIt
       ? `<img src="${heldIt.image}" alt="${heldIt.display_name}" title="${heldIt.display_name}" width="20" height="20">
         <button type="button" class="pager-btn sum-take" data-act="take" title="${t('app.team.take')}" aria-label="${t('app.team.take')}">${RELEASE_ICON}</button>`
       : `<span class="held-slot" role="img" title="${t('app.team.holdingNone')}" aria-label="${t('app.team.holdingNone')}"></span>`}</p>`;
@@ -1711,10 +1730,10 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         <img class="sum-sprite" src="${mon.shiny ? p.images.shiny : p.images.front}" alt="" width="64" height="64">
         <div class="sum-id">
           <div class="sum-top">
-            <span class="dex-no">${t('app.dexNo', { n: pad3(p.id) })}${mon.shiny ? ' · ✨' : ''}</span>
+            <span class="dex-no">${t('app.dexNo', { n: pad3(p.id) })}</span>
             ${heldHtml}
           </div>
-          <strong class="sum-name">${mon.nickname || p.display_name} ${gender}</strong>
+          <strong class="sum-name">${mon.nickname || p.display_name}${mon.shiny ? ' ✨' : ''} ${gender}</strong>
           <span class="types">${typeIcons(p.types)}</span>
           <span class="muted">${lvText(mon.level)} · ${nature?.display_name ?? ''}${statusBadge(mon)}</span>
           <span class="sum-cp"><strong>CP ${combatPower(mon, data)}</strong> ${starsHtml(ivStars(mon))}</span>
@@ -1890,9 +1909,9 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       const heldIt = m.held && data.items[m.held];
       const why = !it || !usableItem(it) ? '' : !usable ? '' : ok ? '' : ` · ${t(hold ? 'app.bag.alreadyHolds' : 'app.bag.cantUse')}`;
       const tip = `${m.nickname || sp.display_name} ${lvText(m.level)} · ${t('app.bag.hp', { hp, max })}${heldIt ? ` · ${t('app.team.holding')}: ${heldIt.display_name}` : ''}${why}`;
-      return `<li class="bag-mon${isAlive(m) ? '' : ' out'}" title="${tip}">
+      return `<li class="bag-mon${isAlive(m) ? '' : ' out'}${m.shiny ? ' is-shiny' : ''}" title="${tip}">
           <span class="picon" style="background-image:url(${sp.images.icon})"></span>
-          <span class="bag-mon-name">${m.nickname || sp.display_name}${m.shiny ? ' ✨' : ''}</span>
+          <span class="bag-mon-name">${m.nickname || sp.display_name}</span>
           <span class="held-slot bag-mon-held">${heldIt ? `<img src="${heldIt.image}" alt="" width="16" height="16">` : ''}</span>
           <span class="bag-mon-lv">${lvText(m.level)}${statusBadge(m)}</span>
           <span class="bar hp"><span style="width:${Math.round((hp / max) * 100)}%"></span></span>

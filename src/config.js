@@ -21,7 +21,7 @@ const REMATCH_LEVEL_BONUS = 12;      // revanche da Liga (depois do título): os
 // segredo, depois de vencer a revanche da Liga: a silhueta do Red nas montanhas do canto de cima à
 // esquerda do mapa (SECRET_CELL). O jogador voa até lá e batalha com ele: nome "?", o time dele no
 // nível máximo e todo shiny, numa caverna (como o Mt. Silver)
-const SECRET_CELL = [1, 1];
+const SECRET_CELL = [1, 0];
 const SECRET_SEC = 'MAPSEC_INDIGO_PLATEAU'; // seção da batalha (música e limite de nível)
 const SECRET_TRAINER = 'red';
 const SECRET_TEAM = [25, 131, 143, 3, 6, 9]; // Pikachu, Lapras, Snorlax, Venusaur, Charizard, Blastoise

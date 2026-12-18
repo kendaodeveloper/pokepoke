@@ -421,6 +421,9 @@ img, .walker { image-rendering: pixelated; }
 .team-mon { position: relative; width: 32px; height: 32px; }
 .team-mon .picon { display: block; }
 .team-mon.is-shiny::before { content: '✨'; position: absolute; left: -3px; top: -4px; z-index: 1; font-size: 9px; line-height: 1; } /* da revanche da Liga */
+/* cards miniatura (time, PC, mochila, batalha): o brilho fixo no canto de cima à esquerda */
+.slot.is-shiny, .bag-mon.is-shiny { position: relative; }
+.slot.is-shiny::before, .bag-mon.is-shiny::before, .team-card.is-shiny::before { content: '✨'; position: absolute; left: 3px; top: 3px; z-index: 1; font-size: 10px; line-height: 1; pointer-events: none; }
 .team-mon small { position: absolute; right: -2px; bottom: -2px; font: 8px/1 var(--px); color: var(--ink); background: var(--panel); border-radius: 3px; padding: 1px 2px; }
 .area-body h3 { font: 8px/1.5 var(--px); color: var(--muted); text-transform: uppercase; margin: 8px 0 6px; }
 .area-body h3:first-child, .area-cap + h3 { margin-top: 0; }
@@ -615,7 +618,7 @@ img, .walker { image-rendering: pixelated; }
 .sum-ability > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 1ª linha do resumo: o nº da Pokédex e, no canto direito, o item segurado (com o botão de tirar) */
 .sum-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
-.sum-held { margin: 0; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.sum-held { margin: 0; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; transform: translate(-4px, 4px); } /* um respiro da borda do card */
 .sum-held img, .held-slot img { flex: none; image-rendering: pixelated; }
 .sum-take { flex: none; width: 22px; height: 22px; padding: 0; display: grid; place-items: center; }
 .sum-take svg { width: 10px; height: 10px; fill: currentColor; }
@@ -767,6 +770,8 @@ img, .walker { image-rendering: pixelated; }
 .leader.silhouette { filter: brightness(0) drop-shadow(0 0 1px rgba(255, 255, 255, .8)); }
 .leader.silhouette.is-done { opacity: .75; }
 .secret-cell:hover { background: rgba(255, 255, 255, .45); }
+.secret-town { position: absolute; image-rendering: pixelated; pointer-events: none; } /* o círculo de cidade sob o treinador secreto */
+.secret-town[hidden] { display: none; }
 
 /* --- batalha ----------------------------------------------------------------------- */
 
@@ -1057,7 +1062,7 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .auto-row > .prefs { min-width: 0; overflow-x: auto; scrollbar-width: none; flex: initial; }
 .pref { display: flex; align-items: center; gap: 1px; padding: 2px 4px 2px 1px; background: var(--tile); border: 2px solid transparent; border-radius: 6px; cursor: grab; }
 .pref img { width: 20px; height: 20px; image-rendering: pixelated; }
-.pref input { margin: 0 2px; cursor: pointer; }
+.pref input { margin: 0 5px 0 3px; cursor: pointer; }
 /* quantidade: selo no canto de baixo do ícone (não ocupa largura no chip) */
 .pref-pic { position: relative; display: block; flex: none; }
 .pref-qty { position: absolute; right: -3px; bottom: -3px; padding: 1px 2px; border-radius: 3px; background: var(--panel); font: 6px/1 var(--px); color: var(--ink); pointer-events: none; }

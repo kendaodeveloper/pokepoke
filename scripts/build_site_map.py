@@ -7,6 +7,7 @@ O tilemap do mapa da região (graphics/region_map/kanto.bin) e o layout das seç
 
 Saída:
   src/assets/map/kanto.png   mapa da região (sem a moldura e o botão de troca de mapa)
+  src/assets/map/town.png    o círculo vermelho de cidade (8x8, cantos transparentes), para o lugar secreto
   src/data/kanto_map.json    grade clicável: seção de cada célula nas camadas mapa/dungeon
   src/data/encounters.json   por seção: áreas (mapas/andares) com Pokémon por método + especiais,
                              de Red/Blue/Yellow (PokeAPI, em scripts/cache/)
@@ -29,6 +30,7 @@ GRID_ORIGIN = (32, 32)           # canto da célula (0,0) na tela do GBA (cursor
 CROP = (24, 16, 192, 144)        # área útil do mapa dentro da moldura (x, y, largura, altura)
 SWITCH_BUTTON_TILES = [(tx, ty) for tx in (24, 25, 26) for ty in (16, 17, 18)]  # botão Kanto/Sevii
 START = "MAPSEC_PALLET_TOWN"
+TOWN_MARKER_CELL = (4, 11)       # célula de Pallet Town: de onde sai o círculo de cidade (town.png)
 
 # células de Pokémon Center na rota contam como a própria rota
 ALIASES = {"MAPSEC_ROUTE_4_POKECENTER": "MAPSEC_ROUTE_4", "MAPSEC_ROUTE_10_POKECENTER": "MAPSEC_ROUTE_10"}
@@ -89,6 +91,12 @@ def build_image():
     out = os.path.join(SRC, "assets", "map")
     os.makedirs(out, exist_ok=True)
     write_png(os.path.join(out, "kanto.png"), crop(screen, x, y, w, h))
+    # o círculo de cidade de uma célula; os 4 cantos são do fundo (a estrada amarela)
+    cx, cy = TOWN_MARKER_CELL
+    town = crop(screen, GRID_ORIGIN[0] + cx * CELL, GRID_ORIGIN[1] + cy * CELL, CELL, CELL)
+    for ty, tx in ((0, 0), (0, CELL - 1), (CELL - 1, 0), (CELL - 1, CELL - 1)):
+        town[ty][tx] = (0, 0, 0, 0)
+    write_png(os.path.join(out, "town.png"), town)
 
 
 # --- grade e encontros -----------------------------------------------------------------
