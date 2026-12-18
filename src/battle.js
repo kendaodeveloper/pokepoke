@@ -701,7 +701,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       stop();
       return onWipe(queue[0].trainer?.name ?? null);
     }
-    if (active() !== me) swapped(); // entrou outro (o Revive automático pode ter trazido o mesmo de volta)
+    swapped(); // entrou outro (quem desmaiou, mesmo revivido, fica no banco)
     drawMe();
     drawBars();
   }
@@ -765,18 +765,23 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     drawBars();
   }
 
-  // desmaiou: perde o status e o que era só da batalha; com a linha de Revive ligada, o 1º
-  // habilitado que tiver o traz de volta na hora (Revive: metade do PS; Max Revive: cheio)
+  // desmaiou: perde o status e o que era só da batalha, e entra o próximo de pé. Com a linha de
+  // Revive ligada, o 1º habilitado que tiver o levanta no banco (Revive: metade do PS; Max Revive:
+  // cheio). Era o último de pé: não dá tempo de reviver, é derrota (como no jogo)
   function autoRevive(me) {
     delete me.status;
     delete vols[me.uid];
     cds[me.uid] = {};
+    // o próximo de pé depois dele na ordem do time (dando a volta): com Revives, o time gira
+    const i = player.party.indexOf(me);
+    const next = [...player.party.slice(i + 1), ...player.party.slice(0, i)].find(isAlive);
+    if (!next) return false;
+    chosen = next.uid;
     const item = player.auto.heal && firstUsable(player.revive_prefs, player.bag);
     if (!item) return false;
     player.bag[item]--;
     me.hp = Math.max(1, Math.floor(myStats(me).hp * REVIVES[item]));
     note(t('battle.log.revived', { item: data.items[item].display_name, name: logName(me), hp: me.hp }), 'item');
-    feedback('me', { heal: me.hp });
     drawMe();
     drawFoot();
     return true;
