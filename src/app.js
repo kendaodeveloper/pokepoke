@@ -1247,7 +1247,8 @@ const VIEW_SUBTITLES = {
   battle: t('app.view.battle'),
 };
 // todos os itens que dá para ter (os que as lojas vendem e os tesouros dos selvagens)
-const GAME_ITEMS = [...new Set([...Object.values(SHOPS).flat(), ...TREASURES.map((t) => t.item), ...Object.keys(STARTING_BAG), RARE_CANDY, ...BERRIES.map((b) => b.item)])];
+const GAME_ITEMS = [...new Set([...Object.values(SHOPS).flat(), ...TREASURES.map((t) => t.item), ...Object.keys(STARTING_BAG), RARE_CANDY, ...BERRIES.map((b) => b.item),
+  ...Object.keys(SPECIES_ITEMS), FOCUS_BAND])]; // (estes quatro: só segurados por selvagens, para roubar ou capturar)
 // itens que a mochila usa num Pokémon do time (botão Usar)
 const usableItem = (item) => !!(POTIONS[item.name] || REVIVES[item.name] || STATUS_CURES[item.name] || VITAMINS[item.name]
   || item.name === RARE_CANDY || item.category === 'evolution' || isHoldItem(item.name) || !!MACHINES[item.name]);
