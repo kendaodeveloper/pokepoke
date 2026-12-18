@@ -929,6 +929,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   function drawChain() {
     const el = $('battle-chain');
     if (!el) return;
+    // contra treinadores (ginásio, Liga) não há captura: a sequência não aparece
+    if (trainers) return void (el.hidden = true);
     const c = player.chain;
     // sem chain e com a captura automática no modo chain: avisa que ela espera a 1ª captura
     const waiting = !c?.n && autoCatchOn() && player.auto.catchMode === 'chain';
