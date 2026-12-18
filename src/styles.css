@@ -905,7 +905,7 @@ img, .walker { image-rendering: pixelated; }
 /* fora de uso: aparece em cinza (só entra quando todos os golpes estão desligados) */
 .me-moves li.struggle-row.idle { color: var(--muted); opacity: .45; box-shadow: inset 0 0 0 2px var(--line); }
 .me-moves li.struggle-row.idle .bar { visibility: hidden; }
-.me-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.me-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-bottom: 6px; } /* espaço para o contorno de foco dos seletores de baixo (senão a borda de baixo é cortada) */
 .me-foot .btn { width: auto; padding: 6px 10px; font-size: 7px; }
 /* time na batalha: 6 cards (3 × 2) de largura fixa; clicar troca quem luta */
 .team-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
