@@ -766,8 +766,11 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const p = withProgress(loadPlayer());
     const isHere = (p.location || kanto.start) === selected.sec;
     const wild = wildTable(selected.sec, encounters, p.bag).length > 0;
-    // só tem selvagem pescando, e falta a vara
+    // só tem selvagem pescando ou surfando, e falta a vara / a MO03
     const needsRod = !wild && wildTable(selected.sec, encounters).length > 0;
+    // "Vara Velha, Vara Boa ou MO03 Surfar" (na ordem de RODS)
+    const missing = missingFor(selected.sec, encounters, p.bag).sort((a, b) => Object.values(RODS).indexOf(a) - Object.values(RODS).indexOf(b))
+      .map((n) => data.items[n].display_name).join(', ').replace(/, ([^,]*)$/, `${t('app.join.or')}$1`);
     const open = isUnlocked(selected.sec, p, data.growth);
     $('area-lock').hidden = open;
     $('area-lock').textContent = open ? '' : `🔒 ${lockReason(selected.sec, p, data)}${onTheWay(selected.sec, p) ? t('app.area.onTheWay') : ''}.`;
@@ -775,7 +778,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     // só dá para pescar e falta a vara
     $('area-fight').hidden = !wild && !needsRod;
     $('area-fight').disabled = !open || !wild;
-    $('area-fight').title = !open ? t('app.area.locked') : needsRod ? t('app.area.needRod') : '';
+    $('area-fight').title = !open ? t('app.area.locked') : needsRod ? t('app.area.needRod', { items: missing }) : '';
     $('area-heal').hidden = !CENTERS.includes(selected.sec);
     const tLv = trainerLevel(p.trainer_exp, data.growth);
     const hurt = p.party.some((m) => (m.hp != null && m.hp < statsOf(m, data, tLv).hp) || m.status); // PS abaixo do máximo ou com status

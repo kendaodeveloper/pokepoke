@@ -694,14 +694,18 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
 
 // --- selvagens ---
 
-const RODS = { old_rod: 'old-rod', good_rod: 'good-rod', super_rod: 'super-rod' }; // método → vara
-// o método não é de pesca, ou é e a mochila tem a vara dele
+// método → item que ele exige na mochila: as varas (pesca) e a MO03 Surfar (surf)
+const RODS = { old_rod: 'old-rod', good_rod: 'good-rod', super_rod: 'super-rod', surf: 'hm03' };
+// o método não exige item, ou exige e a mochila tem
 const hasRodFor = (method, bag) => !RODS[method] || (bag[RODS[method]] ?? 0) > 0;
+// itens que faltam para os selvagens da seção (varas, MO03), sem repetir
+const missingFor = (sec, encounters, bag) => [...new Set((encounters[sec]?.areas ?? [])
+  .flatMap((a) => Object.keys(a.methods)).filter((m) => !hasRodFor(m, bag)).map((m) => RODS[m]))];
 
 // todas as áreas e métodos da seção; peso = média da chance nas três versões. O array
 // `special` (presentes, trocas, encontros fixos) fica de fora: lendários vêm de LEGENDARY_HOMES
 // e outros raros, de RARE_WILDS.
-// Com `bag`, os métodos de pesca só entram se a mochila tiver a vara deles
+// Com `bag`, pesca e surf só entram se a mochila tiver a vara / a MO03 Surfar
 function wildTable(sec, encounters, bag = null) {
   const rows = [];
   for (const area of encounters[sec]?.areas ?? []) {
