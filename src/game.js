@@ -42,8 +42,10 @@ function shuffle(list, rng) {
 // multiplicador do tipo do golpe contra os tipos do defensor (×0, ×0.25 … ×4)
 const effectiveness = (moveType, defTypes, types) =>
   defTypes.reduce((x, t) => x * (types[moveType]?.[t] ?? 1), 1);
+// tipos na batalha: os que Conversion/Camouflage deram (vol.types), os da forma do Transform ou os da espécie
+const typesOf = (b, data) => b.vol?.types ?? data.pokemon[b.vol?.transform?.species ?? b.mon.species].types;
 // tipos do alvo contra o golpe: com Foresight/Odor Sleuth, Normal e Lutador acertam Fantasma
-const typesVs = (def, type, data) => data.pokemon[def.mon.species].types
+const typesVs = (def, type, data) => typesOf(def, data)
   .filter((t) => !(t === 'ghost' && def.vol?.identified && (type === 'normal' || type === 'fighting')));
 
 // --- atributos ---
@@ -222,6 +224,17 @@ const CHARGE_MOVES = ['solar-beam', 'sky-attack', 'dig', 'bounce', 'future-sight
 const AWAY_MOVES = { fly: 'air', bounce: 'air', dig: 'ground', dive: 'water' };
 const HITS_AWAY = { air: ['gust', 'twister', 'thunder', 'sky-uppercut'], ground: ['earthquake', 'magnitude', 'fissure'], water: ['surf'] };
 const DOUBLE_AWAY = { air: ['gust', 'twister'], ground: ['earthquake', 'magnitude'], water: ['surf'] };
+// terreno (o cenário da batalha, ver battleBgName): o efeito de 30% do Secret Power e o tipo do
+// Camouflage, como na 3ª geração. Prédios, ginásios e o resto: paralisa / Normal
+const TERRAINS = {
+  grass: { fx: 'psn', type: 'grass' }, longgrass: { fx: 'slp', type: 'grass' }, cave: { fx: 'flinch', type: 'rock' },
+  water: { fx: 'atk', type: 'water' }, pond: { fx: 'spe', type: 'water' },
+};
+const terrainOf = (name) => TERRAINS[name] ?? { fx: 'par', type: 'normal' };
+const SECRET_POWER_CHANCE = 30;
+const PERISH_TURNS = 3;
+// Mimic: o golpe que ocupa o lugar dele (o copiado, depois de usar)
+const slotMove = (b, name) => (name === 'mimic' && b.vol?.mimic ? b.vol.mimic : name);
 
 const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 
@@ -278,6 +291,7 @@ function useMove(att, def, name, data, rng = Math.random) {
 // (fica ativo até usar outro golpe) e Revenge (conta só o que recebeu desde o último golpe)
 function trackUse(att, name, out, rng) {
   const v = att.vol;
+  v.destinyBond = false; // vale até o próximo golpe de quem usou (o Destiny Bond liga de novo no applySpecial)
   if (STREAK_POWER[name]) (v.streaks ??= {})[name] = out.miss || out.failed || out.protected ? 0 : (v.streaks[name] ?? 0) + 1;
   v.rage = name === 'rage';
   v.hurt = false;
@@ -304,7 +318,7 @@ function useMoveRaw(att, def, name, data, rng) {
   if (onSelf) return { damage: 0, miss: false, crit: false, eff: 1, status: true };
   if (!hits(mv, att, def, rng)) return { damage: 0, miss: true, crit: false, eff: 1, status: true };
   // golpes de status ignoram a imunidade de tipo, menos o Thunder Wave (Terrestre não é paralisado)
-  const immune = mv.name === 'thunder-wave' && effectiveness(mv.type, data.pokemon[def.mon.species].types, data.types) === 0;
+  const immune = mv.name === 'thunder-wave' && effectiveness(mv.type, typesOf(def, data), data.types) === 0;
   return { damage: 0, miss: false, crit: false, eff: immune ? 0 : 1, status: true };
 }
 
@@ -331,6 +345,7 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
   // Spit Up: sem Stockpile, falha. Fake Out: só no 1º golpe depois de entrar
   if (name === 'spit-up' && !att.vol?.stockpile) return { damage: 0, miss: false, crit: false, eff: 1, failed: true };
   if (name === 'fake-out' && att.vol?.moved) return { damage: 0, miss: false, crit: false, eff: 1, failed: true };
+  if (name === 'focus-punch' && att.vol?.hurt) return { damage: 0, miss: false, crit: false, eff: 1, failed: true }; // apanhou enquanto carregava
   if (name === 'snore' && att.mon.status?.id !== 'slp') return { damage: 0, miss: false, crit: false, eff: 1, failed: true }; // só dormindo
   if (!sure && !hits(mv, att, def, rng)) {
     const out = { damage: 0, miss: true, crit: false, eff: 1 };
@@ -368,7 +383,7 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
     const held = TYPE_ITEMS[att.mon.held] === mv.type ? TYPE_ITEM_MULT : 1; // item de tipo segurado
     // Reflect / Light Screen do alvo: metade (o crítico ignora); sol e chuva: Fogo e Água
     const screen = !c && def.vol?.[mv.damage_class === 'special' ? 'lightScreen' : 'reflect'] ? 0.5 : 1;
-    const mult = stab(mv, data.pokemon[att.mon.species].types) * eff * (c ? CRIT_MULT : 1) * roll * held * screen
+    const mult = stab(mv, typesOf(att, data)) * eff * (c ? CRIT_MULT : 1) * roll * held * screen
       * weatherMult(att.field?.weather?.kind, mv.type) * sportMult(att, def, mv.type)
       * (DOUBLE_AWAY[def.away]?.includes(name) ? 2 : 1); // Gust no ar, Earthquake no subsolo…
     damage += Math.max(1, Math.floor(base * mult));
@@ -385,9 +400,7 @@ const sportMult = (att, def, type) => ((type === 'electric' && (att.vol?.mudSpor
 //
 // FALTA IMPLEMENTAR (golpes aprendidos por nível; o resto dos golpes já funciona):
 // - Sem efeito nenhum (bloqueados na batalha):
-//   proteção/bloqueio: imprison, snatch
-//   copiar/transformar: transform, mimic, conversion, conversion-2, role-play, skill-swap, camouflage
-//   outros: perish-song, destiny-bond
+//   proteção/bloqueio: imprison, snatch · habilidades (o jogo não usa): role-play, skill-swap
 //   (liberados sem efeito, ver NO_EFFECT_MOVES: splash, teleport, mean-look, block, helping-hand,
 //   follow-me, trick, recycle, spite, grudge, baton-pass, spikes)
 //   (os de efeito próprio estão em SPECIAL_MOVES / applySpecial; poder por regra em POWER_RULES;
@@ -395,11 +408,9 @@ const sportMult = (att, def, type) => ((type === 'electric' && (att.vol?.mudSpor
 //   Mist valem para quem usou, não para o time; Protect bloqueia o próximo golpe; Return e
 //   Frustration têm poder 102, sem amizade; Stockpile também sobe Def e Df.Esp, como na 4ª geração)
 // - Causam dano, mas sem a parte especial (fica como golpe comum):
-//   carga/2 turnos (CHARGE_MOVES: carga mais longa, sem o turno de preparo): focus-punch não falha ao
-//     apanhar antes
-//   recarga: hyper-beam
+//   carga/2 turnos: viram carga mais longa (CHARGE_MOVES) · recarga: hyper-beam (o PP 5 já faz o papel)
 //   (Thrash/Petal Dance/Outrage, Rollout/Fury Cutter e Uproar não prendem quem usa no golpe)
-//   outros: pursuit, knock-off, covet, thief (não roubam item), secret-power (sem o efeito do terreno),
+//   outros: pursuit (ninguém troca), knock-off, covet, thief (não roubam item)
 //
 // Status (mon.status = { id, turns?, n? }) fica no Pokémon, também fora da batalha, até o
 // Centro Pokémon ou um item; andar pelo mapa não faz nada. O resto (estágios de atributo,
@@ -449,7 +460,8 @@ const AILMENT_LABELS = {
 // golpes com uma regra própria além dos dados: o texto do card vem de game.note.<nome>
 const MOVE_NOTES = ['tri-attack', 'dream-eater', 'stockpile', 'swallow', 'synthesis', 'moonlight', 'flame-wheel',
   'self-destruct', 'explosion', 'jump-kick', 'high-jump-kick', 'pay-day', 'fake-out', 'snore', 'sleep-talk', 'metronome',
-  'mirror-move', 'false-swipe', 'rapid-spin', 'brick-break', 'thrash', 'petal-dance', 'outrage', 'rage', 'uproar'];
+  'mirror-move', 'false-swipe', 'rapid-spin', 'brick-break', 'thrash', 'petal-dance', 'outrage', 'rage', 'uproar',
+  'focus-punch', 'secret-power'];
 function effectLabel(mv) {
   const fx = mv.effects ?? {};
   const out = [];
@@ -483,7 +495,8 @@ const hasEffect = (mv) => mv.name === 'rest' || !!AILMENT_LABELS[mv.effects?.ail
 const SPECIAL_MOVES = ['belly-drum', 'focus-energy', 'haze', 'psych-up', 'refresh', 'aromatherapy', 'curse',
   'mind-reader', 'lock-on', 'mist', 'yawn', 'ingrain', 'nightmare', 'endure', 'protect', 'detect', 'attract',
   'reflect', 'light-screen', 'safeguard', 'taunt', 'torment', 'disable', 'encore', 'substitute', 'sunny-day',
-  'rain-dance', 'hail', 'sandstorm', 'roar', 'whirlwind', 'mud-sport', 'water-sport', 'foresight', 'odor-sleuth'];
+  'rain-dance', 'hail', 'sandstorm', 'roar', 'whirlwind', 'mud-sport', 'water-sport', 'foresight', 'odor-sleuth',
+  'camouflage', 'conversion', 'conversion-2', 'transform', 'mimic', 'perish-song', 'destiny-bond'];
 const WEATHERS = { 'sunny-day': 'sun', 'rain-dance': 'rain', hail: 'hail', sandstorm: 'sandstorm' };
 // cura (% do PS máximo) que depende do clima: sol 2/3, outro clima 1/4, sem clima 1/2
 const WEATHER_HEALS = ['synthesis', 'moonlight'];
@@ -498,7 +511,7 @@ const weatherMult = (kind, type) => (kind === 'sun' ? (type === 'fire' ? WEATHER
 function inflict(b, id, data, rng, fx = {}) {
   if (b.mon.status || b.vol?.safeguard) return false; // Safeguard: protegido de status
   if (id === 'slp' && b.field?.uproar) return false; // Uproar: ninguém dorme
-  if ((STATUS_IMMUNE[id] ?? []).some((t) => data.pokemon[b.mon.species].types.includes(t))) return false;
+  if ((STATUS_IMMUNE[id] ?? []).some((t) => typesOf(b, data).includes(t))) return false;
   b.mon.status = id === 'slp' ? { id, turns: between(fx.min_turns ? [fx.min_turns, fx.max_turns] : SLEEP_TURNS, rng) }
     : id === 'tox' ? { id, n: 1 } : { id };
   return true;
@@ -559,7 +572,7 @@ function afterMove(b, maxHp, data = null) {
   const w = b.field?.weather;
   if (w && --w.turns <= 0) delete b.field.weather;
   if (b.field?.uproar && --b.field.uproar <= 0) delete b.field.uproar;
-  const types = data?.pokemon[b.mon.species].types ?? [];
+  const types = data ? typesOf(b, data) : [];
   if (w?.kind === 'hail' && !types.includes('ice')) out.push({ damage: Math.max(1, Math.floor(maxHp * WEATHER_RESIDUAL)), why: 'hail' });
   if (w?.kind === 'sandstorm' && !types.some((x) => ['rock', 'ground', 'steel'].includes(x))) {
     out.push({ damage: Math.max(1, Math.floor(maxHp * WEATHER_RESIDUAL)), why: 'sandstorm' });
@@ -570,6 +583,7 @@ function afterMove(b, maxHp, data = null) {
     else delete v.nightmare;
   }
   if (v.ingrain) out.push({ heal: Math.max(1, Math.floor(maxHp * INGRAIN_HEAL)) });
+  if (v.perish && --v.perish === 0) out.push({ damage: maxHp, why: 'perish' }); // Perish Song: chegou a zero
   if (st?.id === 'psn' || st?.id === 'brn') out.push({ damage: Math.max(1, Math.floor(maxHp * RESIDUAL)), why: st.id });
   if (st?.id === 'tox') out.push({ damage: Math.max(1, Math.floor((maxHp * st.n++) / 16)), why: 'tox' });
   if (b.vol?.trap) {
@@ -614,7 +628,7 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
     return out;
   }
   const roll = (c) => !c || rng() * 100 < c;
-  const targetTypes = data.pokemon[def.mon.species].types;
+  const targetTypes = typesOf(def, data);
   const targetUp = hp.def > 0 && !(def.vol?.sub > 0); // substituto: o alvo não recebe status nem perde atributos
   // golpe de Fogo descongela o alvo
   if (mv.type === 'fire' && hit.damage > 0 && def.mon.status?.id === 'frz') {
@@ -628,6 +642,17 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
       def.mon.status = null;
       out.defCured = 'slp';
     }
+  }
+  // Secret Power: 30% de um efeito que depende do terreno
+  if (name === 'secret-power' && hit.damage > 0 && targetUp && rng() * 100 < SECRET_POWER_CHANCE) {
+    const { fx: what } = terrainOf(att.terrain);
+    if (what === 'flinch') out.flinch = true;
+    else if (what === 'atk' || what === 'spe') {
+      if (!def.vol?.mist && stage(def, what) > -6) {
+        def.vol.stages[what] = stage(def, what) - 1;
+        out.stages.push({ self: false, key: what, change: -1 });
+      }
+    } else if (inflict(def, what, data, rng)) out.status = what;
   }
   // Rapid Spin: solta quem usa de preso e do Leech Seed
   if (name === 'rapid-spin' && hit.damage > 0 && (att.vol.trap || att.vol.seeded)) {
@@ -714,7 +739,7 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
       out.partyCure = true;
       return out;
     case 'curse':
-      if (data.pokemon[att.mon.species].types.includes('ghost')) {
+      if (typesOf(att, data).includes('ghost')) {
         if (blocked || d.cursed) return fail();
         d.cursed = true;
         out.recoil = Math.floor(maxHpAtt / 2);
@@ -834,6 +859,50 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
       say('att', key);
       return out;
     }
+    case 'camouflage':
+    case 'conversion':
+    case 'conversion-2': {
+      // Camouflage: o tipo do terreno; Conversion: o de um golpe seu; Conversion 2: um que resiste ao último golpe recebido
+      const mine = typesOf(att, data);
+      const pool = name === 'camouflage' ? [terrainOf(att.terrain).type]
+        : name === 'conversion' ? [...new Set((att.moves ?? []).map((m) => data.moves[m.name]?.type))]
+        : a.lastHitType ? Object.keys(data.types).filter((t) => effectiveness(a.lastHitType, [t], data.types) < 1) : [];
+      const options = pool.filter((t) => t && !(mine.length === 1 && mine[0] === t));
+      if (!options.length) return fail();
+      a.types = [pick(options, rng)];
+      out.newType = a.types[0];
+      return out;
+    }
+    case 'transform': {
+      // vira o alvo: espécie (tipos e sprite), atributos (menos PS), golpes e estágios
+      if (blocked || a.transform || d.transform) return fail();
+      a.transform = { species: def.mon.species, stats: { ...def.stats }, moves: (def.moves ?? []).map((m) => ({ name: m.name })) };
+      a.stages = { ...d.stages };
+      delete a.types;
+      out.transformed = true;
+      say('att', 'transformed');
+      return out;
+    }
+    case 'mimic': {
+      const n = d.last;
+      if (blocked || a.mimic || !n || ['mimic', 'transform', STRUGGLE.name].includes(n) || CALL_MOVES.includes(n)
+        || !isUsableMove(data.moves[n])) return fail();
+      a.mimic = n;
+      out.fx.push({ who: 'att', text: t('game.fx.mimic', { move: data.moves[n].display_name }) });
+      return out;
+    }
+    case 'perish-song':
+      // os dois desmaiam depois de PERISH_TURNS vezes de cada um (trocar de Pokémon salva). Quem usou: +1,
+      // porque a vez de agora já conta no afterMove
+      if (a.perish && d.perish) return fail();
+      a.perish ??= PERISH_TURNS + 1;
+      d.perish ??= PERISH_TURNS;
+      say('att', 'perish');
+      return out;
+    case 'destiny-bond':
+      a.destinyBond = true; // até o próximo golpe de quem usou
+      say('att', 'destinyBond');
+      return out;
     case 'foresight':
     case 'odor-sleuth':
       if (blocked || d.identified) return fail();
@@ -1168,7 +1237,7 @@ const BG_TRAINERS = { // pelo id (o nome pode vir traduzido)
 };
 
 // cenário: do treinador (ginásio, Elite 4, Campeão) ou do tipo de lugar
-function battleBg(sec, kind, trainer) {
+function battleBgName(sec, kind, trainer) {
   let name = 'grass';
   if (trainer) name = trainer.role === 'gym' ? 'gym' : trainer.role === 'champion' ? 'champion' : trainer.role === 'secret' ? 'cave'
     : BG_TRAINERS[trainer.trainer] ?? 'gym';
@@ -1177,8 +1246,9 @@ function battleBg(sec, kind, trainer) {
   else if (BG_LONGGRASS.includes(sec)) name = 'longgrass';
   else if (BG_SEA.includes(sec)) name = 'water';
   else if (kind === 'town') name = 'pond';
-  return `assets/battle/${name}.png`;
+  return name;
 }
+const battleBg = (sec, kind, trainer) => `assets/battle/${battleBgName(sec, kind, trainer)}.png`;
 
 // --- loja, tesouros e Potions ---
 

@@ -193,13 +193,23 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   const awayOf = (b) => {
     const s = b.cd;
     if (s.t == null || !b.moves.length || ['slp', 'frz'].includes(b.mon.status?.id)) return null;
-    const name = b.moves[(s.i ?? 0) % b.moves.length].name;
+    const name = slotMove(b, b.moves[(s.i ?? 0) % b.moves.length].name);
     return AWAY_MOVES[name] && s.t <= chargeOf(b, name) * (1 - 1 / CHARGE_MOVE_MULT) ? AWAY_MOVES[name] : null;
   };
   // o lutador do jogador (refeito a cada quadro; a carga e os estágios ficam em cds/vols)
   // caverna escura sem a MO05 Flash: os golpes do time acertam menos (DARK_ACCURACY)
   const isDark = () => DARK_CAVES.includes(sec) && !(player.bag.hm05 > 0);
-  const mineOf = (me) => ({ mon: me, moves: activeMoves(me, data), stats: myStats(me), cd: (cds[me.uid] ??= {}), vol: (vols[me.uid] ??= newVol()), field, dark: isDark(), isMe: true });
+  // Transform: golpes e atributos (menos PS) da forma copiada
+  const mineOf = (me) => {
+    const vol = (vols[me.uid] ??= newVol());
+    const tf = vol.transform;
+    return { mon: me, moves: tf?.moves ?? activeMoves(me, data), stats: tf ? { ...tf.stats, hp: myStats(me).hp } : myStats(me),
+      cd: (cds[me.uid] ??= {}), vol, field, dark: isDark(), isMe: true };
+  };
+  // terreno da batalha (o cenário): Secret Power e Camouflage
+  const terrainNow = () => battleBgName(sec, data.kanto.sections[sec].kind, queue[0]?.trainer);
+  // o sprite mostra a forma do Transform
+  const looks = (mon, vol) => (vol?.transform ? { ...mon, species: vol.transform.species } : mon);
   // PS de um lado: o do jogador fica no Pokémon (salvo); o do adversário, no lutador
   const hpGet = (b) => (b.isMe ? hpOf(b.mon) : b.hp);
   const hpSet = (b, v) => {
@@ -214,7 +224,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (!moves.length) return null;
     const s = att.cd;
     s.i = (s.i ?? 0) % moves.length;
-    const { name } = moves[s.i];
+    const name = slotMove(att, moves[s.i].name); // Mimic: o golpe copiado
     s.t = (s.t ?? chargeOf(att, name)) - dt;
     if (s.t > 0) return null;
     s.i = (s.i + 1) % moves.length;
@@ -251,6 +261,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         if (called) name = called;
       }
       def.away = awayOf(def); // Fly, Dig…: só alguns golpes alcançam
+      att.terrain = terrainNow();
       const hit = { name, ...useMove(att, def, name, data) };
       att.vol.moved = true; // Fake Out: só no 1º golpe depois de entrar
       if (hit.protected) feedback(other, { text: t('game.fx.protected') });
@@ -259,6 +270,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       hit.damage = dealt;
       // Counter / Mirror Coat devolvem só o último golpe recebido, uma vez: golpe sem dano não deixa nada
       def.vol.lastHit = hit.damage > 0 ? { damage: hit.damage, cls: data.moves[name]?.damage_class } : null;
+      if (hit.damage > 0 && data.moves[name]?.type) def.vol.lastHitType = data.moves[name].type; // Conversion 2
       if (hit.damage > 0) {
         def.vol.hurt = true; // Revenge
         if (def.vol.rage && stage(def, 'atk') < 6) { // Rage: o Ataque sobe a cada golpe recebido
@@ -270,6 +282,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       if (hit.selfConfused) feedback(side, { text: t('battle.fx.confused') });
       if (name === 'counter' || name === 'mirror-coat') att.vol.lastHit = null;
       hpSet(def, hpGet(def) - hit.damage);
+      // Destiny Bond: quem derrubou o alvo cai junto
+      if (hit.damage > 0 && hpGet(def) === 0 && def.vol.destinyBond && hpGet(att) > 0) {
+        hpSet(att, 0);
+        feedback(other, { text: t('battle.fx.destinyBond') });
+      }
       strike(side, hit);
       // Struggle: o próprio Pokémon perde parte do HP máximo
       if (name === STRUGGLE.name) {
@@ -293,6 +310,17 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       if (fx.failed) feedback(other, { text: t('battle.fx.failed') });
       if (fx.defCured) statusNote(def, `${who(def)} ${STATUS[fx.defCured].cure}`); // Fogo descongela, Uproar acorda
       if (fx.spun) feedback(side, { text: t('battle.fx.spun') });
+      if (fx.newType) feedback(side, { text: t('battle.fx.newType', { type: TYPE_LABELS[fx.newType] ?? fx.newType }) }); // Conversion, Camouflage
+      if (fx.transformed) { // Transform: recomeça o ciclo com os golpes copiados
+        att.cd.i = 0;
+        att.cd.t = undefined;
+        if (!att.isMe) {
+          att.stats = { ...att.vol.transform.stats, hp: att.stats.hp };
+          att.moves = att.vol.transform.moves;
+        }
+        if (att.isMe) drawMe();
+        else drawField(false);
+      }
       if (fx.flinch) { // o alvo perde a carga do golpe da vez
         def.cd.t = undefined;
         feedback(other, { text: t('battle.fx.flinched') });
@@ -342,7 +370,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     }
   }
   const RESIDUAL_LABELS = { psn: 'battle.residual.psn', tox: 'battle.residual.psn', brn: 'battle.residual.brn', trap: 'battle.residual.trap', seed: 'battle.residual.seed',
-    curse: 'game.residual.curse', nightmare: 'game.residual.nightmare', hail: 'game.residual.hail', sandstorm: 'game.residual.sandstorm' };
+    curse: 'game.residual.curse', perish: 'game.residual.perish', nightmare: 'game.residual.nightmare', hail: 'game.residual.hail', sandstorm: 'game.residual.sandstorm' };
 
   // dano que chega em `b`: o substituto absorve; Endure deixa com 1 PS. Devolve o que sobra
   function absorb(b, side, damage) {
@@ -856,9 +884,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const bg = `url(${battleBg(sec, data.kanto.sections[sec].kind, foe.trainer)})`;
     $('battle-stage').style.backgroundImage = `${bg}, ${bg}`;
     // --pad: linhas vazias na base do sprite; o CSS desce o Pokémon para os pés ficarem na plataforma
-    $('battle-foe').style.setProperty('--pad', species(foe.mon).sprite_pad.front);
+    $('battle-foe').style.setProperty('--pad', species(looks(foe.mon, foe.vol)).sprite_pad.front);
     $('battle-foe').innerHTML = `
-      <img class="foe-img${fresh ? ' is-new' : ''}" src="${sprite(foe.mon)}" alt="${species(foe.mon).display_name}" width="64" height="64">${
+      <img class="foe-img${fresh ? ' is-new' : ''}" src="${sprite(looks(foe.mon, foe.vol))}" alt="${species(foe.mon).display_name}" width="64" height="64">${
       foe.mon.shiny ? '<span class="shiny-star" aria-hidden="true"></span>' : ''}`;
     drawFoeInfo();
     // próximos da fila: os selvagens, ou só os do treinador da vez (na Liga, não os dos próximos)
@@ -951,9 +979,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // o Pokémon do jogador: sprite no palco e golpes (nome, nível, PS e XP ficam no card do time)
   function drawMe() {
     const me = active();
-    const sp = species(me);
+    const sp = species(looks(me, vols[me.uid]));
     const struggling = activeMoves(me, data)[0].name === STRUGGLE.name;
-    $('battle-me-img').src = backSprite(me);
+    $('battle-me-img').src = backSprite(looks(me, vols[me.uid]));
     $('battle-me-img').style.setProperty('--pad', sp.sprite_pad.back);
     $('battle-me-img').alt = nameOf(me);
     // sempre 4 espaços de golpe (vazios: "—", sem clique) e, embaixo, uma linha fixa e
@@ -1129,12 +1157,12 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // só o golpe da vez enche a barra; os outros esperam vazios
     const s = cds[me.uid] || {};
     const mine = mineOf(me);
-    const seq = activeMoves(me, data);
+    const seq = mine.moves;
     const current = seq[(s.i ?? 0) % seq.length].name;
     for (const el of $('battle-body').querySelectorAll('[data-cd]')) {
       const now = el.dataset.cd === current;
       el.closest('li')?.classList.toggle('is-next', now);
-      const full = chargeOf(mine, el.dataset.cd);
+      const full = chargeOf(mine, slotMove(mine, el.dataset.cd));
       el.style.width = now ? pct(full - (s.t ?? full), full) : '0%';
     }
   }
