@@ -51,6 +51,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   let tried = null;   // o cinza em que acabou de jogar a bola: { mon, ok } (sobe sumindo com ✓ ou ✗)
   let cds = {};      // golpe da vez de cada um do time, por uid: { i: slot, t: s até usar }
   let vols = {};     // estágios, confusão, preso e Leech Seed de cada um do time, por uid (só na batalha)
+  let field = {};    // o que vale para os dois lados (clima)
   let raf = null;
   let last = 0;
   let intro = null;  // apresentação do treinador na tela: a batalha espera (timer para fechar)
@@ -95,6 +96,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     leaving = null;
     cds = {};
     vols = {};
+    field = {};
     player.party.forEach(calmPoison);
     chosen = null;
     log.length = 0; // batalha nova: o registro começa do zero
@@ -181,7 +183,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // tempo que o golpe da vez carrega (selvagens, mais devagar)
   const chargeOf = (att, name) => moveCooldown(data.moves[name], battleStat(att, 'spe')) * (att.slow ?? 1);
   // o lutador do jogador (refeito a cada quadro; a carga e os estágios ficam em cds/vols)
-  const mineOf = (me) => ({ mon: me, moves: activeMoves(me, data), stats: myStats(me), cd: (cds[me.uid] ??= {}), vol: (vols[me.uid] ??= newVol()), isMe: true });
+  const mineOf = (me) => ({ mon: me, moves: activeMoves(me, data), stats: myStats(me), cd: (cds[me.uid] ??= {}), vol: (vols[me.uid] ??= newVol()), field, isMe: true });
   // PS de um lado: o do jogador fica no Pokémon (salvo); o do adversário, no lutador
   const hpGet = (b) => (b.isMe ? hpOf(b.mon) : b.hp);
   const hpSet = (b, v) => {
@@ -209,7 +211,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   function act(side, att, def, name) {
     const other = side === 'me' ? 'foe' : 'me';
     const who = (b) => (b.isMe ? yours(b.mon) : foeName(b));
-    const pre = beforeMove(att, data);
+    if (att.vol.encore) name = att.vol.encore.name; // Encore: repete o último golpe
+    const pre = beforeMove(att, data, Math.random, name);
+    if (pre.slept) statusNote(att, `${who(att)} ${STATUS.slp.got}`); // Yawn
     if (pre.cured) statusNote(att, `${who(att)} ${STATUS[pre.cured].cure}`);
     if (pre.unconfused) feedback(side, { text: t('battle.fx.unconfused') });
     if (pre.text) feedback(side, { text: pre.text });
@@ -218,7 +222,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       feedback(side, { damage: pre.selfHit, eff: 1 });
     }
     if (!pre.skip) {
+      att.vol.last = name; // Disable, Encore e Torment olham o último golpe
       const hit = { name, ...useMove(att, def, name, data) };
+      if (hit.protected) feedback(other, { text: t('game.fx.protected') });
+      hit.damage = absorb(def, other, hit.damage);
+      if (hit.damage > 0) def.vol.lastHit = { damage: hit.damage, cls: data.moves[name]?.damage_class }; // Counter / Mirror Coat
       hpSet(def, hpGet(def) - hit.damage);
       strike(side, hit);
       // Struggle: o próprio Pokémon perde parte do HP máximo
@@ -245,9 +253,30 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         hpSet(att, hpGet(att) - fx.recoil);
         feedback(side, { text: t('battle.fx.recoil', { n: fx.recoil }) });
       }
+      // golpes de efeito próprio (applySpecial)
+      for (const f of fx.fx ?? []) feedback(f.who === 'att' ? side : other, { text: f.text });
+      if (fx.setHp) { // Pain Split
+        hpSet(att, fx.setHp.att);
+        hpSet(def, fx.setHp.def);
+      }
+      if (fx.cured) statusNote(att, `${who(att)} ${STATUS[fx.cured].cure}`); // Refresh
+      if (fx.partyCure) { // Aromatherapy / Heal Bell: o time de quem usou
+        for (const m of att.isMe ? player.party : [att.mon]) m.status = null;
+        feedback(side, { text: t('game.fx.teamCured') });
+        if (att.isMe) save();
+        drawMe();
+        drawFoeInfo();
+      }
+      if (fx.roar && hpGet(def) > 0) return roar(att, def);
     }
     if (hpGet(att) > 0 && hpGet(def) > 0) {
-      for (const r of afterMove(att, att.stats.hp)) {
+      for (const r of afterMove(att, att.stats.hp, data)) {
+        if (r.heal) { // Ingrain, Wish
+          const before = hpGet(att);
+          hpSet(att, before + r.heal);
+          if (hpGet(att) > before) feedback(side, { heal: hpGet(att) - before });
+          continue;
+        }
         hpSet(att, hpGet(att) - r.damage);
         feedback(side, { damage: r.damage, eff: 1, text: `-${r.damage} ${t(RESIDUAL_LABELS[r.why])}` });
         if (r.drain && hpGet(def) > 0) hpSet(def, hpGet(def) + r.damage);
@@ -255,7 +284,56 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       }
     }
   }
-  const RESIDUAL_LABELS = { psn: 'battle.residual.psn', tox: 'battle.residual.psn', brn: 'battle.residual.brn', trap: 'battle.residual.trap', seed: 'battle.residual.seed' };
+  const RESIDUAL_LABELS = { psn: 'battle.residual.psn', tox: 'battle.residual.psn', brn: 'battle.residual.brn', trap: 'battle.residual.trap', seed: 'battle.residual.seed',
+    curse: 'game.residual.curse', nightmare: 'game.residual.nightmare', hail: 'game.residual.hail', sandstorm: 'game.residual.sandstorm' };
+
+  // dano que chega em `b`: o substituto absorve; Endure deixa com 1 PS. Devolve o que sobra
+  function absorb(b, side, damage) {
+    if (damage <= 0) return damage;
+    if (b.vol.sub > 0) {
+      b.vol.sub -= damage;
+      feedback(side, { text: t(b.vol.sub > 0 ? 'game.fx.subHit' : 'game.fx.subBroke') });
+      if (b.vol.sub <= 0) delete b.vol.sub;
+      return 0;
+    }
+    if (b.vol.endure && damage >= hpGet(b)) {
+      b.vol.endure = false;
+      feedback(side, { text: t('game.fx.endured') });
+      return hpGet(b) - 1;
+    }
+    return damage;
+  }
+
+  // Roar/Whirlwind. Do jogador: o selvagem foge (sem XP, vem o próximo); o treinador manda o
+  // próximo do time dele (se tiver). Do adversário: o jogador troca para outro de pé (se tiver)
+  function roar(att, def) {
+    if (att.isMe) {
+      const foe = queue[0];
+      if (foe.trainer) {
+        const j = queue.findIndex((q, k) => k > 0 && q.trainer === foe.trainer);
+        if (j < 0) return void feedback('foe', { text: t('battle.fx.failed') });
+        [queue[0], queue[j]] = [queue[j], queue[0]];
+      } else {
+        queue.shift();
+        queue.push(wild());
+        note(t('battle.log.fled', { name: foeName(foe) }));
+      }
+      playMonCry(queue[0].mon, species(queue[0].mon));
+      announce();
+      drawHeader();
+      drawField(true);
+      return 'swap';
+    }
+    const others = player.party.filter((m) => m !== def.mon && isAlive(m));
+    if (!others.length) return void feedback('me', { text: t('battle.fx.failed') });
+    const next = others[Math.floor(Math.random() * others.length)];
+    chosen = next.uid;
+    delete vols[def.mon.uid];
+    calmPoison(def.mon);
+    note(`${logName(def.mon)} ⇄ ${logName(next)}`);
+    drawMe();
+    return 'swap';
+  }
 
   // status que entrou ou saiu: linha no registro e redesenho de quem mostra o selo
   function statusNote(b, text) {
@@ -279,15 +357,16 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       return onWipe(foe?.trainer?.name ?? null);
     }
     const mine = mineOf(me);
+    foe.field = field;
     const mv = turn(mine, dt);
     if (mv) {
-      act('me', mine, foe, mv);
+      if (act('me', mine, foe, mv) === 'swap') return drawBars(); // Roar: o adversário saiu
       if (foe.hp === 0) return defeat(me);
       if (me.hp === 0) return faint(me);
     }
     const back = turn(foe, dt);
     if (back) {
-      act('foe', foe, mine, back);
+      if (act('foe', foe, mine, back) === 'swap') return drawBars(); // Roar: o jogador trocou
       if (foe.hp === 0) return defeat(me);
       if (me.hp === 0) return faint(me);
     }
@@ -364,6 +443,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       }
       autoCatch();
       vols = {}; // outro selvagem é outra batalha: estágios, confusão e preso do time voltam ao normal
+      field = {};
       player.party.forEach(calmPoison);
       const treasure = rollTreasure(foe.mon.level);
       if (treasure && addItem(player.bag, treasure, 1, data)) parts.push(`+${data.items[treasure].display_name}`); // item: aparece, mas não pinta a linha

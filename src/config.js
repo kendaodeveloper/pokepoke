@@ -145,6 +145,22 @@ const TRAP_RESIDUAL = 1 / 16;        // Wrap, Bind, Fire Spin, Clamp
 const SLEEP_TURNS = [2, 5];          // sem duração no golpe (Sleep Powder, Spore…)
 const CONFUSION_TURNS = [2, 5];
 const REST_TURNS = 2;
+// golpes de efeito especial (os "turnos" são as vezes de quem usou; o clima conta as dos dois lados)
+const SCREEN_TURNS = 5;              // Reflect / Light Screen: metade do dano físico / especial
+const SAFEGUARD_TURNS = 5;           // Safeguard: sem status nem confusão vindos do adversário
+const MIST_TURNS = 5;                // Mist: o adversário não baixa os atributos
+const TAUNT_TURNS = 3;               // Taunt: o alvo só usa golpes de dano
+const DISABLE_TURNS = 4;             // Disable: o último golpe do alvo fica travado
+const ENCORE_TURNS = 3;              // Encore: o alvo repete o último golpe
+const WEATHER_TURNS = 10;            // Sunny Day, Rain Dance, Hail, Sandstorm
+const WEATHER_BOOST = 1.5;           // sol: Fogo ×1,5 e Água ×0,5; chuva: o contrário
+const WEATHER_RESIDUAL = 1 / 16;     // Hail (menos Gelo) e Sandstorm (menos Pedra/Terrestre/Aço) por vez
+const INGRAIN_HEAL = 1 / 16;         // Ingrain: cura por vez
+const CURSE_RESIDUAL = 1 / 4;        // Curse de Fantasma e Nightmare: dano por vez
+const ATTRACT_SKIP = 0.5;            // Attract: chance de perder a vez
+const RETURN_POWER = 102;            // Return / Frustration: sem amizade no jogo, o poder máximo
+// Magnitude: [poder, chance %]
+const MAGNITUDES = [[10, 5], [30, 10], [50, 20], [70, 30], [90, 20], [110, 10], [150, 5]];
 
 // --- captura, shiny e raros ----------------------------------------------------------------
 

@@ -1,5 +1,6 @@
 // textos de battle.js em pt e en (ver i18n.js)
 Object.assign(I18N.pt, {
+  'battle.log.fled': '{name} fugiu',
   'battle.intro.skip': 'Clique para começar',
   'battle.intro.mons': '{n} Pokémon',
   'battle.win.title': 'Vitória!',
@@ -100,6 +101,7 @@ Object.assign(I18N.pt, {
   'battle.foot.modeChain': 'Sequência',
 });
 Object.assign(I18N.en, {
+  'battle.log.fled': '{name} fled',
   'battle.intro.skip': 'Click to start',
   'battle.intro.mons': '{n} Pokémon',
   'battle.win.title': 'Victory!',
