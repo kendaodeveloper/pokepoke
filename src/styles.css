@@ -367,7 +367,10 @@ img, .walker { image-rendering: pixelated; }
   border-radius: 10px;
   box-shadow: 4px 4px 0 var(--shadow);
 }
-.area-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 8px/1.5 var(--px); } /* título do mesmo tamanho do select (lugar com várias áreas) */
+.area-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 8px/1.5 var(--px); }
+/* lugar com uma área só: o título um pouco maior, na mesma altura do select (8px × 1,5 + 8px + 8px de
+   padding + 3px + 3px de borda = 34px), para o cabeçalho não mudar de altura entre um lugar e outro */
+#area-title { display: flex; align-items: center; min-height: 34px; font-size: 10px; }
 .area-head .pager-btn { width: 30px; height: 30px; font-size: 12px; flex: none; }
 .area-head .area-select { flex: 1; min-width: 0; max-width: none; }
 .area-select { flex: none; max-width: 360px; }
