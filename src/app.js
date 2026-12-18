@@ -718,6 +718,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     for (const name of Object.keys(data.items)) addItem(p.bag, name, CHEAT_ITEMS, data);
     savePlayer(p);
     placePlayer();
+    playCry(EVOLVED_SOUND); // a fanfarra de evolução
     toast(t('app.cheat.done', { lv: PLAYER_MAX_LEVEL, n: CHEAT_ITEMS }), 'good');
   });
 
