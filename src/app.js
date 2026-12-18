@@ -1207,9 +1207,12 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   const buttons = [...document.querySelectorAll('[data-view]')];
   let current = 'map';
 
-  function showView(name, quiet = false) {
+  // `locked`: batalha de ginásio ou da Liga — os botões do menu (e os atalhos 1–6/Esc, que só
+  // apertam os botões) ficam desabilitados até ela acabar (vitória, derrota ou outra aba)
+  function showView(name, quiet = false, { locked = false } = {}) {
     if (current === 'battle' && name !== 'battle') onLeaveBattle();
     current = name;
+    for (const b of buttons) b.disabled = locked;
     for (const v of views) $(`view-${v}`).hidden = v !== name;
     for (const b of buttons) b.toggleAttribute('aria-current', b.dataset.view === name);
     $('subtitle').textContent = VIEW_SUBTITLES[name];
@@ -2078,7 +2081,7 @@ async function main() {
     const list = kind === 'gym'
       ? [gymChallenge(sec, p, leaders)]
       : leaders[sec].filter((l) => l.role !== 'gym').sort((a, b) => a.order - b.order);
-    menu.showView('battle', true);
+    menu.showView('battle', true, { locked: true });
     battle.start(sec, { trainers: list.map((l) => ({ ...rivalFor(l, p, trainers), team: l.team || l.teams[RIVAL_STARTER[starter] || 7] })) });
     sound.setScene('battle', sec);
   };
