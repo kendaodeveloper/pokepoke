@@ -888,6 +888,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     for (const id of ['area-heal', 'area-shop', 'area-gift', 'area-trade', 'area-gym']) $(id).hidden = true;
     $('area-fight').hidden = false;
     $('area-fight').disabled = false;
+    $('area-fight').classList.replace('btn-fight', 'btn-gym'); // roxo, como a Liga e os ginásios
     $('area-fight').title = t('app.leader.challenge', { name: '?' });
   }
 
@@ -919,6 +920,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-lock').textContent = open ? '' : `🔒 ${lockReason(selected.sec, p, data)}${onTheWay(selected.sec, p) ? t('app.area.onTheWay') : ''}.`;
     // Batalhar só aparece onde existem selvagens; desabilitado se o lugar está bloqueado ou se
     // só dá para pescar e falta a vara
+    $('area-fight').classList.replace('btn-gym', 'btn-fight'); // (o do lugar secreto é roxo)
     $('area-fight').hidden = !wild && !needsRod;
     $('area-fight').disabled = !open || !wild;
     $('area-fight').title = !open ? t('app.area.locked') : needsRod ? t('app.area.needRod', { items: missing }) : '';
