@@ -595,9 +595,9 @@ img, .walker { image-rendering: pixelated; }
 .sum-held img, .held-slot img { flex: none; image-rendering: pixelated; }
 .sum-take { flex: none; width: 22px; height: 22px; padding: 0; display: grid; place-items: center; }
 .sum-take svg { width: 10px; height: 10px; fill: currentColor; }
-/* sem item: o espaço vazio dele, tracejado */
+/* sem item: o espaço vazio dele, com uma borda branca bem clara */
 .held-slot { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; }
-.held-slot:empty { border: 2px dashed var(--line); }
+.held-slot:empty { border: 2px solid rgba(255, 255, 255, .25); }
 /* no card da mochila: fixo no canto de cima à direita */
 .bag-mon-held { position: absolute; top: 4px; right: 4px; width: 16px; height: 16px; }
 .moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
