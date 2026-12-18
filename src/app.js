@@ -1694,7 +1694,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   function summaryParts(mon, player) {
     const p = data.pokemon[mon.species];
     const nature = data.natures.find((n) => n.name === mon.nature);
-    const ability = data.abilities[mon.ability];
     const stats = calcStats(mon, p, nature, trainerLevel(player.trainer_exp, data.growth));
     const growth = data.growth[p.growth_rate];
     const lo = growth[mon.level - 1];
@@ -1738,7 +1737,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           <span class="muted">${lvText(mon.level)} · ${nature?.display_name ?? ''}${statusBadge(mon)}</span>
           <span class="sum-cp"><strong>CP ${combatPower(mon, data)}</strong> ${starsHtml(ivStars(mon))}</span>
           ${xpBar(monCapped(mon, data, levelCap(player.location || data.kanto.start, null)), `${expPct}%`, t('app.team.exp', { exp: mon.exp, next: hi }))}
-          <p class="sum-ability" title="${ability?.description ?? ''}"><strong>${ability?.display_name ?? mon.ability}</strong>${ability?.description ? `<span class="muted">${ability.description}</span>` : ''}</p>
         </div>
       </div>`,
       stats: `<div class="t-stats" role="group" aria-label="${t('app.team.stats')}">${statCells}</div>`,
@@ -2154,11 +2152,10 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
 // --- início ----------------------------------------------------------------------------
 
 // traduções pt-BR (src/data/pt_br.json) por cima dos dados, que os scripts geram em inglês
-function applyPtBr(pt, { pokemon, moves, items, abilities, natures, kanto, leaders, trainers, types, encounters, music }) {
+function applyPtBr(pt, { pokemon, moves, items, natures, kanto, leaders, trainers, types, encounters, music }) {
   const put = (list, key, tr) => list.forEach((x) => Object.assign(x, tr?.[x[key]]));
   put(moves, 'name', pt.moves);
   put(items, 'name', pt.items);
-  put(abilities, 'name', pt.abilities);
   put(pokemon, 'id', pt.species);
   natures.forEach((n) => { n.display_name = pt.natures?.[n.name] ?? n.display_name; });
   for (const [sec, name] of Object.entries(pt.sections ?? {})) if (kanto.sections[sec]) kanto.sections[sec].name = name;
@@ -2181,7 +2178,7 @@ async function main() {
   langBtn.title = t('lang.switch');
   langBtn.setAttribute('aria-label', t('lang.switch'));
   langBtn.addEventListener('click', () => setLang(LANG === 'pt' ? 'en' : 'pt'));
-  const [trainers, pokemon, moves, natures, growth, kanto, encounters, leaders, music, abilities, items, types, ptBr] = await Promise.all([
+  const [trainers, pokemon, moves, natures, growth, kanto, encounters, leaders, music, items, types, ptBr] = await Promise.all([
     getJson('data/trainers.json'),
     getJson('data/pokemon.json'),
     getJson('data/moves.json'),
@@ -2191,13 +2188,12 @@ async function main() {
     getJson('data/encounters.json'),
     getJson('data/leaders.json'),
     getJson('data/music.json'),
-    getJson('data/abilities.json'),
     getJson('data/items.json'),
     getJson('data/types.json'),
     getJson('data/pt_br.json'),
   ]);
   // dados em inglês por padrão; em português, a tradução de pt_br.json por cima
-  if (LANG === 'pt') applyPtBr(ptBr, { pokemon, moves, items, abilities, natures, kanto, leaders, trainers, types, encounters, music });
+  if (LANG === 'pt') applyPtBr(ptBr, { pokemon, moves, items, natures, kanto, leaders, trainers, types, encounters, music });
   else TYPE_LABELS = Object.fromEntries(types.map((tp) => [tp.name, tp.display_name]));
   sound.init(music);
   const data = {
@@ -2208,7 +2204,6 @@ async function main() {
     kanto,
     encounters,
     leaders,
-    abilities: Object.fromEntries(abilities.map((a) => [a.name, a])),
     items: Object.fromEntries(items.map((i) => [i.name, i])),
     types: Object.fromEntries(types.map((t) => [t.name, t.attack])),
   };
