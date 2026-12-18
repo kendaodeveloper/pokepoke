@@ -1012,7 +1012,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const foe = queue[0];
     if (!foe) return; // acabou (cartão de vitória na tela): nada a desenhar
     const charge = $('battle-heal-charge'); // carga da cura automática
-    if (charge) charge.style.width = pct(healCharge, itemCharge(tLevel()));
+    if (charge) {
+      charge.style.width = pct(healCharge, itemCharge(tLevel()));
+      charge.classList.toggle('ready', healCharge >= itemCharge(tLevel())); // cheia: pronta para usar
+    }
     const max = myStats(me).hp;
     $('foe-hp').style.width = pct(foe.hp, foe.stats.hp);
     // o PS do que está lutando muda a cada golpe: só o card dele é atualizado
