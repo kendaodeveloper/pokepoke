@@ -45,6 +45,8 @@ Object.assign(I18N.pt, {
   // textos flutuantes
   'battle.fx.unconfused': 'Não está mais confuso',
   'battle.fx.recoil': '-{n} recuo',
+  'battle.fx.crash': '-{n} errou o chute',
+  'battle.fx.flinched': 'Recuou!',
   'battle.fx.failed': 'Falhou!',
   'battle.fx.confused': 'Confuso!',
   'battle.fx.trapped': 'Preso!',
@@ -150,6 +152,8 @@ Object.assign(I18N.en, {
   // textos flutuantes
   'battle.fx.unconfused': 'No longer confused',
   'battle.fx.recoil': '-{n} recoil',
+  'battle.fx.crash': '-{n} missed kick',
+  'battle.fx.flinched': 'Flinched!',
   'battle.fx.failed': 'Failed!',
   'battle.fx.confused': 'Confused!',
   'battle.fx.trapped': 'Trapped!',

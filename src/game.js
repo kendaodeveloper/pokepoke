@@ -138,6 +138,12 @@ const LOW_KICK_POWER = [[10, 20], [25, 40], [50, 60], [100, 80], [200, 100], [In
 // sempre contra alvo de nível maior e derruba de uma vez; ignora estágios de precisão/evasão
 // e respeita a imunidade de tipo. A carga do PP (5, como a do Hyper Beam) fica um pouco mais lenta
 const OHKO_MOVES = ['guillotine', 'horn-drill', 'fissure', 'sheer-cold'];
+// flinch (chance %, da 3ª geração; os dados não trazem): o alvo perde a carga do golpe da vez,
+// o "perder a vez" do tempo real. Fake Out: garantido, mas só no 1º golpe depois de entrar
+const FLINCH_CHANCE = { bite: 30, stomp: 30, headbutt: 30, 'rolling-kick': 30, 'bone-club': 10, waterfall: 20, 'sky-attack': 30,
+  'hyper-fang': 10, twister: 20, astonish: 30, 'rock-slide': 30, 'fake-out': 100 };
+// errou: quem usa leva metade do dano que daria (no máximo metade dos PS do alvo)
+const CRASH_MOVES = ['jump-kick', 'high-jump-kick'];
 // sacrifício: quem usa desmaia (mesmo errando); a Defesa do alvo conta pela metade (3ª geração)
 const SACRIFICE_MOVES = ['self-destruct', 'explosion'];
 const lowKickPower = (kg) => LOW_KICK_POWER.find(([max]) => kg < max)[1];
@@ -265,7 +271,7 @@ const hits = (mv, att, def, rng) => mv.accuracy == null || !!att.vol?.lockOn // 
 
 // dano da 3ª geração; físico/especial vem do golpe (divisão da 4ª geração). Golpes de vários
 // acertos somam o dano de cada um (`hits`)
-function attack(att, def, name, data, rng = Math.random) {
+function attack(att, def, name, data, rng = Math.random, sure = false) {
   // Hidden Power: o tipo vem dos IVs de quem usa
   const mv = name === 'hidden-power' ? { ...data.moves[name], type: hiddenPower(att.mon).type } : data.moves[name];
   if (OHKO_MOVES.includes(name)) {
@@ -276,9 +282,17 @@ function attack(att, def, name, data, rng = Math.random) {
   }
   // Dream Eater: só funciona com o alvo dormindo
   if (name === 'dream-eater' && def.mon.status?.id !== 'slp') return { damage: 0, miss: false, crit: false, eff: 1, failed: true };
-  // Spit Up: sem Stockpile, falha
+  // Spit Up: sem Stockpile, falha. Fake Out: só no 1º golpe depois de entrar
   if (name === 'spit-up' && !att.vol?.stockpile) return { damage: 0, miss: false, crit: false, eff: 1, failed: true };
-  if (!hits(mv, att, def, rng)) return { damage: 0, miss: true, crit: false, eff: 1 };
+  if (name === 'fake-out' && att.vol?.moved) return { damage: 0, miss: false, crit: false, eff: 1, failed: true };
+  if (!sure && !hits(mv, att, def, rng)) {
+    const out = { damage: 0, miss: true, crit: false, eff: 1 };
+    if (CRASH_MOVES.includes(name)) {
+      const crash = Math.floor(Math.min(attack(att, def, name, data, rng, true).damage, curHp(def)) / 2);
+      if (crash > 0) out.crash = crash;
+    }
+    return out;
+  }
   const eff = effectiveness(mv.type, data.pokemon[def.mon.species].types, data.types);
   if (eff === 0) return { damage: 0, miss: false, crit: false, eff };
   const fixed = FIXED_DAMAGE[name];
@@ -327,16 +341,13 @@ function attack(att, def, name, data, rng = Math.random) {
 //   Frustration têm poder 102, sem amizade; Beat Up bate com poder 10 por Pokémon do time, sem
 //   o Ataque de cada um; Stockpile também sobe Def e Df.Esp, como na 4ª geração)
 // - Causam dano, mas sem a parte especial (fica como golpe comum):
-//   flinch (fazer o alvo perder a vez; sem turnos, não se aplica): bite, stomp, headbutt,
-//     rolling-kick, bone-club, waterfall, sky-attack, hyper-fang, snore, twister, astonish, fake-out,
-//     rock-slide
+//   flinch do snore (só funcionaria dormindo, e dormindo ninguém usa golpe aqui)
 //   carga/2 turnos (acertam na hora): solar-beam, sky-attack, dig, bounce, future-sight, razor-wind,
 //     fly, dive, skull-bash; focus-punch (não falha ao apanhar antes)
 //   recarga: hyper-beam, blast-burn, hydro-cannon, frenzy-plant
 //   repetição/fúria: thrash, petal-dance, outrage (sem confundir o usuário), rollout, ice-ball,
 //     fury-cutter, uproar, rage
-//   outros: jump-kick e high-jump-kick (sem dano ao errar), false-swipe (pode derrubar),
-//     pay-day (sem dinheiro), rapid-spin (não solta preso/Leech Seed), revenge, pursuit,
+//   outros: false-swipe (pode derrubar), rapid-spin (não solta preso/Leech Seed), revenge, pursuit,
 //     brick-break, knock-off, covet, thief (não roubam item), secret-power (sem o efeito do terreno),
 //     gust/earthquake/sky-uppercut (acertar quem voa/cava)
 //
@@ -387,13 +398,14 @@ const AILMENT_LABELS = {
 };
 // golpes com uma regra própria além dos dados: o texto do card vem de game.note.<nome>
 const MOVE_NOTES = ['tri-attack', 'dream-eater', 'beat-up', 'stockpile', 'swallow', 'synthesis', 'moonlight', 'flame-wheel',
-  'self-destruct', 'explosion'];
+  'self-destruct', 'explosion', 'jump-kick', 'high-jump-kick', 'pay-day', 'fake-out'];
 function effectLabel(mv) {
   const fx = mv.effects ?? {};
   const out = [];
   const chance = (c) => (c && c < 100 ? `${c}% ` : '');
   if (mv.name === 'rest') out.push(t('game.effect.rest'));
-  if (MOVE_NOTES.includes(mv.name)) out.push(t(`game.note.${mv.name}`));
+  if (FLINCH_CHANCE[mv.name] && mv.name !== 'fake-out') out.push(t('game.effect.flinch', { n: FLINCH_CHANCE[mv.name] }));
+  if (MOVE_NOTES.includes(mv.name)) out.push(t(`game.note.${mv.name}`, { n: PAY_DAY_PER_LEVEL }));
   if (SPECIAL_MOVES.includes(mv.name)) out.push(t(`game.special.${mv.name}`));
   if (AILMENT_LABELS[fx.ailment]) out.push(chance(fx.ailment_chance) + (BAD_POISON.includes(mv.name) ? t('game.ailment.badPoison') : AILMENT_LABELS[fx.ailment]));
   if (fx.stats) {
@@ -549,6 +561,7 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
     def.mon.status = null;
     out.defCured = cures;
   }
+  if (FLINCH_CHANCE[name] && hit.damage > 0 && targetUp && rng() * 100 < FLINCH_CHANCE[name]) out.flinch = true;
   if (fx.ailment && targetUp && roll(fx.ailment_chance) && (hit.damage > 0 || !isDamaging(mv))) {
     const id = BAD_POISON.includes(name) ? 'tox' : name === 'tri-attack' ? pick(['brn', 'par', 'frz'], rng) : AILMENT_STATUS[fx.ailment];
     if (id) {

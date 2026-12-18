@@ -128,6 +128,7 @@ const WIPE_MONEY_LOSS = 0.05;        // fração do dinheiro perdida quando o ti
 const TRAINER_EXP_MULT = 1.5;        // XP contra treinadores (líderes, Elite 4)
 const PRIZE_PER_LEVEL = 100;         // prêmio = nível do último Pokémon do treinador × isto
 const CHAMPION_PRIZE_PER_LEVEL = 200;
+const PAY_DAY_PER_LEVEL = 5;         // Pay Day do jogador: ₽ = nível de quem usa × isto, na hora
 const COOLDOWN_PER_PP = 48;          // recarga do golpe em s = COOLDOWN_PER_PP / pp (o multiplicador geral do tempo dos golpes)
 const SPEED_COOLDOWN = 200;          // recarga ÷ (1 + spe / SPEED_COOLDOWN)
 const WILD_COOLDOWN_MULT = 1.5;      // selvagens atacam mais devagar (líderes e Elite 4, não)

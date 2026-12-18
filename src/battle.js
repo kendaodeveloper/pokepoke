@@ -242,6 +242,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
           : att.trainer ? queue.filter((q) => q.trainer === att.trainer && q.hp > 0 && !q.mon.status).length : 1;
       }
       const hit = { name, ...useMove(att, def, name, data) };
+      att.vol.moved = true; // Fake Out: só no 1º golpe depois de entrar
       if (hit.protected) feedback(other, { text: t('game.fx.protected') });
       const dealt = absorb(def, other, hit.damage);
       if (hit.damage > 0 && dealt === 0) hit.absorbed = true; // o substituto levou
@@ -258,9 +259,24 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       }
       // Self-Destruct / Explosion: quem usa desmaia, acertando ou não (o tick cuida do desmaio)
       if (SACRIFICE_MOVES.includes(name)) hpSet(att, 0);
+      // Jump Kick errado: quem usa leva parte do dano
+      if (hit.crash) {
+        hpSet(att, hpGet(att) - hit.crash);
+        feedback(side, { text: t('battle.fx.crash', { n: hit.crash }) });
+      }
+      // Pay Day do jogador: dinheiro na hora (o save vem com o próximo)
+      if (name === 'pay-day' && att.isMe && hit.damage > 0) {
+        const coins = att.mon.level * PAY_DAY_PER_LEVEL;
+        player.money += coins;
+        feedback(side, { text: `+₽ ${coins.toLocaleString(locale)}` });
+      }
       const fx = applyEffects(att, def, name, hit, data, att.stats.hp, { att: hpGet(att), def: hpGet(def) });
       if (fx.failed) feedback(other, { text: t('battle.fx.failed') });
       if (fx.defCured) statusNote(def, `${who(def)} ${STATUS[fx.defCured].cure}`); // Fogo descongela, Smelling Salts
+      if (fx.flinch) { // o alvo perde a carga do golpe da vez
+        def.cd.t = undefined;
+        feedback(other, { text: t('battle.fx.flinched') });
+      }
       if (fx.status) statusNote(def, `${who(def)} ${STATUS[fx.status].got}`);
       if (fx.rest) statusNote(att, t('battle.log.rest', { name: who(att) }));
       if (fx.confused) feedback(other, { text: t('battle.fx.confused') });
