@@ -254,10 +254,11 @@ const isMoveOn = (m) => m.on ?? true;
 // "FALTA IMPLEMENTAR", mais abaixo) ficam bloqueados: aparecem no time, mas ninguém os usa
 // liberados, mas só gastam a vez: não fazem nada nem no jogo (Splash) ou não teriam efeito
 // aqui — fugir/impedir fuga (não existe fuga), batalha dupla, item segurado (ninguém segura),
-// PP (nunca acaba), trocar passando efeitos (só o jogador troca) e Spikes (quase sem entradas)
+// PP (nunca acaba), trocar passando efeitos (só o jogador troca), Spikes (quase sem entradas),
+// habilidades (o jogo não usa) e os que dependem de turnos (Imprison, Snatch)
 const NO_EFFECT_MOVES = [
   'splash', 'teleport', 'mean-look', 'block', 'helping-hand', 'follow-me', 'trick', 'recycle',
-  'spite', 'grudge', 'baton-pass', 'spikes',
+  'spite', 'grudge', 'baton-pass', 'spikes', 'imprison', 'snatch', 'role-play', 'skill-swap',
 ];
 const isUsableMove = (mv) => isDamaging(mv) || hasEffect(mv) || NO_EFFECT_MOVES.includes(mv.name);
 // sequência de golpes do jogador: os ligados que dá para usar; nenhum = Struggle
@@ -398,11 +399,8 @@ const sportMult = (att, def, type) => ((type === 'electric' && (att.vol?.mudSpor
 
 // --- status e efeitos dos golpes ---
 //
-// FALTA IMPLEMENTAR (golpes aprendidos por nível; o resto dos golpes já funciona):
-// - Sem efeito nenhum (bloqueados na batalha):
-//   proteção/bloqueio: imprison, snatch · habilidades (o jogo não usa): role-play, skill-swap
-//   (liberados sem efeito, ver NO_EFFECT_MOVES: splash, teleport, mean-look, block, helping-hand,
-//   follow-me, trick, recycle, spite, grudge, baton-pass, spikes)
+// FALTA IMPLEMENTAR (o resto dos golpes dos 151 já funciona):
+// - Liberados sem efeito: os de NO_EFFECT_MOVES (Splash, Teleport, Imprison, Role Play…)
 //   (os de efeito próprio estão em SPECIAL_MOVES / applySpecial; poder por regra em POWER_RULES;
 //   Endeavor, Counter e Mirror Coat em FIXED_DAMAGE. Simplificações: Reflect/Light Screen/Safeguard/
 //   Mist valem para quem usou, não para o time; Protect bloqueia o próximo golpe; Return e
