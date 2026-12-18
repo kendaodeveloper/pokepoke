@@ -667,9 +667,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     return path;
   }
 
-  const MODE_CLASS = { fly: 'is-flying', bike: 'is-biking', surf: 'is-surfing' };
-  // anda os trechos, um depois do outro ('fly': pelo ar, sem passinhos; 'bike': passinhos rápidos;
-  // 'surf': meio dentro d'água, balançando)
+  // anda os trechos, um depois do outro (os passinhos são os mesmos em todo modo; muda o subtítulo)
   async function walk(legs, place) {
     const el = $('player');
     const map = $('map');
@@ -678,7 +676,6 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     for (const { to, dir: [dx, dy], ms, mode } of legs) {
       travelMode = mode;
       drawSubtitle();
-      for (const [m, cls] of Object.entries(MODE_CLASS)) map.classList.toggle(cls, mode === m);
       // virado para onde anda: de lado (o quadro olha para a esquerda; espelhado, direita), de costas ou de frente
       const frame = Math.abs(dx) >= Math.abs(dy) ? 2 : dy < 0 ? 1 : 0;
       el.style.backgroundPosition = `${frame * 50}% 0`;
@@ -691,7 +688,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     el.style.transition = '';
     el.style.transform = '';
     el.style.backgroundPosition = '';
-    map.classList.remove('is-walking', 'is-flying', 'is-biking', 'is-surfing');
+    map.classList.remove('is-walking');
     walking = null;
   }
 
