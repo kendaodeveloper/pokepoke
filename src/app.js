@@ -703,7 +703,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   };
 
   // cheat: CHEAT_CLICKS cliques seguidos no treinador do cabeçalho (com o mapa na tela) dão o nível
-  // máximo de treinador e +CHEAT_ITEMS de cada item (item-chave e MO: 1), sem passar do máximo da
+  // máximo de treinador, as 8 insígnias (a Elite dos Quatro não) e +CHEAT_ITEMS de cada item (item-chave e MO: 1), sem passar do máximo da
   // mochila (addItem). Um clique em qualquer outro lugar zera a contagem. Uma vez só por treinador (save)
   let cheatClicks = 0;
   document.addEventListener('click', (e) => { if (!e.target.closest('#hdr-trainer')) cheatClicks = 0; }, true);
@@ -714,6 +714,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     if (p.cheated) return;
     p.cheated = true;
     p.trainer_exp = Math.max(p.trainer_exp, data.growth[PLAYER_GROWTH][PLAYER_MAX_LEVEL - 1]);
+    p.badges = Array.from({ length: BADGE_COUNT }, (_, i) => i + 1);
     for (const name of Object.keys(data.items)) addItem(p.bag, name, CHEAT_ITEMS, data);
     savePlayer(p);
     placePlayer();
