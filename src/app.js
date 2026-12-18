@@ -759,9 +759,37 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('map').insertBefore(el, $('player'));
     return { el, l }; // o sprite é posto em drawLeaders (o campeão depende do jogador)
   });
+  // segredo: depois da revanche da Liga, a silhueta do treinador secreto nas montanhas (SECRET_CELL);
+  // clicar voa até lá (em linha reta, como com a MO02) e começa a batalha com ele
+  const secretEl = document.createElement('div');
+  secretEl.className = 'leader silhouette';
+  $('map').insertBefore(secretEl, $('player'));
+  const secretBtn = document.createElement('button');
+  secretBtn.type = 'button';
+  secretBtn.className = 'cell secret-cell';
+  secretBtn.setAttribute('aria-label', '?');
+  secretBtn.title = '?';
+  secretBtn.style.left = pct(gx + SECRET_CELL[0] * cell, mapW);
+  secretBtn.style.top = pct(gy + SECRET_CELL[1] * cell, mapH);
+  secretBtn.style.width = pct(cell, mapW);
+  secretBtn.style.height = pct(cell, mapH);
+  box.append(secretBtn);
+  secretBtn.addEventListener('click', () => {
+    if (walking) return;
+    const p = withProgress(loadPlayer());
+    if (!p.party.some(isAlive)) return toast(t('app.toast.needCenter'), 'bad');
+    const from = playerCell(p);
+    const [dx, dy] = [SECRET_CELL[0] - from[0], SECRET_CELL[1] - from[1]];
+    walk([{ to: SECRET_CELL, dir: [dx, dy], ms: Math.round(Math.hypot(dx, dy) * TRAVEL_MS_PER_CELL.fly), mode: 'fly' }], '?')
+      .then(() => onChallenge(null, 'secret'));
+  });
+  placeSprite(secretEl, trainerById(SECRET_TRAINER).overworld, SECRET_CELL);
+
   // vencidos ficam em cinza: líder com a insígnia dele; o campeão, depois de vencer a Liga
   function drawLeaders() {
     const p = withProgress(loadPlayer());
+    secretEl.hidden = secretBtn.hidden = !p.league_rematch;
+    secretEl.classList.toggle('is-done', p.secret_beaten);
     // cidades com desafio disponível agora (o próximo ginásio liberado, ou a Liga aberta e ainda
     // sem o título): piscam no mapa
     const ready = (sec) => isUnlocked(sec, p, data.growth)
@@ -1188,6 +1216,8 @@ function withProgress(player) {
   p.revive_prefs ??= DEFAULT_REVIVE_PREFS.map((x) => ({ ...x }));
   p.ball_prefs ??= DEFAULT_BALL_PREFS.map((x) => ({ ...x }));
   p.champion ??= false;
+  p.league_rematch ??= false; // venceu a revanche da Liga (libera o treinador secreto)
+  p.secret_beaten ??= false; // venceu o treinador secreto
   p.hall_of_fame ??= [];
   return p;
 }
@@ -1202,6 +1232,8 @@ const PURGE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" s
 
 // desafiar o líder de ginásio: uma medalha no traço dos ícones do painel (como o troféu da Liga)
 const MEDAL_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 1.5h7M4.5 1.5L7 6.3M11.5 1.5L9 6.3"/><circle cx="8" cy="10.3" r="4.2"/><circle cx="8" cy="10.3" r="1.8"/></svg>';
+// troféu da Liga (o mesmo do botão Liga Índigo), nas conquistas do cartão
+const TROPHY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2h6v4a3 3 0 0 1-6 0zM5 3H2.8a2.2 2.2 0 0 0 2.4 3.2M11 3h2.2a2.2 2.2 0 0 1-2.4 3.2M8 9v3.5M5.5 14h5"/></svg>';
 const pad3 = (n) => String(n).padStart(3, '0');
 
 function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
@@ -1870,6 +1902,14 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       return `<li class="badge${got ? '' : ' missing'}" title="${g.badge} · ${g.name}${got ? '' : t('app.card.missing')}">
         <img src="${g.badge_icon}" alt="${g.badge}" width="16" height="16"></li>`;
     }).join('');
+    // conquistas: a Liga, a revanche dela e o treinador secreto (só a silhueta, mesmo vencido)
+    const secretPic = trainers.find((x) => x.id === SECRET_TRAINER)?.front;
+    const feats = [
+      { got: player.champion, icon: TROPHY_ICON, label: t('app.card.featLeague') },
+      { got: player.league_rematch, icon: TROPHY_ICON, label: t('app.card.featRematch') },
+      { got: player.secret_beaten, icon: secretPic ? `<img class="silhouette" src="${secretPic}" alt="" width="32" height="32">` : '?', label: '?' },
+    ].map(({ got, icon, label }) => `<li class="feat${got ? '' : ' missing'}" title="${label}${got ? '' : t('app.card.notYet')}">
+        ${icon}<span>${label}</span></li>`).join('');
     $('view-trainer').innerHTML = `
       <div class="tcard${player.champion ? ' tcard-champion' : player.badges.length >= BADGE_COUNT ? ' tcard-badges' : ''}">
       <div class="view-bar"><span class="view-title">${t('app.card.title')}</span>
@@ -1885,6 +1925,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         <div class="card-pic">${portraitHtml(tr, true)}</div>
       </div>
       <ul class="badges">${badges}</ul>
+      <ul class="feats" aria-label="${t('app.card.feats')}">${feats}</ul>
       </div>
       ${player.champion ? `<div class="hof"><span class="view-title">${t('app.card.hof')}</span>
         ${player.hall_of_fame.slice(-3).reverse().map((h) => `<p class="hof-row">
@@ -2113,10 +2154,17 @@ async function main() {
     battle.start(sec);
     sound.setScene('battle', sec);
   };
-  // ginásio da cidade ou Liga (Elite 4 + Campeão, em sequência): os times dos treinadores
+  // ginásio da cidade, Liga (Elite 4 + Campeão, em sequência) ou o treinador secreto: os times dos treinadores
   const challenge = (sec, kind) => {
     const p = withProgress(loadPlayer());
     if (!p.party.some(isAlive)) return toast(t('app.toast.needCenter'), 'bad');
+    if (kind === 'secret') {
+      lockBattle(p, true);
+      menu.showView('battle', true);
+      battle.start(SECRET_SEC, { trainers: [{ trainer: SECRET_TRAINER, name: '?', role: 'secret', silhouette: true,
+        team: SECRET_TEAM.map((id) => ({ id, level: MAX_LEVEL, shiny: true })) }] });
+      return sound.setScene('battle', SECRET_SEC);
+    }
     const { starter } = p;
     const list = kind === 'gym'
       ? [gymChallenge(sec, p, leaders)]
@@ -2148,6 +2196,7 @@ async function main() {
       // (o título de Campeão e o Hall da Fama a batalha já salvou)
       const champ = beaten.find((t) => t.role === 'champion');
       if (champ) toast(t(champ.rematch ? 'app.toast.rematchWon' : 'app.toast.champion'), 'good');
+      if (beaten.some((t) => t.role === 'secret')) toast(t('app.toast.secretWon'), 'good');
       const gym = beaten.find((t) => t.role === 'gym');
       if (gym) toast(t('app.toast.gymWon', { name: gym.name, badge: gym.badge }), 'good');
       menu.showView('map', true);

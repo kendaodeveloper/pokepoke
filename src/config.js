@@ -18,6 +18,13 @@ const TOWN_LEVELS = {
 };
 const LEAGUE_LEVEL = 55;             // nível do treinador (e as 8 insígnias) para a Elite 4
 const REMATCH_LEVEL_BONUS = 12;      // revanche da Liga (depois do título): os mesmos times, +12 níveis e todos shiny
+// segredo, depois de vencer a revanche da Liga: a silhueta do Red nas montanhas do canto de cima à
+// esquerda do mapa (SECRET_CELL). O jogador voa até lá e batalha com ele: nome "?", o time dele no
+// nível máximo e todo shiny, numa caverna (como o Mt. Silver)
+const SECRET_CELL = [1, 1];
+const SECRET_SEC = 'MAPSEC_INDIGO_PLATEAU'; // seção da batalha (música e limite de nível)
+const SECRET_TRAINER = 'red';
+const SECRET_TEAM = [25, 131, 143, 3, 6, 9]; // Pikachu, Lapras, Snorlax, Venusaur, Charizard, Blastoise
 // rotas, cavernas e afins abrem junto com a cidade de onde se parte para elas
 const OPENS_WITH = {
   MAPSEC_ROUTE_2: 'MAPSEC_VIRIDIAN_CITY', MAPSEC_ROUTE_22: 'MAPSEC_VIRIDIAN_CITY',

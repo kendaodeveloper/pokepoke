@@ -1016,7 +1016,8 @@ const BG_TRAINERS = { // pelo id (o nome pode vir traduzido)
 // cenário: do treinador (ginásio, Elite 4, Campeão) ou do tipo de lugar
 function battleBg(sec, kind, trainer) {
   let name = 'grass';
-  if (trainer) name = trainer.role === 'gym' ? 'gym' : trainer.role === 'champion' ? 'champion' : BG_TRAINERS[trainer.trainer] ?? 'gym';
+  if (trainer) name = trainer.role === 'gym' ? 'gym' : trainer.role === 'champion' ? 'champion' : trainer.role === 'secret' ? 'cave'
+    : BG_TRAINERS[trainer.trainer] ?? 'gym';
   else if (BG_CAVES.includes(sec)) name = 'cave';
   else if (BG_BUILDINGS.includes(sec)) name = 'building';
   else if (BG_LONGGRASS.includes(sec)) name = 'longgrass';

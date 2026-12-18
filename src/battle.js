@@ -449,9 +449,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       // último Pokémon do treinador: prêmio (e insígnia, se for líder de ginásio)
       if (queue[0]?.trainer !== foe.trainer) {
         const tr = foe.trainer;
-        const prize = foe.mon.level * (tr.role === 'champion' ? CHAMPION_PRIZE_PER_LEVEL : PRIZE_PER_LEVEL);
+        const prize = foe.mon.level * (tr.role === 'champion' || tr.role === 'secret' ? CHAMPION_PRIZE_PER_LEVEL : PRIZE_PER_LEVEL);
         player.money += prize;
         if (tr.role === 'gym' && !player.badges.includes(tr.order)) player.badges.push(tr.order);
+        if (tr.role === 'champion' && tr.rematch) player.league_rematch = true; // conquista: revanche da Liga
+        if (tr.role === 'secret') player.secret_beaten = true; // conquista: o treinador secreto
         // Campeão vencido: o título e o Hall da Fama já ficam salvos (sair durante o cartão não perde)
         if (tr.role === 'champion') {
           player.champion = true;
@@ -710,11 +712,12 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   }
 
   const picOf = (tr) => people.find((p) => p.id === tr.trainer)?.front;
+  // retrato no cartão (apresentação, vitória); o treinador secreto é só a silhueta
+  const picHtml = (tr) => (picOf(tr) ? `<img class="intro-pic${tr.silhouette ? ' silhouette' : ''}" src="${picOf(tr)}" alt="">` : '');
   function showIntro(tr) {
-    const pic = picOf(tr);
     const n = queue.filter((q) => q.trainer === tr).length;
     overlay(`<div class="intro-band">
-        ${pic ? `<img class="intro-pic" src="${pic}" alt="">` : ''}
+        ${picHtml(tr)}
         <div class="intro-text">
           <span class="intro-role">${t(`app.role.${tr.role}`)}${tr.role === 'gym' && tr.badge ? ` · ${tr.badge}` : ''}${tr.rematch ? ` · ${t('battle.intro.rematch')}` : ''}</span>
           <strong class="intro-name">${tr.name}</strong>
@@ -725,9 +728,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   }
   // vitória sobre um líder / Elite 4 / Campeão: retrato, "Você venceu…", a insígnia e o prêmio
   function showWin({ tr, prize }, then) {
-    const pic = picOf(tr);
     overlay(`<div class="intro-band intro-win">
-        ${pic ? `<img class="intro-pic" src="${pic}" alt="">` : ''}
+        ${picHtml(tr)}
         <div class="intro-text">
           <span class="intro-role">${t('battle.win.title')}</span>
           <strong class="intro-name">${t('battle.win.beat', { name: tr.name })}</strong>

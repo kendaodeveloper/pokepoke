@@ -730,6 +730,17 @@ img, .walker { image-rendering: pixelated; }
 .badge { display: grid; place-items: center; }
 .badge img { width: 32px; height: 32px; image-rendering: pixelated; }
 .badge.missing img { filter: brightness(0) opacity(.3); }
+/* conquistas: Liga, revanche da Liga e o treinador secreto; as que faltam, apagadas */
+.feats { list-style: none; margin: 0; padding: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--card-inset); border-radius: 8px; }
+.feat { display: flex; flex-direction: column; align-items: center; gap: 4px; font: 7px/1.5 var(--px); color: var(--ink); text-align: center; }
+.feat svg { width: 32px; height: 32px; fill: none; stroke: #d9a400; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.feat img { width: 32px; height: 32px; image-rendering: pixelated; object-fit: contain; }
+.feat.missing { opacity: .3; }
+/* treinador secreto: só a silhueta, toda escura (no mapa, na batalha e no cartão) */
+.silhouette { filter: brightness(0) drop-shadow(0 0 1px rgba(255, 255, 255, .6)); }
+.leader.silhouette { filter: brightness(0) drop-shadow(0 0 1px rgba(255, 255, 255, .8)); }
+.leader.silhouette.is-done { opacity: .75; }
+.secret-cell:hover { background: rgba(255, 255, 255, .45); }
 
 /* --- batalha ----------------------------------------------------------------------- */
 
