@@ -573,7 +573,7 @@ img, .walker { image-rendering: pixelated; }
 .slot-empty { background: transparent; border: 2px dashed var(--tile); border-radius: 8px; }
 .slot-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .slot-lv { font: 8px var(--px); color: var(--muted); }
-.sum-head { display: flex; gap: 12px; align-items: center; }
+.sum-head { display: flex; gap: 12px; align-items: flex-start; } /* topo do sprite na linha do nº e do item segurado */
 .sum-sprite { width: 128px; height: 128px; flex: none; background: radial-gradient(circle at 50% 70%, var(--tile-on), var(--tile) 70%); border-radius: 8px; }
 .sum-id { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .sum-name { font: 16px/1.5 var(--px); }
@@ -595,9 +595,9 @@ img, .walker { image-rendering: pixelated; }
 .sum-held img, .held-slot img { flex: none; image-rendering: pixelated; }
 .sum-take { flex: none; width: 22px; height: 22px; padding: 0; display: grid; place-items: center; }
 .sum-take svg { width: 10px; height: 10px; fill: currentColor; }
-/* sem item: o espaço vazio dele, com uma borda branca bem clara */
+/* sem item: o espaço vazio dele, com uma borda clara (branca no tema escuro, escura no claro) */
 .held-slot { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; }
-.held-slot:empty { border: 2px solid rgba(255, 255, 255, .25); }
+.held-slot:empty { border: 2px solid color-mix(in srgb, var(--ink) 25%, transparent); }
 /* no card da mochila: fixo no canto de cima à direita */
 .bag-mon-held { position: absolute; top: 4px; right: 4px; width: 16px; height: 16px; }
 .moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
