@@ -2154,7 +2154,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
 // --- início ----------------------------------------------------------------------------
 
 // traduções pt-BR (src/data/pt_br.json) por cima dos dados, que os scripts geram em inglês
-function applyPtBr(pt, { pokemon, moves, items, abilities, natures, kanto, leaders, trainers, types }) {
+function applyPtBr(pt, { pokemon, moves, items, abilities, natures, kanto, leaders, trainers, types, encounters, music }) {
   const put = (list, key, tr) => list.forEach((x) => Object.assign(x, tr?.[x[key]]));
   put(moves, 'name', pt.moves);
   put(items, 'name', pt.items);
@@ -2168,6 +2168,9 @@ function applyPtBr(pt, { pokemon, moves, items, abilities, natures, kanto, leade
     if (l.badge) l.badge = pt.badges?.[l.badge] ?? l.badge;
   }
   TYPE_LABELS = { ...Object.fromEntries(types.map((t) => [t.name, t.display_name])), ...pt.types };
+  // áreas dos encontros (Safari: Centro, Leste…; os andares, 1F/B1F, ficam como no jogo) e nomes das músicas
+  for (const e of Object.values(encounters)) for (const a of e.areas ?? []) a.name = pt.areas?.[a.name] ?? a.name;
+  for (const [id, name] of Object.entries(pt.music ?? {})) if (music.tracks[id]) music.tracks[id].name = name;
 }
 
 async function main() {
@@ -2194,7 +2197,7 @@ async function main() {
     getJson('data/pt_br.json'),
   ]);
   // dados em inglês por padrão; em português, a tradução de pt_br.json por cima
-  if (LANG === 'pt') applyPtBr(ptBr, { pokemon, moves, items, abilities, natures, kanto, leaders, trainers, types });
+  if (LANG === 'pt') applyPtBr(ptBr, { pokemon, moves, items, abilities, natures, kanto, leaders, trainers, types, encounters, music });
   else TYPE_LABELS = Object.fromEntries(types.map((tp) => [tp.name, tp.display_name]));
   sound.init(music);
   const data = {

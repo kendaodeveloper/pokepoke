@@ -236,6 +236,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         feedback(side, { text: `${data.moves[name].display_name}!`, move: true });
         return wildFlees();
       }
+      // Beat Up: um golpe por Pokémon de pé e sem status do time (o adversário: os do treinador)
+      if (name === 'beat-up') {
+        att.allies = att.isMe ? player.party.filter((m) => isAlive(m) && !m.status).length
+          : att.trainer ? queue.filter((q) => q.trainer === att.trainer && q.hp > 0 && !q.mon.status).length : 1;
+      }
       const hit = { name, ...useMove(att, def, name, data) };
       if (hit.protected) feedback(other, { text: t('game.fx.protected') });
       const dealt = absorb(def, other, hit.damage);
@@ -253,6 +258,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       }
       const fx = applyEffects(att, def, name, hit, data, att.stats.hp, { att: hpGet(att), def: hpGet(def) });
       if (fx.failed) feedback(other, { text: t('battle.fx.failed') });
+      if (fx.defCured) statusNote(def, `${who(def)} ${STATUS[fx.defCured].cure}`); // Fogo descongela, Smelling Salts
       if (fx.status) statusNote(def, `${who(def)} ${STATUS[fx.status].got}`);
       if (fx.rest) statusNote(att, t('battle.log.rest', { name: who(att) }));
       if (fx.confused) feedback(other, { text: t('battle.fx.confused') });
