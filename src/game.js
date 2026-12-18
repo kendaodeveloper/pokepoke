@@ -1107,8 +1107,10 @@ function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null,
   else if (rng() < MEW_CHANCE) id = MEW_ID;
   level ??= LEGENDARY_LEVELS[id];
   if (!id) {
-    let r = rng() * rows.reduce((s, x) => s + x.weight, 0);
-    const row = rows.find((x) => (r -= x.weight) < 0) ?? rows[rows.length - 1];
+    // a espécie da chain pesa mais (CHAIN_ENCOUNTER_STEP por captura)
+    const weight = (x) => x.weight * (chain?.species === x.id ? 1 + Math.min(chain.n, SHINY_CHAIN_MAX) * CHAIN_ENCOUNTER_STEP : 1);
+    let r = rng() * rows.reduce((s, x) => s + weight(x), 0);
+    const row = rows.find((x) => (r -= weight(x)) < 0) ?? rows[rows.length - 1];
     id = row.id;
     const top = Math.max(row.min, Math.min(row.max, maxLevel));
     level = Math.max(1, row.min + Math.floor(rng() * (top - row.min + 1)) + shift);
