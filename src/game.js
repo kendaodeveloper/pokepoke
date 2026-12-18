@@ -543,6 +543,12 @@ function learnMove(mon, name, data) {
     mon.moves.push(entry);
     return true;
   }
+  // sem vaga: sai primeiro um golpe que não faz nada (Splash, Teleport…)
+  const useless = mon.moves.findIndex((m) => NO_EFFECT_MOVES.includes(m.name));
+  if (useless >= 0 && !NO_EFFECT_MOVES.includes(name)) {
+    mon.moves[useless] = entry;
+    return true;
+  }
   if (!isDamaging(mv)) return false;
   const power = (m) => data.moves[m.name].power ?? 0;
   const weakest = mon.moves.reduce((w, m, i) => (power(m) < power(mon.moves[w]) ? i : w), 0);
@@ -605,20 +611,25 @@ function evolutionOptions(mon, species, bag) {
 }
 
 // mantém IVs, nature, golpes, shiny, nível e XP; HP atual proporcional; gasta o item
+// Ao evoluir, aprende os golpes da forma nova do nível atual e os de "nível 1" dela (os de
+// evolução, que a forma anterior não tinha: Confusion no Kadabra, Thunderbolt no Raichu);
+// devolve os aprendidos
 function evolve(mon, option, data, bag, trainerLv = 1) {
   const before = statsOf(mon, data, trainerLv).hp;
   mon.species = option.id;
   if (mon.hp != null) mon.hp = Math.round((mon.hp * statsOf(mon, data, trainerLv).hp) / before);
   if (option.item) bag[option.item]--;
+  return data.pokemon[mon.species].learnset.level
+    .filter(([lv, name]) => (lv === 1 || lv === mon.level) && data.moves[name])
+    .map(([, name]) => name).filter((name) => learnMove(mon, name, data));
 }
 
 // evolui por nível enquanto der (Charmander que chega ao Nv. 36 vira Charizard); devolve as
 // espécies novas, em ordem
 function autoEvolve(mon, data, trainerLv = 1) {
-  const out = [];
+  const out = []; // [{ id, learned }]
   for (let e; (e = levelEvolution(mon, data.pokemon[mon.species]));) {
-    evolve(mon, { id: e.id }, data, {}, trainerLv);
-    out.push(e.id);
+    out.push({ id: e.id, learned: evolve(mon, { id: e.id }, data, {}, trainerLv) });
   }
   return out;
 }
@@ -672,7 +683,8 @@ function useItem(name, mon, data, bag, trainerLv = 1) {
     mon.exp = Math.max(mon.exp, table[mon.level]);
     const { levels, learned } = gainExp(mon, 0, data, trainerLv);
     bag[name]--;
-    return { levels, learned, evolved: autoEvolve(mon, data, trainerLv) };
+    const evos = autoEvolve(mon, data, trainerLv);
+    return { levels, learned: [...learned, ...evos.flatMap((e) => e.learned)], evolved: evos.map((e) => e.id) };
   }
   if (VITAMINS[name]) {
     const stat = VITAMINS[name];
@@ -684,8 +696,7 @@ function useItem(name, mon, data, bag, trainerLv = 1) {
     return { stat };
   }
   const opt = evolutionOptions(mon, data.pokemon[mon.species], bag).find((o) => o.item === name);
-  evolve(mon, opt, data, bag, trainerLv);
-  return { evolved: [opt.id] };
+  return { evolved: [opt.id], learned: evolve(mon, opt, data, bag, trainerLv) };
 }
 
 // dá o item para o Pokémon segurar; o que ele segurava volta para a mochila (devolve qual era)

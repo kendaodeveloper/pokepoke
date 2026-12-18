@@ -139,8 +139,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     let evolved = false;
     for (const m of player.party) {
       const from = yours(m);
-      for (const id of autoEvolve(m, data, tLevel())) {
-        note(t('battle.log.evolved', { from, to: `${data.pokemon[id].display_name}${shine(m)}` }), 'good');
+      for (const { id, learned } of autoEvolve(m, data, tLevel())) {
+        note([t('battle.log.evolved', { from, to: `${data.pokemon[id].display_name}${shine(m)}` }),
+          ...learned.map((n) => t('battle.log.learned', { name: yours(m), move: data.moves[n].display_name }))], 'good');
         markCaught(player.dex, m);
         evolved = true;
       }
@@ -315,8 +316,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       for (const n of learned) parts.push(t('battle.log.learned', { name: yours(m), move: data.moves[n].display_name }));
       // chegou no nível de evoluir: evolui na hora
       const from = yours(m);
-      for (const id of levels.length ? autoEvolve(m, data, before) : []) {
-        big.push(t('battle.log.evolved', { from, to: `${data.pokemon[id].display_name}${shine(m)}` }));
+      for (const { id, learned: evoMoves } of levels.length ? autoEvolve(m, data, before) : []) {
+        big.push([t('battle.log.evolved', { from, to: `${data.pokemon[id].display_name}${shine(m)}` }),
+          ...evoMoves.map((n) => t('battle.log.learned', { name: yours(m), move: data.moves[n].display_name }))]);
         markCaught(player.dex, m);
         evolvedNow = true;
         if (m === me && isAlive(me)) evolveFx(); // quem está lutando (e de pé): a animação no palco
