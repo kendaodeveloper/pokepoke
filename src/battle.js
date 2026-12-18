@@ -662,8 +662,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // o golpe que derrubou o adversário também pode ter derrubado quem usou (recuo do Struggle)
     if (!isAlive(me)) {
       note(t('battle.log.fainted', { name: yours(me) }), 'bad');
-      autoRevive(me);
-      if (active() && active() !== me) swapped(); // entrou outro
+      benchFainted(me);
+      if (active()) swapped(); // entrou outro
     }
     // venceu o último treinador: a vitória já fica salva, com o time curado e sem a trava (recarregar
     // ou outra aba durante o cartão não conta como fuga nem perde a cura)
@@ -695,13 +695,13 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   function faint(me) {
     note(t('battle.log.fainted', { name: yours(me) }), 'bad');
-    autoRevive(me);
+    benchFainted(me);
     save();
     if (!active()) {
       stop();
       return onWipe(queue[0].trainer?.name ?? null);
     }
-    swapped(); // entrou outro (quem desmaiou, mesmo revivido, fica no banco)
+    swapped(); // entrou outro
     drawMe();
     drawBars();
   }
@@ -765,26 +765,16 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     drawBars();
   }
 
-  // desmaiou: perde o status e o que era só da batalha, e entra o próximo de pé. Com a linha de
-  // Revive ligada, o 1º habilitado que tiver o levanta no banco (Revive: metade do PS; Max Revive:
-  // cheio). Era o último de pé: não dá tempo de reviver, é derrota (como no jogo)
-  function autoRevive(me) {
+  // desmaiou: perde o status e o que era só da batalha e vai para o banco; entra o próximo de pé
+  // depois dele na ordem do time (dando a volta). Sem ninguém de pé, é derrota (o Revive vem da
+  // cura automática, para quem está no banco)
+  function benchFainted(me) {
     delete me.status;
     delete vols[me.uid];
     cds[me.uid] = {};
-    // o próximo de pé depois dele na ordem do time (dando a volta): com Revives, o time gira
     const i = player.party.indexOf(me);
     const next = [...player.party.slice(i + 1), ...player.party.slice(0, i)].find(isAlive);
-    if (!next) return false;
-    chosen = next.uid;
-    const item = player.auto.heal && firstUsable(player.revive_prefs, player.bag);
-    if (!item) return false;
-    player.bag[item]--;
-    me.hp = Math.max(1, Math.floor(myStats(me).hp * REVIVES[item]));
-    note(t('battle.log.revived', { item: data.items[item].display_name, name: logName(me), hp: me.hp }), 'item');
-    drawMe();
-    drawFoot();
-    return true;
+    if (next) chosen = next.uid;
   }
 
   // recupera até `amount` de HP (sem passar do máximo) e mostra o quanto em verde: "+15"
@@ -794,58 +784,51 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (me.hp > before) feedback('me', { heal: me.hp - before });
   }
 
-  // HP abaixo do limite escolhido (player.auto.healAt): usa a menor Potion que cobre o que falta (se a cura está ligada)
-  // o que a cura automática tem para usar agora: remédio para o status e/ou Poção (PS abaixo do
-  // limite; sem Poção, um remédio que também cura PS, o Full Restore). null: nada
+  // o item que a cura automática usa agora (um por carga), na ordem das linhas: Revive no 1º
+  // desmaiado do time; Poção em quem está lutando, com os PS abaixo do limite (player.auto.healAt;
+  // sem Poção, um remédio que também cura PS, o Full Restore); remédio para o status dele. null: nada
   function healPlan(me) {
     if (!me || !player.auto.heal) return null;
-    const cure = me.status && cureFor(me.status.id, player.bag, player.cure_prefs);
+    const down = player.party.find((m) => !isAlive(m));
+    const revive = down && firstUsable(player.revive_prefs, player.bag);
+    if (revive) return { kind: 'revive', item: revive, mon: down };
     const potion = hpOf(me) < myStats(me).hp * player.auto.healAt
       && (firstUsable(player.potion_prefs, player.bag) || firstUsable(player.cure_prefs.filter((p) => POTIONS[p.item]), player.bag));
-    return cure || potion ? { cure, potion } : null;
+    if (potion) return { kind: 'potion', item: potion, mon: me };
+    const cure = me.status && cureFor(me.status.id, player.bag, player.cure_prefs);
+    return cure ? { kind: 'cure', item: cure, mon: me } : null;
   }
   // a cura automática carrega como um golpe (itemCharge, mais rápido com o nível do treinador e
-  // na velocidade da batalha) e fica cheia esperando: na próxima vez que precisar, usa na hora e
-  // volta a carregar do zero. Desligada, a carga zera (religou: carrega de novo)
+  // na velocidade da batalha) e fica cheia esperando: na próxima vez que tiver o que usar, usa um
+  // item na hora e volta a carregar do zero. Desligada, a carga zera (religou: carrega de novo)
   let healCharge = 0;  // s carregados (até itemCharge)
   function healTick(me, dt) {
     if (!player.auto.heal) return void (healCharge = 0);
     const full = itemCharge(tLevel());
     healCharge = Math.min(full, healCharge + dt);
-    if (healCharge < full || !healPlan(me)) return;
+    const plan = healCharge >= full && healPlan(me);
+    if (!plan) return;
     healCharge = 0;
-    autoHeal(me);
+    autoHeal(plan);
   }
 
-  function autoHeal(me) {
-    if (!me) return;
-    // status: o 1º remédio habilitado que serve para ele (linha de status, prioridade do jogador)
-    const cure = player.auto.heal && me.status && cureFor(me.status.id, player.bag, player.cure_prefs);
-    if (cure) {
-      const was = me.status.id;
-      me.status = null;
-      player.bag[cure]--;
-      if (POTIONS[cure]) heal(me, POTIONS[cure]); // Full Restore: enche o PS junto
-      note(t('battle.log.cured', { item: data.items[cure].display_name, name: logName(me), cure: STATUS[was].cure }), 'item');
-      save();
-      drawMe();
-      drawFoot();
+  function autoHeal({ kind, item, mon }) {
+    player.bag[item]--;
+    if (kind === 'revive') { // Revive: metade do PS; Max Revive: cheio
+      mon.hp = Math.max(1, Math.floor(myStats(mon).hp * REVIVES[item]));
+      note(t('battle.log.revived', { item: data.items[item].display_name, name: logName(mon), hp: mon.hp }), 'item');
+    } else if (kind === 'potion') {
+      heal(mon, POTIONS[item]);
+      if (STATUS_CURES[item]?.includes(mon.status?.id)) mon.status = null; // Full Restore: cura o status junto
+      note(t('battle.log.usedItem', { item: data.items[item].display_name, name: logName(mon) }), 'item');
+    } else {
+      const was = mon.status.id;
+      mon.status = null;
+      if (POTIONS[item]) heal(mon, POTIONS[item]); // Full Restore: enche o PS junto
+      note(t('battle.log.cured', { item: data.items[item].display_name, name: logName(mon), cure: STATUS[was].cure }), 'item');
     }
-    if (!player.auto.heal) return;
-    const max = myStats(me).hp;
-    if (hpOf(me) >= max * player.auto.healAt) return;
-    // 1ª Poção habilitada que tiver; sem nenhuma, um remédio que também cura PS (Full Restore)
-    const potion = firstUsable(player.potion_prefs, player.bag) || firstUsable(player.cure_prefs.filter((p) => POTIONS[p.item]), player.bag);
-    if (!potion) return;
-    heal(me, POTIONS[potion]);
-    player.bag[potion]--;
-    // Full Restore: cura o status junto
-    if (STATUS_CURES[potion]?.includes(me.status?.id)) {
-      me.status = null;
-      drawMe();
-    }
-    note(t('battle.log.usedItem', { item: data.items[potion].display_name, name: logName(me) }), 'item');
     save();
+    drawMe();
     drawFoot();
   }
 
@@ -1220,9 +1203,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
           <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> ${t('battle.foot.autoHeal')}
           <span class="heal-charge" aria-hidden="true"><span id="battle-heal-charge"></span></span></label>
         <span class="pref-groups">
+          <ol class="prefs" aria-label="${t('battle.foot.revivesAria')}">${row('revive', player.revive_prefs)}</ol>
           <ol class="prefs" aria-label="${t('battle.foot.potionsAria')}">${row('potion', player.potion_prefs)}</ol>
           <ol class="prefs" aria-label="${t('battle.foot.cureAria')}">${row('cure', player.cure_prefs)}</ol>
-          <ol class="prefs" aria-label="${t('battle.foot.revivesAria')}">${row('revive', player.revive_prefs)}</ol>
         </span>
         <span class="select auto-mode">
           <label class="sr-only" for="heal-at">${t('battle.foot.healAtLabel')}</label>
