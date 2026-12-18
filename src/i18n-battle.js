@@ -7,6 +7,7 @@ Object.assign(I18N.pt, {
   'battle.intro.mons': '{n} Pokémon',
   'battle.win.title': 'Vitória!',
   'battle.win.beat': 'Você venceu {name}!',
+  'battle.win.beatSecret': 'Você venceu!', // o treinador secreto: o nome dele é "?"
   'battle.win.skip': 'Clique para continuar',
   'battle.lv': 'Nv. {n}',
   // palco e títulos
@@ -111,6 +112,7 @@ Object.assign(I18N.en, {
   'battle.intro.mons': '{n} Pokémon',
   'battle.win.title': 'Victory!',
   'battle.win.beat': 'You defeated {name}!',
+  'battle.win.beatSecret': 'You won!',
   'battle.win.skip': 'Click to continue',
   'battle.lv': 'Lv. {n}',
   // palco e títulos

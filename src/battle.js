@@ -511,6 +511,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     }
     save();
     // treinador vencido: o cartão de vitória antes de seguir (próximo treinador ou fim da Liga)
+    if (beaten) hideFoe(true); // o último Pokémon do treinador vencido some com o cartão de vitória
     if (!queue.length) {
       const end = () => { stop(); onVictory(trainers); };
       return beaten ? showWin(beaten, end) : end();
@@ -519,12 +520,13 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       stop();
       return onWipe(queue[0].trainer?.name ?? null);
     }
-    // próximo treinador (Elite 4, Campeão): a vitória sobre o anterior e a apresentação dele
-    if (beaten) showWin(beaten, () => showIntro(queue[0].trainer));
+    // próximo treinador (Elite 4, Campeão): a vitória sobre o anterior e a apresentação dele; o
+    // Pokémon dele só entra no palco quando o cartão de vitória sai
+    if (beaten) showWin(beaten, () => { drawField(true); showIntro(queue[0].trainer); });
     else playMonCry(queue[0].mon, species(queue[0].mon));
     announce();
     drawHeader();
-    drawField(true);
+    if (!beaten) drawField(true);
     drawMe();
     drawBars();
   }
@@ -740,7 +742,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         ${picHtml(tr)}
         <div class="intro-text">
           <span class="intro-role">${t('battle.win.title')}</span>
-          <strong class="intro-name">${t('battle.win.beat', { name: tr.name })}</strong>
+          <strong class="intro-name">${tr.role === 'secret' ? t('battle.win.beatSecret') : t('battle.win.beat', { name: tr.name })}</strong>
           <span class="intro-prize">${tr.role === 'gym' && tr.badge_icon ? `<img src="${tr.badge_icon}" alt="" width="24" height="24"> ${tr.badge} · ` : ''}₽ ${prize.toLocaleString(locale)}</span>
         </div>
       </div>
@@ -802,7 +804,12 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // `fresh`: chegou um selvagem novo (anima a entrada dele e a ida do derrotado para os cinzas).
   // Adversário shiny (selvagem ou de treinador): uma estrela acende e apaga no centro dele ao aparecer
+  // sem adversário no palco (cartão de vitória): o sprite, a caixinha dele e a fila somem
+  const hideFoe = (off) => {
+    for (const id of ['battle-foe', 'battle-foe-info', 'battle-queue']) $(id).style.visibility = off ? 'hidden' : '';
+  };
   function drawField(fresh) {
+    hideFoe(false);
     const foe = queue[0];
     // duas camadas do mesmo cenário: ele inteiro na base e, atrás, a 1ª linha (o céu, de uma
     // cor só) esticada para cobrir o palco mais alto que o cenário (ver .stage no CSS)
