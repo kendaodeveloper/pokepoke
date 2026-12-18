@@ -9,9 +9,15 @@ const STRUGGLE = {
 };
 // cabe mais um Pokémon (no time ou no PC)?
 const hasRoom = (player) => player.party.length < PARTY_SIZE || player.pc.length < PC_MAX;
+// de `start` no Nv. 1 de treinador até `end` no Nv. máximo, em linha reta
+const byTrainerLv = (start, end, trainerLv) =>
+  start - ((start - end) * (Math.min(trainerLv, PLAYER_MAX_LEVEL) - 1)) / (PLAYER_MAX_LEVEL - 1);
 // tempo (s) que a cura automática carrega antes de usar o item, pelo nível do treinador
-const itemCharge = (trainerLv) => ITEM_CHARGE_START
-  - ((ITEM_CHARGE_START - ITEM_CHARGE_END) * (Math.min(trainerLv, PLAYER_MAX_LEVEL) - 1)) / (PLAYER_MAX_LEVEL - 1);
+const itemCharge = (trainerLv) => byTrainerLv(ITEM_CHARGE_START, ITEM_CHARGE_END, trainerLv);
+// espera (s) para trocar de novo depois que entrou outro Pokémon do jogador, pelo nível do treinador
+const swapDelay = (trainerLv) => byTrainerLv(SWAP_DELAY_START, SWAP_DELAY_END, trainerLv);
+// espera (s) para poder sair da batalha de selvagens (botão do Mapa), pelo nível do treinador
+const leaveDelay = (trainerLv) => byTrainerLv(LEAVE_DELAY_START, LEAVE_DELAY_END, trainerLv);
 // item de segurar (Ovo da Sorte, itens de tipo)?
 const isHoldItem = (name) => name === LUCKY_EGG || !!TYPE_ITEMS[name];
 const STAT_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];

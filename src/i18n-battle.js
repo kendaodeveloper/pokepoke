@@ -72,6 +72,7 @@ Object.assign(I18N.pt, {
   'battle.team.hp': 'PS {hp}/{max}',
   'battle.team.fighting': '(lutando)',
   'battle.team.clickSwap': 'clique para trocar',
+  'battle.team.wait': 'aguarde para trocar',
   'battle.team.fainted': '(desmaiado)',
   // chain
   'battle.chain.waiting': 'Sequência: capture um Pokémon para começar',
@@ -174,6 +175,7 @@ Object.assign(I18N.en, {
   'battle.team.hp': 'HP {hp}/{max}',
   'battle.team.fighting': '(battling)',
   'battle.team.clickSwap': 'click to switch',
+  'battle.team.wait': 'wait to switch',
   'battle.team.fainted': '(fainted)',
   // chain
   'battle.chain.waiting': 'Chain: catch a Pokémon to start',

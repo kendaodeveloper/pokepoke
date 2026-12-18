@@ -135,6 +135,16 @@ const OHKO_CHARGE_MULT = 1.25;
 // Nv. 1 de treinador até ITEM_CHARGE_END no Nv. máximo, em linha reta (Nv. 50: ~7,5 s)
 const ITEM_CHARGE_START = 10;
 const ITEM_CHARGE_END = 5;
+// troca no time: depois que entra outro Pokémon (troca do jogador, desmaio ou Roar do adversário), o
+// jogador espera para trocar de novo, em s: de SWAP_DELAY_START no Nv. 1 de treinador até
+// SWAP_DELAY_END no Nv. máximo, em linha reta (Nv. 50: ~12,5 s)
+const SWAP_DELAY_START = 15;
+const SWAP_DELAY_END = 10;
+// sair da batalha de selvagens: o botão do Mapa libera depois de LEAVE_DELAY_START s no Nv. 1 de
+// treinador até LEAVE_DELAY_END no Nv. máximo, em linha reta; os outros botões do menu ficam
+// bloqueados a batalha toda (ginásio e Liga: o Mapa também, até acabar)
+const LEAVE_DELAY_START = 30;
+const LEAVE_DELAY_END = 15;
 const AUTO_HEAL_AT = 0.5;            // padrão da cura automática (HP abaixo de 50%); o jogador muda na batalha
 const AUTO_CATCH_DELAY = 0.5;        // s antes de cada bola da captura automática (÷ velocidade da batalha)
 const AUTO_CATCH_LEVEL = 25;         // captura automática: liberada a partir deste nível de treinador
@@ -411,8 +421,9 @@ const TRAVEL_MS_PER_CELL = {
   surf: 200,                         // nas células de mar (SURF_SECS), com ou sem a Bicicleta
   fly: 50,                           // com a MO02 Voar na mochila (a mais rápida)
 };
-// cheat: cliques seguidos no treinador do cabeçalho para o nível máximo de treinador, as 8 insígnias e
-// +CHEAT_ITEMS de cada item
+// cheat: cliques seguidos no treinador do cabeçalho para o nível máximo de treinador, as 8 insígnias,
+// +₽ CHEAT_MONEY e +CHEAT_ITEMS de cada item
 const CHEAT_CLICKS = 10;
 const CHEAT_ITEMS = 100;
+const CHEAT_MONEY = 1000000;
 const SURF_SECS = ['MAPSEC_ROUTE_19', 'MAPSEC_ROUTE_20', 'MAPSEC_ROUTE_21', 'MAPSEC_SEAFOAM_ISLANDS'];

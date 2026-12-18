@@ -569,7 +569,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   let travelMode = 'walk'; // como está indo: 'walk', 'bike' (Bicicleta), 'surf' (no mar) ou 'fly' (MO02 Voar)
   const drawSubtitle = () => {
     if ($('view-map').hidden) return;
-    $('subtitle').textContent = walking ? t({ fly: 'app.map.flying', bike: 'app.map.biking', surf: 'app.map.surfing' }[travelMode] ?? 'app.map.going', { place: walking }) : hovered ? `${here()} · ${hovered}` : here();
+    $('subtitle').textContent = walking ? t({ fly: 'app.map.flying', bike: 'app.map.biking', surf: 'app.map.surfing' }[travelMode] ?? 'app.map.going', { place: walking }) : `${here()} · ${hovered || t('app.map.pick')}`; // sem lugar sob o mouse: o convite
   };
 
   const trainerById = (id) => trainers.find((x) => x.id === id) || trainers.find((x) => x.id === DEFAULT_TRAINER);
@@ -700,7 +700,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   };
 
   // cheat: CHEAT_CLICKS cliques seguidos no treinador do cabeçalho (com o mapa na tela) dão o nível
-  // máximo de treinador, as 8 insígnias (a Elite dos Quatro não) e +CHEAT_ITEMS de cada item (item-chave e MO: 1), sem passar do máximo da
+  // máximo de treinador, as 8 insígnias (a Elite dos Quatro não), +₽ CHEAT_MONEY e +CHEAT_ITEMS de cada item (item-chave e MO: 1), sem passar do máximo da
   // mochila (addItem). Um clique em qualquer outro lugar zera a contagem. Uma vez só por treinador (save)
   let cheatClicks = 0;
   document.addEventListener('click', (e) => { if (!e.target.closest('#hdr-trainer')) cheatClicks = 0; }, true);
@@ -712,11 +712,12 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     p.cheated = true;
     p.trainer_exp = Math.max(p.trainer_exp, data.growth[PLAYER_GROWTH][PLAYER_MAX_LEVEL - 1]);
     p.badges = Array.from({ length: BADGE_COUNT }, (_, i) => i + 1);
+    p.money += CHEAT_MONEY;
     for (const name of Object.keys(data.items)) addItem(p.bag, name, CHEAT_ITEMS, data);
     savePlayer(p);
     placePlayer();
     playCry(EVOLVED_SOUND); // a fanfarra de evolução
-    toast(t('app.cheat.done', { lv: PLAYER_MAX_LEVEL, n: CHEAT_ITEMS }), 'good');
+    toast(t('app.cheat.done', { lv: PLAYER_MAX_LEVEL, n: CHEAT_ITEMS, money: CHEAT_MONEY.toLocaleString(LOCALE) }), 'good');
   });
 
   function placePlayer() {
@@ -1207,12 +1208,23 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   const buttons = [...document.querySelectorAll('[data-view]')];
   let current = 'map';
 
-  // `locked`: batalha de ginásio ou da Liga — os botões do menu (e os atalhos 1–6/Esc, que só
-  // apertam os botões) ficam desabilitados até ela acabar (vitória, derrota ou outra aba)
+  // na batalha os botões do menu (e os atalhos 1–6/Esc, que só apertam os botões) ficam
+  // desabilitados; o do Mapa libera depois de leaveDelay (pelo nível do treinador), para sair.
+  // `locked`: ginásio ou Liga — nem o Mapa libera, até ela acabar (vitória, derrota ou outra aba)
+  let leaveTimer;
   function showView(name, quiet = false, { locked = false } = {}) {
     if (current === 'battle' && name !== 'battle') onLeaveBattle();
     current = name;
-    for (const b of buttons) b.disabled = locked;
+    clearTimeout(leaveTimer);
+    const mapBtn = buttons.find((b) => b.dataset.view === 'map');
+    for (const b of buttons) b.disabled = name === 'battle';
+    mapBtn.title = t(name !== 'battle' ? 'html.menu.map' : locked ? 'app.menu.leaveLocked' : 'app.menu.leaveWait');
+    if (name === 'battle' && !locked) {
+      leaveTimer = setTimeout(() => {
+        mapBtn.disabled = false;
+        mapBtn.title = t('html.menu.map');
+      }, leaveDelay(trainerLevel(loadPlayer().trainer_exp, data.growth)) * 1000);
+    }
     for (const v of views) $(`view-${v}`).hidden = v !== name;
     for (const b of buttons) b.toggleAttribute('aria-current', b.dataset.view === name);
     $('subtitle').textContent = VIEW_SUBTITLES[name];

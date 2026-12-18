@@ -73,6 +73,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   const myStats = (mon) => statsOf(mon, data, tLevel());
   const hpOf = (mon) => mon.hp ?? myStats(mon).hp;
   let chosen = null; // uid escolhido pelo jogador para lutar (senão, o 1º de pé)
+  // espera para trocar de novo (s; swapDelay): começa quando entra outro do time (troca, desmaio,
+  // Roar do adversário); até zerar, os cards do time ficam desabilitados
+  let swapWait = 0;
+  let swapTotal = 0;
+  const swapped = () => { swapWait = swapTotal = swapDelay(tLevel()); };
   const active = () => player.party.find((m) => m.uid === chosen && isAlive(m)) ?? player.party.find(isAlive);
   const save = () => savePlayer(player);
 
@@ -99,6 +104,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     field = {};
     player.party.forEach(calmPoison);
     chosen = null;
+    swapWait = 0;
     log.length = 0; // batalha nova: o registro começa do zero
     drawHeader();
 
@@ -122,7 +128,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       <div class="me">
         <span class="view-title me-title-moves">${t('battle.me.moves')}</span>
         <ul class="me-moves" id="battle-moves"></ul>
-        <span class="view-title me-title-team">${t('battle.me.team')}</span>
+        <span class="view-title me-title-team">${t('battle.me.team')}<span class="swap-charge" aria-hidden="true"><span id="battle-swap-charge"></span></span></span>
         <ul class="team-cards" id="battle-team"></ul>
         <div class="me-foot" id="battle-foot"></div>
       </div>
@@ -347,6 +353,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (!others.length) return void feedback('me', { text: t('battle.fx.failed') });
     const next = others[Math.floor(Math.random() * others.length)];
     chosen = next.uid;
+    swapped();
     delete vols[def.mon.uid];
     calmPoison(def.mon);
     note(`${logName(def.mon)} ⇄ ${logName(next)}`);
@@ -369,6 +376,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const dt = Math.max(0, Math.min((now - last) / 1000, 0.25)) * speed();
     last = now;
     if (intro) return; // apresentando o treinador: ninguém age ainda
+    if (swapWait > 0) {
+      swapWait = Math.max(0, swapWait - dt);
+      if (!swapWait) drawTeam(); // pode trocar de novo
+    }
     const me = active();
     const foe = queue[0];
     if (!me) { // segurança: ninguém de pé (não deveria acontecer) é derrota, não tela travada
@@ -486,6 +497,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (!isAlive(me)) {
       note(t('battle.log.fainted', { name: yours(me) }), 'bad');
       autoRevive(me);
+      if (active() && active() !== me) swapped(); // entrou outro
     }
     save();
     // treinador vencido: o cartão de vitória antes de seguir (próximo treinador ou fim da Liga)
@@ -515,6 +527,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       stop();
       return onWipe(queue[0].trainer?.name ?? null);
     }
+    if (active() !== me) swapped(); // entrou outro (o Revive automático pode ter trazido o mesmo de volta)
     drawMe();
     drawBars();
   }
@@ -929,9 +942,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       const hi = growth[Math.min(m.level, growth.length - 1)];
       // card compacto (6 numa linha): nome e PS vão na dica; no li também, porque o botão
       // desabilitado (quem luta, desmaiado) não mostra dica em alguns navegadores
-      const tip = `${nameOf(m)}${m.shiny ? ' ✨' : ''} ${lv(m.level)} · ${t('battle.team.hp', { hp: hpOf(m), max })}${isAlive(m) ? (on ? ` ${t('battle.team.fighting')}` : ` · ${t('battle.team.clickSwap')}`) : ` ${t('battle.team.fainted')}`}`;
+      const tip = `${nameOf(m)}${m.shiny ? ' ✨' : ''} ${lv(m.level)} · ${t('battle.team.hp', { hp: hpOf(m), max })}${isAlive(m) ? (on ? ` ${t('battle.team.fighting')}` : ` · ${t(swapWait > 0 ? 'battle.team.wait' : 'battle.team.clickSwap')}`) : ` ${t('battle.team.fainted')}`}`;
       return `<li class="team-slot" title="${tip}"><button type="button" class="team-card${on ? ' on' : ''}${isAlive(m) ? '' : ' out'}" data-swap="${m.uid}"
-        title="${tip}" aria-label="${tip}"${on || !isAlive(m) ? ' disabled' : ''}>
+        title="${tip}" aria-label="${tip}"${on || !isAlive(m) || swapWait > 0 ? ' disabled' : ''}>
         <span class="picon" style="background-image:url(${sp.images.icon})"></span>
         <span class="tc-name">${nameOf(m)}${m.shiny ? ' ✨' : ''}</span>
         <span class="tc-lv">${lv(m.level)}<span class="tc-hp"> · <span data-hp-text="${m.uid}">${hpOf(m)}/${max}</span></span>${statusBadge(m)}</span>
@@ -1044,6 +1057,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       charge.style.width = pct(healCharge, itemCharge(tLevel()));
       charge.classList.toggle('ready', healCharge >= itemCharge(tLevel())); // cheia: pronta para usar
     }
+    const swapBar = $('battle-swap-charge'); // espera para trocar de novo: esvazia até poder
+    if (swapBar) swapBar.style.width = swapWait > 0 ? pct(swapWait, swapTotal) : '0%';
     const max = myStats(me).hp;
     $('foe-hp').style.width = pct(foe.hp, foe.stats.hp);
     // o PS do que está lutando muda a cada golpe: só o card dele é atualizado
@@ -1120,11 +1135,12 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // troca o Pokémon que está lutando (o que sai guarda a carga do golpe dele)
   function switchTo(uid) {
-    if (!queue.length) return; // a batalha acabou (cartão de vitória)
+    if (!queue.length || swapWait > 0) return; // a batalha acabou (cartão de vitória) / ainda esperando
     const prev = active();
     const next = player.party.find((m) => m.uid === uid);
     if (!next || next === prev || !isAlive(next)) return;
     chosen = uid;
+    swapped();
     delete vols[prev.uid]; // quem sai perde estágios, confusão e o resto que é só da batalha
     calmPoison(prev);
     note(`${logName(prev)} ⇄ ${logName(next)}`);
