@@ -60,11 +60,6 @@
    "description": "Um ataque cruel com pinças. Se acertar, o oponente desmaia.",
    "effect": "Nocauteia o alvo com um só golpe."
   },
-  "razor-wind": {
-   "display_name": "Navalha de Vento",
-   "description": "Lâminas de vento atingem o oponente no 2º turno. Tem alta taxa de acerto crítico.",
-   "effect": "Precisa de um turno de carga antes de atacar."
-  },
   "swords-dance": {
    "display_name": "Dança das Espadas",
    "description": "Uma dança frenética de luta. Aumenta muito o Ataque.",
@@ -735,11 +730,6 @@
    "description": "Um clarão que reduz a Precisão do oponente. Também ilumina cavernas.",
    "effect": "Diminui a Precisão do alvo em um estágio."
   },
-  "psywave": {
-   "display_name": "Onda Psíquica",
-   "description": "Ataca o oponente com uma estranha onda de energia de intensidade variável.",
-   "effect": "Causa dano entre 50% e 150% do nível do usuário."
-  },
   "splash": {
    "display_name": "Esguicho",
    "description": "O usuário apenas se debate e espirra água, sem efeito algum.",
@@ -774,11 +764,6 @@
    "display_name": "Descansar",
    "description": "O usuário dorme por dois turnos para recuperar todos os PS e curar problemas de status.",
    "effect": "O usuário dorme por dois turnos e se cura completamente."
-  },
-  "rock-slide": {
-   "display_name": "Deslize de Pedras",
-   "description": "Arremessa pedregulhos enormes no oponente. Pode fazê-lo recuar.",
-   "effect": "Pode fazer o alvo recuar."
   },
   "hyper-fang": {
    "display_name": "Hiperpresa",
@@ -905,11 +890,6 @@
    "description": "Lama é atirada no rosto do oponente para causar dano e reduzir sua Precisão.",
    "effect": "Tem chance de reduzir a Precisão do alvo em um estágio."
   },
-  "octazooka": {
-   "display_name": "Octazooka",
-   "description": "Tinta é disparada no rosto ou nos olhos do oponente para causar dano e reduzir a Precisão.",
-   "effect": "Tem chance de reduzir a Precisão do alvo em um estágio."
-  },
   "spikes": {
    "display_name": "Espinhos",
    "description": "Uma armadilha de espinhos é espalhada ao redor da equipe oponente para ferir quem entrar.",
@@ -975,11 +955,6 @@
    "description": "O usuário resiste a qualquer golpe ficando com 1 PS. Pode falhar se usado em sequência.",
    "effect": "Impede que o PS do usuário caia abaixo de 1 neste turno."
   },
-  "charm": {
-   "display_name": "Encantar",
-   "description": "O oponente é encantado pelo charme do usuário, reduzindo muito seu Ataque.",
-   "effect": "Reduz o Ataque do alvo em dois estágios."
-  },
   "rollout": {
    "display_name": "Rolagem",
    "description": "Um ataque rolante de 5 turnos que fica mais forte a cada acerto.",
@@ -1025,20 +1000,10 @@
    "description": "Enquanto dorme, o usuário usa aleatoriamente um dos golpes que conhece.",
    "effect": "Usa aleatoriamente um dos outros três golpes do usuário. Só funciona se o usuário estiver dormindo."
   },
-  "heal-bell": {
-   "display_name": "Sino de Cura",
-   "description": "Um sino calmante toca para curar os problemas de status de todos os aliados.",
-   "effect": "Cura toda a equipe de problemas de status graves."
-  },
   "return": {
    "display_name": "Retorno",
    "description": "Este ataque fica mais forte quanto mais o usuário gosta do seu Treinador.",
    "effect": "O poder aumenta com a felicidade, até o máximo de 102."
-  },
-  "present": {
-   "display_name": "Presente",
-   "description": "O oponente recebe um presente armadilhado. Às vezes, porém, ele restaura PS.",
-   "effect": "Causa dano aleatório com poder de 40 a 120 ou cura 1/4 do PS máximo do alvo."
   },
   "frustration": {
    "display_name": "Frustração",
@@ -1049,11 +1014,6 @@
    "display_name": "Salvaguarda",
    "description": "Protege a equipe do usuário de todos os problemas de status por cinco turnos.",
    "effect": "Protege o lado do usuário de problemas de status graves e de confusão por cinco turnos."
-  },
-  "pain-split": {
-   "display_name": "Divisão de Dor",
-   "description": "O usuário soma seu PS ao do oponente e divide o total igualmente.",
-   "effect": "Define o PS do usuário e do alvo como a média de seus PS atuais."
   },
   "magnitude": {
    "display_name": "Magnitude",
@@ -1190,11 +1150,6 @@
    "description": "Um ataque que pode reduzir a Defesa. Também pode quebrar rochas rachadas.",
    "effect": "Tem chance de reduzir a Defesa do alvo em um estágio."
   },
-  "beat-up": {
-   "display_name": "Surra",
-   "description": "Todos os Pokémon da equipe se juntam ao ataque. Quanto mais aliados, mais dano.",
-   "effect": "Acerta uma vez para cada Pokémon consciente do Treinador."
-  },
   "fake-out": {
    "display_name": "Golpe Surpresa",
    "description": "Um ataque que acerta primeiro e faz o alvo recuar. Só pode ser usado no 1º turno.",
@@ -1260,20 +1215,10 @@
    "description": "Um ataque executado por último. O usuário recua se for atingido antes.",
    "effect": "Se o usuário sofrer dano antes de atacar, o ataque é cancelado."
   },
-  "smelling-salts": {
-   "display_name": "Sais Aromáticos",
-   "description": "Dobra a eficácia contra um oponente com paralisia, mas também cura a paralisia.",
-   "effect": "Se o alvo estiver paralisado, causa o dobro de dano e cura a paralisia."
-  },
   "follow-me": {
    "display_name": "Siga-me",
    "description": "O usuário chama a atenção para si, fazendo os oponentes atacarem só ele.",
    "effect": "Redireciona para o usuário os efeitos de alvo único neste turno."
-  },
-  "nature-power": {
-   "display_name": "Poder da Natureza",
-   "description": "Um ataque que muda de tipo de acordo com o local onde o usuário está.",
-   "effect": "Usa um golpe que depende do terreno."
   },
   "charge": {
    "display_name": "Carga",
@@ -1299,16 +1244,6 @@
    "display_name": "Imitação",
    "description": "O usuário imita completamente o oponente e copia sua habilidade.",
    "effect": "Copia a habilidade do alvo."
-  },
-  "wish": {
-   "display_name": "Desejo",
-   "description": "Um golpe de autocura que restaura metade do PS total no próximo turno.",
-   "effect": "O usuário recupera metade do PS máximo no fim do próximo turno."
-  },
-  "assist": {
-   "display_name": "Auxílio",
-   "description": "O usuário escolhe e usa aleatoriamente um golpe de um Pokémon aliado.",
-   "effect": "Escolhe e usa aleatoriamente um golpe de outro Pokémon do Treinador."
   },
   "ingrain": {
    "display_name": "Enraizar",
@@ -1400,11 +1335,6 @@
    "description": "Enfraquece ataques do tipo Elétrico enquanto o usuário estiver em batalha.",
    "effect": "Reduz pela metade todo dano do tipo Elétrico."
   },
-  "ice-ball": {
-   "display_name": "Bola de Gelo",
-   "description": "Um ataque rolante de 5 turnos que fica mais forte a cada rolagem.",
-   "effect": "O poder dobra a cada turno em que o golpe é usado em sequência, reiniciando após cinco turnos."
-  },
   "hyper-voice": {
    "display_name": "Hipervoz",
    "description": "O usuário solta um grito terrivelmente alto, com poder para causar dano.",
@@ -1414,21 +1344,6 @@
    "display_name": "Presa Venenosa",
    "description": "O oponente é mordido por presas tóxicas. Pode causar envenenamento grave.",
    "effect": "Tem chance de envenenar gravemente o alvo."
-  },
-  "crush-claw": {
-   "display_name": "Garra Esmagadora",
-   "description": "O oponente é atacado com garras afiadas. Pode reduzir sua Defesa.",
-   "effect": "Tem chance de reduzir a Defesa do alvo em um estágio."
-  },
-  "blast-burn": {
-   "display_name": "Queimadura Explosiva",
-   "description": "O oponente é atingido por uma enorme explosão. O usuário não pode agir no próximo turno.",
-   "effect": "O usuário perde o próximo turno para se recarregar."
-  },
-  "hydro-cannon": {
-   "display_name": "Hidro Canhão",
-   "description": "O oponente é atingido por um canhão de água. O usuário não pode agir no próximo turno.",
-   "effect": "O usuário perde o próximo turno para se recarregar."
   },
   "meteor-mash": {
    "display_name": "Soco Meteoro",
@@ -1479,11 +1394,6 @@
    "display_name": "Som Metálico",
    "description": "Um terrível guincho metálico reduz muito a Defesa Especial do oponente.",
    "effect": "Reduz a Defesa Especial do alvo em dois estágios."
-  },
-  "grass-whistle": {
-   "display_name": "Assobio de Grama",
-   "description": "Uma melodia agradável faz o oponente cair em sono profundo.",
-   "effect": "Faz o alvo dormir."
   },
   "tickle": {
    "display_name": "Cócegas",
@@ -1540,20 +1450,10 @@
    "description": "O usuário bloqueia o caminho do oponente com os braços abertos para impedir a fuga.",
    "effect": "Impede que o alvo saia da batalha."
   },
-  "howl": {
-   "display_name": "Uivo",
-   "description": "O usuário uiva para elevar seu ânimo e aumentar o Ataque.",
-   "effect": "Aumenta o Ataque do usuário em um estágio."
-  },
   "dragon-claw": {
    "display_name": "Garra de Dragão",
    "description": "Garras enormes e afiadas agarram e cortam o oponente com rapidez e grande poder.",
    "effect": "Causa dano normal sem efeito adicional."
-  },
-  "frenzy-plant": {
-   "display_name": "Planta Mortal",
-   "description": "O oponente é atingido por um galho enorme. O usuário não pode agir no próximo turno.",
-   "effect": "O usuário perde o próximo turno para se recarregar."
   },
   "bulk-up": {
    "display_name": "Encorpar",

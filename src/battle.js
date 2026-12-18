@@ -236,10 +236,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         feedback(side, { text: `${data.moves[name].display_name}!`, move: true });
         return wildFlees();
       }
-      // Beat Up: um golpe por Pokémon de pé e sem status do time (o adversário: os do treinador)
-      if (name === 'beat-up') {
-        att.allies = att.isMe ? player.party.filter((m) => isAlive(m) && !m.status).length
-          : att.trainer ? queue.filter((q) => q.trainer === att.trainer && q.hp > 0 && !q.mon.status).length : 1;
+      // Sleep Talk / Metronome / Mirror Move: mostra o golpe que chamou e usa o chamado no lugar
+      if (CALL_MOVES.includes(name)) {
+        const called = callMove(att, def, name, data);
+        feedback(side, { text: `${data.moves[name].display_name}!`, move: true });
+        if (called) name = called;
       }
       const hit = { name, ...useMove(att, def, name, data) };
       att.vol.moved = true; // Fake Out: só no 1º golpe depois de entrar
@@ -249,6 +250,15 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       hit.damage = dealt;
       // Counter / Mirror Coat devolvem só o último golpe recebido, uma vez: golpe sem dano não deixa nada
       def.vol.lastHit = hit.damage > 0 ? { damage: hit.damage, cls: data.moves[name]?.damage_class } : null;
+      if (hit.damage > 0) {
+        def.vol.hurt = true; // Revenge
+        if (def.vol.rage && stage(def, 'atk') < 6) { // Rage: o Ataque sobe a cada golpe recebido
+          def.vol.stages.atk = stage(def, 'atk') + 1;
+          feedback(other, { text: `${STAGE_LABELS.atk} ↑` });
+        }
+      }
+      if (hit.broke) feedback(other, { text: t('battle.fx.broke') });
+      if (hit.selfConfused) feedback(side, { text: t('battle.fx.confused') });
       if (name === 'counter' || name === 'mirror-coat') att.vol.lastHit = null;
       hpSet(def, hpGet(def) - hit.damage);
       strike(side, hit);
@@ -272,7 +282,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       }
       const fx = applyEffects(att, def, name, hit, data, att.stats.hp, { att: hpGet(att), def: hpGet(def) });
       if (fx.failed) feedback(other, { text: t('battle.fx.failed') });
-      if (fx.defCured) statusNote(def, `${who(def)} ${STATUS[fx.defCured].cure}`); // Fogo descongela, Smelling Salts
+      if (fx.defCured) statusNote(def, `${who(def)} ${STATUS[fx.defCured].cure}`); // Fogo descongela, Uproar acorda
+      if (fx.spun) feedback(side, { text: t('battle.fx.spun') });
       if (fx.flinch) { // o alvo perde a carga do golpe da vez
         def.cd.t = undefined;
         feedback(other, { text: t('battle.fx.flinched') });
@@ -296,10 +307,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       }
       // golpes de efeito próprio (applySpecial)
       for (const f of fx.fx ?? []) feedback(f.who === 'att' ? side : other, { text: f.text });
-      if (fx.setHp) { // Pain Split
-        hpSet(att, fx.setHp.att);
-        hpSet(def, fx.setHp.def);
-      }
       if (fx.cured) statusNote(att, `${who(att)} ${STATUS[fx.cured].cure}`); // Refresh
       if (fx.partyCure) { // Aromatherapy / Heal Bell: o time de quem usou
         for (const m of att.isMe ? player.party : [att.mon]) m.status = null;
@@ -312,7 +319,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     }
     if (hpGet(att) > 0 && hpGet(def) > 0) {
       for (const r of afterMove(att, att.stats.hp, data)) {
-        if (r.heal) { // Ingrain, Wish
+        if (r.heal) { // Ingrain
           const before = hpGet(att);
           hpSet(att, before + r.heal);
           if (hpGet(att) > before) feedback(side, { heal: hpGet(att) - before });

@@ -221,25 +221,6 @@
   "tm": null
  },
  {
-  "id": 13,
-  "name": "razor-wind",
-  "display_name": "Razor Wind",
-  "power": 80,
-  "accuracy": 100,
-  "pp": 10,
-  "type": "normal",
-  "effects": {
-   "crit_rate": 1
-  },
-  "damage_class": "special",
-  "priority": 0,
-  "target": "all-opponents",
-  "effect_chance": null,
-  "effect": "Requires a turn to charge before attacking.",
-  "description": "Blades of wind hit the foe on the 2nd turn. It has a high critical-hit ratio.",
-  "tm": null
- },
- {
   "id": 14,
   "name": "swords-dance",
   "display_name": "Swords Dance",
@@ -2935,23 +2916,6 @@
   "tm": "hm05"
  },
  {
-  "id": 149,
-  "name": "psywave",
-  "display_name": "Psywave",
-  "power": null,
-  "accuracy": 80,
-  "pp": 15,
-  "type": "psychic",
-  "effects": {},
-  "damage_class": "special",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": null,
-  "effect": "Inflicts damage between 50% and 150% of the user’s level.",
-  "description": "The foe is attacked with an odd, hot energy wave that varies in intensity.",
-  "tm": null
- },
- {
   "id": 150,
   "name": "splash",
   "display_name": "Splash",
@@ -3086,23 +3050,6 @@
   "effect": "User sleeps for two turns, completely healing itself.",
   "description": "The user sleeps for two turns to fully restore HP and heal any status problem.",
   "tm": "tm44"
- },
- {
-  "id": 157,
-  "name": "rock-slide",
-  "display_name": "Rock Slide",
-  "power": 75,
-  "accuracy": 90,
-  "pp": 10,
-  "type": "rock",
-  "effects": {},
-  "damage_class": "physical",
-  "priority": 0,
-  "target": "all-opponents",
-  "effect_chance": 30,
-  "effect": "Has a chance to make the target flinch.",
-  "description": "Large boulders are hurled at the foe. It may make the foe flinch.",
-  "tm": null
  },
  {
   "id": 158,
@@ -3577,32 +3524,6 @@
   "tm": null
  },
  {
-  "id": 190,
-  "name": "octazooka",
-  "display_name": "Octazooka",
-  "power": 65,
-  "accuracy": 85,
-  "pp": 10,
-  "type": "water",
-  "effects": {
-   "stats": [
-    [
-     "acc",
-     -1
-    ]
-   ],
-   "stat_chance": 50,
-   "self": false
-  },
-  "damage_class": "special",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": 50,
-  "effect": "Has a chance to lower the target’s accuracy by one stage.",
-  "description": "Ink is blasted in the foe’s face or eyes to damage and lower accuracy.",
-  "tm": null
- },
- {
   "id": 191,
   "name": "spikes",
   "display_name": "Spikes",
@@ -3852,32 +3773,6 @@
   "tm": null
  },
  {
-  "id": 204,
-  "name": "charm",
-  "display_name": "Charm",
-  "power": null,
-  "accuracy": 100,
-  "pp": 20,
-  "type": "normal",
-  "effects": {
-   "stats": [
-    [
-     "atk",
-     -2
-    ]
-   ],
-   "stat_chance": 0,
-   "self": false
-  },
-  "damage_class": "status",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": null,
-  "effect": "Lowers the target’s Attack by two stages.",
-  "description": "The foe is charmed by the user’s cute appeals, sharply cutting its ATTACK.",
-  "tm": null
- },
- {
   "id": 205,
   "name": "rollout",
   "display_name": "Rollout",
@@ -4059,23 +3954,6 @@
   "tm": null
  },
  {
-  "id": 215,
-  "name": "heal-bell",
-  "display_name": "Heal Bell",
-  "power": null,
-  "accuracy": null,
-  "pp": 5,
-  "type": "normal",
-  "effects": {},
-  "damage_class": "status",
-  "priority": 0,
-  "target": "user-and-allies",
-  "effect_chance": null,
-  "effect": "Cures the entire party of major status effects.",
-  "description": "A soothing bell chimes to heal the status problems of all allies.",
-  "tm": null
- },
- {
   "id": 216,
   "name": "return",
   "display_name": "Return",
@@ -4091,23 +3969,6 @@
   "effect": "Power increases with happiness, up to a maximum of 102.",
   "description": "This attack move grows more powerful the more the user likes its TRAINER.",
   "tm": "tm27"
- },
- {
-  "id": 217,
-  "name": "present",
-  "display_name": "Present",
-  "power": null,
-  "accuracy": 90,
-  "pp": 15,
-  "type": "normal",
-  "effects": {},
-  "damage_class": "physical",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": null,
-  "effect": "Randomly inflicts damage with power from 40 to 120 or heals the target for 1/4 its max HP.",
-  "description": "The foe is given a booby-trapped gift. It restores HP sometimes, however.",
-  "tm": null
  },
  {
   "id": 218,
@@ -4142,23 +4003,6 @@
   "effect": "Protects the user’s field from major status ailments and confusion for five turns.",
   "description": "It protects the user’s party from all status problems for five turns.",
   "tm": "tm20"
- },
- {
-  "id": 220,
-  "name": "pain-split",
-  "display_name": "Pain Split",
-  "power": null,
-  "accuracy": null,
-  "pp": 20,
-  "type": "normal",
-  "effects": {},
-  "damage_class": "status",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": null,
-  "effect": "Sets the user’s and targets’s HP to the average of their current HP.",
-  "description": "The user adds its HP to the foe’s HP, then equally shares the total HP.",
-  "tm": null
  },
  {
   "id": 222,
@@ -4722,26 +4566,6 @@
   "tm": "hm06"
  },
  {
-  "id": 251,
-  "name": "beat-up",
-  "display_name": "Beat Up",
-  "power": 10,
-  "accuracy": 100,
-  "pp": 10,
-  "type": "dark",
-  "effects": {
-   "min_hits": 6,
-   "max_hits": 6
-  },
-  "damage_class": "physical",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": null,
-  "effect": "Hits once for every conscious Pokémon the trainer has.",
-  "description": "All party POKéMON join in the attack. The more allies, the more damage.",
-  "tm": null
- },
- {
   "id": 252,
   "name": "fake-out",
   "display_name": "Fake Out",
@@ -5016,23 +4840,6 @@
   "tm": "tm01"
  },
  {
-  "id": 265,
-  "name": "smelling-salts",
-  "display_name": "Smelling Salts",
-  "power": 60,
-  "accuracy": 100,
-  "pp": 10,
-  "type": "normal",
-  "effects": {},
-  "damage_class": "physical",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": null,
-  "effect": "If the target is paralyzed, inflicts double damage and cures the paralysis.",
-  "description": "Doubly effective on a paralyzed foe, but it also cures the foe’s paralysis.",
-  "tm": null
- },
- {
   "id": 266,
   "name": "follow-me",
   "display_name": "Follow Me",
@@ -5047,23 +4854,6 @@
   "effect_chance": null,
   "effect": "Redirects the target’s single-target effects to the user for this turn.",
   "description": "The user draws attention to itself, making foes attack only the user.",
-  "tm": null
- },
- {
-  "id": 267,
-  "name": "nature-power",
-  "display_name": "Nature Power",
-  "power": null,
-  "accuracy": null,
-  "pp": 20,
-  "type": "normal",
-  "effects": {},
-  "damage_class": "status",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": null,
-  "effect": "Uses a move which depends upon the terrain.",
-  "description": "An attack that changes type depending on the user’s location.",
   "tm": null
  },
  {
@@ -5158,40 +4948,6 @@
   "effect_chance": null,
   "effect": "Copies the target’s ability.",
   "description": "The user mimics the foe completely and copies the foe’s ability.",
-  "tm": null
- },
- {
-  "id": 273,
-  "name": "wish",
-  "display_name": "Wish",
-  "power": null,
-  "accuracy": null,
-  "pp": 10,
-  "type": "normal",
-  "effects": {},
-  "damage_class": "status",
-  "priority": 0,
-  "target": "user",
-  "effect_chance": null,
-  "effect": "User will recover half its max HP at the end of the next turn.",
-  "description": "A self-healing move that restores half the full HP on the next turn.",
-  "tm": null
- },
- {
-  "id": 274,
-  "name": "assist",
-  "display_name": "Assist",
-  "power": null,
-  "accuracy": null,
-  "pp": 20,
-  "type": "normal",
-  "effects": {},
-  "damage_class": "status",
-  "priority": 0,
-  "target": "user",
-  "effect_chance": null,
-  "effect": "Randomly selects and uses one of the trainer’s other Pokémon’s moves.",
-  "description": "The user randomly picks and uses a move of an allied POKéMON.",
   "tm": null
  },
  {
@@ -5531,23 +5287,6 @@
   "tm": null
  },
  {
-  "id": 301,
-  "name": "ice-ball",
-  "display_name": "Ice Ball",
-  "power": 30,
-  "accuracy": 90,
-  "pp": 20,
-  "type": "ice",
-  "effects": {},
-  "damage_class": "physical",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": null,
-  "effect": "Power doubles every turn this move is used in succession after the first, resetting after five turns.",
-  "description": "A 5-turn rolling attack that becomes stronger each time it rolls.",
-  "tm": null
- },
- {
   "id": 304,
   "name": "hyper-voice",
   "display_name": "Hyper Voice",
@@ -5582,66 +5321,6 @@
   "effect_chance": 50,
   "effect": "Has a chance to badly poison the target.",
   "description": "The foe is bitten with toxic fangs. It may also badly poison the foe.",
-  "tm": null
- },
- {
-  "id": 306,
-  "name": "crush-claw",
-  "display_name": "Crush Claw",
-  "power": 75,
-  "accuracy": 95,
-  "pp": 10,
-  "type": "normal",
-  "effects": {
-   "stats": [
-    [
-     "def",
-     -1
-    ]
-   ],
-   "stat_chance": 50,
-   "self": false
-  },
-  "damage_class": "physical",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": 50,
-  "effect": "Has a chance to lower the target’s Defense by one stage.",
-  "description": "The foe is attacked with sharp claws. It may also lower the foe’s DEFENSE.",
-  "tm": null
- },
- {
-  "id": 307,
-  "name": "blast-burn",
-  "display_name": "Blast Burn",
-  "power": 150,
-  "accuracy": 90,
-  "pp": 5,
-  "type": "fire",
-  "effects": {},
-  "damage_class": "special",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": null,
-  "effect": "User foregoes its next turn to recharge.",
-  "description": "The foe is hit with a huge explosion. The user can’t move on the next turn.",
-  "tm": null
- },
- {
-  "id": 308,
-  "name": "hydro-cannon",
-  "display_name": "Hydro Cannon",
-  "power": 150,
-  "accuracy": 90,
-  "pp": 5,
-  "type": "water",
-  "effects": {},
-  "damage_class": "special",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": null,
-  "effect": "User foregoes its next turn to recharge.",
-  "description": "The foe is hit with a watery cannon. The user can’t move on the next turn.",
   "tm": null
  },
  {
@@ -5890,28 +5569,6 @@
   "tm": null
  },
  {
-  "id": 320,
-  "name": "grass-whistle",
-  "display_name": "Grass Whistle",
-  "power": null,
-  "accuracy": 55,
-  "pp": 15,
-  "type": "grass",
-  "effects": {
-   "ailment": "sleep",
-   "ailment_chance": 0,
-   "min_turns": 2,
-   "max_turns": 4
-  },
-  "damage_class": "status",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": null,
-  "effect": "Puts the target to sleep.",
-  "description": "A pleasant melody is played to lull the foe into a deep sleep.",
-  "tm": null
- },
- {
   "id": 321,
   "name": "tickle",
   "display_name": "Tickle",
@@ -6141,32 +5798,6 @@
   "tm": null
  },
  {
-  "id": 336,
-  "name": "howl",
-  "display_name": "Howl",
-  "power": null,
-  "accuracy": null,
-  "pp": 40,
-  "type": "normal",
-  "effects": {
-   "stats": [
-    [
-     "atk",
-     1
-    ]
-   ],
-   "stat_chance": 0,
-   "self": false
-  },
-  "damage_class": "status",
-  "priority": 0,
-  "target": "user-and-allies",
-  "effect_chance": null,
-  "effect": "Raises the user’s Attack by one stage.",
-  "description": "The user howls to raise its spirit and boost its ATTACK stat.",
-  "tm": null
- },
- {
   "id": 337,
   "name": "dragon-claw",
   "display_name": "Dragon Claw",
@@ -6182,23 +5813,6 @@
   "effect": "Inflicts regular damage with no additional effect.",
   "description": "Sharp, huge claws hook and slash the foe quickly and with great power.",
   "tm": "tm02"
- },
- {
-  "id": 338,
-  "name": "frenzy-plant",
-  "display_name": "Frenzy Plant",
-  "power": 150,
-  "accuracy": 90,
-  "pp": 5,
-  "type": "grass",
-  "effects": {},
-  "damage_class": "special",
-  "priority": 0,
-  "target": "selected-pokemon",
-  "effect_chance": null,
-  "effect": "User foregoes its next turn to recharge.",
-  "description": "The foe is hit with an enormous branch. The user can’t move on the next turn.",
-  "tm": null
  },
  {
   "id": 339,

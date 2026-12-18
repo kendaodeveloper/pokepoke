@@ -42,6 +42,9 @@ function shuffle(list, rng) {
 // multiplicador do tipo do golpe contra os tipos do defensor (×0, ×0.25 … ×4)
 const effectiveness = (moveType, defTypes, types) =>
   defTypes.reduce((x, t) => x * (types[moveType]?.[t] ?? 1), 1);
+// tipos do alvo contra o golpe: com Foresight/Odor Sleuth, Normal e Lutador acertam Fantasma
+const typesVs = (def, type, data) => data.pokemon[def.mon.species].types
+  .filter((t) => !(t === 'ghost' && def.vol?.identified && (type === 'normal' || type === 'fighting')));
 
 // --- atributos ---
 
@@ -93,7 +96,6 @@ const FIXED_DAMAGE = {
   'dragon-rage': { label: t('game.fixed.40'), damage: () => 40 },
   'sonic-boom': { label: t('game.fixed.20'), damage: () => 20 },
   'super-fang': { label: t('game.fixed.halfHp'), damage: (att, def) => Math.floor((def.hp ?? def.mon.hp ?? def.stats.hp) / 2) },
-  psywave: { label: t('game.fixed.psywave'), damage: (att, def, rng) => Math.floor((att.mon.level * (5 + Math.floor(rng() * 11))) / 10) },
   // estes falham (canFail) quando dariam 0: PS do alvo já igual ou menor / nada recebido do tipo certo
   endeavor: { label: t('game.fixed.endeavor'), canFail: true, damage: (att, def) => curHp(def) - curHp(att) },
   counter: { label: t('game.fixed.counter'), canFail: true, damage: (att) => (att.vol?.lastHit?.cls === 'physical' ? 2 * att.vol.lastHit.damage : 0) },
@@ -112,9 +114,11 @@ const POWER_RULES = {
   flail: { label: t('game.power.flail'), power: flailPower },
   reversal: { label: t('game.power.flail'), power: flailPower },
   facade: { label: t('game.power.facade'), power: (att) => (['psn', 'tox', 'brn', 'par'].includes(att.mon.status?.id) ? 140 : 70) },
-  'smelling-salts': { label: t('game.power.smelling-salts'), power: (att, def) => (def.mon.status?.id === 'par' ? 120 : 60) },
   'hidden-power': { label: t('game.power.hidden-power'), power: (att) => hiddenPower(att.mon).power },
   'spit-up': { label: t('game.power.spit-up'), power: (att) => 100 * (att.vol?.stockpile ?? 0) },
+  'fury-cutter': { label: t('game.power.fury-cutter'), power: (att) => STREAK_POWER['fury-cutter'](att.vol?.streaks?.['fury-cutter'] ?? 0) },
+  rollout: { label: t('game.power.rollout'), power: (att) => STREAK_POWER.rollout(att.vol?.streaks?.rollout ?? 0) },
+  revenge: { label: t('game.power.revenge'), power: (att) => (att.vol?.hurt ? 120 : 60) },
   magnitude: {
     label: t('game.power.magnitude'),
     power: (att, def, rng) => {
@@ -141,9 +145,18 @@ const OHKO_MOVES = ['guillotine', 'horn-drill', 'fissure', 'sheer-cold'];
 // flinch (chance %, da 3ª geração; os dados não trazem): o alvo perde a carga do golpe da vez,
 // o "perder a vez" do tempo real. Fake Out: garantido, mas só no 1º golpe depois de entrar
 const FLINCH_CHANCE = { bite: 30, stomp: 30, headbutt: 30, 'rolling-kick': 30, 'bone-club': 10, waterfall: 20, 'sky-attack': 30,
-  'hyper-fang': 10, twister: 20, astonish: 30, 'rock-slide': 30, snore: 30, 'fake-out': 100 };
+  'hyper-fang': 10, twister: 20, astonish: 30, snore: 30, 'fake-out': 100 };
 // errou: quem usa leva metade do dano que daria (no máximo metade dos PS do alvo)
 const CRASH_MOVES = ['jump-kick', 'high-jump-kick'];
+// chamam outro golpe, usado no lugar (callMove, na batalha): Sleep Talk (um dos próprios, dormindo),
+// Metronome (qualquer um) e Mirror Move (o último do alvo)
+const CALL_MOVES = ['sleep-talk', 'metronome', 'mirror-move'];
+const SLEEP_MOVES = ['snore', 'sleep-talk']; // os que saem dormindo
+// fúria: depois de 2–3 usos, quem usa fica confuso
+const RAMPAGE_MOVES = ['thrash', 'petal-dance', 'outrage'];
+// sequência: o poder dobra a cada uso do golpe sem errar (os outros golpes no meio não quebram,
+// já que a batalha roda os golpes em ciclo): Fury Cutter até 160; Rollout em ciclos de 5
+const STREAK_POWER = { 'fury-cutter': (n) => Math.min(160, 10 * 2 ** n), rollout: (n) => 30 * 2 ** (n % 5) };
 // sacrifício: quem usa desmaia (mesmo errando); a Defesa do alvo conta pela metade (3ª geração)
 const SACRIFICE_MOVES = ['self-destruct', 'explosion'];
 const lowKickPower = (kg) => LOW_KICK_POWER.find(([max]) => kg < max)[1];
@@ -242,13 +255,34 @@ const foeMoves = (mon, data) => {
 function useMove(att, def, name, data, rng = Math.random) {
   const mv = data.moves[name];
   // Protect/Detect do alvo: bloqueia o próximo golpe que mira nele
+  let out;
   if (def.vol?.protect && !SELF_TARGETS.includes(mv.target)) {
     def.vol.protect = false;
-    return { damage: 0, miss: false, crit: false, eff: 1, protected: true };
-  }
-  const out = useMoveRaw(att, def, name, data, rng);
+    out = { damage: 0, miss: false, crit: false, eff: 1, protected: true };
+  } else out = useMoveRaw(att, def, name, data, rng);
   if (att.vol?.lockOn && !SELF_TARGETS.includes(mv.target)) att.vol.lockOn = false; // a mira vale um golpe
+  if (att.vol) trackUse(att, name, out, rng);
   return out;
+}
+// depois de cada golpe: sequência (Fury Cutter, Rollout), fúria (Thrash…: `selfConfused`), Rage
+// (fica ativo até usar outro golpe) e Revenge (conta só o que recebeu desde o último golpe)
+function trackUse(att, name, out, rng) {
+  const v = att.vol;
+  if (STREAK_POWER[name]) (v.streaks ??= {})[name] = out.miss || out.failed || out.protected ? 0 : (v.streaks[name] ?? 0) + 1;
+  v.rage = name === 'rage';
+  v.hurt = false;
+  if (!RAMPAGE_MOVES.includes(name)) return;
+  v.rampage ??= { n: 0, end: between([2, 3], rng) };
+  if (++v.rampage.n < v.rampage.end) return;
+  v.rampage = null;
+  if (!v.confused) out.selfConfused = !!(v.confused = between(CONFUSION_TURNS, rng) + 1);
+}
+// o golpe que Sleep Talk, Metronome ou Mirror Move chamam (ou null: falha)
+function callMove(att, def, name, data, rng = Math.random) {
+  const ok = (n) => !!n && !CALL_MOVES.includes(n) && n !== STRUGGLE.name && !NO_EFFECT_MOVES.includes(n) && isUsableMove(data.moves[n]);
+  if (name === 'sleep-talk') return att.mon.status?.id === 'slp' ? pick(att.moves.map((m) => m.name).filter(ok), rng) ?? null : null;
+  if (name === 'mirror-move') return ok(def.vol?.last) ? def.vol.last : null;
+  return pick(Object.keys(data.moves).filter(ok), rng) ?? null;
 }
 // golpes que não miram o adversário (Protect não os bloqueia; a mira não se gasta)
 const SELF_TARGETS = ['user', 'users-field', 'user-or-ally', 'entire-field', 'all-allies', 'user-and-allies'];
@@ -264,9 +298,11 @@ function useMoveRaw(att, def, name, data, rng) {
   return { damage: 0, miss: false, crit: false, eff: immune ? 0 : 1, status: true };
 }
 
+// evasão do alvo (Foresight/Odor Sleuth: a que subiu não conta)
+const evasion = (def) => (def.vol?.identified ? Math.min(0, stage(def, 'eva')) : stage(def, 'eva'));
 // o golpe acerta? precisão do golpe × estágios de precisão (atacante) menos evasão (alvo), somados entre −6 e +6
 const hits = (mv, att, def, rng) => mv.accuracy == null || !!att.vol?.lockOn // Mind Reader / Lock-On
-  || rng() * 100 < mv.accuracy * accStageMult(Math.max(-6, Math.min(6, stage(att, 'acc') - stage(def, 'eva'))))
+  || rng() * 100 < mv.accuracy * accStageMult(Math.max(-6, Math.min(6, stage(att, 'acc') - evasion(def))))
     * (att.dark ? DARK_ACCURACY : 1); // caverna escura sem Flash
 
 // dano da 3ª geração; físico/especial vem do golpe (divisão da 4ª geração). Golpes de vários
@@ -277,7 +313,7 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
   if (OHKO_MOVES.includes(name)) {
     const diff = att.mon.level - def.mon.level;
     if (diff < 0 || (!att.vol?.lockOn && rng() * 100 >= (OHKO_BASE_ACCURACY + diff) * (att.dark ? DARK_ACCURACY : 1))) return { damage: 0, miss: true, crit: false, eff: 1 };
-    if (effectiveness(mv.type, data.pokemon[def.mon.species].types, data.types) === 0) return { damage: 0, miss: false, crit: false, eff: 0 };
+    if (effectiveness(mv.type, typesVs(def, mv.type, data), data.types) === 0) return { damage: 0, miss: false, crit: false, eff: 0 };
     return { damage: def.hp ?? def.mon.hp ?? def.stats.hp, miss: false, crit: false, eff: 1, ohko: true };
   }
   // Dream Eater: só funciona com o alvo dormindo
@@ -294,7 +330,7 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
     }
     return out;
   }
-  const eff = effectiveness(mv.type, data.pokemon[def.mon.species].types, data.types);
+  const eff = effectiveness(mv.type, typesVs(def, mv.type, data), data.types);
   if (eff === 0) return { damage: 0, miss: false, crit: false, eff };
   const fixed = FIXED_DAMAGE[name];
   if (fixed) {
@@ -306,8 +342,13 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
     ?? (name === 'low-kick' ? lowKickPower(data.pokemon[def.mon.species].weight_kg) : mv.power);
   const [a, d] = mv.damage_class === 'special' ? [battleStat(att, 'spa'), battleStat(def, 'spd')]
     : [battleStat(att, 'atk'), Math.max(1, Math.floor(battleStat(def, 'def') / (SACRIFICE_MOVES.includes(name) ? 2 : 1)))];
-  // Beat Up: um golpe por Pokémon de pé e sem status do time (`allies`, da batalha)
-  const n = name === 'beat-up' ? Math.max(1, att.allies ?? 1) : hitCount(mv.effects, rng);
+  // Brick Break: quebra o Reflect e o Light Screen do alvo antes do dano
+  const broke = name === 'brick-break' && !!(def.vol?.reflect || def.vol?.lightScreen);
+  if (broke) {
+    delete def.vol.reflect;
+    delete def.vol.lightScreen;
+  }
+  const n = hitCount(mv.effects, rng);
   let damage = 0;
   let crit = false;
   for (let k = 0; k < n; k++) {
@@ -318,37 +359,36 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
     // Reflect / Light Screen do alvo: metade (o crítico ignora); sol e chuva: Fogo e Água
     const screen = !c && def.vol?.[mv.damage_class === 'special' ? 'lightScreen' : 'reflect'] ? 0.5 : 1;
     const mult = stab(mv, data.pokemon[att.mon.species].types) * eff * (c ? CRIT_MULT : 1) * roll * held * screen
-      * weatherMult(att.field?.weather?.kind, mv.type);
+      * weatherMult(att.field?.weather?.kind, mv.type) * sportMult(att, def, mv.type);
     damage += Math.max(1, Math.floor(base * mult));
     crit ||= c;
   }
-  return { damage, miss: false, crit, eff, hits: n };
+  if (name === 'false-swipe') damage = Math.max(0, Math.min(damage, curHp(def) - 1)); // deixa pelo menos 1 PS
+  return { damage, miss: false, crit, eff, hits: n, ...(broke && { broke }) };
 }
+// Mud Sport / Water Sport (de qualquer um dos dois lados): Elétrico / Fogo pela metade
+const sportMult = (att, def, type) => ((type === 'electric' && (att.vol?.mudSport || def.vol?.mudSport))
+  || (type === 'fire' && (att.vol?.waterSport || def.vol?.waterSport)) ? 0.5 : 1);
 
 // --- status e efeitos dos golpes ---
 //
 // FALTA IMPLEMENTAR (golpes aprendidos por nível; o resto dos golpes já funciona):
 // - Sem efeito nenhum (bloqueados na batalha):
-//   campo: mud-sport, water-sport
 //   proteção/bloqueio: imprison, snatch
-//   copiar/transformar: transform, mimic, metronome, mirror-move, conversion, conversion-2,
-//     role-play, skill-swap, sleep-talk, assist, nature-power, camouflage
-//   outros: perish-song, destiny-bond, foresight, odor-sleuth, present
+//   copiar/transformar: transform, mimic, conversion, conversion-2, role-play, skill-swap, camouflage
+//   outros: perish-song, destiny-bond
 //   (liberados sem efeito, ver NO_EFFECT_MOVES: splash, teleport, mean-look, block, helping-hand,
 //   follow-me, trick, recycle, spite, grudge, baton-pass, spikes)
 //   (os de efeito próprio estão em SPECIAL_MOVES / applySpecial; poder por regra em POWER_RULES;
 //   Endeavor, Counter e Mirror Coat em FIXED_DAMAGE. Simplificações: Reflect/Light Screen/Safeguard/
 //   Mist valem para quem usou, não para o time; Protect bloqueia o próximo golpe; Return e
-//   Frustration têm poder 102, sem amizade; Beat Up bate com poder 10 por Pokémon do time, sem
-//   o Ataque de cada um; Stockpile também sobe Def e Df.Esp, como na 4ª geração)
+//   Frustration têm poder 102, sem amizade; Stockpile também sobe Def e Df.Esp, como na 4ª geração)
 // - Causam dano, mas sem a parte especial (fica como golpe comum):
-//   carga/2 turnos (acertam na hora): solar-beam, sky-attack, dig, bounce, future-sight, razor-wind,
-//     fly, dive, skull-bash; focus-punch (não falha ao apanhar antes)
-//   recarga: hyper-beam, blast-burn, hydro-cannon, frenzy-plant
-//   repetição/fúria: thrash, petal-dance, outrage (sem confundir o usuário), rollout, ice-ball,
-//     fury-cutter, uproar, rage
-//   outros: false-swipe (pode derrubar), rapid-spin (não solta preso/Leech Seed), revenge, pursuit,
-//     brick-break, knock-off, covet, thief (não roubam item), secret-power (sem o efeito do terreno),
+//   carga/2 turnos (acertam na hora): solar-beam, sky-attack, dig, bounce, future-sight, fly,
+//     dive, skull-bash; focus-punch (não falha ao apanhar antes)
+//   recarga: hyper-beam
+//   (Thrash/Petal Dance/Outrage, Rollout/Fury Cutter e Uproar não prendem quem usa no golpe)
+//   outros: pursuit, knock-off, covet, thief (não roubam item), secret-power (sem o efeito do terreno),
 //     gust/earthquake/sky-uppercut (acertar quem voa/cava)
 //
 // Status (mon.status = { id, turns?, n? }) fica no Pokémon, também fora da batalha, até o
@@ -397,8 +437,9 @@ const AILMENT_LABELS = {
   trap: t('game.ailment.trap'), 'leech-seed': t('game.ailment.leech-seed'),
 };
 // golpes com uma regra própria além dos dados: o texto do card vem de game.note.<nome>
-const MOVE_NOTES = ['tri-attack', 'dream-eater', 'beat-up', 'stockpile', 'swallow', 'synthesis', 'moonlight', 'flame-wheel',
-  'self-destruct', 'explosion', 'jump-kick', 'high-jump-kick', 'pay-day', 'fake-out', 'snore'];
+const MOVE_NOTES = ['tri-attack', 'dream-eater', 'stockpile', 'swallow', 'synthesis', 'moonlight', 'flame-wheel',
+  'self-destruct', 'explosion', 'jump-kick', 'high-jump-kick', 'pay-day', 'fake-out', 'snore', 'sleep-talk', 'metronome',
+  'mirror-move', 'false-swipe', 'rapid-spin', 'brick-break', 'thrash', 'petal-dance', 'outrage', 'rage', 'uproar'];
 function effectLabel(mv) {
   const fx = mv.effects ?? {};
   const out = [];
@@ -415,22 +456,22 @@ function effectLabel(mv) {
   if (fx.drain > 0) out.push(t('game.effect.drain', { n: fx.drain }));
   if (fx.drain < 0) out.push(t('game.effect.recoil', { n: -fx.drain }));
   if (fx.healing && !MOVE_NOTES.includes(mv.name)) out.push(t('game.effect.heal', { n: fx.healing }));
-  if (fx.max_hits && mv.name !== 'beat-up') out.push(fx.min_hits === fx.max_hits ? `${fx.min_hits}×` : `${fx.min_hits}–${fx.max_hits}×`);
+  if (fx.max_hits) out.push(fx.min_hits === fx.max_hits ? `${fx.min_hits}×` : `${fx.min_hits}–${fx.max_hits}×`);
   if (fx.crit_rate) out.push(t('game.effect.highCrit'));
   const text = out.join(', ');
   return text && text[0].toUpperCase() + text.slice(1);
 }
 // golpe que faz algo mesmo sem dano (status, atributos, cura)
 const hasEffect = (mv) => mv.name === 'rest' || !!AILMENT_LABELS[mv.effects?.ailment] || !!mv.effects?.stats || !!mv.effects?.healing
-  || SPECIAL_MOVES.includes(mv.name);
+  || SPECIAL_MOVES.includes(mv.name) || CALL_MOVES.includes(mv.name);
 // golpes de efeito próprio (applySpecial): o texto do card vem de game.special.<nome>
-const SPECIAL_MOVES = ['belly-drum', 'focus-energy', 'haze', 'psych-up', 'refresh', 'aromatherapy', 'heal-bell', 'curse',
-  'mind-reader', 'lock-on', 'mist', 'yawn', 'wish', 'ingrain', 'nightmare', 'endure', 'protect', 'detect', 'attract',
+const SPECIAL_MOVES = ['belly-drum', 'focus-energy', 'haze', 'psych-up', 'refresh', 'aromatherapy', 'curse',
+  'mind-reader', 'lock-on', 'mist', 'yawn', 'ingrain', 'nightmare', 'endure', 'protect', 'detect', 'attract',
   'reflect', 'light-screen', 'safeguard', 'taunt', 'torment', 'disable', 'encore', 'substitute', 'sunny-day',
-  'rain-dance', 'hail', 'sandstorm', 'pain-split', 'roar', 'whirlwind'];
+  'rain-dance', 'hail', 'sandstorm', 'roar', 'whirlwind', 'mud-sport', 'water-sport', 'foresight', 'odor-sleuth'];
 const WEATHERS = { 'sunny-day': 'sun', 'rain-dance': 'rain', hail: 'hail', sandstorm: 'sandstorm' };
 // cura (% do PS máximo) que depende do clima: sol 2/3, outro clima 1/4, sem clima 1/2
-const WEATHER_HEALS = ['synthesis', 'moonlight', 'morning-sun'];
+const WEATHER_HEALS = ['synthesis', 'moonlight'];
 const weatherHeal = (kind) => (kind === 'sun' ? 200 / 3 : kind ? 25 : 50);
 const STOCKPILE_MAX = 3;
 const SWALLOW_HEAL = [0.25, 0.5, 1]; // por Stockpile acumulado
@@ -441,6 +482,7 @@ const weatherMult = (kind, type) => (kind === 'sun' ? (type === 'fire' ? WEATHER
 // tenta pôr o status `id` no lutador (falha se já tem um ou se o tipo é imune)
 function inflict(b, id, data, rng, fx = {}) {
   if (b.mon.status || b.vol?.safeguard) return false; // Safeguard: protegido de status
+  if (id === 'slp' && b.field?.uproar) return false; // Uproar: ninguém dorme
   if ((STATUS_IMMUNE[id] ?? []).some((t) => data.pokemon[b.mon.species].types.includes(t))) return false;
   b.mon.status = id === 'slp' ? { id, turns: between(fx.min_turns ? [fx.min_turns, fx.max_turns] : SLEEP_TURNS, rng) }
     : id === 'tox' ? { id, n: 1 } : { id };
@@ -461,7 +503,7 @@ function beforeMove(b, data, rng = Math.random, name = null) {
   let cured = null;
   if (st?.id === 'slp') {
     if (--st.turns > 0) {
-      if (name !== 'snore') return { skip: true, text: t('game.skip.slp') }; // Snore: o único que sai dormindo
+      if (!SLEEP_MOVES.includes(name)) return { skip: true, text: t('game.skip.slp') }; // Snore e Sleep Talk saem dormindo
     } else {
       b.mon.status = null;
       cured = 'slp';
@@ -501,6 +543,7 @@ function afterMove(b, maxHp, data = null) {
   for (const k of ['disabled', 'encore']) if (v[k] && --v[k].turns <= 0) delete v[k];
   const w = b.field?.weather;
   if (w && --w.turns <= 0) delete b.field.weather;
+  if (b.field?.uproar && --b.field.uproar <= 0) delete b.field.uproar;
   const types = data?.pokemon[b.mon.species].types ?? [];
   if (w?.kind === 'hail' && !types.includes('ice')) out.push({ damage: Math.max(1, Math.floor(maxHp * WEATHER_RESIDUAL)), why: 'hail' });
   if (w?.kind === 'sandstorm' && !types.some((x) => ['rock', 'ground', 'steel'].includes(x))) {
@@ -512,7 +555,6 @@ function afterMove(b, maxHp, data = null) {
     else delete v.nightmare;
   }
   if (v.ingrain) out.push({ heal: Math.max(1, Math.floor(maxHp * INGRAIN_HEAL)) });
-  if (v.wish && --v.wish === 0) out.push({ heal: Math.floor(maxHp / 2) });
   if (st?.id === 'psn' || st?.id === 'brn') out.push({ damage: Math.max(1, Math.floor(maxHp * RESIDUAL)), why: st.id });
   if (st?.id === 'tox') out.push({ damage: Math.max(1, Math.floor((maxHp * st.n++) / 16)), why: 'tox' });
   if (b.vol?.trap) {
@@ -535,8 +577,9 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
   if (hit.miss || hit.eff === 0 || hit.protected) return out;
   if (hit.failed) return { ...out, failed: true }; // Endeavor/Counter sem efeito
   if (SPECIAL_MOVES.includes(name)) return applySpecial(att, def, name, data, maxHpAtt, hp, rng);
+  if (CALL_MOVES.includes(name)) return { ...out, failed: true }; // chegou aqui: não chamou nada
   if (name === 'rest') {
-    if (hp.att >= maxHpAtt) return { ...out, failed: true };
+    if (hp.att >= maxHpAtt || att.field?.uproar) return { ...out, failed: true };
     att.mon.status = { id: 'slp', turns: REST_TURNS + 1 };
     out.heal = maxHpAtt;
     out.rest = true;
@@ -558,11 +601,24 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
   const roll = (c) => !c || rng() * 100 < c;
   const targetTypes = data.pokemon[def.mon.species].types;
   const targetUp = hp.def > 0 && !(def.vol?.sub > 0); // substituto: o alvo não recebe status nem perde atributos
-  // golpe de Fogo descongela o alvo; Smelling Salts cura a paralisia (depois do dano dobrado)
-  const cures = mv.type === 'fire' ? 'frz' : name === 'smelling-salts' ? 'par' : null;
-  if (cures && hit.damage > 0 && def.mon.status?.id === cures) {
+  // golpe de Fogo descongela o alvo
+  if (mv.type === 'fire' && hit.damage > 0 && def.mon.status?.id === 'frz') {
     def.mon.status = null;
-    out.defCured = cures;
+    out.defCured = 'frz';
+  }
+  // Uproar: ninguém dorme por UPROAR_TURNS vezes (dos dois lados), e o alvo acorda
+  if (name === 'uproar' && hit.damage > 0 && att.field) {
+    att.field.uproar = UPROAR_TURNS + 1;
+    if (def.mon.status?.id === 'slp') {
+      def.mon.status = null;
+      out.defCured = 'slp';
+    }
+  }
+  // Rapid Spin: solta quem usa de preso e do Leech Seed
+  if (name === 'rapid-spin' && hit.damage > 0 && (att.vol.trap || att.vol.seeded)) {
+    delete att.vol.trap;
+    delete att.vol.seeded;
+    out.spun = true;
   }
   if (FLINCH_CHANCE[name] && hit.damage > 0 && targetUp && rng() * 100 < FLINCH_CHANCE[name]) out.flinch = true;
   if (fx.ailment && targetUp && roll(fx.ailment_chance) && (hit.damage > 0 || !isDamaging(mv))) {
@@ -601,7 +657,7 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
 }
 
 // golpes de efeito próprio (SPECIAL_MOVES). Mexe nos lutadores (vol, field) na hora; o que é
-// PS ou time fica para a batalha: { stages, fx: [{ who: 'att'|'def', text }], recoil, setHp,
+// PS ou time fica para a batalha: { stages, fx: [{ who: 'att'|'def', text }], recoil,
 // partyCure, cured, roar, failed }
 function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
   const out = { stages: [], fx: [] };
@@ -640,7 +696,6 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
       return out;
     }
     case 'aromatherapy':
-    case 'heal-bell':
       out.partyCure = true;
       return out;
     case 'curse':
@@ -673,11 +728,6 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
       if (blocked || def.mon.status || d.yawn || d.safeguard) return fail();
       d.yawn = 2;
       say('def', 'yawn');
-      return out;
-    case 'wish':
-      if (a.wish) return fail();
-      a.wish = 2; // cura no fim da próxima vez de quem usou
-      say('att', 'wish');
       return out;
     case 'ingrain':
       if (a.ingrain) return fail();
@@ -756,17 +806,24 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
       say('att', kind);
       return out;
     }
-    case 'pain-split': {
-      if (blocked) return fail();
-      const avg = Math.floor((hp.att + hp.def) / 2);
-      out.setHp = { att: avg, def: avg };
-      say('att', 'painSplit');
-      return out;
-    }
     case 'roar':
     case 'whirlwind':
       if (blocked) return fail();
       out.roar = true;
+      return out;
+    case 'mud-sport':
+    case 'water-sport': {
+      const key = name === 'mud-sport' ? 'mudSport' : 'waterSport';
+      if (a[key]) return fail();
+      a[key] = true; // enquanto quem usou estiver na batalha
+      say('att', key);
+      return out;
+    }
+    case 'foresight':
+    case 'odor-sleuth':
+      if (blocked || d.identified) return fail();
+      d.identified = true;
+      say('def', 'identified');
       return out;
     default:
       return out;

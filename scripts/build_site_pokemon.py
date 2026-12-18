@@ -2,7 +2,7 @@
 
 Saída:
   src/data/pokemon.json       151 espécies (tipos, stats, learnset FRLG, evolução, drops, imagens, cry)
-  src/data/moves.json         golpes que aparecem nos learnsets
+  src/data/moves.json         golpes que os 151 aprendem (por nível ou MT/MO; tutor e ovo não existem no jogo)
   src/data/items.json         drops, itens de evolução, Poké Balls e remédios
   src/data/abilities.json     habilidades usadas pelos 151 (texto de FRLG)
   src/data/types.json         17 tipos da 3ª geração, ícone e tabela de efetividade
@@ -264,10 +264,8 @@ def main():
         learnset = {
             "level": [[m["level"], m["move"]] for m in ls["level-up"]],
             "tm": sorted(m["move"] for m in ls["machine"]),
-            "tutor": sorted(m["move"] for m in ls.get("tutor", [])),
-            "egg": sorted(m["move"] for m in ls.get("egg", [])),
         }
-        used_moves |= {m for _, m in learnset["level"]} | set(learnset["tm"]) | set(learnset["tutor"]) | set(learnset["egg"])
+        used_moves |= {m for _, m in learnset["level"]} | set(learnset["tm"])
         pokemon.append({
             "id": p["id"],
             "name": p["name"],

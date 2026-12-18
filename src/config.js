@@ -187,6 +187,7 @@ const ENCORE_TURNS = 3;              // Encore: o alvo repete o último golpe
 const WEATHER_TURNS = 10;            // Sunny Day, Rain Dance, Hail, Sandstorm
 const WEATHER_BOOST = 1.5;           // sol: Fogo ×1,5 e Água ×0,5; chuva: o contrário
 const WEATHER_NERF = 0.5;
+const UPROAR_TURNS = 6;              // Uproar: vezes (dos dois lados) em que ninguém dorme
 const WEATHER_RESIDUAL = 1 / 16;     // Hail (menos Gelo) e Sandstorm (menos Pedra/Terrestre/Aço) por vez
 const INGRAIN_HEAL = 1 / 16;         // Ingrain: cura por vez
 const CURSE_RESIDUAL = 1 / 4;        // Curse de Fantasma e Nightmare: dano por vez
