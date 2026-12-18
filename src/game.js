@@ -138,6 +138,8 @@ const LOW_KICK_POWER = [[10, 20], [25, 40], [50, 60], [100, 80], [200, 100], [In
 // sempre contra alvo de nível maior e derruba de uma vez; ignora estágios de precisão/evasão
 // e respeita a imunidade de tipo. A carga do PP (5, como a do Hyper Beam) fica um pouco mais lenta
 const OHKO_MOVES = ['guillotine', 'horn-drill', 'fissure', 'sheer-cold'];
+// sacrifício: quem usa desmaia (mesmo errando); a Defesa do alvo conta pela metade (3ª geração)
+const SACRIFICE_MOVES = ['self-destruct', 'explosion'];
 const lowKickPower = (kg) => LOW_KICK_POWER.find(([max]) => kg < max)[1];
 
 // golpe de dano = power > 0, de dano fixo, o Low Kick ou nocaute instantâneo
@@ -288,7 +290,7 @@ function attack(att, def, name, data, rng = Math.random) {
   const power = POWER_RULES[name]?.power(att, def, rng)
     ?? (name === 'low-kick' ? lowKickPower(data.pokemon[def.mon.species].weight_kg) : mv.power);
   const [a, d] = mv.damage_class === 'special' ? [battleStat(att, 'spa'), battleStat(def, 'spd')]
-    : [battleStat(att, 'atk'), battleStat(def, 'def')];
+    : [battleStat(att, 'atk'), Math.max(1, Math.floor(battleStat(def, 'def') / (SACRIFICE_MOVES.includes(name) ? 2 : 1)))];
   // Beat Up: um golpe por Pokémon de pé e sem status do time (`allies`, da batalha)
   const n = name === 'beat-up' ? Math.max(1, att.allies ?? 1) : hitCount(mv.effects, rng);
   let damage = 0;
@@ -330,7 +332,7 @@ function attack(att, def, name, data, rng = Math.random) {
 //     rock-slide
 //   carga/2 turnos (acertam na hora): solar-beam, sky-attack, dig, bounce, future-sight, razor-wind,
 //     fly, dive, skull-bash; focus-punch (não falha ao apanhar antes)
-//   recarga: hyper-beam, blast-burn, hydro-cannon, frenzy-plant · usuário desmaia: self-destruct, explosion
+//   recarga: hyper-beam, blast-burn, hydro-cannon, frenzy-plant
 //   repetição/fúria: thrash, petal-dance, outrage (sem confundir o usuário), rollout, ice-ball,
 //     fury-cutter, uproar, rage
 //   outros: jump-kick e high-jump-kick (sem dano ao errar), false-swipe (pode derrubar),
@@ -384,7 +386,8 @@ const AILMENT_LABELS = {
   trap: t('game.ailment.trap'), 'leech-seed': t('game.ailment.leech-seed'),
 };
 // golpes com uma regra própria além dos dados: o texto do card vem de game.note.<nome>
-const MOVE_NOTES = ['tri-attack', 'dream-eater', 'beat-up', 'stockpile', 'swallow', 'synthesis', 'moonlight', 'flame-wheel'];
+const MOVE_NOTES = ['tri-attack', 'dream-eater', 'beat-up', 'stockpile', 'swallow', 'synthesis', 'moonlight', 'flame-wheel',
+  'self-destruct', 'explosion'];
 function effectLabel(mv) {
   const fx = mv.effects ?? {};
   const out = [];

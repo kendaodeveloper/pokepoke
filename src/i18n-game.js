@@ -147,6 +147,8 @@ Object.assign(I18N.pt, {
   'game.note.synthesis': 'cura 50% (sol: 2/3; outro clima: 1/4)',
   'game.note.moonlight': 'cura 50% (sol: 2/3; outro clima: 1/4)',
   'game.note.flame-wheel': 'descongela quem usa',
+  'game.note.self-destruct': 'quem usa desmaia; Def do alvo pela metade',
+  'game.note.explosion': 'quem usa desmaia; Def do alvo pela metade',
   // dano fixo
   'game.fixed.level': 'Dano = nível',
   'game.fixed.40': 'Dano 40',
@@ -312,6 +314,8 @@ Object.assign(I18N.en, {
   'game.note.synthesis': 'heals 50% (sun: 2/3; other weather: 1/4)',
   'game.note.moonlight': 'heals 50% (sun: 2/3; other weather: 1/4)',
   'game.note.flame-wheel': 'thaws the user',
+  'game.note.self-destruct': 'the user faints; halves target Def',
+  'game.note.explosion': 'the user faints; halves target Def',
   'game.fixed.level': 'Damage = level',
   'game.fixed.40': 'Damage 40',
   'game.fixed.20': 'Damage 20',

@@ -256,6 +256,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         hpSet(att, hpGet(att) - Math.ceil(att.stats.hp * STRUGGLE_RECOIL));
         feedback(side, { text: t('battle.fx.recoil', { n: Math.ceil(att.stats.hp * STRUGGLE_RECOIL) }) });
       }
+      // Self-Destruct / Explosion: quem usa desmaia, acertando ou não (o tick cuida do desmaio)
+      if (SACRIFICE_MOVES.includes(name)) hpSet(att, 0);
       const fx = applyEffects(att, def, name, hit, data, att.stats.hp, { att: hpGet(att), def: hpGet(def) });
       if (fx.failed) feedback(other, { text: t('battle.fx.failed') });
       if (fx.defCured) statusNote(def, `${who(def)} ${STATUS[fx.defCured].cure}`); // Fogo descongela, Smelling Salts
