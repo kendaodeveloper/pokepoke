@@ -953,6 +953,9 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     btn.hidden = !league;
     btn.dataset.kind = 'league';
     btn.querySelector('.btn-txt').textContent = t('app.area.league');
+    // depois do título, o botão é o da revanche: um "2" pequeno no canto de baixo à direita
+    btn.querySelector('.btn-num')?.remove();
+    if (league && p.champion) btn.insertAdjacentHTML('beforeend', '<span class="btn-num" aria-hidden="true">2</span>');
     // lugar bloqueado: a dica dos botões diz isso (não o que fariam)
     if (!open) for (const id of ['area-heal', 'area-shop', 'area-gift', 'area-trade']) $(id).title = t('app.area.locked');
     if (league) {
@@ -1947,7 +1950,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const secretPic = trainers.find((x) => x.id === SECRET_TRAINER)?.front;
     const feats = [
       { got: player.champion, icon: TROPHY_ICON, label: t('app.card.featLeague') },
-      { got: player.league_rematch, icon: TROPHY_ICON, label: t('app.card.featRematch') },
+      { got: player.league_rematch, icon: `<span class="feat-icon">${TROPHY_ICON}<span class="btn-num">2</span></span>`, label: t('app.card.featRematch') },
       { got: player.secret_beaten, icon: secretPic ? `<img class="silhouette" src="${secretPic}" alt="" width="32" height="32">` : '?', label: '?' },
     ].map(({ got, icon, label }) => `<li class="feat${got ? '' : ' missing'}" title="${label}${got ? '' : t('app.card.notYet')}">
         ${icon}<span>${label}</span></li>`).join('');

@@ -384,6 +384,11 @@ img, .walker { image-rendering: pixelated; }
 /* botões só com ícone, centralizados; o texto fica escondido (leitor de tela) */
 .area-foot { flex: none; display: flex; justify-content: center; gap: 8px; }
 .area-foot .btn { flex: none; display: grid; place-items: center; width: 48px; height: 40px; padding: 0; }
+/* revanche da Liga: um "2" pequeno no canto de baixo à direita (no botão e no troféu do cartão) */
+#area-gym, .feat-icon { position: relative; }
+.btn-num { position: absolute; right: 3px; bottom: 2px; font: 7px/1 var(--px); color: #fff; text-shadow: 1px 1px 0 rgba(0, 0, 0, .5); pointer-events: none; }
+.feat-icon { display: block; }
+.feat-icon .btn-num { right: -5px; bottom: 3px; color: #d9a400; font-size: 9px; text-shadow: 1px 1px 0 var(--line); }
 .area-foot .btn-ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
 .area-foot .btn-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
