@@ -785,7 +785,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   });
   placeSprite(secretEl, trainerById(SECRET_TRAINER).overworld, SECRET_CELL, cell / 2); // à direita, como os líderes
 
-  // vencidos ficam em cinza: líder com a insígnia dele; o campeão, depois de vencer a Liga
+  // vencidos ficam em cinza: líder com a insígnia dele; o campeão, depois de vencer a revanche da Liga
   function drawLeaders() {
     const p = withProgress(loadPlayer());
     secretEl.hidden = secretBtn.hidden = !p.league_rematch;
@@ -804,7 +804,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
         const sec = Object.keys(leaders).find((k) => leaders[k].includes(base));
         placeSprite(el, trainerById(l.trainer).overworld, kanto.sections[sec].cell, cell / 2);
       }
-      const done = l.role === 'gym' ? p.badges.includes(l.order) : p.champion;
+      // o campeão (Liga): cinza só depois da revanche, como o ✓ cheio no painel
+      const done = l.role === 'gym' ? p.badges.includes(l.order) : p.league_rematch;
       el.classList.toggle('is-done', done);
       el.title = `${LEADER_ROLES[l.role]}: ${l.name}${done ? t('app.leader.doneSuffix') : ''}`;
     }
@@ -1098,12 +1099,18 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const player = withProgress(loadPlayer());
     const l = rivalFor(base, player, trainers);
     const tr = trainerById(l.trainer);
-    const team = l.team || l.teams[RIVAL_STARTER[player.starter] || 7];
-    // concluído: líder com a insígnia dele no bolso; Elite 4 e Campeão, depois de vencer a Liga
-    const done = l.role === 'gym' ? player.badges.includes(l.order) : player.champion;
+    const league = l.role !== 'gym';
+    // Elite 4 e Campeão depois do título: o time da revanche (mais forte e todo shiny)
+    const base0 = l.team || l.teams[RIVAL_STARTER[player.starter] || 7];
+    const team = league && player.champion ? rematchTeam(base0) : base0;
+    // concluído: líder com a insígnia dele no bolso; Elite 4 e Campeão, depois de vencer a revanche
+    // da Liga. Só o título (falta a revanche): o ✓ parcial, só contornado
+    const done = league ? player.league_rematch : player.badges.includes(l.order);
+    const partial = league && player.champion && !done;
+    const doneTip = partial ? t('app.leader.partial') : t('app.leader.done');
+    let action = done || partial ? `<span class="leader-done${partial ? ' partial' : ''}" role="img" aria-label="${doneTip}" title="${doneTip}">✓</span>` : '';
     // líder de ginásio: o botão de desafiar fica no próprio card (vira o ✓ depois de vencido);
     // a Liga continua no botão do rodapé
-    let action = done ? `<span class="leader-done" role="img" aria-label="${t('app.leader.done')}" title="${t('app.leader.done')}">✓</span>` : '';
     if (l.role === 'gym' && !done) {
       const sec = Object.keys(leaders).find((k) => leaders[k].includes(base));
       const ready = isUnlocked(sec, player, data.growth) && gymChallenge(sec, player, leaders);
@@ -1118,7 +1125,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
         <span class="mon-info">${LEADER_ROLES[l.role]}${l.badge ? ` · ${l.badge}` : ''}</span>
         <span class="leader-team">${team.map((m) => {
           const p = data.pokemon[m.id];
-          return `<span class="team-mon" title="${p.display_name} ${lvText(m.level)}">
+          return `<span class="team-mon${m.shiny ? ' is-shiny' : ''}" title="${p.display_name}${m.shiny ? ' ✨' : ''} ${lvText(m.level)}">
             <span class="picon" style="background-image:url(${p.images.icon})"></span><small>${m.level}</small></span>`;
         }).join('')}</span>
       </span>${action}</li>`;
@@ -2215,8 +2222,10 @@ async function main() {
       : leaders[sec].filter((l) => l.role !== 'gym').sort((a, b) => a.order - b.order);
     // Liga depois do título: revanche, com os mesmos times mais fortes (REMATCH_LEVEL_BONUS) e todos shiny
     const rematch = kind !== 'gym' && p.champion;
-    const teamOf = (l) => (l.team || l.teams[RIVAL_STARTER[starter] || 7])
-      .map((m) => (rematch ? { ...m, level: Math.min(MAX_LEVEL, m.level + REMATCH_LEVEL_BONUS), shiny: true } : m));
+    const teamOf = (l) => {
+      const team = l.team || l.teams[RIVAL_STARTER[starter] || 7];
+      return rematch ? rematchTeam(team) : team;
+    };
     lockBattle(p, true);
     menu.showView('battle', true);
     battle.start(sec, { trainers: list.map((l) => ({ ...rivalFor(l, p, trainers), team: teamOf(l), rematch })) });

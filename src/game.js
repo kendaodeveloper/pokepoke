@@ -1096,6 +1096,9 @@ function gymChallenge(sec, player, leaders) {
   return l.order === 1 || player.badges.includes(l.order - 1) ? l : null;
 }
 
+// revanche da Liga (depois do título): o mesmo time, REMATCH_LEVEL_BONUS níveis acima e todo shiny
+const rematchTeam = (team) => team.map((m) => ({ ...m, level: Math.min(MAX_LEVEL, m.level + REMATCH_LEVEL_BONUS), shiny: true }));
+
 const leagueOpen = (sec, player, leaders, growth) =>
   (leaders[sec] || []).some((l) => l.role === 'elite_four') && player.badges.length >= 8 &&
   trainerLevel(player.trainer_exp, growth) >= LEAGUE_LEVEL;

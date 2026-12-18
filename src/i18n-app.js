@@ -71,6 +71,7 @@ Object.assign(I18N.pt, {
   'app.role.secret': '???',
   'app.leader.done': 'Concluído',
   'app.leader.doneSuffix': ' (concluído)',
+  'app.leader.partial': 'Liga vencida (falta a revanche)',
   'app.leader.beatFirst': 'Vença antes {name}',
   'app.leader.challenge': 'Desafiar {name}',
   // treinador (tela inicial e cabeçalho)
@@ -349,6 +350,7 @@ Object.assign(I18N.en, {
   'app.role.secret': '???',
   'app.leader.done': 'Completed',
   'app.leader.doneSuffix': ' (completed)',
+  'app.leader.partial': 'League won (rematch pending)',
   'app.leader.beatFirst': 'Beat {name} first',
   'app.leader.challenge': 'Challenge {name}',
   // treinador (tela inicial e cabeçalho)
