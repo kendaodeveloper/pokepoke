@@ -378,6 +378,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         hpSet(att, hpGet(att) - r.damage);
         feedback(side, { damage: r.damage, eff: 1, text: `-${r.damage} ${t(RESIDUAL_LABELS[r.why])}` });
         if (r.drain && hpGet(def) > 0) hpSet(def, hpGet(def) + r.damage);
+        if (r.both && def.vol.perished && hpGet(def) > 0) { // Perish Song: o alvo cai junto (se não trocou)
+          const left = hpGet(def);
+          hpSet(def, 0);
+          feedback(other, { damage: left, eff: 1, text: `-${left} ${t(RESIDUAL_LABELS.perish)}` });
+        }
         if (hpGet(att) === 0) break;
       }
     }

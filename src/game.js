@@ -163,8 +163,8 @@ const CALL_MOVES = ['sleep-talk', 'metronome', 'mirror-move'];
 const SLEEP_MOVES = ['snore', 'sleep-talk']; // os que saem dormindo
 // fúria: depois de 2–3 usos, quem usa fica confuso
 const RAMPAGE_MOVES = ['thrash', 'petal-dance', 'outrage'];
-// sequência: o poder dobra a cada uso do golpe sem errar (os outros golpes no meio não quebram,
-// já que a batalha roda os golpes em ciclo): Fury Cutter até 160; Rollout em ciclos de 5
+// sequência: o poder dobra a cada uso seguido do golpe; errar ou usar outro zera (o "preso no golpe"
+// do original: só cresce se for o único ligado). Fury Cutter até 160; Rollout em ciclos de 5
 const STREAK_POWER = { 'fury-cutter': (n) => Math.min(160, 10 * 2 ** n), rollout: (n) => 30 * 2 ** (n % 5) };
 // sacrifício: quem usa desmaia (mesmo errando); a Defesa do alvo conta pela metade (3ª geração)
 const SACRIFICE_MOVES = ['self-destruct', 'explosion'];
@@ -300,7 +300,8 @@ function useMove(att, def, name, data, rng = Math.random) {
 function trackUse(att, name, out, rng) {
   const v = att.vol;
   v.destinyBond = false; // vale até o próximo golpe de quem usou (o Destiny Bond liga de novo no applySpecial)
-  if (STREAK_POWER[name]) (v.streaks ??= {})[name] = out.miss || out.failed || out.protected ? 0 : (v.streaks[name] ?? 0) + 1;
+  const streak = STREAK_POWER[name] && !out.miss && !out.failed && !out.protected ? (v.streaks?.[name] ?? 0) + 1 : 0;
+  v.streaks = streak ? { [name]: streak } : {}; // outro golpe (ou errar) zera
   v.rage = name === 'rage';
   v.hurt = false;
   if (!RAMPAGE_MOVES.includes(name)) return;
@@ -588,7 +589,7 @@ function afterMove(b, maxHp, data = null) {
     else delete v.nightmare;
   }
   if (v.ingrain) out.push({ heal: Math.max(1, Math.floor(maxHp * INGRAIN_HEAL)) });
-  if (v.perish && --v.perish === 0) out.push({ damage: maxHp, why: 'perish' }); // Perish Song: chegou a zero
+  if (v.perish && --v.perish === 0) out.push({ damage: maxHp, why: 'perish', both: true }); // Perish Song: o alvo marcado cai junto
   if (st?.id === 'psn' || st?.id === 'brn') out.push({ damage: Math.max(1, Math.floor(maxHp * RESIDUAL)), why: st.id });
   if (st?.id === 'tox') out.push({ damage: Math.max(1, Math.floor((maxHp * st.n++) / 16)), why: 'tox' });
   if (b.vol?.trap) {
@@ -902,11 +903,11 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
       return out;
     }
     case 'perish-song':
-      // os dois desmaiam depois de PERISH_TURNS vezes de cada um (trocar de Pokémon salva). Quem usou: +1,
-      // porque a vez de agora já conta no afterMove
-      if (a.perish && d.perish) return fail();
-      a.perish ??= PERISH_TURNS + 1;
-      d.perish ??= PERISH_TURNS;
+      // depois de PERISH_TURNS vezes de quem usou, os dois desmaiam juntos (o alvo marcado, `perished`;
+      // trocar de Pokémon salva). +1: a vez de agora já conta no afterMove
+      if (a.perish || a.perished || d.perish || d.perished) return fail();
+      a.perish = PERISH_TURNS + 1;
+      d.perished = true;
       say('att', 'perish');
       return out;
     case 'destiny-bond':
