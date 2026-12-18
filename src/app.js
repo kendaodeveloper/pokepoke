@@ -1221,11 +1221,16 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const lock = name === 'battle' ? loadPlayer().battle_lock : null;
     for (const b of buttons) b.disabled = name === 'battle';
     mapBtn.title = t(name !== 'battle' ? 'html.menu.map' : lock?.trainer ? 'app.menu.leaveLocked' : 'app.menu.leaveWait');
+    mapBtn.querySelector('.side-wait')?.remove();
     if (lock?.until) {
+      // barrinha no botão do Mapa, esvaziando até liberar
+      const ms = Math.max(0, lock.until - Date.now());
+      mapBtn.insertAdjacentHTML('beforeend', `<span class="side-wait" aria-hidden="true"><span style="animation-duration:${ms}ms"></span></span>`);
       leaveTimer = setTimeout(() => {
         mapBtn.disabled = false;
         mapBtn.title = t('html.menu.map');
-      }, lock.until - Date.now());
+        mapBtn.querySelector('.side-wait')?.remove();
+      }, ms);
     }
     for (const v of views) $(`view-${v}`).hidden = v !== name;
     for (const b of buttons) b.toggleAttribute('aria-current', b.dataset.view === name);
