@@ -92,6 +92,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     stop();
     sec = section;
     trainers = opts.trainers ?? null;
+    seen = {};
     player = withProgress(loadPlayer());
     queue = trainers
       ? trainers.flatMap((t) => t.team.map((m) =>
@@ -187,7 +188,35 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   });
 
   // tempo que o golpe da vez carrega (selvagens, mais devagar)
-  const chargeOf = (att, name) => moveCooldown(data.moves[name], battleStat(att, 'spe'), att.field?.weather?.kind) * (att.slow ?? 1);
+  const chargeOf = (att, name) => moveCooldown(data.moves[name], battleStat(att, 'spe'), weatherKind(att)) * (att.slow ?? 1);
+  const abilityName = (name) => data.abilities[name]?.display_name ?? name;
+  // habilidades de entrada (Intimidate, Trace): uma vez por Pokémon que entra. Selvagem novo é batalha
+  // nova: as do jogador valem de novo também
+  let seen = {};
+  function entries(me, mine, foe) {
+    const newFoe = foe.mon.uid !== seen.foe;
+    if (newFoe) {
+      seen.foe = foe.mon.uid;
+      onEnter(foe, mine, 'foe', 'me');
+    }
+    if (me.uid !== seen.me || (newFoe && !foe.trainer)) {
+      seen.me = me.uid;
+      onEnter(mine, foe, 'me', 'foe');
+    }
+  }
+  function onEnter(b, other, side, otherSide) {
+    if (abilityOf(b) === 'trace' && abilityOf(other) !== 'trace') {
+      b.vol.ability = abilityOf(other);
+      feedback(side, { text: `${abilityName('trace')}: ${abilityName(b.vol.ability)}` });
+    }
+    if (abilityOf(b) === 'intimidate' && !other.vol.mist && !keepsStat(other, 'atk') && stage(other, 'atk') > -6) {
+      other.vol.stages.atk = stage(other, 'atk') - 1;
+      feedback(side, { text: abilityName('intimidate') });
+      feedback(otherSide, { text: `${STAGE_LABELS.atk} ↓` });
+    }
+  }
+  // quem sai da batalha: Natural Cure cura o status
+  const leave = (mon) => { if (mon.ability === 'natural-cure') delete mon.status; };
   // fora de alcance agora? O golpe da vez é Fly/Bounce/Dig/Dive e a carga já passou da parte
   // normal (a que sobra é o turno de preparo, CHARGE_MOVE_MULT). Dormindo ou congelado, não sai do lugar
   const awayOf = (b) => {
@@ -294,7 +323,14 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         feedback(side, { text: t('battle.fx.recoil', { n: Math.ceil(att.stats.hp * STRUGGLE_RECOIL) }) });
       }
       // Self-Destruct / Explosion: quem usa desmaia, acertando ou não (o tick cuida do desmaio)
-      if (SACRIFICE_MOVES.includes(name)) hpSet(att, 0);
+      if (SACRIFICE_MOVES.includes(name) && !hit.failed) hpSet(att, 0);
+      // habilidade que agiu (Levitate, Sturdy, Soundproof, Damp…): o nome dela sobre quem tem
+      if (hit.ability) feedback(hit.ability === 'def' ? other : side, { text: abilityName(abilityOf(hit.ability === 'def' ? def : att)) });
+      if (hit.absorbHeal && hpGet(def) > 0) { // Water Absorb / Volt Absorb: cura 1/4
+        const before = hpGet(def);
+        hpSet(def, before + Math.floor(def.stats.hp / 4));
+        if (hpGet(def) > before) feedback(other, { heal: hpGet(def) - before });
+      }
       // Jump Kick errado: quem usa leva parte do dano
       if (hit.crash) {
         hpSet(att, hpGet(att) - hit.crash);
@@ -315,7 +351,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         if (!def.isMe) drawFoeInfo();
       }
       // Thief / Covet do jogador: o item do alvo vai para a mochila
-      if ((name === 'thief' || name === 'covet') && att.isMe && hit.damage > 0 && heldItem(def) && addItem(player.bag, def.mon.held, 1, data)) {
+      if ((name === 'thief' || name === 'covet') && att.isMe && hit.damage > 0 && heldItem(def) && abilityOf(def) !== 'sticky-hold'
+        && addItem(player.bag, def.mon.held, 1, data)) {
         const item = data.items[def.mon.held].display_name;
         delete def.mon.held;
         feedback(side, { text: `+${item}` });
@@ -339,6 +376,15 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         feedback(other, { text: t('battle.fx.flinched') });
       }
       if (fx.status) statusNote(def, `${who(def)} ${STATUS[fx.status].got}`);
+      // Static, Poison Point, Flame Body, Effect Spore, Synchronize: o status volta em quem atacou
+      if (fx.attStatus) {
+        feedback(other, { text: abilityName(abilityOf(def)) });
+        statusNote(att, `${who(att)} ${STATUS[fx.attStatus].got}`);
+      }
+      if (fx.attInfatuated) { // Cute Charm
+        feedback(other, { text: abilityName(abilityOf(def)) });
+        feedback(side, { text: t('game.fx.infatuated') });
+      }
       if (fx.rest) statusNote(att, t('battle.log.rest', { name: who(att) }));
       if (fx.confused) feedback(other, { text: t('battle.fx.confused') });
       if (fx.trapped) feedback(other, { text: t('battle.fx.trapped') });
@@ -369,6 +415,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     }
     if (hpGet(att) > 0 && hpGet(def) > 0) {
       for (const r of afterMove(att, att.stats.hp, data)) {
+        if (r.cure) { // Shed Skin
+          statusNote(att, `${who(att)} ${STATUS[r.cure].cure}`);
+          continue;
+        }
         if (r.heal) { // Ingrain
           const before = hpGet(att);
           hpSet(att, before + r.heal);
@@ -377,7 +427,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         }
         hpSet(att, hpGet(att) - r.damage);
         feedback(side, { damage: r.damage, eff: 1, text: `-${r.damage} ${t(RESIDUAL_LABELS[r.why])}` });
-        if (r.drain && hpGet(def) > 0) hpSet(def, hpGet(def) + r.damage);
+        if (r.drain && hpGet(def) > 0) hpSet(def, hpGet(def) + (abilityOf(att) === 'liquid-ooze' ? -r.damage : r.damage)); // Liquid Ooze: o Leech Seed fere
         if (r.both && def.vol.perished && hpGet(def) > 0) { // Perish Song: o alvo cai junto (se não trocou)
           const left = hpGet(def);
           hpSet(def, 0);
@@ -446,6 +496,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const next = others[Math.floor(Math.random() * others.length)];
     chosen = next.uid;
     swapped();
+    leave(def.mon);
     delete vols[def.mon.uid];
     calmPoison(def.mon);
     note(`${logName(def.mon)} ⇄ ${logName(next)}`);
@@ -480,6 +531,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     }
     const mine = mineOf(me);
     foe.field = field;
+    field.cloudNine = abilityOf(mine) === 'cloud-nine' || abilityOf(foe) === 'cloud-nine'; // Cloud Nine: sem clima
+    entries(me, mine, foe);
     const mv = turn(mine, dt);
     if (mv) {
       if (act('me', mine, foe, mv) === 'swap') return drawBars(); // Roar: o adversário saiu
@@ -572,6 +625,12 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       vols = {}; // outro selvagem é outra batalha: estágios, confusão e preso do time voltam ao normal
       field = {};
       player.party.forEach(calmPoison);
+      // Pickup: cada um do time com ela pode achar um item
+      for (const m of player.party) {
+        if (m.ability !== 'pickup' || !isAlive(m) || Math.random() >= PICKUP_CHANCE) continue;
+        const item = pick(PICKUP_ITEMS, Math.random);
+        if (addItem(player.bag, item, 1, data)) parts.push(t('battle.log.pickup', { name: nameOf(m), item: data.items[item].display_name }));
+      }
       const treasure = rollTreasure(foe.mon.level);
       if (treasure && addItem(player.bag, treasure, 1, data)) parts.push(`+${data.items[treasure].display_name}`); // item: aparece, mas não pinta a linha
       // fruta: sorteio à parte (pode vir junto com o tesouro)
@@ -923,7 +982,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const foe = queue[0];
     $('battle-foe-info').innerHTML = `
       <span class="fighter-name">${player.dex.caught.includes(foe.mon.species)
-        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('battle.foe.caught')}" title="${t('battle.foe.caught')}" width="12" height="12">` : ''}<span>${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''}</span>
+        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('battle.foe.caught')}" title="${t('battle.foe.caught')}" width="12" height="12">` : ''}<span title="${abilityName(abilityOf(foe))}">${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''}</span>
         <span class="muted">${lv(foe.mon.level)}</span>${statusBadge(foe.mon)}${heldItem(foe) ? `<img class="held-icon" src="${data.items[foe.mon.held].image}" alt="" title="${
           t('battle.foe.holding', { item: data.items[foe.mon.held].display_name })}" width="16" height="16">` : ''}</span>
       <span class="bar hp"><span id="foe-hp"></span></span>`;
@@ -1264,6 +1323,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (!next || next === prev || !isAlive(next)) return;
     chosen = uid;
     swapped();
+    leave(prev);
     delete vols[prev.uid]; // quem sai perde estágios, confusão e o resto que é só da batalha
     calmPoison(prev);
     note(`${logName(prev)} ⇄ ${logName(next)}`);

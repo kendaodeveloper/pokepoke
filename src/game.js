@@ -49,6 +49,30 @@ function shuffle(list, rng) {
 // multiplicador do tipo do golpe contra os tipos do defensor (×0, ×0.25 … ×4)
 const effectiveness = (moveType, defTypes, types) =>
   defTypes.reduce((x, t) => x * (types[moveType]?.[t] ?? 1), 1);
+// --- habilidades (3ª geração; as de fuga, PP e encontros não têm o que fazer aqui) ---
+// a da batalha: a copiada pelo Trace/Transform (vol.ability) ou a do Pokémon
+const abilityOf = (b) => b.vol?.ability ?? b.mon.ability;
+// status que cada habilidade impede
+const ABILITY_IMMUNE = { limber: ['par'], insomnia: ['slp'], 'vital-spirit': ['slp'], immunity: ['psn', 'tox'], 'water-veil': ['brn'] };
+// golpe de dano de um tipo que a habilidade anula: Levitate (Terrestre), Water/Volt Absorb (cura 1/4), Flash Fire (Fogo mais forte)
+const ABILITY_ABSORB = { levitate: 'ground', 'water-absorb': 'water', 'volt-absorb': 'electric', 'flash-fire': 'fire' };
+// com 1/3 dos PS ou menos, golpes do tipo ×1,5
+const PINCH_ABILITIES = { blaze: 'fire', torrent: 'water', overgrow: 'grass', swarm: 'bug' };
+// ao ser tocado (golpe de contato), 30% de pôr o status em quem tocou; Effect Spore: 10% de um dos três
+const CONTACT_STATUS = { static: ['par'], 'poison-point': ['psn'], 'flame-body': ['brn'], 'effect-spore': ['psn', 'par', 'slp'] };
+const CONTACT_CHANCE = { static: 30, 'poison-point': 30, 'flame-body': 30, 'effect-spore': 10, 'cute-charm': 30 };
+// contato: golpe físico, menos os que acertam de longe (pedras, ossos, espinhos, terremoto…)
+const NON_CONTACT = ['earthquake', 'magnitude', 'fissure', 'rock-throw', 'rock-tomb', 'rock-blast', 'bone-club', 'bonemerang',
+  'bone-rush', 'egg-bomb', 'barrage', 'spike-cannon', 'pin-missile', 'poison-sting', 'twineedle', 'bullet-seed', 'icicle-spear',
+  'self-destruct', 'explosion', 'razor-leaf', 'sand-tomb', 'sky-attack', 'secret-power', 'pay-day'];
+const isContact = (mv) => mv.damage_class === 'physical' && isDamaging(mv) && !NON_CONTACT.includes(mv.name);
+// Soundproof: imune a golpes de som
+const SOUND_MOVES = ['growl', 'roar', 'sing', 'supersonic', 'screech', 'snore', 'uproar', 'metal-sound', 'perish-song', 'hyper-voice'];
+// atributos que a habilidade não deixa o adversário baixar
+const keepsStat = (b, key) => abilityOf(b) === 'clear-body' || (abilityOf(b) === 'hyper-cutter' && key === 'atk')
+  || (abilityOf(b) === 'keen-eye' && key === 'acc');
+// clima que vale (Cloud Nine de qualquer um dos lados anula, `field.cloudNine`, da batalha)
+const weatherKind = (b) => (b.field?.cloudNine ? null : b.field?.weather?.kind ?? null);
 // tipos na batalha: os que Conversion/Camouflage deram (vol.types), os da forma do Transform ou os da espécie
 const typesOf = (b, data) => b.vol?.types ?? data.pokemon[b.vol?.transform?.species ?? b.mon.species].types;
 // tipos do alvo contra o golpe: com Foresight/Odor Sleuth, Normal e Lutador acertam Fantasma
@@ -288,6 +312,8 @@ function useMove(att, def, name, data, rng = Math.random) {
   if (def.vol?.protect && !SELF_TARGETS.includes(mv.target)) {
     def.vol.protect = false;
     out = { damage: 0, miss: false, crit: false, eff: 1, protected: true };
+  } else if (SOUND_MOVES.includes(name) && abilityOf(def) === 'soundproof' && !SELF_TARGETS.includes(mv.target)) {
+    out = { damage: 0, miss: false, crit: false, eff: 1, failed: true, ability: 'def' }; // Soundproof
   } else if (def.away && !SELF_TARGETS.includes(mv.target) && !att.vol?.lockOn && !HITS_AWAY[def.away].includes(name)) {
     out = { damage: 0, miss: true, crit: false, eff: 1 }; // fora de alcance
   } else out = useMoveRaw(att, def, name, data, rng);
@@ -336,7 +362,8 @@ const evasion = (def) => (def.vol?.identified ? Math.min(0, stage(def, 'eva')) :
 // o golpe acerta? precisão do golpe × estágios de precisão (atacante) menos evasão (alvo), somados entre −6 e +6
 const hits = (mv, att, def, rng) => mv.accuracy == null || !!att.vol?.lockOn // Mind Reader / Lock-On
   || rng() * 100 < mv.accuracy * accStageMult(Math.max(-6, Math.min(6, stage(att, 'acc') - evasion(def))))
-    * (att.dark ? DARK_ACCURACY : 1); // caverna escura sem Flash
+    * (att.dark ? DARK_ACCURACY : 1) // caverna escura sem Flash
+    * (abilityOf(att) === 'compound-eyes' ? 1.3 : 1) * (abilityOf(def) === 'sand-veil' && weatherKind(def) === 'sandstorm' ? 0.8 : 1);
 
 // dano da 3ª geração; físico/especial vem do golpe (divisão da 4ª geração). Golpes de vários
 // acertos somam o dano de cada um (`hits`)
@@ -344,6 +371,7 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
   // Hidden Power: o tipo vem dos IVs de quem usa
   const mv = name === 'hidden-power' ? { ...data.moves[name], type: hiddenPower(att.mon).type } : data.moves[name];
   if (OHKO_MOVES.includes(name)) {
+    if (abilityOf(def) === 'sturdy') return { damage: 0, miss: false, crit: false, eff: 1, failed: true, ability: 'def' }; // Sturdy
     const diff = att.mon.level - def.mon.level;
     if (diff < 0 || (!att.vol?.lockOn && rng() * 100 >= (OHKO_BASE_ACCURACY + diff) * (att.dark ? DARK_ACCURACY : 1))) return { damage: 0, miss: true, crit: false, eff: 1 };
     if (effectiveness(mv.type, typesVs(def, mv.type, data), data.types) === 0) return { damage: 0, miss: false, crit: false, eff: 0 };
@@ -356,6 +384,10 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
   if (name === 'fake-out' && att.vol?.moved) return { damage: 0, miss: false, crit: false, eff: 1, failed: true };
   if (name === 'focus-punch' && att.vol?.hurt) return { damage: 0, miss: false, crit: false, eff: 1, failed: true }; // apanhou enquanto carregava
   if (name === 'snore' && att.mon.status?.id !== 'slp') return { damage: 0, miss: false, crit: false, eff: 1, failed: true }; // só dormindo
+  // Damp (de qualquer um dos dois): Self-Destruct e Explosion falham, e quem usou não desmaia
+  if (SACRIFICE_MOVES.includes(name) && [att, def].some((b) => abilityOf(b) === 'damp')) {
+    return { damage: 0, miss: false, crit: false, eff: 1, failed: true, ability: abilityOf(def) === 'damp' ? 'def' : 'att' };
+  }
   if (!sure && !hits(mv, att, def, rng)) {
     const out = { damage: 0, miss: true, crit: false, eff: 1 };
     if (CRASH_MOVES.includes(name)) {
@@ -366,6 +398,12 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
   }
   const eff = effectiveness(mv.type, typesVs(def, mv.type, data), data.types);
   if (eff === 0) return { damage: 0, miss: false, crit: false, eff };
+  // Levitate, Water Absorb, Volt Absorb, Flash Fire: o golpe do tipo não faz nada (os de absorver curam 1/4)
+  if (ABILITY_ABSORB[abilityOf(def)] === mv.type) {
+    const ab = abilityOf(def);
+    if (ab === 'flash-fire') def.vol.flashFire = true;
+    return { damage: 0, miss: false, crit: false, eff: 0, ability: 'def', absorbHeal: ab === 'water-absorb' || ab === 'volt-absorb' };
+  }
   const fixed = FIXED_DAMAGE[name];
   if (fixed) {
     const dmg = fixed.damage(att, def, rng);
@@ -386,21 +424,25 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
   let damage = 0;
   let crit = false;
   for (let k = 0; k < n; k++) {
-    const c = rng() < CRIT_RATES[Math.min((mv.effects?.crit_rate ?? 0) + (att.vol?.focus ? 2 : 0) + (speciesItem(att)?.crit ?? 0), CRIT_RATES.length - 1)]; // Focus Energy: +2
+    const c = !['shell-armor', 'battle-armor'].includes(abilityOf(def)) && rng() < CRIT_RATES[Math.min((mv.effects?.crit_rate ?? 0) + (att.vol?.focus ? 2 : 0) + (speciesItem(att)?.crit ?? 0), CRIT_RATES.length - 1)]; // Focus Energy: +2
     const base = Math.floor(Math.floor((Math.floor((2 * att.mon.level) / 5 + 2) * power * a) / d) / 50) + 2;
     const roll = (85 + Math.floor(rng() * 16)) / 100; // 85–100%
     const held = TYPE_ITEMS[heldItem(att)] === mv.type ? TYPE_ITEM_MULT : 1; // item de tipo segurado
     // Reflect / Light Screen do alvo: metade (o crítico ignora); sol e chuva: Fogo e Água
     const screen = !c && def.vol?.[mv.damage_class === 'special' ? 'lightScreen' : 'reflect'] ? 0.5 : 1;
     const mult = stab(mv, typesOf(att, data)) * eff * (c ? CRIT_MULT : 1) * roll * held * screen
-      * weatherMult(att.field?.weather?.kind, mv.type) * sportMult(att, def, mv.type)
-      * (DOUBLE_AWAY[def.away]?.includes(name) ? 2 : 1); // Gust no ar, Earthquake no subsolo…
+      * weatherMult(weatherKind(att), mv.type) * sportMult(att, def, mv.type)
+      * (DOUBLE_AWAY[def.away]?.includes(name) ? 2 : 1) // Gust no ar, Earthquake no subsolo…
+      * abilityMult(att, def, mv.type);
     damage += Math.max(1, Math.floor(base * mult));
     crit ||= c;
   }
   if (name === 'false-swipe') damage = Math.max(0, Math.min(damage, curHp(def) - 1)); // deixa pelo menos 1 PS
   return { damage, miss: false, crit, eff, hits: n, ...(broke && { broke }) };
 }
+// dano pelas habilidades: Blaze/Torrent/Overgrow/Swarm (PS baixo), Flash Fire ativado e Thick Fat (Fogo e Gelo pela metade)
+const abilityMult = (att, def, type) => (PINCH_ABILITIES[abilityOf(att)] === type && curHp(att) * 3 <= att.stats.hp ? 1.5 : 1)
+  * (type === 'fire' && att.vol?.flashFire ? 1.5 : 1) * (abilityOf(def) === 'thick-fat' && (type === 'fire' || type === 'ice') ? 0.5 : 1);
 // Mud Sport / Water Sport (de qualquer um dos dois lados): Elétrico / Fogo pela metade
 const sportMult = (att, def, type) => ((type === 'electric' && (att.vol?.mudSport || def.vol?.mudSport))
   || (type === 'fire' && (att.vol?.waterSport || def.vol?.waterSport)) ? 0.5 : 1);
@@ -445,8 +487,13 @@ const hitCount = (fx, rng) => (!fx?.max_hits ? 1 : fx.min_hits === fx.max_hits ?
 // atributo na batalha: estágios, paralisia (velocidade) e queimadura (ataque)
 function battleStat(b, key) {
   const st = b.mon.status?.id;
-  return b.stats[key] * stageMult(stage(b, key)) * (speciesItem(b)?.stat === key ? SPECIES_ITEM_MULT : 1) * (key === 'spe' && st === 'par' ? PARALYSIS_SPEED : 1)
-    * (key === 'atk' && st === 'brn' ? BURN_ATTACK : 1);
+  const ab = abilityOf(b);
+  const guts = ab === 'guts' && !!st; // Guts: Atq ×1,5 com status (e a queimadura não corta)
+  const weather = weatherKind(b);
+  return b.stats[key] * stageMult(stage(b, key)) * (speciesItem(b)?.stat === key ? SPECIES_ITEM_MULT : 1)
+    * (key === 'spe' && st === 'par' ? PARALYSIS_SPEED : 1) * (key === 'atk' && st === 'brn' && !guts ? BURN_ATTACK : 1)
+    * (key === 'atk' && guts ? 1.5 : 1)
+    * (key === 'spe' && ((ab === 'chlorophyll' && weather === 'sun') || (ab === 'swift-swim' && weather === 'rain')) ? 2 : 1);
 }
 // Toxic vira veneno comum ao sair da luta (trocar, capturar, batalha nova), como no jogo: o
 // dano crescente não acumula de uma batalha para a outra
@@ -516,6 +563,7 @@ const weatherMult = (kind, type) => (kind === 'sun' ? (type === 'fire' ? WEATHER
 // tenta pôr o status `id` no lutador (falha se já tem um ou se o tipo é imune)
 function inflict(b, id, data, rng, fx = {}) {
   if (b.mon.status || b.vol?.safeguard) return false; // Safeguard: protegido de status
+  if (ABILITY_IMMUNE[abilityOf(b)]?.includes(id)) return false; // Limber, Insomnia, Immunity…
   if (id === 'slp' && b.field?.uproar) return false; // Uproar: ninguém dorme
   if ((STATUS_IMMUNE[id] ?? []).some((t) => typesOf(b, data).includes(t))) return false;
   b.mon.status = id === 'slp' ? { id, turns: between(fx.min_turns ? [fx.min_turns, fx.max_turns] : SLEEP_TURNS, rng) }
@@ -536,7 +584,8 @@ function beforeMove(b, data, rng = Math.random, name = null) {
   const st = b.mon.status;
   let cured = null;
   if (st?.id === 'slp') {
-    if (--st.turns > 0) {
+    st.turns -= abilityOf(b) === 'early-bird' ? 2 : 1; // Early Bird: acorda na metade do tempo
+    if (st.turns > 0) {
       if (!SLEEP_MOVES.includes(name)) return { skip: true, text: t('game.skip.slp') }; // Snore e Sleep Talk saem dormindo
     } else {
       b.mon.status = null;
@@ -568,9 +617,9 @@ function beforeMove(b, data, rng = Math.random, name = null) {
 
 // depois da vez: veneno, queimadura, preso e Leech Seed tiram PS (`drain`: o que o Leech Seed
 // devolve ao adversário)
-function afterMove(b, maxHp, data = null) {
+function afterMove(b, maxHp, data = null, rng = Math.random) {
   const out = [];
-  const st = b.mon.status;
+  let st = b.mon.status;
   const v = b.vol ?? {};
   // durações (vezes de quem tem o efeito); o clima conta as vezes dos dois lados
   for (const k of ['reflect', 'lightScreen', 'safeguard', 'mist', 'taunt']) if (v[k] && --v[k] <= 0) delete v[k];
@@ -579,8 +628,15 @@ function afterMove(b, maxHp, data = null) {
   if (w && --w.turns <= 0) delete b.field.weather;
   if (b.field?.uproar && --b.field.uproar <= 0) delete b.field.uproar;
   const types = data ? typesOf(b, data) : [];
-  if (w?.kind === 'hail' && !types.includes('ice')) out.push({ damage: Math.max(1, Math.floor(maxHp * WEATHER_RESIDUAL)), why: 'hail' });
-  if (w?.kind === 'sandstorm' && !types.some((x) => ['rock', 'ground', 'steel'].includes(x))) {
+  const ab = abilityOf(b);
+  // Shed Skin: 1/3 de chance de se curar do status a cada vez
+  if (ab === 'shed-skin' && st && rng() < 1 / 3) {
+    out.push({ cure: st.id });
+    b.mon.status = st = null;
+  }
+  const kind = b.field?.cloudNine ? null : w?.kind; // Cloud Nine: sem dano de clima
+  if (kind === 'hail' && !types.includes('ice')) out.push({ damage: Math.max(1, Math.floor(maxHp * WEATHER_RESIDUAL)), why: 'hail' });
+  if (kind === 'sandstorm' && !types.some((x) => ['rock', 'ground', 'steel'].includes(x))) {
     out.push({ damage: Math.max(1, Math.floor(maxHp * WEATHER_RESIDUAL)), why: 'sandstorm' });
   }
   if (v.cursed) out.push({ damage: Math.max(1, Math.floor(maxHp * CURSE_RESIDUAL)), why: 'curse' });
@@ -614,7 +670,7 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
   if (SPECIAL_MOVES.includes(name)) return applySpecial(att, def, name, data, maxHpAtt, hp, rng);
   if (CALL_MOVES.includes(name)) return { ...out, failed: true }; // chegou aqui: não chamou nada
   if (name === 'rest') {
-    if (hp.att >= maxHpAtt || att.field?.uproar) return { ...out, failed: true };
+    if (hp.att >= maxHpAtt || att.field?.uproar || ABILITY_IMMUNE[abilityOf(att)]?.includes('slp')) return { ...out, failed: true };
     att.mon.status = { id: 'slp', turns: REST_TURNS + 1 };
     out.heal = maxHpAtt;
     out.rest = true;
@@ -633,9 +689,12 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
     out.heal = Math.floor(maxHpAtt * SWALLOW_HEAL[stock - 1]);
     return out;
   }
-  const roll = (c) => !c || rng() * 100 < c;
+  const grace = abilityOf(att) === 'serene-grace' ? 2 : 1; // Serene Grace: chance dos efeitos ×2
+  const roll = (c) => !c || rng() * 100 < c * grace;
   const targetTypes = typesOf(def, data);
-  const targetUp = hp.def > 0 && !(def.vol?.sub > 0); // substituto: o alvo não recebe status nem perde atributos
+  // substituto: o alvo não recebe status nem perde atributos; Shield Dust: nem os efeitos extras de golpes de dano
+  const targetUp = hp.def > 0 && !(def.vol?.sub > 0) && !(abilityOf(def) === 'shield-dust' && isDamaging(mv));
+  const flinchable = targetUp && abilityOf(def) !== 'inner-focus'; // Inner Focus: não recua
   // golpe de Fogo descongela o alvo
   if (mv.type === 'fire' && hit.damage > 0 && def.mon.status?.id === 'frz') {
     def.mon.status = null;
@@ -650,18 +709,21 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
     }
   }
   // Secret Power: 30% de um efeito que depende do terreno
-  if (name === 'secret-power' && hit.damage > 0 && targetUp && rng() * 100 < SECRET_POWER_CHANCE) {
+  if (name === 'secret-power' && hit.damage > 0 && targetUp && roll(SECRET_POWER_CHANCE)) {
     const { fx: what } = terrainOf(att.terrain);
-    if (what === 'flinch') out.flinch = true;
+    if (what === 'flinch') out.flinch = flinchable;
     else if (what === 'atk' || what === 'spe') {
-      if (!def.vol?.mist && stage(def, what) > -6) {
+      if (!def.vol?.mist && !keepsStat(def, what) && stage(def, what) > -6) {
         def.vol.stages[what] = stage(def, what) - 1;
         out.stages.push({ self: false, key: what, change: -1 });
       }
-    } else if (inflict(def, what, data, rng)) out.status = what;
+    } else if (inflict(def, what, data, rng)) {
+      out.status = what;
+      synchronize(def, att, what, data, rng, out);
+    }
   }
   // Knock Off: o item do alvo não vale até o fim da batalha
-  if (name === 'knock-off' && hit.damage > 0 && heldItem(def)) {
+  if (name === 'knock-off' && hit.damage > 0 && heldItem(def) && abilityOf(def) !== 'sticky-hold') { // Sticky Hold segura
     out.knockedOff = heldItem(def);
     def.vol.knockedOff = true;
   }
@@ -671,14 +733,17 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
     delete att.vol.seeded;
     out.spun = true;
   }
-  if (FLINCH_CHANCE[name] && hit.damage > 0 && targetUp && rng() * 100 < FLINCH_CHANCE[name]) out.flinch = true;
+  if (FLINCH_CHANCE[name] && hit.damage > 0 && flinchable && roll(FLINCH_CHANCE[name])) out.flinch = true;
   if (fx.ailment && targetUp && roll(fx.ailment_chance) && (hit.damage > 0 || !isDamaging(mv))) {
     const id = BAD_POISON.includes(name) ? 'tox' : name === 'tri-attack' ? pick(['brn', 'par', 'frz'], rng) : AILMENT_STATUS[fx.ailment];
     if (id) {
-      if (inflict(def, id, data, rng, fx)) out.status = id;
-      else if (!isDamaging(mv)) out.failed = true;
+      if (inflict(def, id, data, rng, fx)) {
+        out.status = id;
+        synchronize(def, att, id, data, rng, out);
+      } else if (!isDamaging(mv)) out.failed = true;
     } else if (fx.ailment === 'confusion') {
-      if (!def.vol.confused && !def.vol.safeguard) out.confused = !!(def.vol.confused = between(fx.min_turns ? [fx.min_turns, fx.max_turns] : CONFUSION_TURNS, rng) + 1); // Safeguard: sem confusão
+      // Safeguard e Own Tempo: sem confusão
+      if (!def.vol.confused && !def.vol.safeguard && abilityOf(def) !== 'own-tempo') out.confused = !!(def.vol.confused = between(fx.min_turns ? [fx.min_turns, fx.max_turns] : CONFUSION_TURNS, rng) + 1);
       else if (!isDamaging(mv) && !fx.stats) out.failed = true; // Swagger/Flatter no confuso: só sobe o atributo
     } else if (fx.ailment === 'trap') {
       if (!def.vol.trap) out.trapped = !!(def.vol.trap = between([fx.min_turns ?? 2, fx.max_turns ?? 5], rng));
@@ -690,7 +755,7 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
   if (fx.stats && (fx.self || targetUp) && roll(fx.stat_chance)) {
     const who = fx.self ? att : def;
     for (const [key, n] of fx.stats) {
-      if (!fx.self && n < 0 && def.vol?.mist) continue; // Mist: o adversário não baixa
+      if (!fx.self && n < 0 && (def.vol?.mist || keepsStat(def, key))) continue; // Mist, Clear Body, Hyper Cutter, Keen Eye
       const before = stage(who, key);
       const after = Math.max(-6, Math.min(6, before + n));
       if (after === before) continue;
@@ -699,12 +764,33 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
     }
     if (!out.stages.length && !isDamaging(mv)) out.failed = true;
   }
-  if (fx.drain > 0 && hit.damage > 0) out.heal = Math.max(1, Math.floor((hit.damage * fx.drain) / 100));
-  if (fx.drain < 0 && hit.damage > 0) out.recoil = Math.max(1, Math.floor((hit.damage * -fx.drain) / 100));
+  if (fx.drain > 0 && hit.damage > 0) {
+    const n = Math.max(1, Math.floor((hit.damage * fx.drain) / 100));
+    if (abilityOf(def) === 'liquid-ooze') out.recoil = n; // Liquid Ooze: drenar fere
+    else out.heal = n;
+  }
+  if (fx.drain < 0 && hit.damage > 0 && abilityOf(att) !== 'rock-head') out.recoil = Math.max(1, Math.floor((hit.damage * -fx.drain) / 100)); // Rock Head: sem recuo
+  // habilidades de contato do alvo (Static, Poison Point, Flame Body, Effect Spore, Cute Charm) em quem tocou
+  const touch = abilityOf(def);
+  if (hit.damage > 0 && isContact(mv) && CONTACT_CHANCE[touch] && rng() * 100 < CONTACT_CHANCE[touch]) {
+    if (touch === 'cute-charm') {
+      const [g1, g2] = [att.mon.gender, def.mon.gender];
+      if (g1 && g2 && g1 !== g2 && !att.vol.infatuated && abilityOf(att) !== 'oblivious') out.attInfatuated = att.vol.infatuated = true;
+    } else {
+      const id = pick(CONTACT_STATUS[touch], rng);
+      if (inflict(att, id, data, rng)) out.attStatus = id;
+    }
+  }
   // Synthesis/Moonlight: mais no sol, menos com outro clima
-  const healing = WEATHER_HEALS.includes(name) ? weatherHeal(att.field?.weather?.kind) : fx.healing;
+  const healing = WEATHER_HEALS.includes(name) ? weatherHeal(weatherKind(att)) : fx.healing;
   if (healing) out.heal = Math.floor((maxHpAtt * healing) / 100);
   return out;
+}
+
+// Synchronize: quem recebeu veneno, paralisia ou queimadura passa o mesmo para quem causou (`out.attStatus`)
+function synchronize(holder, other, id, data, rng, out) {
+  if (abilityOf(holder) !== 'synchronize' || !['psn', 'tox', 'par', 'brn'].includes(id)) return;
+  if (inflict(other, id, data, rng)) out.attStatus = id;
 }
 
 // golpes de efeito próprio (SPECIAL_MOVES). Mexe nos lutadores (vol, field) na hora; o que é
@@ -801,7 +887,7 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
       return out;
     case 'attract': {
       const [g1, g2] = [att.mon.gender, def.mon.gender];
-      if (blocked || !g1 || !g2 || g1 === g2 || d.infatuated) return fail();
+      if (blocked || !g1 || !g2 || g1 === g2 || d.infatuated || abilityOf(def) === 'oblivious') return fail(); // Oblivious
       d.infatuated = true;
       say('def', 'infatuated');
       return out;
@@ -889,6 +975,7 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
       if (blocked || a.transform || d.transform) return fail();
       a.transform = { species: def.mon.species, stats: { ...def.stats }, moves: (def.moves ?? []).map((m) => ({ name: m.name })) };
       a.stages = { ...d.stages };
+      a.ability = abilityOf(def); // copia a habilidade também
       delete a.types;
       out.transformed = true;
       say('att', 'transformed');
