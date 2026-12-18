@@ -88,7 +88,7 @@ Object.assign(I18N.pt, {
   'app.map.flying': 'Voando para {place}…',
   'app.map.biking': 'Pedalando para {place}…',
   'app.map.surfing': 'Surfando para {place}…',
-  'app.cheat.done': 'Cheat: Nv. {lv} de Treinador, as 8 insígnias, +₽ {money}, +{n} de cada item e {mons} Pokémon shiny no PC!',
+  'app.cheat.done': 'Cheat: Nv. {lv} de Treinador, as 8 insígnias, +₽ {money}, +{n} de cada item e {mons} Pokémon brilhantes no PC!',
   'app.cheat.lost': '{n} não couberam (PC cheio) e se perderam.',
   'app.area.onTheWay': '. Continue sua jornada e volte depois',
   'app.area.locked': 'Lugar ainda bloqueado',
