@@ -1451,3 +1451,7 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .keys-help kbd { display: inline-block; padding: 3px 6px; font: 8px var(--px); background: var(--tile); border: 2px solid var(--line); border-radius: 4px; white-space: nowrap; }
 .keys-help .btn { width: auto; padding: 6px 14px; font-size: 7px; }
 @media (hover: none) { .about-keys { display: none; } }
+
+/* botões ✕ de fechar (painel do lugar, detalhe da Pokédex): fundo vermelho */
+#area-close, .dex-close { background: var(--accent); color: var(--accent-ink); }
+#area-close:hover, .dex-close:hover { filter: brightness(1.1); }
