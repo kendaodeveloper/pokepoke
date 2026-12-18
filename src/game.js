@@ -141,7 +141,7 @@ const OHKO_MOVES = ['guillotine', 'horn-drill', 'fissure', 'sheer-cold'];
 // flinch (chance %, da 3ª geração; os dados não trazem): o alvo perde a carga do golpe da vez,
 // o "perder a vez" do tempo real. Fake Out: garantido, mas só no 1º golpe depois de entrar
 const FLINCH_CHANCE = { bite: 30, stomp: 30, headbutt: 30, 'rolling-kick': 30, 'bone-club': 10, waterfall: 20, 'sky-attack': 30,
-  'hyper-fang': 10, twister: 20, astonish: 30, 'rock-slide': 30, 'fake-out': 100 };
+  'hyper-fang': 10, twister: 20, astonish: 30, 'rock-slide': 30, snore: 30, 'fake-out': 100 };
 // errou: quem usa leva metade do dano que daria (no máximo metade dos PS do alvo)
 const CRASH_MOVES = ['jump-kick', 'high-jump-kick'];
 // sacrifício: quem usa desmaia (mesmo errando); a Defesa do alvo conta pela metade (3ª geração)
@@ -285,6 +285,7 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
   // Spit Up: sem Stockpile, falha. Fake Out: só no 1º golpe depois de entrar
   if (name === 'spit-up' && !att.vol?.stockpile) return { damage: 0, miss: false, crit: false, eff: 1, failed: true };
   if (name === 'fake-out' && att.vol?.moved) return { damage: 0, miss: false, crit: false, eff: 1, failed: true };
+  if (name === 'snore' && att.mon.status?.id !== 'slp') return { damage: 0, miss: false, crit: false, eff: 1, failed: true }; // só dormindo
   if (!sure && !hits(mv, att, def, rng)) {
     const out = { damage: 0, miss: true, crit: false, eff: 1 };
     if (CRASH_MOVES.includes(name)) {
@@ -341,7 +342,6 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
 //   Frustration têm poder 102, sem amizade; Beat Up bate com poder 10 por Pokémon do time, sem
 //   o Ataque de cada um; Stockpile também sobe Def e Df.Esp, como na 4ª geração)
 // - Causam dano, mas sem a parte especial (fica como golpe comum):
-//   flinch do snore (só funcionaria dormindo, e dormindo ninguém usa golpe aqui)
 //   carga/2 turnos (acertam na hora): solar-beam, sky-attack, dig, bounce, future-sight, razor-wind,
 //     fly, dive, skull-bash; focus-punch (não falha ao apanhar antes)
 //   recarga: hyper-beam, blast-burn, hydro-cannon, frenzy-plant
@@ -398,7 +398,7 @@ const AILMENT_LABELS = {
 };
 // golpes com uma regra própria além dos dados: o texto do card vem de game.note.<nome>
 const MOVE_NOTES = ['tri-attack', 'dream-eater', 'beat-up', 'stockpile', 'swallow', 'synthesis', 'moonlight', 'flame-wheel',
-  'self-destruct', 'explosion', 'jump-kick', 'high-jump-kick', 'pay-day', 'fake-out'];
+  'self-destruct', 'explosion', 'jump-kick', 'high-jump-kick', 'pay-day', 'fake-out', 'snore'];
 function effectLabel(mv) {
   const fx = mv.effects ?? {};
   const out = [];
@@ -460,9 +460,12 @@ function beforeMove(b, data, rng = Math.random, name = null) {
   const st = b.mon.status;
   let cured = null;
   if (st?.id === 'slp') {
-    if (--st.turns > 0) return { skip: true, text: t('game.skip.slp') };
-    b.mon.status = null;
-    cured = 'slp';
+    if (--st.turns > 0) {
+      if (name !== 'snore') return { skip: true, text: t('game.skip.slp') }; // Snore: o único que sai dormindo
+    } else {
+      b.mon.status = null;
+      cured = 'slp';
+    }
   } else if (st?.id === 'frz') {
     if (name !== 'flame-wheel' && rng() >= THAW_CHANCE) return { skip: true, text: t('game.skip.frz') }; // Flame Wheel descongela
     b.mon.status = null;

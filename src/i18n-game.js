@@ -152,6 +152,7 @@ Object.assign(I18N.pt, {
   'game.note.high-jump-kick': 'errou: metade do dano em quem usa',
   'game.note.pay-day': '₽ {n}× o nível de quem usa',
   'game.note.fake-out': 'só no 1º golpe; o alvo recua',
+  'game.note.snore': 'só dormindo',
   'game.effect.flinch': '{n}% recua',
   'game.note.explosion': 'quem usa desmaia; Def do alvo pela metade',
   // dano fixo
@@ -324,6 +325,7 @@ Object.assign(I18N.en, {
   'game.note.high-jump-kick': 'on a miss, the user takes half the damage',
   'game.note.pay-day': '₽ {n}× the user\'s level',
   'game.note.fake-out': 'first move only; the target flinches',
+  'game.note.snore': 'only while asleep',
   'game.effect.flinch': '{n}% flinch',
   'game.note.explosion': 'the user faints; halves target Def',
   'game.fixed.level': 'Damage = level',
