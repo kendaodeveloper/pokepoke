@@ -700,8 +700,9 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   };
 
   // cheat: CHEAT_CLICKS cliques seguidos no treinador do cabeçalho (com o mapa na tela) dão o nível
-  // máximo de treinador, as 8 insígnias (a Elite dos Quatro não), +₽ CHEAT_MONEY e +CHEAT_ITEMS de cada item (item-chave e MO: 1), sem passar do máximo da
-  // mochila (addItem). Um clique em qualquer outro lugar zera a contagem. Uma vez só por treinador (save)
+  // máximo de treinador, as 8 insígnias (a Elite dos Quatro não), +₽ CHEAT_MONEY, +CHEAT_ITEMS de cada
+  // item (item-chave e MO: 1), sem passar do máximo da mochila (addItem), e os CHEAT_MONS no PC (o que
+  // não couber se perde). Um clique em qualquer outro lugar zera a contagem. Uma vez só por treinador (save)
   let cheatClicks = 0;
   document.addEventListener('click', (e) => { if (!e.target.closest('#hdr-trainer')) cheatClicks = 0; }, true);
   $('hdr-trainer').addEventListener('click', () => {
@@ -714,10 +715,19 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     p.badges = Array.from({ length: BADGE_COUNT }, (_, i) => i + 1);
     p.money += CHEAT_MONEY;
     for (const name of Object.keys(data.items)) addItem(p.bag, name, CHEAT_ITEMS, data);
+    let lost = 0;
+    for (const id of CHEAT_MONS) {
+      if (p.pc.length >= PC_MAX) { lost++; continue; }
+      const mon = createPokemon(data.pokemon[id], MAX_LEVEL, data, Math.random, { shiny: true });
+      mon.ivs = Object.fromEntries(STAT_KEYS.map((k) => [k, 31])); // 5 estrelas
+      p.pc.push(mon);
+      markCaught(p.dex, mon);
+    }
     savePlayer(p);
     placePlayer();
     playCry(EVOLVED_SOUND); // a fanfarra de evolução
-    toast(t('app.cheat.done', { lv: PLAYER_MAX_LEVEL, n: CHEAT_ITEMS, money: CHEAT_MONEY.toLocaleString(LOCALE) }), 'good');
+    toast(t('app.cheat.done', { lv: PLAYER_MAX_LEVEL, n: CHEAT_ITEMS, money: CHEAT_MONEY.toLocaleString(LOCALE), mons: CHEAT_MONS.length - lost })
+      + (lost ? ` ${t('app.cheat.lost', { n: lost })}` : ''), 'good');
   });
 
   function placePlayer() {

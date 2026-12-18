@@ -434,4 +434,7 @@ const TRAVEL_MS_PER_CELL = {
 const CHEAT_CLICKS = 10;
 const CHEAT_ITEMS = 100;
 const CHEAT_MONEY = 1000000;
+// e os mais fortes do jogo (maior soma de base stats), shiny, no nível máximo e com IVs perfeitos
+// (5 estrelas), direto no PC; o que não couber (PC cheio) é perdido
+const CHEAT_MONS = [150, 149, 151, 144, 145, 146]; // Mewtwo, Dragonite, Mew, Articuno, Zapdos, Moltres
 const SURF_SECS = ['MAPSEC_ROUTE_19', 'MAPSEC_ROUTE_20', 'MAPSEC_ROUTE_21', 'MAPSEC_SEAFOAM_ISLANDS'];
