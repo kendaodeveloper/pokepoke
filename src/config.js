@@ -8,7 +8,7 @@
 const MAX_LEVEL = 100;
 const PLAYER_MAX_LEVEL = 100;
 const PLAYER_GROWTH = 'medium';      // curva de XP do treinador (a medium-fast dos jogos)
-const PLAYER_STAT_BONUS = 0.01;      // +1% nos atributos do time por nível do treinador
+const PLAYER_STAT_BONUS = 0.002;     // +0,2% nos atributos do time por nível do treinador (Nv. 100: ~+20%)
 // nível do treinador para chegar a cada cidade (fora daqui, sem exigência)
 const TOWN_LEVELS = {
   MAPSEC_VIRIDIAN_CITY: 5, MAPSEC_PEWTER_CITY: 10, MAPSEC_CERULEAN_CITY: 16,
