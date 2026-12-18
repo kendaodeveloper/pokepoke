@@ -217,6 +217,11 @@ const moveCooldown = (move, spe, weather = null) =>
   * (CHARGE_MOVES.includes(move.name) && !(move.name === 'solar-beam' && weather === 'sun') ? CHARGE_MOVE_MULT : 1);
 // golpes de 2 turnos: o turno de preparo vira carga mais longa (CHARGE_MOVE_MULT); Solar Beam no sol carrega normal
 const CHARGE_MOVES = ['solar-beam', 'sky-attack', 'dig', 'bounce', 'future-sight', 'fly', 'dive', 'skull-bash', 'focus-punch'];
+// fora de alcance (b.away, da batalha) na 2ª metade da carga, o "turno de preparo": Fly/Bounce no
+// ar, Dig no subsolo, Dive embaixo d'água. Só alguns golpes alcançam, e uns com dano dobrado
+const AWAY_MOVES = { fly: 'air', bounce: 'air', dig: 'ground', dive: 'water' };
+const HITS_AWAY = { air: ['gust', 'twister', 'thunder', 'sky-uppercut'], ground: ['earthquake', 'magnitude', 'fissure'], water: ['surf'] };
+const DOUBLE_AWAY = { air: ['gust', 'twister'], ground: ['earthquake', 'magnitude'], water: ['surf'] };
 
 const stab = (move, attTypes) => (attTypes.includes(move.type) ? 1.5 : 1);
 
@@ -262,6 +267,8 @@ function useMove(att, def, name, data, rng = Math.random) {
   if (def.vol?.protect && !SELF_TARGETS.includes(mv.target)) {
     def.vol.protect = false;
     out = { damage: 0, miss: false, crit: false, eff: 1, protected: true };
+  } else if (def.away && !SELF_TARGETS.includes(mv.target) && !att.vol?.lockOn && !HITS_AWAY[def.away].includes(name)) {
+    out = { damage: 0, miss: true, crit: false, eff: 1 }; // fora de alcance
   } else out = useMoveRaw(att, def, name, data, rng);
   if (att.vol?.lockOn && !SELF_TARGETS.includes(mv.target)) att.vol.lockOn = false; // a mira vale um golpe
   if (att.vol) trackUse(att, name, out, rng);
@@ -362,7 +369,8 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
     // Reflect / Light Screen do alvo: metade (o crítico ignora); sol e chuva: Fogo e Água
     const screen = !c && def.vol?.[mv.damage_class === 'special' ? 'lightScreen' : 'reflect'] ? 0.5 : 1;
     const mult = stab(mv, data.pokemon[att.mon.species].types) * eff * (c ? CRIT_MULT : 1) * roll * held * screen
-      * weatherMult(att.field?.weather?.kind, mv.type) * sportMult(att, def, mv.type);
+      * weatherMult(att.field?.weather?.kind, mv.type) * sportMult(att, def, mv.type)
+      * (DOUBLE_AWAY[def.away]?.includes(name) ? 2 : 1); // Gust no ar, Earthquake no subsolo…
     damage += Math.max(1, Math.floor(base * mult));
     crit ||= c;
   }
@@ -388,11 +396,10 @@ const sportMult = (att, def, type) => ((type === 'electric' && (att.vol?.mudSpor
 //   Frustration têm poder 102, sem amizade; Stockpile também sobe Def e Df.Esp, como na 4ª geração)
 // - Causam dano, mas sem a parte especial (fica como golpe comum):
 //   carga/2 turnos (CHARGE_MOVES: carga mais longa, sem o turno de preparo): focus-punch não falha ao
-//     apanhar antes; fly/dig/bounce/dive não deixam quem usa fora de alcance
+//     apanhar antes
 //   recarga: hyper-beam
 //   (Thrash/Petal Dance/Outrage, Rollout/Fury Cutter e Uproar não prendem quem usa no golpe)
 //   outros: pursuit, knock-off, covet, thief (não roubam item), secret-power (sem o efeito do terreno),
-//     gust/earthquake/sky-uppercut (acertar quem voa/cava)
 //
 // Status (mon.status = { id, turns?, n? }) fica no Pokémon, também fora da batalha, até o
 // Centro Pokémon ou um item; andar pelo mapa não faz nada. O resto (estágios de atributo,
@@ -448,6 +455,10 @@ function effectLabel(mv) {
   const out = [];
   const chance = (c) => (c && c < 100 ? `${c}% ` : '');
   if (mv.name === 'rest') out.push(t('game.effect.rest'));
+  if (AWAY_MOVES[mv.name]) out.push(t('game.effect.away'));
+  for (const [kind, list] of Object.entries(HITS_AWAY)) {
+    if (list.includes(mv.name)) out.push(t(DOUBLE_AWAY[kind].includes(mv.name) ? 'game.effect.doubleAway' : 'game.effect.hitsAway', { who: t(`game.away.${kind}`) }));
+  }
   if (CHARGE_MOVES.includes(mv.name)) out.push(t(mv.name === 'solar-beam' ? 'game.effect.chargeSun' : 'game.effect.charge', { n: CHARGE_MOVE_MULT }));
   if (FLINCH_CHANCE[mv.name] && mv.name !== 'fake-out') out.push(t('game.effect.flinch', { n: FLINCH_CHANCE[mv.name] }));
   if (MOVE_NOTES.includes(mv.name)) out.push(t(`game.note.${mv.name}`, { n: PAY_DAY_PER_LEVEL }));

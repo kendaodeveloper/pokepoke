@@ -188,6 +188,14 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // tempo que o golpe da vez carrega (selvagens, mais devagar)
   const chargeOf = (att, name) => moveCooldown(data.moves[name], battleStat(att, 'spe'), att.field?.weather?.kind) * (att.slow ?? 1);
+  // fora de alcance agora? O golpe da vez é Fly/Bounce/Dig/Dive e a carga já passou da parte
+  // normal (a que sobra é o turno de preparo, CHARGE_MOVE_MULT). Dormindo ou congelado, não sai do lugar
+  const awayOf = (b) => {
+    const s = b.cd;
+    if (s.t == null || !b.moves.length || ['slp', 'frz'].includes(b.mon.status?.id)) return null;
+    const name = b.moves[(s.i ?? 0) % b.moves.length].name;
+    return AWAY_MOVES[name] && s.t <= chargeOf(b, name) * (1 - 1 / CHARGE_MOVE_MULT) ? AWAY_MOVES[name] : null;
+  };
   // o lutador do jogador (refeito a cada quadro; a carga e os estágios ficam em cds/vols)
   // caverna escura sem a MO05 Flash: os golpes do time acertam menos (DARK_ACCURACY)
   const isDark = () => DARK_CAVES.includes(sec) && !(player.bag.hm05 > 0);
@@ -242,6 +250,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         feedback(side, { text: `${data.moves[name].display_name}!`, move: true });
         if (called) name = called;
       }
+      def.away = awayOf(def); // Fly, Dig…: só alguns golpes alcançam
       const hit = { name, ...useMove(att, def, name, data) };
       att.vol.moved = true; // Fake Out: só no 1º golpe depois de entrar
       if (hit.protected) feedback(other, { text: t('game.fx.protected') });
@@ -1109,6 +1118,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (swapBar) swapBar.style.width = swapWait > 0 ? pct(swapWait, swapTotal) : '0%';
     const max = myStats(me).hp;
     $('foe-hp').style.width = pct(foe.hp, foe.stats.hp);
+    // fora de alcance (Fly, Dig…): o sprite some de leve
+    $('battle-me-img').classList.toggle('is-away', !!awayOf(mineOf(me)));
+    $('battle-body').querySelector('.foe-img')?.classList.toggle('is-away', !!awayOf(foe));
     // o PS do que está lutando muda a cada golpe: só o card dele é atualizado
     const card = $('battle-team').querySelector(`[data-hp="${me.uid}"]`);
     if (card) card.style.width = pct(hpOf(me), max);

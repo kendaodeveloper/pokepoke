@@ -909,6 +909,7 @@ img, .walker { image-rendering: pixelated; }
 .foe-img, .me-img, .queue img { image-rendering: pixelated; }
 .evo-ghost { pointer-events: none; z-index: 1; } /* sprite de antes da evolução, por cima até sumir */
 .foe-img.is-new { animation: enter .35s ease-out; }
+.foe-img.is-away, .me-img.is-away { opacity: .2; transition: opacity .2s; } /* Fly, Dig…: fora de alcance */
 @keyframes enter { from { translate: 80px 0; opacity: 0; } }
 /* adversário shiny: estrela de 4 pontas no centro do sprite, acende e apaga depois da entrada */
 .shiny-star {
