@@ -107,7 +107,7 @@ const BADGE_COUNT = 8;
 
 const STARTERS = [1, 4, 7, 25];
 const STARTER_LEVEL = 5;
-const STARTING_BAG = { 'poke-ball': 25, potion: 10 };
+const STARTING_BAG = { 'poke-ball': 25, potion: 10, 'full-heal': 5 };
 const STARTING_MONEY = 3000;
 // o rival escolhe o inicial com vantagem sobre o do jogador (Pikachu: fica com o Squirtle)
 const RIVAL_STARTER = { 1: 4, 4: 7, 7: 1, 25: 7 };
