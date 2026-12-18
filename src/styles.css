@@ -881,7 +881,7 @@ img, .walker { image-rendering: pixelated; }
 .evo-ghost { pointer-events: none; z-index: 1; } /* sprite de antes da evolução, por cima até sumir */
 .foe-img.is-new { animation: enter .35s ease-out; }
 @keyframes enter { from { translate: 80px 0; opacity: 0; } }
-/* selvagem shiny: estrela de 4 pontas no centro do sprite, acende e apaga depois da entrada */
+/* adversário shiny: estrela de 4 pontas no centro do sprite, acende e apaga depois da entrada */
 .shiny-star {
   position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 1; translate: -50% -50%;
   pointer-events: none; opacity: 0;

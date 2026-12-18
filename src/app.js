@@ -2234,6 +2234,10 @@ async function main() {
     // venceu o ginásio (a insígnia já foi salva pela batalha) ou a Liga inteira
     onVictory: (beaten) => {
       unlockBattle();
+      // venceu (ginásio, Liga inteira ou o secreto): o time volta curado para o mapa
+      const p = withProgress(loadPlayer());
+      healParty(p.party);
+      savePlayer(p);
       // (o título de Campeão e o Hall da Fama a batalha já salvou)
       const champ = beaten.find((t) => t.role === 'champion');
       if (champ) toast(t(champ.rematch ? 'app.toast.rematchWon' : 'app.toast.champion'), 'good');

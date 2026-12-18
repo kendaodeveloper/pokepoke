@@ -793,7 +793,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   }
 
   // `fresh`: chegou um selvagem novo (anima a entrada dele e a ida do derrotado para os cinzas).
-  // Selvagem shiny: uma estrela acende e apaga no centro dele ao aparecer
+  // Adversário shiny (selvagem ou de treinador): uma estrela acende e apaga no centro dele ao aparecer
   function drawField(fresh) {
     const foe = queue[0];
     // duas camadas do mesmo cenário: ele inteiro na base e, atrás, a 1ª linha (o céu, de uma
@@ -804,7 +804,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     $('battle-foe').style.setProperty('--pad', species(foe.mon).sprite_pad.front);
     $('battle-foe').innerHTML = `
       <img class="foe-img${fresh ? ' is-new' : ''}" src="${sprite(foe.mon)}" alt="${species(foe.mon).display_name}" width="64" height="64">${
-      !foe.trainer && foe.mon.shiny ? '<span class="shiny-star" aria-hidden="true"></span>' : ''}`;
+      foe.mon.shiny ? '<span class="shiny-star" aria-hidden="true"></span>' : ''}`;
     drawFoeInfo();
     // próximos da fila: os selvagens, ou só os do treinador da vez (na Liga, não os dos próximos)
     $('battle-queue').innerHTML = queue.slice(1).filter((w) => w.trainer === foe.trainer).map((w) =>
