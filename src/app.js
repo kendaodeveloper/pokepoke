@@ -404,6 +404,7 @@ function setupTrainer(trainers, onContinue) {
     $('save').click();
   });
   $('save').addEventListener('click', () => {
+    sound.sfx('click');
     const name = nickname.value.trim().toUpperCase();
     if (!name) {
       $('status').textContent = t('app.trainer.needNickname');
@@ -460,6 +461,7 @@ function setupStarter(data, onChosen) {
   $('back').addEventListener('click', () => showStep('trainer'));
   $('choose').addEventListener('click', () => {
     if (!selected) return;
+    sound.sfx('click');
     const player = loadPlayer();
     player.party = [{ ...createPokemon(data.pokemon[selected], STARTER_LEVEL, data), gift: true }];
     player.starter = selected;
