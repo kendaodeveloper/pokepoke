@@ -265,18 +265,20 @@ const MACHINE_PRICES = {
   7500: ['tm01', 'tm14', 'tm15', 'tm22', 'tm25', 'tm38', 'tm50'],
   3000: ['hm01', 'hm02', 'hm03', 'hm04', 'hm05', 'hm06', 'hm07', 'hm08'],
 };
-// onde cada uma é vendida: as fracas cedo, as fortes no fim; de preferência na cidade do tipo
+// onde cada uma é vendida: as fracas cedo, as fortes no fim; de preferência na cidade do tipo. As MOs
+// onde se ganham no FRLG: Corte em Vermilion (S.S. Anne), Flash em Viridian (Rota 2), Força e Surfar
+// em Fuchsia (Safari), Voar em Celadon (Rota 16); as das Ilhas Sevii, em Vermilion e no Índigo
 // (Rocha em Pewter, Água em Cerulean, Elétrico em Vermilion, Fantasma em Lavender, Planta em
 // Celadon, Veneno em Fuchsia, Psíquico em Saffron, Fogo em Cinnabar; as mais fortes no Índigo)
 const MACHINE_SHOPS = {
-  MAPSEC_VIRIDIAN_CITY: ['tm10', 'tm17', 'tm45'],
+  MAPSEC_VIRIDIAN_CITY: ['hm05', 'tm10', 'tm17', 'tm45'],
   MAPSEC_PEWTER_CITY: ['tm37', 'tm39', 'tm40'],
-  MAPSEC_CERULEAN_CITY: ['hm01', 'tm03', 'tm18', 'tm46'],
-  MAPSEC_VERMILION_CITY: ['hm05', 'hm06', 'tm28', 'tm32', 'tm34'],
+  MAPSEC_CERULEAN_CITY: ['tm03', 'tm18', 'tm46'],
+  MAPSEC_VERMILION_CITY: ['hm01', 'hm06', 'tm28', 'tm32', 'tm34'],
   MAPSEC_LAVENDER_TOWN: ['tm12', 'tm20', 'tm21', 'tm27', 'tm30', 'tm41', 'tm49'],
-  MAPSEC_CELADON_CITY: ['hm02', 'hm04', 'tm05', 'tm07', 'tm09', 'tm11', 'tm13', 'tm16', 'tm19', 'tm24', 'tm33', 'tm42',
+  MAPSEC_CELADON_CITY: ['hm02', 'tm05', 'tm07', 'tm09', 'tm11', 'tm13', 'tm16', 'tm19', 'tm24', 'tm33', 'tm42',
     'tm43', 'tm44'],
-  MAPSEC_FUCHSIA_CITY: ['hm03', 'tm06', 'tm23', 'tm31', 'tm36', 'tm47'],
+  MAPSEC_FUCHSIA_CITY: ['hm03', 'hm04', 'tm06', 'tm23', 'tm31', 'tm36', 'tm47'],
   MAPSEC_SAFFRON_CITY: ['tm01', 'tm02', 'tm04', 'tm08', 'tm29', 'tm48'],
   MAPSEC_CINNABAR_ISLAND: ['tm35', 'tm38', 'tm50'],
   MAPSEC_INDIGO_PLATEAU: ['hm07', 'hm08', 'tm14', 'tm15', 'tm22', 'tm25', 'tm26'],
