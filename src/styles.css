@@ -963,6 +963,10 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .auto-row { padding: 2px 4px; border-radius: 6px; cursor: pointer; user-select: none; }
 .auto-row:hover { background: var(--tile); }
 .auto-toggle { display: flex; align-items: center; gap: 6px; width: 116px; white-space: nowrap; font: 7px var(--px); color: var(--ink); cursor: pointer; }
+/* carga da cura automática (como a dos golpes): barrinha laranja embaixo do rótulo */
+.auto-toggle { position: relative; }
+.heal-charge { position: absolute; left: 0; right: 0; bottom: -5px; height: 3px; border-radius: 2px; background: var(--tile); overflow: hidden; }
+.heal-charge > span { display: block; width: 0; height: 100%; background: #e8890c; }
 .auto-toggle input { width: 12px; height: 12px; margin: 0; cursor: pointer; }
 .auto-row.off .auto-toggle { color: var(--muted); }
 .auto-row.off .prefs, .auto-row.off .auto-mode { opacity: .45; filter: grayscale(1); }

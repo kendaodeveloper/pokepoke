@@ -9,6 +9,8 @@ const STRUGGLE = {
 };
 // cabe mais um Pokémon (no time ou no PC)?
 const hasRoom = (player) => player.party.length < PARTY_SIZE || player.pc.length < PC_MAX;
+// tempo (s) que a cura automática carrega antes de usar o item, pelo nível do treinador
+const itemCharge = (trainerLv) => ITEM_CHARGE / (1 + trainerLv / ITEM_CHARGE_LEVEL);
 // tempo da viagem no mapa até um lugar a `cells` células (com a Bicicleta, mais rápido)
 const travelMs = (cells, bag) => Math.round(cells * (bag.bicycle > 0 ? BIKE_MS_PER_CELL : WALK_MS_PER_CELL));
 // item de segurar (Ovo da Sorte, itens de tipo)?

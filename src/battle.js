@@ -98,6 +98,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     player.party.forEach(calmPoison);
     chosen = null;
     log.length = 0; // batalha nova: o registro começa do zero
+    healT = null;
     drawHeader();
 
     // palco com o cenário: o selvagem na plataforma de cima, o do jogador na de baixo; ao
@@ -153,7 +154,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     drawMe();
     drawFoot();
     drawBars();
-    autoHeal(active()); // quem começa lutando já pode estar abaixo do limite da cura
     last = performance.now();
     raf = requestAnimationFrame(tick);
   }
@@ -284,15 +284,14 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       act('me', mine, foe, mv);
       if (foe.hp === 0) return defeat(me);
       if (me.hp === 0) return faint(me);
-      autoHeal(me); // recuo, veneno, queimadura: o HP pode ter caído
     }
     const back = turn(foe, dt);
     if (back) {
       act('foe', foe, mine, back);
       if (foe.hp === 0) return defeat(me);
       if (me.hp === 0) return faint(me);
-      autoHeal(me);
     }
+    healTick(me, dt);
     drawBars();
   }
 
@@ -395,7 +394,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       stop();
       return onWipe(queue[0].trainer?.name ?? null);
     }
-    autoHeal(active()); // quem entra no lugar de um desmaiado pode estar com pouco HP
     // próximo treinador (Elite 4, Campeão): a vitória sobre o anterior e a apresentação dele
     if (beaten) showWin(beaten, () => showIntro(queue[0].trainer));
     else playMonCry(queue[0].mon, species(queue[0].mon));
@@ -414,7 +412,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       stop();
       return onWipe(queue[0].trainer?.name ?? null);
     }
-    autoHeal(active()); // quem entra no lugar dele pode estar com pouco HP
     drawMe();
     drawBars();
   }
@@ -503,6 +500,29 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   }
 
   // HP abaixo do limite escolhido (player.auto.healAt): usa a menor Potion que cobre o que falta (se a cura está ligada)
+  // o que a cura automática tem para usar agora: remédio para o status e/ou Poção (PS abaixo do
+  // limite; sem Poção, um remédio que também cura PS, o Full Restore). null: nada
+  function healPlan(me) {
+    if (!me || !player.auto.heal) return null;
+    const cure = me.status && cureFor(me.status.id, player.bag, player.cure_prefs);
+    const potion = hpOf(me) < myStats(me).hp * player.auto.healAt
+      && (firstUsable(player.potion_prefs, player.bag) || firstUsable(player.cure_prefs.filter((p) => POTIONS[p.item]), player.bag));
+    return cure || potion ? { cure, potion } : null;
+  }
+  // a cura automática não é na hora: precisando, carrega como um golpe (itemCharge, mais rápido
+  // com o nível do treinador e na velocidade da batalha) e só no fim usa. Parou de precisar
+  // (curou, trocou, desligou), a carga recomeça do zero na próxima vez
+  let healT = null;    // s até usar o item (null: nada carregando)
+  let healFull = 0;    // carga inteira (para a barrinha)
+  function healTick(me, dt) {
+    if (!healPlan(me)) return void (healT = null);
+    if (healT == null) healT = healFull = itemCharge(tLevel());
+    healT -= dt;
+    if (healT > 0) return;
+    healT = null;
+    autoHeal(me);
+  }
+
   function autoHeal(me) {
     if (!me) return;
     // status: o 1º remédio habilitado que serve para ele (linha de status, prioridade do jogador)
@@ -877,7 +897,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     patchHtml($('battle-foot'), `
       <div class="auto-row${heal ? '' : ' off'}">
         <label class="auto-toggle" title="${t('battle.foot.healTip', { n: Math.round(healAt * 100) })}">
-          <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> ${t('battle.foot.autoHeal')}</label>
+          <input type="checkbox" data-auto="heal"${heal ? ' checked' : ''}> ${t('battle.foot.autoHeal')}
+          <span class="heal-charge" aria-hidden="true"><span id="battle-heal-charge"></span></span></label>
         <span class="pref-groups">
           <ol class="prefs" aria-label="${t('battle.foot.potionsAria')}">${row('potion', player.potion_prefs)}</ol>
           <ol class="prefs" aria-label="${t('battle.foot.cureAria')}">${row('cure', player.cure_prefs)}</ol>
@@ -908,6 +929,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const me = active();
     const foe = queue[0];
     if (!foe) return; // acabou (cartão de vitória na tela): nada a desenhar
+    const charge = $('battle-heal-charge'); // carga da cura automática
+    if (charge) charge.style.width = healT == null ? '0%' : pct(healFull - healT, healFull);
     const max = myStats(me).hp;
     $('foe-hp').style.width = pct(foe.hp, foe.stats.hp);
     // o PS do que está lutando muda a cada golpe: só o card dele é atualizado
@@ -992,7 +1015,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     calmPoison(prev);
     note(`${logName(prev)} ⇄ ${logName(next)}`);
     sound.sfx('click');
-    autoHeal(next);
     drawMe();
     drawBars();
   }
@@ -1111,7 +1133,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     drawGrays(null); // o ícone e o botão de captura dependem da 1ª bola habilitada
     drawChain(); // o aviso de "capture um para começar" depende do modo da captura automática
     autoCatch();
-    if (raf) autoHeal(active());
   }
 
   return { start, stop };
