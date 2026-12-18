@@ -80,6 +80,7 @@ Object.assign(I18N.pt, {
   // mapa e painel da área
   'app.map.here': 'Você está em {place}',
   'app.map.going': 'A caminho de {place}…',
+  'app.map.flying': 'Voando para {place}…',
   'app.area.onTheWay': '. Continue sua jornada e volte depois',
   'app.area.locked': 'Lugar ainda bloqueado',
   'app.area.needRod': 'Os selvagens daqui precisam de {items}',
@@ -341,6 +342,7 @@ Object.assign(I18N.en, {
   // mapa e painel da área
   'app.map.here': 'You are in {place}',
   'app.map.going': 'On the way to {place}…',
+  'app.map.flying': 'Flying to {place}…',
   'app.area.onTheWay': '. Continue your journey and come back later',
   'app.area.locked': 'Place still locked',
   'app.area.needRod': 'The wild Pokémon here need {items}',

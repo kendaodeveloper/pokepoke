@@ -348,6 +348,9 @@ img, .walker { image-rendering: pixelated; }
 .is-walking .player { animation: hop .3s steps(2) infinite; opacity: 1; }
 @keyframes hop { 50% { translate: 0 -8%; } }
 .is-walking .cell { cursor: progress; }
+/* voando (MO02 Voar): o treinador sobe e plana até o lugar, sem os passinhos */
+.is-flying .player { animation: fly .6s ease-in-out infinite alternate; }
+@keyframes fly { from { translate: 0 -30%; } to { translate: 0 -45%; } }
 @keyframes blink { to { opacity: .45; } }
 
 .area {

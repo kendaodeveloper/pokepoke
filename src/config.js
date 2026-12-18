@@ -384,4 +384,5 @@ const CENTERS = [                    // seções que curam o time e viram ponto 
 
 // viagem no mapa: o jogador anda em linha reta até o lugar; a demora é por célula do mapa
 const WALK_MS_PER_CELL = 300;
-const BIKE_MS_PER_CELL = 120;        // com a Bicicleta na mochila
+const BIKE_MS_PER_CELL = 120;
+const FLY_MS_PER_CELL = 50;          // com a MO02 Voar na mochila (a mais rápida)        // com a Bicicleta na mochila

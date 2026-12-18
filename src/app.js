@@ -567,9 +567,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   // no mapa, o subtítulo do cabeçalho diz onde o jogador está e, com o mouse num lugar, qual é
   let hovered = '';
   let walking = null; // andando até outro lugar (walk): o nome dele
+  let flying = false; // indo voando (MO02 Voar)
   const drawSubtitle = () => {
     if ($('view-map').hidden) return;
-    $('subtitle').textContent = walking ? t('app.map.going', { place: walking }) : hovered ? `${here()} · ${hovered}` : here();
+    $('subtitle').textContent = walking ? t(flying ? 'app.map.flying' : 'app.map.going', { place: walking }) : hovered ? `${here()} · ${hovered}` : here();
   };
 
   const trainerById = (id) => trainers.find((x) => x.id === id) || trainers.find((x) => x.id === DEFAULT_TRAINER);
@@ -610,13 +611,16 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const to = [Number(btn.dataset.cx), Number(btn.dataset.cy)];
     const dist = Math.hypot(to[0] - from[0], to[1] - from[1]);
     if (!sec || sec === at || !dist) return openArea(secs, btn);
-    walk(to, from, travelMs(dist, p.bag), secName(sec)).then(() => openArea(secs, btn));
+    walk(to, from, travelMs(dist, p.bag), secName(sec), p.bag.hm02 > 0).then(() => openArea(secs, btn));
   }
-  function walk(to, from, ms, place) {
+  // (fly: com a MO02 Voar o treinador vai pelo ar — sobe, sem passinhos — e mais rápido)
+  function walk(to, from, ms, place, fly = false) {
     const el = $('player');
     walking = place;
+    flying = fly;
     drawSubtitle();
     $('map').classList.add('is-walking');
+    $('map').classList.toggle('is-flying', fly);
     // virado para onde anda: de lado (o quadro olha para a esquerda; espelhado, direita), de costas ou de frente
     const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
     const frame = Math.abs(dx) >= Math.abs(dy) ? 2 : dy < 0 ? 1 : 0;
@@ -629,7 +633,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       el.style.transition = '';
       el.style.transform = '';
       el.style.backgroundPosition = '';
-      $('map').classList.remove('is-walking');
+      $('map').classList.remove('is-walking', 'is-flying');
       walking = null;
       done();
     }, ms));

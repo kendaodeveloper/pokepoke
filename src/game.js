@@ -13,7 +13,8 @@ const hasRoom = (player) => player.party.length < PARTY_SIZE || player.pc.length
 const itemCharge = (trainerLv) => ITEM_CHARGE_START
   - ((ITEM_CHARGE_START - ITEM_CHARGE_END) * (Math.min(trainerLv, PLAYER_MAX_LEVEL) - 1)) / (PLAYER_MAX_LEVEL - 1);
 // tempo da viagem no mapa até um lugar a `cells` células (com a Bicicleta, mais rápido)
-const travelMs = (cells, bag) => Math.round(cells * (bag.bicycle > 0 ? BIKE_MS_PER_CELL : WALK_MS_PER_CELL));
+// (a MO02 Voar é a mais rápida; depois a Bicicleta; senão, a pé)
+const travelMs = (cells, bag) => Math.round(cells * (bag.hm02 > 0 ? FLY_MS_PER_CELL : bag.bicycle > 0 ? BIKE_MS_PER_CELL : WALK_MS_PER_CELL));
 // item de segurar (Ovo da Sorte, itens de tipo)?
 const isHoldItem = (name) => name === LUCKY_EGG || !!TYPE_ITEMS[name];
 const STAT_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
