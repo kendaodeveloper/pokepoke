@@ -86,7 +86,13 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     return { mon, stats, hp: stats.hp, moves: foeMoves(mon, data), cd: {}, vol: newVol(), trainer, slow: trainer ? 1 : WILD_COOLDOWN_MULT };
   };
   // selvagem até o nível do treinador (ele já entra carregando o 1º golpe)
-  const wild = () => foeOf(rollWild(sec, data, Math.random, tLevel(), player.bag, player.chain));
+  // Illuminate / Stench de quem está lutando: o selvagem vem 1 a LEAD_LEVEL_SHIFT níveis acima / abaixo
+  const leadShift = () => {
+    const ab = active()?.ability;
+    const n = between([1, LEAD_LEVEL_SHIFT], Math.random);
+    return ab === 'illuminate' ? n : ab === 'stench' ? -n : 0;
+  };
+  const wild = () => foeOf(rollWild(sec, data, Math.random, tLevel(), player.bag, player.chain, leadShift()));
 
   function start(section, opts = {}) {
     stop();

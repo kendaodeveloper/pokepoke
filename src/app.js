@@ -1696,6 +1696,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const p = data.pokemon[mon.species];
     const nature = data.natures.find((n) => n.name === mon.nature);
     const ability = data.abilities[mon.ability];
+    // adaptadas ao jogo (Illuminate, Pressure…): o texto do que fazem aqui, não o do original
+    const abilityText = ABILITY_NOTES.includes(mon.ability) ? t(`game.ability.${mon.ability}`) : ability?.description ?? '';
     const stats = calcStats(mon, p, nature, trainerLevel(player.trainer_exp, data.growth));
     const growth = data.growth[p.growth_rate];
     const lo = growth[mon.level - 1];
@@ -1739,7 +1741,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           <span class="muted">${lvText(mon.level)} · ${nature?.display_name ?? ''}${statusBadge(mon)}</span>
           <span class="sum-cp"><strong>CP ${combatPower(mon, data)}</strong> ${starsHtml(ivStars(mon))}</span>
           ${xpBar(monCapped(mon, data, levelCap(player.location || data.kanto.start, null)), `${expPct}%`, t('app.team.exp', { exp: mon.exp, next: hi }))}
-          <p class="sum-ability" title="${ability?.description ?? ''}"><strong>${ability?.display_name ?? mon.ability}</strong>${ability?.description ? `<span class="muted">${ability.description}</span>` : ''}</p>
+          <p class="sum-ability" title="${abilityText}"><strong>${ability?.display_name ?? mon.ability}</strong>${abilityText ? `<span class="muted">${abilityText}</span>` : ''}</p>
         </div>
       </div>`,
       stats: `<div class="t-stats" role="group" aria-label="${t('app.team.stats')}">${statCells}</div>`,

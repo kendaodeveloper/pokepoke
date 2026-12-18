@@ -162,6 +162,7 @@ const ARENA_TRAP_SECS = ['MAPSEC_DIGLETTS_CAVE'];
 const ARENA_TRAP_MULT = 2;
 const RUN_AWAY_MULT = 0.5;           // Run Away: com ele na frente do time, sair demora metade
 const PRESSURE_MULT = 1.25;          // Pressure: quem enfrenta carrega os golpes 25% mais devagar
+const LEAD_LEVEL_SHIFT = 3;          // Illuminate / Stench de quem luta: selvagens 1 a 3 níveis acima / abaixo
 const AUTO_HEAL_AT = 0.5;            // padrão da cura automática (HP abaixo de 50%); o jogador muda na batalha
 const AUTO_CATCH_DELAY = 0.5;        // s antes de cada bola da captura automática (÷ velocidade da batalha)
 const AUTO_CATCH_LEVEL = 25;         // captura automática: liberada a partir deste nível de treinador

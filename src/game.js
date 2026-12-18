@@ -49,9 +49,12 @@ function shuffle(list, rng) {
 // multiplicador do tipo do golpe contra os tipos do defensor (×0, ×0.25 … ×4)
 const effectiveness = (moveType, defTypes, types) =>
   defTypes.reduce((x, t) => x * (types[moveType]?.[t] ?? 1), 1);
-// --- habilidades (3ª geração; as de encontros não têm o que fazer aqui). Adaptadas: Arena Trap e
-// Run Away mexem na espera para sair (ARENA_TRAP_SECS, RUN_AWAY_MULT); Pressure deixa a carga do
-// adversário mais lenta (PRESSURE_MULT, na batalha); Magnet Pull: não existe fuga ---
+// --- habilidades (3ª geração). Adaptadas: Arena Trap e Run Away mexem na espera para sair
+// (ARENA_TRAP_SECS, RUN_AWAY_MULT); Pressure deixa a carga do adversário mais lenta (PRESSURE_MULT,
+// na batalha); Illuminate / Stench sobem / descem o nível dos selvagens (LEAD_LEVEL_SHIFT).
+// Sem efeito: Magnet Pull (não existe fuga) e Lightning Rod (só em batalha dupla) ---
+// as adaptadas e as sem efeito: o texto delas vem de game.ability.<nome> (o dos dados é o do jogo original)
+const ABILITY_NOTES = ['illuminate', 'stench', 'run-away', 'arena-trap', 'pressure', 'magnet-pull', 'lightning-rod'];
 // a da batalha: a copiada pelo Trace/Transform (vol.ability) ou a do Pokémon
 const abilityOf = (b) => b.vol?.ability ?? b.mon.ability;
 // status que cada habilidade impede
@@ -1067,7 +1070,8 @@ const ivRollsFor = (id, chain = null) =>
 const nextChain = (chain, mon) => (chain?.species === mon.species ? { species: mon.species, n: chain.n + 1 } : { species: mon.species, n: 1 });
 
 // `chain`: a sequência de capturas do jogador (player.chain), que aumenta o shiny e os IVs da espécie dela
-function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null, chain = null) {
+// `shift`: níveis a mais ou a menos (Illuminate / Stench); não mexe nos lendários e raros, de nível fixo
+function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null, chain = null, shift = 0) {
   const all = wildTable(sec, data.encounters, bag);
   if (!all.length) return null;
   const lowest = Math.min(...all.map((x) => x.min));
@@ -1086,7 +1090,7 @@ function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null,
     const row = rows.find((x) => (r -= x.weight) < 0) ?? rows[rows.length - 1];
     id = row.id;
     const top = Math.max(row.min, Math.min(row.max, maxLevel));
-    level = row.min + Math.floor(rng() * (top - row.min + 1));
+    level = Math.max(1, row.min + Math.floor(rng() * (top - row.min + 1)) + shift);
   }
   const mon = createPokemon(data.pokemon[id], Math.min(level, MAX_LEVEL), data, rng, { shinyChance: shinyChanceFor(id, chain), ivRolls: ivRollsFor(id, chain) });
   const held = rollHeld(data.pokemon[id].held_items, rng);
