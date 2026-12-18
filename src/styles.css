@@ -997,9 +997,12 @@ img, .walker { image-rendering: pixelated; }
 .team-card:hover:not(:disabled) { background: var(--tile-on); }
 .team-card.on { border-color: var(--accent); background: var(--tile-on); cursor: default; }
 .team-card.out { opacity: .4; filter: grayscale(1); cursor: not-allowed; }
-/* esperando para poder trocar (swapDelay): cinza, mas sem apagar como o desmaiado, e listrado */
-.team-card.wait { filter: grayscale(1); cursor: wait;
-  background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--ink) 8%, transparent) 6px 12px); }
+/* desmaiado: um ✗ vermelho por cima do card (no slot, fora do apagado do card, para ficar forte) */
+.team-slot:has(.team-card.out)::after { content: '✗'; position: absolute; inset: 0; display: grid; place-items: center;
+  font: 900 28px/1 system-ui, sans-serif; color: #d63b2a; text-shadow: 0 0 3px var(--panel), 0 0 3px var(--panel); pointer-events: none; }
+/* esperando para poder trocar (swapDelay): só um pouco apagado, com as cores (o desmaiado fica
+   cinza e bem mais apagado); quanto falta, a barrinha laranja do título Equipe mostra */
+.team-card.wait { opacity: .6; cursor: wait; }
 .team-card:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); background: transparent; cursor: default; }
 
