@@ -189,6 +189,9 @@ const SHINY_CHANCE = 1 / 1024;       // por selvagem e para o inicial (no jogo �
 // chain; capturar o shiny dela conta como mais uma (não zera)
 const SHINY_CHAIN_STEP = (1024 / 100 - 1) / 50; // ≈ 0,185: com 50 seguidas, 1 em 100
 const SHINY_CHAIN_MAX = 50;
+// a chain também melhora os IVs (e o CP) dos selvagens da espécie: a cada 10 seguidas, cada IV é
+// sorteado mais uma vez e fica o maior (2 sorteios com 10, até 6 com 50); ver ivRollsFor
+const IV_CHAIN_STEP = 10;
 const SHINY_STAT_MULT = 3;           // base stats × 3
 const LEGENDARY_CHANCE = 0.005;      // por selvagem, só na seção do lendário
 const MEW_CHANCE = 0.0005;           // por selvagem, em qualquer seção com selvagens

@@ -853,6 +853,15 @@ img, .walker { image-rendering: pixelated; }
 .evo-ghost { pointer-events: none; z-index: 1; } /* sprite de antes da evolução, por cima até sumir */
 .foe-img.is-new { animation: enter .35s ease-out; }
 @keyframes enter { from { translate: 80px 0; opacity: 0; } }
+/* selvagem shiny: estrela de 4 pontas no centro do sprite, acende e apaga depois da entrada */
+.shiny-star {
+  position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 1; translate: -50% -50%;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #fff 0 15%, #ffe066 45%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: shiny-star 1.2s ease-in-out .35s;
+}
+@keyframes shiny-star { 0%, 100% { opacity: 0; scale: .4; } 50% { opacity: 1; scale: 1; } }
 
 /* próximos da fila, apagados, no canto de cima à direita */
 .queue { position: absolute; right: 2%; top: 4%; list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; opacity: .55; }
@@ -961,7 +970,7 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 @keyframes float-foe { to { translate: -50% -28px; opacity: 0; } }
 @keyframes float-me { to { translate: -50% -28px; opacity: 0; } }
 
-@media (prefers-reduced-motion: reduce) { .gray.is-out, .gray.is-tried { display: none; } .gray.is-new, .foe-img.is-new, .float, .lunge-me, .lunge-foe, .shake { animation: none; } .burst { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gray.is-out, .gray.is-tried { display: none; } .gray.is-new, .foe-img.is-new, .float, .lunge-me, .lunge-foe, .shake { animation: none; } .burst, .shiny-star { display: none; } }
 
 /* rodapé da batalha: cura e captura automáticas + Poções/bolas fixas (checkbox e prioridade) */
 .me-foot { flex-direction: column; align-items: stretch; gap: 6px; }

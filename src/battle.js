@@ -777,7 +777,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       (isDark() ? ` · ${t('battle.header.dark')}` : '');
   }
 
-  // `fresh`: chegou um selvagem novo (anima a entrada dele e a ida do derrotado para os cinzas)
+  // `fresh`: chegou um selvagem novo (anima a entrada dele e a ida do derrotado para os cinzas).
+  // Selvagem shiny: uma estrela acende e apaga no centro dele ao aparecer
   function drawField(fresh) {
     const foe = queue[0];
     // duas camadas do mesmo cenário: ele inteiro na base e, atrás, a 1ª linha (o céu, de uma
@@ -787,7 +788,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // --pad: linhas vazias na base do sprite; o CSS desce o Pokémon para os pés ficarem na plataforma
     $('battle-foe').style.setProperty('--pad', species(foe.mon).sprite_pad.front);
     $('battle-foe').innerHTML = `
-      <img class="foe-img${fresh ? ' is-new' : ''}" src="${sprite(foe.mon)}" alt="${species(foe.mon).display_name}" width="64" height="64">`;
+      <img class="foe-img${fresh ? ' is-new' : ''}" src="${sprite(foe.mon)}" alt="${species(foe.mon).display_name}" width="64" height="64">${
+      !foe.trainer && foe.mon.shiny ? '<span class="shiny-star" aria-hidden="true"></span>' : ''}`;
     drawFoeInfo();
     $('battle-queue').innerHTML = queue.slice(1).map((w) =>
       `<li><img src="${sprite(w.mon)}" alt="" width="32" height="32"></li>`).join('');

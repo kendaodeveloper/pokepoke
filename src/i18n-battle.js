@@ -77,8 +77,8 @@ Object.assign(I18N.pt, {
   'battle.chain.waiting': 'Sequência: capture um Pokémon para começar',
   'battle.chain.waitingTip': 'No modo Sequência, a captura automática só continua uma sequência: capture o primeiro à mão',
   'battle.chain.badge': 'Sequência ×{n}',
-  'battle.chain.tipOne': '{name}: {n} capturado em sequência (mais chance de brilhante dele). Capturar outra espécie recomeça a sequência',
-  'battle.chain.tipMany': '{name}: {n} capturados em sequência (mais chance de brilhante dele). Capturar outra espécie recomeça a sequência',
+  'battle.chain.tipOne': '{name}: {n} capturado em sequência (mais chance de brilhante e de CP alto dele). Capturar outra espécie recomeça a sequência',
+  'battle.chain.tipMany': '{name}: {n} capturados em sequência (mais chance de brilhante e de CP alto dele). Capturar outra espécie recomeça a sequência',
   // velocidade
   'battle.speed.title': 'Velocidade ×{x}',
   'battle.speed.locked': 'Libera no Nv. {level} de Treinador',
@@ -179,8 +179,8 @@ Object.assign(I18N.en, {
   'battle.chain.waiting': 'Chain: catch a Pokémon to start',
   'battle.chain.waitingTip': 'In Chain mode, Auto Catch only continues a chain: catch the first one by hand',
   'battle.chain.badge': 'Chain ×{n}',
-  'battle.chain.tipOne': '{name}: {n} caught in a chain (higher Shiny odds for it). Catching another species restarts the chain',
-  'battle.chain.tipMany': '{name}: {n} caught in a chain (higher Shiny odds for it). Catching another species restarts the chain',
+  'battle.chain.tipOne': '{name}: {n} caught in a chain (higher Shiny and high-CP odds for it). Catching another species restarts the chain',
+  'battle.chain.tipMany': '{name}: {n} caught in a chain (higher Shiny and high-CP odds for it). Catching another species restarts the chain',
   // velocidade
   'battle.speed.title': 'Speed ×{x}',
   'battle.speed.locked': 'Unlocks at Trainer Lv. {level}',

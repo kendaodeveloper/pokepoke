@@ -152,8 +152,9 @@ function pickMoves(species, level, data, rng = Math.random) {
   return [...shuffle(dmg, rng), ...shuffle(rest, rng)].slice(0, 4);
 }
 
-// mesmo formato do save do inicial; usado pelo inicial, pelos selvagens e pelos capturados
-function createPokemon(species, level, data, rng = Math.random, { shiny, shinyChance = SHINY_CHANCE } = {}) {
+// mesmo formato do save do inicial; usado pelo inicial, pelos selvagens e pelos capturados.
+// `ivRolls`: sorteios de cada IV, fica o maior (selvagem da chain; ver ivRollsFor)
+function createPokemon(species, level, data, rng = Math.random, { shiny, shinyChance = SHINY_CHANCE, ivRolls = 1 } = {}) {
   return {
     uid: newId(),
     species: species.id,
@@ -164,7 +165,7 @@ function createPokemon(species, level, data, rng = Math.random, { shiny, shinyCh
     gender: species.gender_rate < 0 ? null : Math.floor(rng() * 8) < species.gender_rate ? 'female' : 'male',
     nature: pick(data.natures, rng).name,
     ability: pick(species.abilities, rng),
-    ivs: Object.fromEntries(STAT_KEYS.map((k) => [k, Math.floor(rng() * 32)])),
+    ivs: Object.fromEntries(STAT_KEYS.map((k) => [k, Math.max(...Array.from({ length: ivRolls }, () => Math.floor(rng() * 32)))])),
     evs: Object.fromEntries(STAT_KEYS.map((k) => [k, 0])),
     moves: pickMoves(species, level, data, rng).map((name) => ({ name, pp: data.moves[name].pp, on: true })),
     met_at: new Date().toISOString(),
@@ -727,10 +728,14 @@ function wildTable(sec, encounters, bag = null) {
 // chance de shiny da espécie para o jogador (sobe se ela é a da chain atual)
 const shinyChanceFor = (id, chain = null) =>
   SHINY_CHANCE * (1 + (chain?.species === id ? Math.min(chain.n, SHINY_CHAIN_MAX) * SHINY_CHAIN_STEP : 0));
+// sorteios de cada IV do selvagem (fica o maior): 1 a mais a cada IV_CHAIN_STEP capturas da chain
+// dele, até SHINY_CHAIN_MAX. Inicial, presentes, trocas e compras: 1 (aleatório)
+const ivRollsFor = (id, chain = null) =>
+  1 + (chain?.species === id ? Math.floor(Math.min(chain.n, SHINY_CHAIN_MAX) / IV_CHAIN_STEP) : 0);
 // depois de uma captura: soma na chain da espécie (shiny também) ou começa outra (espécie diferente)
 const nextChain = (chain, mon) => (chain?.species === mon.species ? { species: mon.species, n: chain.n + 1 } : { species: mon.species, n: 1 });
 
-// `chain`: a sequência de capturas do jogador (player.chain), que aumenta o shiny da espécie dela
+// `chain`: a sequência de capturas do jogador (player.chain), que aumenta o shiny e os IVs da espécie dela
 function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null, chain = null) {
   const all = wildTable(sec, data.encounters, bag);
   if (!all.length) return null;
@@ -752,7 +757,7 @@ function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null,
     const top = Math.max(row.min, Math.min(row.max, maxLevel));
     level = row.min + Math.floor(rng() * (top - row.min + 1));
   }
-  return createPokemon(data.pokemon[id], Math.min(level, MAX_LEVEL), data, rng, { shinyChance: shinyChanceFor(id, chain) });
+  return createPokemon(data.pokemon[id], Math.min(level, MAX_LEVEL), data, rng, { shinyChance: shinyChanceFor(id, chain), ivRolls: ivRollsFor(id, chain) });
 }
 
 // --- captura e Pokédex ---
