@@ -49,8 +49,9 @@ function shuffle(list, rng) {
 // multiplicador do tipo do golpe contra os tipos do defensor (×0, ×0.25 … ×4)
 const effectiveness = (moveType, defTypes, types) =>
   defTypes.reduce((x, t) => x * (types[moveType]?.[t] ?? 1), 1);
-// --- habilidades (3ª geração; as de PP e encontros não têm o que fazer aqui; Arena Trap: a espera
-// para sair do Diglett's Cave, ARENA_TRAP_SECS; Run Away e Magnet Pull: não existe fuga) ---
+// --- habilidades (3ª geração; as de encontros não têm o que fazer aqui). Adaptadas: Arena Trap e
+// Run Away mexem na espera para sair (ARENA_TRAP_SECS, RUN_AWAY_MULT); Pressure deixa a carga do
+// adversário mais lenta (PRESSURE_MULT, na batalha); Magnet Pull: não existe fuga ---
 // a da batalha: a copiada pelo Trace/Transform (vol.ability) ou a do Pokémon
 const abilityOf = (b) => b.vol?.ability ?? b.mon.ability;
 // status que cada habilidade impede
@@ -287,10 +288,10 @@ const isMoveOn = (m) => m.on ?? true;
 // liberados, mas só gastam a vez: não fazem nada nem no jogo (Splash) ou não teriam efeito
 // aqui — fugir/impedir fuga (não existe fuga), batalha dupla, item segurado (ninguém segura),
 // PP (nunca acaba), trocar passando efeitos (só o jogador troca), Spikes (quase sem entradas),
-// habilidades (o jogo não usa) e os que dependem de turnos (Imprison, Snatch)
+// e os que dependem de turnos (Imprison, Snatch)
 const NO_EFFECT_MOVES = [
   'splash', 'teleport', 'mean-look', 'block', 'helping-hand', 'follow-me', 'trick', 'recycle',
-  'spite', 'grudge', 'baton-pass', 'spikes', 'imprison', 'snatch', 'role-play', 'skill-swap',
+  'spite', 'grudge', 'baton-pass', 'spikes', 'imprison', 'snatch',
 ];
 const isUsableMove = (mv) => isDamaging(mv) || hasEffect(mv) || NO_EFFECT_MOVES.includes(mv.name);
 // sequência de golpes do jogador: os ligados que dá para usar; nenhum = Struggle
@@ -550,7 +551,7 @@ const SPECIAL_MOVES = ['belly-drum', 'focus-energy', 'haze', 'psych-up', 'refres
   'mind-reader', 'lock-on', 'mist', 'yawn', 'ingrain', 'nightmare', 'endure', 'protect', 'detect', 'attract',
   'reflect', 'light-screen', 'safeguard', 'taunt', 'torment', 'disable', 'encore', 'substitute', 'sunny-day',
   'rain-dance', 'hail', 'sandstorm', 'roar', 'whirlwind', 'mud-sport', 'water-sport', 'foresight', 'odor-sleuth',
-  'camouflage', 'conversion', 'conversion-2', 'transform', 'mimic', 'perish-song', 'destiny-bond'];
+  'camouflage', 'conversion', 'conversion-2', 'transform', 'mimic', 'perish-song', 'destiny-bond', 'role-play', 'skill-swap'];
 const WEATHERS = { 'sunny-day': 'sun', 'rain-dance': 'rain', hail: 'hail', sandstorm: 'sandstorm' };
 // cura (% do PS máximo) que depende do clima: sol 2/3, outro clima 1/4, sem clima 1/2
 const WEATHER_HEALS = ['synthesis', 'moonlight'];
@@ -988,6 +989,17 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
         || !isUsableMove(data.moves[n])) return fail();
       a.mimic = n;
       out.fx.push({ who: 'att', text: t('game.fx.mimic', { move: data.moves[n].display_name }) });
+      return out;
+    }
+    case 'role-play':
+    case 'skill-swap': {
+      // Role Play copia a habilidade do alvo; Skill Swap troca as duas (até o fim da luta)
+      const [mine, theirs] = [abilityOf(att), abilityOf(def)];
+      if (blocked || mine === theirs) return fail();
+      a.ability = theirs;
+      if (name === 'skill-swap') d.ability = mine;
+      out.fx.push({ who: 'att', text: t(name === 'skill-swap' ? 'game.fx.skillSwap' : 'game.fx.rolePlay',
+        { ability: data.abilities?.[theirs]?.display_name ?? theirs }) });
       return out;
     }
     case 'perish-song':

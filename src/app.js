@@ -2237,9 +2237,10 @@ async function main() {
   });
   // trava da batalha, no save: até quando não dá para sair (selvagens: leaveDelay) ou, em ginásio e
   // Liga, até acabar. Sair antes (recarregar ou fechar a página) conta como o time todo desmaiado
-  // (Diglett's Cave: Arena Trap, a espera é maior)
+  // (Diglett's Cave: Arena Trap, a espera é maior; Run Away no 1º de pé do time: menor)
   const lockBattle = (p, trainer, sec = null) => savePlayer({ ...p, battle_lock: trainer ? { trainer: true, tab: TAB_ID }
-    : { until: Date.now() + leaveDelay(trainerLevel(p.trainer_exp, data.growth)) * (ARENA_TRAP_SECS.includes(sec) ? ARENA_TRAP_MULT : 1) * 1000, tab: TAB_ID } });
+    : { until: Date.now() + leaveDelay(trainerLevel(p.trainer_exp, data.growth)) * (ARENA_TRAP_SECS.includes(sec) ? ARENA_TRAP_MULT : 1)
+      * (p.party.find(isAlive)?.ability === 'run-away' ? RUN_AWAY_MULT : 1) * 1000, tab: TAB_ID } });
   // só a aba dona solta a trava: a que parou porque outra aba começou uma batalha não mexe no save
   const unlockBattle = () => {
     const p = loadPlayer();

@@ -188,7 +188,14 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   });
 
   // tempo que o golpe da vez carrega (selvagens, mais devagar)
-  const chargeOf = (att, name) => moveCooldown(data.moves[name], battleStat(att, 'spe'), weatherKind(att)) * (att.slow ?? 1);
+  // Pressure do adversário: a carga fica mais lenta
+  const pressured = (att) => {
+    const me = active();
+    const opp = att.isMe ? queue[0] : me && { mon: me, vol: vols[me.uid] };
+    return !!opp && abilityOf(opp) === 'pressure';
+  };
+  const chargeOf = (att, name) => moveCooldown(data.moves[name], battleStat(att, 'spe'), weatherKind(att)) * (att.slow ?? 1)
+    * (pressured(att) ? PRESSURE_MULT : 1);
   const abilityName = (name) => data.abilities[name]?.display_name ?? name;
   // habilidades de entrada (Intimidate, Trace): uma vez por Pokémon que entra. Selvagem novo é batalha
   // nova: as do jogador valem de novo também
