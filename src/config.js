@@ -103,6 +103,7 @@ const PC_MAX = 9999;                 // vagas do PC: com o time e o PC cheios, n
 // --- batalha -------------------------------------------------------------------------------
 
 const EXP_SHARE = 0.5;               // fração da XP para o resto do time não desmaiado
+const WIPE_MONEY_LOSS = 0.05;        // fração do dinheiro perdida quando o time todo desmaia (0 = nada)
 const TRAINER_EXP_MULT = 1.5;        // XP contra treinadores (líderes, Elite 4)
 const PRIZE_PER_LEVEL = 100;         // prêmio = nível do último Pokémon do treinador × isto
 const CHAMPION_PRIZE_PER_LEVEL = 200;

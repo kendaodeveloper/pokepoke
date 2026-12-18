@@ -2014,11 +2014,13 @@ async function main() {
       playCry(DEFEAT_SOUND); // o jingle de derrota (selvagens, ginásio ou Liga)
       const p = withProgress(loadPlayer());
       healParty(p.party);
-      // time todo desmaiado: volta ao Centro e perde a chain de capturas
-      savePlayer({ ...p, location: p.center, cell: null, chain: null });
+      // time todo desmaiado: volta ao Centro, perde a chain de capturas e parte do dinheiro
+      const fine = Math.floor(p.money * WIPE_MONEY_LOSS);
+      savePlayer({ ...p, location: p.center, cell: null, chain: null, money: p.money - fine });
       const place = kanto.sections[p.center].name;
       const lost = lostTo ? t('app.wipe.lostTo', { name: lostTo }) : t('app.wipe.fainted');
-      toast(t(p.center === 'MAPSEC_PALLET_TOWN' ? 'app.wipe.home' : 'app.wipe.center', { lost, place }), 'bad');
+      toast(t(p.center === 'MAPSEC_PALLET_TOWN' ? 'app.wipe.home' : 'app.wipe.center', { lost, place })
+        + (fine ? ` ${t('app.wipe.money', { n: fine.toLocaleString(LOCALE) })}` : ''), 'bad');
       menu.showView('map', true);
       map.show();
     },

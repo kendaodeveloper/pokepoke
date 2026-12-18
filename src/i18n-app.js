@@ -257,6 +257,7 @@ Object.assign(I18N.pt, {
   'app.wipe.fainted': 'Seu time desmaiou…',
   'app.wipe.home': '{lost} voltando para casa.',
   'app.wipe.center': '{lost} voltando para o Centro Pokémon de {place}.',
+  'app.wipe.money': 'Perdeu ₽ {n}.',
 });
 Object.assign(I18N.en, {
   'app.dex.fr': 'FireRed',
@@ -516,4 +517,5 @@ Object.assign(I18N.en, {
   'app.wipe.fainted': 'Your team fainted…',
   'app.wipe.home': '{lost} heading back home.',
   'app.wipe.center': '{lost} heading back to the {place} Pokémon Center.',
+  'app.wipe.money': 'Lost ₽ {n}.',
 });
