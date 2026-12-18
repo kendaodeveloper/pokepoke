@@ -1175,6 +1175,7 @@ function withProgress(player) {
   p.trainer_exp ??= 0;
   p.gifts ??= []; // espécies já ganhas de presente (GIFTS)
   p.trades ??= []; // trocas já feitas (TRADES)
+  p.battle_lock ??= null; // batalha em andamento que ainda não dá para deixar (ver lockBattle)
   p.cheated ??= false; // já usou o cheat do cabeçalho (uma vez só)
   p.center ??= 'MAPSEC_PALLET_TOWN';
   // automáticos da batalha (healAt: fração do PS abaixo da qual a cura usa Poção) e a
@@ -1209,21 +1210,22 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   let current = 'map';
 
   // na batalha os botões do menu (e os atalhos 1–6/Esc, que só apertam os botões) ficam
-  // desabilitados; o do Mapa libera depois de leaveDelay (pelo nível do treinador), para sair.
-  // `locked`: ginásio ou Liga — nem o Mapa libera, até ela acabar (vitória, derrota ou outra aba)
+  // desabilitados; o do Mapa libera na hora da trava da batalha (battle_lock.until, no save).
+  // Ginásio ou Liga (battle_lock.trainer): nem o Mapa libera, até ela acabar (vitória, derrota ou outra aba)
   let leaveTimer;
-  function showView(name, quiet = false, { locked = false } = {}) {
+  function showView(name, quiet = false) {
     if (current === 'battle' && name !== 'battle') onLeaveBattle();
     current = name;
     clearTimeout(leaveTimer);
     const mapBtn = buttons.find((b) => b.dataset.view === 'map');
+    const lock = name === 'battle' ? loadPlayer().battle_lock : null;
     for (const b of buttons) b.disabled = name === 'battle';
-    mapBtn.title = t(name !== 'battle' ? 'html.menu.map' : locked ? 'app.menu.leaveLocked' : 'app.menu.leaveWait');
-    if (name === 'battle' && !locked) {
+    mapBtn.title = t(name !== 'battle' ? 'html.menu.map' : lock?.trainer ? 'app.menu.leaveLocked' : 'app.menu.leaveWait');
+    if (lock?.until) {
       leaveTimer = setTimeout(() => {
         mapBtn.disabled = false;
         mapBtn.title = t('html.menu.map');
-      }, leaveDelay(trainerLevel(loadPlayer().trainer_exp, data.growth)) * 1000);
+      }, lock.until - Date.now());
     }
     for (const v of views) $(`view-${v}`).hidden = v !== name;
     for (const b of buttons) b.toggleAttribute('aria-current', b.dataset.view === name);
@@ -2070,6 +2072,15 @@ async function main() {
 
   let battle = null;
   const here = () => loadPlayer().location || kanto.start;
+  // trava da batalha, no save: até quando não dá para sair (selvagens: leaveDelay) ou, em ginásio e
+  // Liga, até acabar. Sair antes (recarregar ou fechar a página) conta como o time todo desmaiado
+  const lockBattle = (p, trainer) => savePlayer({ ...p, battle_lock: trainer ? { trainer: true }
+    : { until: Date.now() + leaveDelay(trainerLevel(p.trainer_exp, data.growth)) * 1000 } });
+  const unlockBattle = () => {
+    const p = loadPlayer();
+    if (p.battle_lock) savePlayer({ ...p, battle_lock: null });
+  };
+  const lockActive = (lock) => !!lock && (lock.trainer || Date.now() < lock.until);
   // chegou num lugar (moved) com Pokémon Center: vira o ponto de volta (curar é no botão
   // Curar). Batalhar só começa com selvagens e alguém de pé
   const arrive = (sec, { fight, moved }) => {
@@ -2081,6 +2092,7 @@ async function main() {
       toast(t('app.toast.needCenter'), 'bad');
       return sound.setScene('map', sec);
     }
+    lockBattle(p, false);
     menu.showView('battle', true);
     battle.start(sec);
     sound.setScene('battle', sec);
@@ -2093,7 +2105,8 @@ async function main() {
     const list = kind === 'gym'
       ? [gymChallenge(sec, p, leaders)]
       : leaders[sec].filter((l) => l.role !== 'gym').sort((a, b) => a.order - b.order);
-    menu.showView('battle', true, { locked: true });
+    lockBattle(p, true);
+    menu.showView('battle', true);
     battle.start(sec, { trainers: list.map((l) => ({ ...rivalFor(l, p, trainers), team: l.team || l.teams[RIVAL_STARTER[starter] || 7] })) });
     sound.setScene('battle', sec);
   };
@@ -2101,28 +2114,17 @@ async function main() {
   // sair da batalha (por qualquer botão do menu) para o laço e volta a música do lugar
   const menu = setupMenu(trainers, data, () => {
     battle.stop();
+    unlockBattle();
     map.refresh();
     sound.setScene('map', here());
   }, () => map.refresh());
   battle = setupBattle(data, {
     trainers,
     // time todo desmaiado: volta para o último Pokémon Center (em Pallet, para casa), curado
-    onWipe: (lostTo) => {
-      playCry(DEFEAT_SOUND); // o jingle de derrota (selvagens, ginásio ou Liga)
-      const p = withProgress(loadPlayer());
-      healParty(p.party);
-      // time todo desmaiado: volta ao Centro, perde a chain de capturas e parte do dinheiro
-      const fine = Math.floor(p.money * WIPE_MONEY_LOSS);
-      savePlayer({ ...p, location: p.center, cell: null, chain: null, money: p.money - fine });
-      const place = kanto.sections[p.center].name;
-      const lost = lostTo ? t('app.wipe.lostTo', { name: lostTo }) : t('app.wipe.fainted');
-      toast(t(p.center === 'MAPSEC_PALLET_TOWN' ? 'app.wipe.home' : 'app.wipe.center', { lost, place })
-        + (fine ? ` ${t('app.wipe.money', { n: fine.toLocaleString(LOCALE) })}` : ''), 'bad');
-      menu.showView('map', true);
-      map.show();
-    },
+    onWipe: (lostTo) => wipe(lostTo ? t('app.wipe.lostTo', { name: lostTo }) : t('app.wipe.fainted')),
     // venceu o ginásio (a insígnia já foi salva pela batalha) ou a Liga inteira
     onVictory: (beaten) => {
+      unlockBattle();
       // (o título de Campeão e o Hall da Fama a batalha já salvou)
       if (beaten.some((t) => t.role === 'champion')) toast(t('app.toast.champion'), 'good');
       const gym = beaten.find((t) => t.role === 'gym');
@@ -2137,6 +2139,20 @@ async function main() {
       map.show();
     },
   });
+  // time todo desmaiado (ou saiu da batalha antes da hora): volta ao Centro curado, perde a chain
+  // de capturas e parte do dinheiro. `lost`: o começo do aviso
+  function wipe(lost) {
+    playCry(DEFEAT_SOUND); // o jingle de derrota (selvagens, ginásio ou Liga)
+    const p = withProgress(loadPlayer());
+    healParty(p.party);
+    const fine = Math.floor(p.money * WIPE_MONEY_LOSS);
+    savePlayer({ ...p, location: p.center, cell: null, chain: null, money: p.money - fine, battle_lock: null });
+    const place = kanto.sections[p.center].name;
+    toast(t(p.center === 'MAPSEC_PALLET_TOWN' ? 'app.wipe.home' : 'app.wipe.center', { lost, place })
+      + (fine ? ` ${t('app.wipe.money', { n: fine.toLocaleString(LOCALE) })}` : ''), 'bad');
+    menu.showView('map', true);
+    map.show();
+  }
   // escolheu o inicial: a jornada começa na cidade inicial
   const startJourney = () => {
     const player = loadPlayer();
@@ -2156,7 +2172,14 @@ async function main() {
 
   const player = loadPlayer();
   const hasParty = player.party?.length && data.pokemon[player.party[0].species];
-  if (hasParty) startJourney();
+  // a página recarregou (ou fechou) no meio da batalha, antes de poder sair: conta como derrota
+  if (hasParty && lockActive(player.battle_lock)) {
+    startJourney();
+    wipe(t('app.wipe.fled'));
+  } else if (hasParty) {
+    if (player.battle_lock) savePlayer({ ...player, battle_lock: null }); // já podia sair: sem castigo
+    startJourney();
+  }
   else if (player.id && player.nickname) showStep('starter');
   else showStep('trainer');
 }
