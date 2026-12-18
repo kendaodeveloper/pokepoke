@@ -189,15 +189,18 @@ const GIFTS = [
   { sec: 'MAPSEC_CINNABAR_ISLAND', id: 140, level: 30 },
   { sec: 'MAPSEC_CINNABAR_ISLAND', id: 142, level: 30 },
 ];
-// trocas do FireRed (db/data/ingame_trades.json): `give` sai do time, `get` entra no lugar
-// dele, com o mesmo nível (como no jogo) e o apelido do NPC
+// trocas de FireRed e LeafGreen juntas: `give` sai do time, `get` entra no lugar dele, com o mesmo
+// nível e o apelido do NPC. Onde as versões diferem (Rotas 5, 11 e 18), as duas trocas existem
 const TRADES = [
   { id: 'mr-mime', sec: 'MAPSEC_ROUTE_2', give: 63, get: 122, nickname: 'Mimien' },
   { id: 'jynx', sec: 'MAPSEC_CERULEAN_CITY', give: 61, get: 124, nickname: 'Zynx' },
-  { id: 'nidoran', sec: 'MAPSEC_ROUTE_5', give: 29, get: 32, nickname: 'Mr. Nido' },
+  { id: 'nidoran', sec: 'MAPSEC_ROUTE_5', give: 29, get: 32, nickname: 'Mr. Nido' },  // LeafGreen
+  { id: 'nidoran-f', sec: 'MAPSEC_ROUTE_5', give: 32, get: 29, nickname: 'Ms. Nido' }, // FireRed
   { id: 'farfetchd', sec: 'MAPSEC_VERMILION_CITY', give: 21, get: 83, nickname: "Ch'Ding" },
-  { id: 'nidorino', sec: 'MAPSEC_ROUTE_11', give: 30, get: 33, nickname: 'Nino' },
-  { id: 'lickitung', sec: 'MAPSEC_ROUTE_18', give: 80, get: 108, nickname: 'Marc' },
+  { id: 'nidorino', sec: 'MAPSEC_ROUTE_11', give: 30, get: 33, nickname: 'Nino' },    // LeafGreen
+  { id: 'nidorina', sec: 'MAPSEC_ROUTE_11', give: 33, get: 30, nickname: 'Nina' },    // FireRed
+  { id: 'lickitung', sec: 'MAPSEC_ROUTE_18', give: 80, get: 108, nickname: 'Marc' },  // LeafGreen (Slowbro)
+  { id: 'lickitung-fr', sec: 'MAPSEC_ROUTE_18', give: 55, get: 108, nickname: 'Marc' }, // FireRed (Golduck)
   { id: 'electrode', sec: 'MAPSEC_CINNABAR_ISLAND', give: 26, get: 101, nickname: 'Esphere' },
   { id: 'tangela', sec: 'MAPSEC_CINNABAR_ISLAND', give: 48, get: 114, nickname: 'Tangeny' },
   { id: 'seel', sec: 'MAPSEC_CINNABAR_ISLAND', give: 77, get: 86, nickname: 'Seelor' },
@@ -341,8 +344,17 @@ const SHOPS = {                      // estoque de cada Poké Mart, na progress�
 };
 // Pokémon à venda no Poké Mart (no lugar do prêmio do Game Corner); dá pra comprar vários
 for (const [sec, items] of Object.entries(MACHINE_SHOPS)) SHOPS[sec] = [...SHOPS[sec], ...items]; // + MTs/MOs
+// os prêmios do Game Corner de FireRed e LeafGreen (Scyther só no FR, Pinsir só no LG): preço em ₽
+// = o das fichas no jogo
 const SHOP_MONS = {
-  MAPSEC_CELADON_CITY: [{ id: 137, level: 18, price: 9999 }], // Porygon (9.999 fichas no jogo)
+  MAPSEC_CELADON_CITY: [
+    { id: 63, level: 9, price: 180 },    // Abra
+    { id: 35, level: 8, price: 500 },    // Clefairy
+    { id: 147, level: 18, price: 2800 }, // Dratini
+    { id: 123, level: 25, price: 5500 }, // Scyther (FireRed)
+    { id: 127, level: 18, price: 5500 }, // Pinsir (LeafGreen)
+    { id: 137, level: 26, price: 9999 }, // Porygon
+  ],
 };
 const CENTERS = [                    // seções que curam o time e viram ponto de retorno
   'MAPSEC_PALLET_TOWN', 'MAPSEC_VIRIDIAN_CITY', 'MAPSEC_PEWTER_CITY', 'MAPSEC_CERULEAN_CITY',

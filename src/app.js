@@ -864,7 +864,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   $('area-trade').addEventListener('click', () => {
     const sec = selected.sec;
     const name = (id) => data.pokemon[id].display_name;
-    const inParty = (p, t) => p.party.findIndex((m) => m.species === t.give);
+    // (sem os recebidos nesta mesma troca: na Rota 5, o Nidoran♂ que chegou não volta na outra)
+    const inParty = (p, t, fresh = new Set()) => p.party.findIndex((m) => m.species === t.give && !fresh.has(m.uid));
     const pending = tradesAt(sec, withProgress(loadPlayer()));
     const missing = pending.filter((t) => inParty(withProgress(loadPlayer()), t) < 0);
     // "um Raichu, um Venonat ou um Ponyta"
@@ -876,13 +877,15 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     }
     const p = withProgress(loadPlayer());
     const done = [];
+    const fresh = new Set(); // uids recebidos agora
     for (const tr of pending) {
-      const i = inParty(p, tr);
+      const i = inParty(p, tr, fresh);
       if (i < 0) continue;
       const old = p.party[i];
       takeItem(old, p.bag, data); // o que segurava fica com o jogador
       const mon = { ...createPokemon(data.pokemon[tr.get], old.level, data), nickname: tr.nickname, met_at: new Date().toISOString(), gift: true };
       p.party[i] = mon;
+      fresh.add(mon.uid);
       markCaught(p.dex, mon);
       p.trades.push(tr.id);
       done.push(t('app.trade.pair', { old: old.nickname || name(tr.give), got: name(tr.get) }));
