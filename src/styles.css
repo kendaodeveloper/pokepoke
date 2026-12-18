@@ -626,6 +626,10 @@ img, .walker { image-rendering: pixelated; }
 .dex-sprite { width: 128px; height: 128px; }
 .dex-name { font: 16px/1.5 var(--px); }
 .dex-entry { margin: 0; font-size: 13px; }
+/* texto da Pokédex de cada versão: FR (vermelho) e LG (verde) */
+.dex-entry .ver { margin: 0 4px 0 0; }
+.ver-fr { background: #c62828; }
+.ver-lg { background: #2e7d32; }
 .dex-detail p { margin: 0; font-size: 12px; }
 .seg { display: flex; gap: 4px; }
 .seg .tab[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }

@@ -1,5 +1,7 @@
 // textos de app.js em pt e en (ver i18n.js)
 Object.assign(I18N.pt, {
+  'app.dex.fr': 'FireRed',
+  'app.dex.lg': 'LeafGreen',
   'app.pocket.machines': 'MTs e MOs',
   'app.use.taught': '{name} aprendeu {move}! Está em Outros movimentos, no Time.',
   'keys.title': 'Atalhos de teclado',
@@ -257,6 +259,8 @@ Object.assign(I18N.pt, {
   'app.wipe.center': '{lost} voltando para o Centro Pokémon de {place}.',
 });
 Object.assign(I18N.en, {
+  'app.dex.fr': 'FireRed',
+  'app.dex.lg': 'LeafGreen',
   'app.pocket.machines': 'TMs & HMs',
   'app.use.taught': '{name} learned {move}! It is in Other moves, on the Team screen.',
   'keys.title': 'Keyboard shortcuts',

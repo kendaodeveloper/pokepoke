@@ -1602,7 +1602,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       <strong class="dex-name">${p.display_name}</strong>
       <span class="types">${typeIcons(p.types)}</span>
       <span class="muted">${p.genus} · ${p.height_m.toLocaleString(LOCALE)} m · ${p.weight_kg.toLocaleString(LOCALE)} kg</span>
-      <p class="dex-entry">${p.dex_entry ?? ''}</p>
+      ${[['fr', 'FR', p.dex_entry], ['lg', 'LG', p.dex_entry_lg]].filter(([, , txt]) => txt).map(([cls, tag, txt]) =>
+        `<p class="dex-entry"><span class="ver ver-${cls}" title="${t(`app.dex.${cls}`)}">${tag}</span> ${txt}</p>`).join('')}
       <p class="muted"><strong>${t('app.dex.where')}</strong> ${where.length ? where.join(', ') : t('app.dex.evolution')}</p>`;
     box.querySelector('.dex-close').addEventListener('click', () => $('view-dex').classList.remove('has-detail'));
     box.querySelectorAll('[data-shiny]').forEach((b) => b.addEventListener('click', () => {

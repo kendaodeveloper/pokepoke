@@ -286,6 +286,7 @@ def main():
             "growth_rate": p["growth_rate"],
             "legendary": p["is_legendary"] or p["is_mythical"],
             "dex_entry": text(p["pokedex_entries"].get("firered")),
+            "dex_entry_lg": text(p["pokedex_entries"].get("leafgreen")),
             "evolution": evolution(p, ids),
             "learnset": learnset,
             "held_items": drops,
