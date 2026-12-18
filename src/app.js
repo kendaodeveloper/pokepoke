@@ -702,6 +702,22 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     return c && cellSecs(c[0], c[1]).includes(sec) ? c : kanto.sections[sec].cell;
   };
 
+  // cheat: CHEAT_CLICKS cliques seguidos no jogador (no mapa) dão o nível máximo de treinador e
+  // +CHEAT_ITEMS de cada item (item-chave e MO: 1), sem passar do máximo da mochila (addItem).
+  // Um clique em qualquer outro lugar zera a contagem
+  let cheatClicks = 0;
+  document.addEventListener('click', (e) => { if (e.target !== $('player')) cheatClicks = 0; }, true);
+  $('player').addEventListener('click', () => {
+    if (walking || ++cheatClicks < CHEAT_CLICKS) return;
+    cheatClicks = 0;
+    const p = withProgress(loadPlayer());
+    p.trainer_exp = Math.max(p.trainer_exp, data.growth[PLAYER_GROWTH][PLAYER_MAX_LEVEL - 1]);
+    for (const name of Object.keys(data.items)) addItem(p.bag, name, CHEAT_ITEMS, data);
+    savePlayer(p);
+    placePlayer();
+    toast(t('app.cheat.done', { lv: PLAYER_MAX_LEVEL, n: CHEAT_ITEMS }), 'good');
+  });
+
   function placePlayer() {
     const player = loadPlayer();
     // andando (walk), o sprite está a caminho: o save só muda na chegada

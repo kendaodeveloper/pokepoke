@@ -411,4 +411,7 @@ const TRAVEL_MS_PER_CELL = {
   surf: 200,                         // nas células de mar (SURF_SECS), com ou sem a Bicicleta
   fly: 50,                           // com a MO02 Voar na mochila (a mais rápida)
 };
+// cheat: cliques seguidos no jogador, no mapa, para o nível máximo de treinador e +CHEAT_ITEMS de cada item
+const CHEAT_CLICKS = 10;
+const CHEAT_ITEMS = 100;
 const SURF_SECS = ['MAPSEC_ROUTE_19', 'MAPSEC_ROUTE_20', 'MAPSEC_ROUTE_21', 'MAPSEC_SEAFOAM_ISLANDS'];
