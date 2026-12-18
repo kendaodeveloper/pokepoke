@@ -808,6 +808,10 @@ img, .walker { image-rendering: pixelated; }
   cursor: pointer;
 }
 .gray-catch img { image-rendering: pixelated; }
+/* ainda não está na Pokédex (ou é um shiny novo): a bola pisca em dourado */
+.gray-catch.is-wanted:not(:disabled) { animation: wanted .7s ease-in-out infinite alternate; }
+@keyframes wanted { to { background: #ffd54a; box-shadow: 0 0 0 3px rgba(255, 213, 74, .55); } }
+@media (prefers-reduced-motion: reduce) { .gray-catch.is-wanted:not(:disabled) { animation: none; background: #ffd54a; } }
 .gray-catch:hover:not(:disabled) { background: var(--tile-on); }
 .gray-catch:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .gray-catch:disabled { opacity: .45; cursor: not-allowed; }

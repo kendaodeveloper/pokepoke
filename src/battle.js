@@ -705,7 +705,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       const label = `${species(g.mon).display_name} · ${lv(g.mon.level)}`;
       return `<li class="gray${g.mon.uid === newUid ? ' is-new' : ''}" data-uid="${g.mon.uid}" title="${label}">
         <img src="${sprite(g.mon)}" alt="${label}" width="48" height="48">
-        <button type="button" class="gray-catch" data-catch="${g.mon.uid}" aria-label="${t('battle.grays.catch', { label })}"${ball && hasRoom(player) ? '' : ' disabled'}${hasRoom(player) ? '' : ` title="${t('battle.grays.pcFull', { max: PC_MAX })}"`}>
+        <button type="button" class="gray-catch${isNewCatch(g.mon, player.dex) ? ' is-wanted' : ''}" data-catch="${g.mon.uid}" aria-label="${t('battle.grays.catch', { label })}"${ball && hasRoom(player) ? '' : ' disabled'}${hasRoom(player) ? '' : ` title="${t('battle.grays.pcFull', { max: PC_MAX })}"`}>
           <img src="${icon}" alt="" width="24" height="24"></button>
       </li>`;
     }).join(''));
