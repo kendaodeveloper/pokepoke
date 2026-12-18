@@ -122,6 +122,7 @@ const OHKO_CHARGE_MULT = 1.25;
 const ITEM_CHARGE = 3;
 const ITEM_CHARGE_LEVEL = 50;
 const AUTO_HEAL_AT = 0.5;            // padrão da cura automática (HP abaixo de 50%); o jogador muda na batalha
+const AUTO_CATCH_DELAY = 0.5;        // s antes de cada bola da captura automática (÷ velocidade da batalha)
 const AUTO_CATCH_LEVEL = 25;         // captura automática: liberada a partir deste nível de treinador
 // velocidade da batalha (tudo: cargas dos golpes dos dois lados, status, captura automática) e o
 // nível de treinador que libera cada uma

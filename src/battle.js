@@ -437,7 +437,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       // nesse caso segue para o próximo pendente em vez de parar até a próxima derrota
       if (grays.includes(next) && wantsCatch(next.mon)) capture(next.mon.uid);
       autoCatch(); // o próximo pendente, se houver
-    }, 450 / speed());
+    }, (AUTO_CATCH_DELAY * 1000) / speed());
   }
 
   // gasta a 1ª bola habilitada (na ordem de prioridade) que o jogador tem
