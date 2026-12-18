@@ -33,8 +33,7 @@ const SPECIAL_METHODS = {
   gift: t('app.special.gift'), shop: t('app.special.shop'), 'npc-trade': t('app.special.trade'), static: t('app.special.static'),
   pokeflute: t('app.special.rare'), rare: t('app.special.rare'), event: t('app.special.event'),
 };
-// etiquetas de versão (Red/Blue/Yellow); sem etiqueta quando aparece nas três
-const VERSION_GROUPS = [{ tag: 'RBY', cls: 'rby', versions: ['red', 'blue', 'yellow'] }];
+// versões (Red/Blue/Yellow) na dica da chance de cada selvagem
 const VERSION_TAGS = { red: 'R', blue: 'B', yellow: 'Y' };
 const LEADER_ROLES = { gym: t('app.role.gym'), elite_four: t('app.role.elite_four'), champion: t('app.role.champion') };
 function rivalFor(l, player, trainers) {
@@ -567,10 +566,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   // no mapa, o subtítulo do cabeçalho diz onde o jogador está e, com o mouse num lugar, qual é
   let hovered = '';
   let walking = null; // andando até outro lugar (walk): o nome dele
-  let travelMode = 'walk'; // como está indo: 'walk', 'bike' (Bicicleta) ou 'fly' (MO02 Voar)
+  let travelMode = 'walk'; // como está indo: 'walk', 'bike' (Bicicleta), 'surf' (no mar) ou 'fly' (MO02 Voar)
   const drawSubtitle = () => {
     if ($('view-map').hidden) return;
-    $('subtitle').textContent = walking ? t({ fly: 'app.map.flying', bike: 'app.map.biking' }[travelMode] ?? 'app.map.going', { place: walking }) : hovered ? `${here()} · ${hovered}` : here();
+    $('subtitle').textContent = walking ? t({ fly: 'app.map.flying', bike: 'app.map.biking', surf: 'app.map.surfing' }[travelMode] ?? 'app.map.going', { place: walking }) : hovered ? `${here()} · ${hovered}` : here();
   };
 
   const trainerById = (id) => trainers.find((x) => x.id === id) || trainers.find((x) => x.id === DEFAULT_TRAINER);
@@ -599,9 +598,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     el.style.top = pct(gy + cy * cell + cell / 2 + 1 - el.dataset.sh, mapH);
   }
 
-  // clicar num lugar: o jogador anda até ele (em linha reta, a demora pela distância; com a
-  // Bicicleta, mais rápido) e, ao chegar, abre o painel. Lugar bloqueado, ou onde ele já está,
-  // abre na hora. Andando, outro clique no mapa não conta
+  // clicar num lugar: o jogador vai até ele e, ao chegar, abre o painel. Lugar bloqueado, ou onde
+  // ele já está, abre na hora. Andando, outro clique no mapa não conta
   function go(secs, btn) {
     if (walking) return;
     const p = withProgress(loadPlayer());
@@ -609,36 +607,92 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const sec = secs.includes(at) ? at : secs.find((s) => isUnlocked(s, p, data.growth));
     const from = playerCell(p);
     const to = [Number(btn.dataset.cx), Number(btn.dataset.cy)];
-    const dist = Math.hypot(to[0] - from[0], to[1] - from[1]);
-    if (!sec || sec === at || !dist) return openArea(secs, btn);
-    const mode = p.bag.hm02 > 0 ? 'fly' : p.bag.bicycle > 0 ? 'bike' : 'walk';
-    walk(to, from, travelMs(dist, p.bag), secName(sec), mode).then(() => openArea(secs, btn));
+    if (!sec || sec === at || (to[0] === from[0] && to[1] === from[1])) return openArea(secs, btn);
+    walk(legs(from, to, p), secName(sec)).then(() => openArea(secs, btn));
   }
-  // (mode 'fly': com a MO02 Voar o treinador vai pelo ar — sobe, sem passinhos; 'bike': passinhos rápidos)
-  function walk(to, from, ms, place, mode = 'walk') {
-    const el = $('player');
-    walking = place;
-    travelMode = mode;
-    drawSubtitle();
-    $('map').classList.add('is-walking');
-    $('map').classList.toggle('is-flying', mode === 'fly');
-    $('map').classList.toggle('is-biking', mode === 'bike');
-    // virado para onde anda: de lado (o quadro olha para a esquerda; espelhado, direita), de costas ou de frente
+
+  // trechos da viagem: [{ to, dir: [dx, dy], ms, mode }]. Com a MO02 Voar, um só, em linha reta;
+  // senão, pelo caminho da grade, um trecho por reta (mesma direção e mesmo modo: no mar, surfando)
+  function legs(from, to, p) {
     const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
-    const frame = Math.abs(dx) >= Math.abs(dy) ? 2 : dy < 0 ? 1 : 0;
-    el.style.backgroundPosition = `${frame * 50}% 0`;
-    el.style.transform = frame === 2 && dx > 0 ? 'scaleX(-1)' : '';
-    el.style.transition = `left ${ms}ms linear, top ${ms}ms linear`;
-    el.getBoundingClientRect(); // a transição parte da posição atual
-    moveSprite(el, to);
-    return new Promise((done) => setTimeout(() => {
-      el.style.transition = '';
-      el.style.transform = '';
-      el.style.backgroundPosition = '';
-      $('map').classList.remove('is-walking', 'is-flying', 'is-biking');
-      walking = null;
-      done();
-    }, ms));
+    if (p.bag.hm02 > 0) return [{ to, dir: [dx, dy], ms: Math.round(Math.hypot(dx, dy) * TRAVEL_MS_PER_CELL.fly), mode: 'fly' }];
+    const land = p.bag.bicycle > 0 ? 'bike' : 'walk';
+    const out = [];
+    const path = route(from, to, p);
+    for (let i = 1; i < path.length; i++) {
+      const [x, y] = path[i];
+      const dir = [x - path[i - 1][0], y - path[i - 1][1]];
+      const mode = cellSecs(x, y).some((s) => SURF_SECS.includes(s)) ? 'surf' : land;
+      const leg = out[out.length - 1];
+      if (leg && leg.mode === mode && leg.dir[0] === dir[0] && leg.dir[1] === dir[1]) {
+        leg.to = [x, y];
+        leg.ms += TRAVEL_MS_PER_CELL[mode];
+      } else out.push({ to: [x, y], dir, ms: TRAVEL_MS_PER_CELL[mode], mode });
+    }
+    return out;
+  }
+
+  // caminho mais curto pela grade (só para os lados, em cima e embaixo), de célula em célula: pelas
+  // que têm algum lugar liberado (se não der, por qualquer uma com lugar). Lista de [cx, cy]
+  const STEPS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  function route(from, to, p) {
+    const open = (x, y) => cellSecs(x, y).some((s) => isUnlocked(s, p, data.growth));
+    return pathOn(from, to, open) ?? pathOn(from, to, (x, y) => cellSecs(x, y).length > 0) ?? [from, to];
+  }
+  function pathOn([fx, fy], [tx, ty], ok) {
+    // distância (em passos) de cada célula até o destino
+    const dist = Array.from({ length: rows }, () => Array(cols).fill(Infinity));
+    const at = (x, y) => (x < 0 || y < 0 || x >= cols || y >= rows ? Infinity : dist[y][x]);
+    dist[ty][tx] = 0;
+    const queue = [[tx, ty]];
+    for (const [x, y] of queue) {
+      for (const [dx, dy] of STEPS) {
+        const [nx, ny] = [x + dx, y + dy];
+        if (at(nx, ny) !== Infinity || nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
+        if (!ok(nx, ny) && !(nx === fx && ny === fy)) continue;
+        dist[ny][nx] = dist[y][x] + 1;
+        queue.push([nx, ny]);
+      }
+    }
+    if (at(fx, fy) === Infinity) return null;
+    // da origem, sempre para uma célula mais perto; na mesma direção enquanto der (menos curvas)
+    const path = [[fx, fy]];
+    let dir = null;
+    for (let [x, y] = [fx, fy]; x !== tx || y !== ty;) {
+      const next = STEPS.filter(([dx, dy]) => at(x + dx, y + dy) === dist[y][x] - 1);
+      dir = next.includes(dir) ? dir : next[0];
+      [x, y] = [x + dir[0], y + dir[1]];
+      path.push([x, y]);
+    }
+    return path;
+  }
+
+  const MODE_CLASS = { fly: 'is-flying', bike: 'is-biking', surf: 'is-surfing' };
+  // anda os trechos, um depois do outro ('fly': pelo ar, sem passinhos; 'bike': passinhos rápidos;
+  // 'surf': meio dentro d'água, balançando)
+  async function walk(legs, place) {
+    const el = $('player');
+    const map = $('map');
+    walking = place;
+    map.classList.add('is-walking');
+    for (const { to, dir: [dx, dy], ms, mode } of legs) {
+      travelMode = mode;
+      drawSubtitle();
+      for (const [m, cls] of Object.entries(MODE_CLASS)) map.classList.toggle(cls, mode === m);
+      // virado para onde anda: de lado (o quadro olha para a esquerda; espelhado, direita), de costas ou de frente
+      const frame = Math.abs(dx) >= Math.abs(dy) ? 2 : dy < 0 ? 1 : 0;
+      el.style.backgroundPosition = `${frame * 50}% 0`;
+      el.style.transform = frame === 2 && dx > 0 ? 'scaleX(-1)' : '';
+      el.style.transition = `left ${ms}ms linear, top ${ms}ms linear`;
+      el.getBoundingClientRect(); // a transição parte da posição atual
+      moveSprite(el, to);
+      await new Promise((done) => setTimeout(done, ms));
+    }
+    el.style.transition = '';
+    el.style.transform = '';
+    el.style.backgroundPosition = '';
+    map.classList.remove('is-walking', 'is-flying', 'is-biking', 'is-surfing');
+    walking = null;
   }
 
   // posição do jogador: a célula salva (se for da seção) ou a célula principal da seção
@@ -929,14 +983,6 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(); });
 
-  const versionTag = (versions) => {
-    if (!versions) return ''; // aparece em todas as versões
-    return VERSION_GROUPS.map(({ tag, cls, versions: group }) => {
-      const has = group.filter((v) => versions.includes(v));
-      if (has.length === group.length) return `<span class="ver ver-${cls}">${tag}</span>`;
-      return has.map((v) => `<span class="ver ver-${v}">${VERSION_TAGS[v]}</span>`).join('');
-    }).join('');
-  };
   const levels = (min, max) => (min === max ? lvText(min) : t('app.lvRange', { min, max }));
   // chance igual em todas as versões (e áreas): "40%"; senão a faixa entre elas: "5–35%"
   const chance = (cs) => {
@@ -949,15 +995,14 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     Object.entries(c).map(([v, x]) => `${VERSION_TAGS[v]} ${x}%`).join(' · ');
   let caughtIds = new Set(); // espécies da Pokédex do jogador, atualizado a cada renderArea
   // `missing`: o que falta para ele aparecer (a vara de pesca); deixa o card cinza
-  const monHtml = (id, line1, line2, versions, hint, where = [], missing = null) => {
+  const monHtml = (id, line1, line2, hint, where = [], missing = null) => {
     const p = data.pokemon[id];
     const caught = caughtIds.has(id);
     return `<li class="mon${missing ? ' off' : ''}" title="${p.display_name}${caught ? t('app.mon.caughtSuffix') : ''}${missing ? t('app.mon.needsSuffix', { item: missing }) : ''}">
       <span class="picon" style="background-image:url(${p.images.icon})"></span>
       <span class="mon-name">${p.display_name}${caught ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('app.mon.caught')}" width="12" height="12">` : ''}</span>
       <span class="mon-info"${hint ? ` title="${hint}"` : ''}><span class="nw">${line1}</span>${line2 ? ` · <span class="nw">${line2}</span>` : ''}</span>
-      ${versions || where.length ? `<span class="mon-vers">${versions ? versionTag(versions) : ''}${
-        where.map((w) => `<span class="ver ver-area">${w}</span>`).join('')}</span>` : ''}</li>`;
+      ${where.length ? `<span class="mon-vers">${where.map((w) => `<span class="ver ver-area">${w}</span>`).join('')}</span>` : ''}</li>`;
   };
 
   const leaderHtml = (base) => {
@@ -997,12 +1042,11 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     for (const area of areas) {
       for (const m of area.methods[key] || []) {
         let e = byId.get(m.id);
-        if (!e) byId.set(m.id, e = { id: m.id, min: m.min, max: m.max, chances: [], where: [], versions: [] });
+        if (!e) byId.set(m.id, e = { id: m.id, min: m.min, max: m.max, chances: [], where: [] });
         e.min = Math.min(e.min, m.min);
         e.max = Math.max(e.max, m.max);
         e.chances.push([area.name, m.chance]);
         e.where.push(area.name);
-        e.versions = e.versions && m.versions ? [...new Set([...e.versions, ...m.versions])] : null;
       }
     }
     return [...byId.values()];
@@ -1023,20 +1067,20 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       if (!mons.length) continue;
       const missing = hasRodFor(key, bag) ? null : data.items[RODS[key]].display_name;
       groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) => monHtml(m.id, levels(m.min, m.max),
-        chance(m.chances.map(([, c]) => c)), m.versions,
+        chance(m.chances.map(([, c]) => c)),
         m.chances.map(([area, c]) => (multi ? `${area}: ` : '') + chanceTitle(c)).join('\n'),
         multi && m.where.length < areas.length ? m.where : [], missing)).join('')}</ul>`);
     }
     // selvagens raros daqui que os dados do jogo não listam (ver RARE_WILDS)
     const rares = RARE_WILDS.filter((r) => r.secs.includes(sec) && !special.some((s) => s.id === r.id))
-      .map((r) => ({ id: r.id, method: 'rare', level: r.level, versions: null }));
+      .map((r) => ({ id: r.id, method: 'rare', level: r.level }));
     // os vendidos no Poké Mart (SHOP_MONS) aparecem como "Loja", não como o presente do jogo
     const sold = (s) => (SHOP_MONS[sec]?.some((m) => m.id === s.id) ? { ...s, method: 'shop' } : s);
     // trocas: as do FireRed (TRADES) no lugar das do Red/Blue/Yellow que vêm nos dados
     const trades = TRADES.filter((t) => t.sec === sec)
-      .map((tr) => monHtml(tr.get, SPECIAL_METHODS['npc-trade'], t('app.area.tradeFor', { name: data.pokemon[tr.give].display_name })));
+      .map((tr) => monHtml(tr.get, SPECIAL_METHODS['npc-trade'], data.pokemon[tr.give].display_name));
     const others = [...special.filter((s) => s.method !== 'npc-trade').map(sold), ...rares]
-      .map((s) => monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, lvText(s.level), s.versions));
+      .map((s) => monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, lvText(s.level)));
     if (trades.length || others.length) {
       groups.push(`<h3>${t('app.area.special')}</h3><ul class="mons">${[...others, ...trades].join('')}</ul>`);
     }

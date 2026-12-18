@@ -352,6 +352,9 @@ img, .walker { image-rendering: pixelated; }
 .is-flying .player { animation: fly .6s ease-in-out infinite alternate; }
 .is-biking .player { animation-duration: .15s; } /* de bicicleta: os passinhos mais rápidos */
 @keyframes fly { from { translate: 0 -30%; } to { translate: 0 -45%; } }
+/* surfando (células de mar): sem passinhos, meio dentro d'água e balançando nas ondas */
+.is-surfing .player { animation: surf .5s ease-in-out infinite alternate; clip-path: inset(0 0 30% 0); }
+@keyframes surf { from { translate: 0 15%; } to { translate: 0 22%; } }
 @keyframes blink { to { opacity: .45; } }
 
 .area {
@@ -390,8 +393,10 @@ img, .walker { image-rendering: pixelated; }
 .leader-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
 .leader-name .type-badge { min-width: 0; margin-left: 4px; }
 .leader-team { display: flex; flex-wrap: wrap; gap: 2px; }
+/* botão e ✓ centrados numa faixa de 48px à direita, espelhando o retrato (.leader-pic) à esquerda:
+   margin-right = (48 − largura) / 2 */
 .leader-fight {
-  flex: none; margin-left: auto; display: grid; place-items: center; width: 30px; height: 30px; padding: 0;
+  flex: none; margin-left: auto; margin-right: 9px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0;
   color: #fff; background: #8a4fbf; border: 3px solid var(--line); border-radius: 8px; /* o roxo do botão da Liga */
   box-shadow: 2px 2px 0 var(--shadow); cursor: pointer;
 }
@@ -399,7 +404,7 @@ img, .walker { image-rendering: pixelated; }
 .leader-fight:hover:not(:disabled) { filter: brightness(1.15); }
 .leader-fight:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; filter: grayscale(1); }
 .leader-fight:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
-.leader-done { flex: none; margin-left: auto; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #2e9d5b; color: #fff; font-size: 12px; font-weight: 700; }
+.leader-done { flex: none; margin-left: auto; margin-right: 14px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #2e9d5b; color: #fff; font-size: 12px; font-weight: 700; }
 .team-mon { position: relative; width: 32px; height: 32px; }
 .team-mon .picon { display: block; }
 .team-mon small { position: absolute; right: -2px; bottom: -2px; font: 8px/1 var(--px); color: var(--ink); background: var(--panel); border-radius: 3px; padding: 1px 2px; }
@@ -435,11 +440,7 @@ img, .walker { image-rendering: pixelated; }
 .mon-vers { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px; }
 .mon-vers .ver { margin-left: 0; }
 .ver { display: inline-block; margin-left: 4px; padding: 0 3px; border-radius: 3px; font: 8px/1.5 var(--px); color: #fff; vertical-align: middle; }
-.ver-red { background: #c62828; }
-.ver-blue { background: #2f5fbf; }
-.ver-yellow { background: #d9a400; color: #1f2430; }
 .ver-area { background: var(--line); color: var(--panel); }
-.ver-rby { background: linear-gradient(90deg, #c62828 33%, #2f5fbf 33% 66%, #d9a400 66%); }
 
 /* --- 4. telas do menu (Time, Pokédex, Mochila, Treinador) -------------------------- */
 

@@ -403,7 +403,12 @@ const CENTERS = [                    // seções que curam o time e viram ponto 
 
 // --- viagem no mapa ------------------------------------------------------------------------
 
-// viagem no mapa: o jogador anda em linha reta até o lugar; a demora é por célula do mapa
-const WALK_MS_PER_CELL = 300;
-const BIKE_MS_PER_CELL = 120;
-const FLY_MS_PER_CELL = 50;          // com a MO02 Voar na mochila (a mais rápida)        // com a Bicicleta na mochila
+// viagem no mapa: a pé, de Bicicleta ou surfando, o jogador segue as células do mapa (para os lados,
+// em cima e embaixo); com a MO02 Voar, vai em linha reta. A demora é por célula
+const TRAVEL_MS_PER_CELL = {
+  walk: 300,
+  bike: 120,                         // com a Bicicleta na mochila
+  surf: 200,                         // nas células de mar (SURF_SECS), com ou sem a Bicicleta
+  fly: 50,                           // com a MO02 Voar na mochila (a mais rápida)
+};
+const SURF_SECS = ['MAPSEC_ROUTE_19', 'MAPSEC_ROUTE_20', 'MAPSEC_ROUTE_21', 'MAPSEC_SEAFOAM_ISLANDS'];
