@@ -347,6 +347,14 @@ const TYPE_ITEMS = {                 // item → tipo cujos golpes ficam mais fo
   'never-melt-ice': 'ice', 'dragon-fang': 'dragon', 'black-glasses': 'dark',
 };
 const TYPE_ITEM_MULT = 1.2;          // +20% de dano nos golpes do tipo do item
+// itens de uma espécie só (3ª geração): Thick Club (Atq ×2 de Cubone/Marowak), Metal Powder (Def ×2
+// do Ditto sem Transform) e Stick (crítico +2 do Farfetch'd)
+const SPECIES_ITEMS = {
+  'thick-club': { species: [104, 105], stat: 'atk' }, 'metal-powder': { species: [132], stat: 'def' }, stick: { species: [83], crit: 2 },
+};
+const SPECIES_ITEM_MULT = 2;
+const FOCUS_BAND = 'focus-band';
+const FOCUS_BAND_CHANCE = 0.1;       // Focus Band: chance de aguentar com 1 PS um golpe que derrubaria
 // vitaminas: +10 EVs no atributo, até 100 por vitamina em cada um e 510 no total (como no jogo)
 const VITAMINS = { 'hp-up': 'hp', protein: 'atk', iron: 'def', calcium: 'spa', zinc: 'spd', carbos: 'spe' };
 const VITAMIN_EVS = 10;

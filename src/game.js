@@ -19,7 +19,14 @@ const swapDelay = (trainerLv) => byTrainerLv(SWAP_DELAY_START, SWAP_DELAY_END, t
 // espera (s) para poder sair da batalha de selvagens (botão do Mapa), pelo nível do treinador
 const leaveDelay = (trainerLv) => byTrainerLv(LEAVE_DELAY_START, LEAVE_DELAY_END, trainerLv);
 // item de segurar (Ovo da Sorte, itens de tipo)?
-const isHoldItem = (name) => name === LUCKY_EGG || !!TYPE_ITEMS[name];
+const isHoldItem = (name) => name === LUCKY_EGG || !!TYPE_ITEMS[name] || !!SPECIES_ITEMS[name] || name === FOCUS_BAND;
+// o item que vale na batalha (o Knock Off derruba até o fim dela)
+const heldItem = (b) => (b.vol?.knockedOff ? null : b.mon.held ?? null);
+// item de uma espécie só que serve para este lutador (o Transform desliga)
+const speciesItem = (b) => {
+  const it = SPECIES_ITEMS[heldItem(b)];
+  return it && it.species.includes(b.mon.species) && !b.vol?.transform ? it : null;
+};
 const STAT_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 const VERSIONS = ['red', 'blue', 'yellow'];
 
@@ -378,10 +385,10 @@ function attack(att, def, name, data, rng = Math.random, sure = false) {
   let damage = 0;
   let crit = false;
   for (let k = 0; k < n; k++) {
-    const c = rng() < CRIT_RATES[Math.min((mv.effects?.crit_rate ?? 0) + (att.vol?.focus ? 2 : 0), CRIT_RATES.length - 1)]; // Focus Energy: +2
+    const c = rng() < CRIT_RATES[Math.min((mv.effects?.crit_rate ?? 0) + (att.vol?.focus ? 2 : 0) + (speciesItem(att)?.crit ?? 0), CRIT_RATES.length - 1)]; // Focus Energy: +2
     const base = Math.floor(Math.floor((Math.floor((2 * att.mon.level) / 5 + 2) * power * a) / d) / 50) + 2;
     const roll = (85 + Math.floor(rng() * 16)) / 100; // 85–100%
-    const held = TYPE_ITEMS[att.mon.held] === mv.type ? TYPE_ITEM_MULT : 1; // item de tipo segurado
+    const held = TYPE_ITEMS[heldItem(att)] === mv.type ? TYPE_ITEM_MULT : 1; // item de tipo segurado
     // Reflect / Light Screen do alvo: metade (o crítico ignora); sol e chuva: Fogo e Água
     const screen = !c && def.vol?.[mv.damage_class === 'special' ? 'lightScreen' : 'reflect'] ? 0.5 : 1;
     const mult = stab(mv, typesOf(att, data)) * eff * (c ? CRIT_MULT : 1) * roll * held * screen
@@ -408,7 +415,7 @@ const sportMult = (att, def, type) => ((type === 'electric' && (att.vol?.mudSpor
 // - Causam dano, mas sem a parte especial (fica como golpe comum):
 //   carga/2 turnos: viram carga mais longa (CHARGE_MOVES) · recarga: hyper-beam (o PP 5 já faz o papel)
 //   (Thrash/Petal Dance/Outrage, Rollout/Fury Cutter e Uproar não prendem quem usa no golpe)
-//   outros: pursuit (ninguém troca), knock-off, covet, thief (não roubam item)
+//   outros: pursuit (ninguém troca); thief/covet do adversário não roubam do jogador
 //
 // Status (mon.status = { id, turns?, n? }) fica no Pokémon, também fora da batalha, até o
 // Centro Pokémon ou um item; andar pelo mapa não faz nada. O resto (estágios de atributo,
@@ -437,7 +444,7 @@ const hitCount = (fx, rng) => (!fx?.max_hits ? 1 : fx.min_hits === fx.max_hits ?
 // atributo na batalha: estágios, paralisia (velocidade) e queimadura (ataque)
 function battleStat(b, key) {
   const st = b.mon.status?.id;
-  return b.stats[key] * stageMult(stage(b, key)) * (key === 'spe' && st === 'par' ? PARALYSIS_SPEED : 1)
+  return b.stats[key] * stageMult(stage(b, key)) * (speciesItem(b)?.stat === key ? SPECIES_ITEM_MULT : 1) * (key === 'spe' && st === 'par' ? PARALYSIS_SPEED : 1)
     * (key === 'atk' && st === 'brn' ? BURN_ATTACK : 1);
 }
 // Toxic vira veneno comum ao sair da luta (trocar, capturar, batalha nova), como no jogo: o
@@ -459,7 +466,7 @@ const AILMENT_LABELS = {
 const MOVE_NOTES = ['tri-attack', 'dream-eater', 'stockpile', 'swallow', 'synthesis', 'moonlight', 'flame-wheel',
   'self-destruct', 'explosion', 'jump-kick', 'high-jump-kick', 'pay-day', 'fake-out', 'snore', 'sleep-talk', 'metronome',
   'mirror-move', 'false-swipe', 'rapid-spin', 'brick-break', 'thrash', 'petal-dance', 'outrage', 'rage', 'uproar',
-  'focus-punch', 'secret-power'];
+  'focus-punch', 'secret-power', 'thief', 'covet', 'knock-off'];
 function effectLabel(mv) {
   const fx = mv.effects ?? {};
   const out = [];
@@ -651,6 +658,11 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
         out.stages.push({ self: false, key: what, change: -1 });
       }
     } else if (inflict(def, what, data, rng)) out.status = what;
+  }
+  // Knock Off: o item do alvo não vale até o fim da batalha
+  if (name === 'knock-off' && hit.damage > 0 && heldItem(def)) {
+    out.knockedOff = heldItem(def);
+    def.vol.knockedOff = true;
   }
   // Rapid Spin: solta quem usa de preso e do Leech Seed
   if (name === 'rapid-spin' && hit.damage > 0 && (att.vol.trap || att.vol.seeded)) {
@@ -975,7 +987,15 @@ function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null,
     const top = Math.max(row.min, Math.min(row.max, maxLevel));
     level = row.min + Math.floor(rng() * (top - row.min + 1));
   }
-  return createPokemon(data.pokemon[id], Math.min(level, MAX_LEVEL), data, rng, { shinyChance: shinyChanceFor(id, chain), ivRolls: ivRollsFor(id, chain) });
+  const mon = createPokemon(data.pokemon[id], Math.min(level, MAX_LEVEL), data, rng, { shinyChance: shinyChanceFor(id, chain), ivRolls: ivRollsFor(id, chain) });
+  const held = rollHeld(data.pokemon[id].held_items, rng);
+  if (held) mon.held = held;
+  return mon;
+}
+// item que o selvagem segura, pela chance da espécie (FireRed: 50% o comum, 5% o raro); capturado, vem com ele
+function rollHeld(list, rng) {
+  let r = rng() * 100;
+  return list.find((h) => (r -= h.rarity) < 0)?.item ?? null;
 }
 
 // --- captura e Pokédex ---

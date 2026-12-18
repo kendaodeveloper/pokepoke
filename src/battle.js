@@ -310,6 +310,18 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       if (fx.failed) feedback(other, { text: t('battle.fx.failed') });
       if (fx.defCured) statusNote(def, `${who(def)} ${STATUS[fx.defCured].cure}`); // Fogo descongela, Uproar acorda
       if (fx.spun) feedback(side, { text: t('battle.fx.spun') });
+      if (fx.knockedOff) {
+        feedback(other, { text: t('battle.fx.knockedOff', { item: data.items[fx.knockedOff].display_name }) });
+        if (!def.isMe) drawFoeInfo();
+      }
+      // Thief / Covet do jogador: o item do alvo vai para a mochila
+      if ((name === 'thief' || name === 'covet') && att.isMe && hit.damage > 0 && heldItem(def) && addItem(player.bag, def.mon.held, 1, data)) {
+        const item = data.items[def.mon.held].display_name;
+        delete def.mon.held;
+        feedback(side, { text: `+${item}` });
+        note(t('battle.log.stole', { item, name: who(def) }), 'good');
+        drawFoeInfo();
+      }
       if (fx.newType) feedback(side, { text: t('battle.fx.newType', { type: TYPE_LABELS[fx.newType] ?? fx.newType }) }); // Conversion, Camouflage
       if (fx.transformed) { // Transform: recomeça o ciclo com os golpes copiados
         att.cd.i = 0;
@@ -385,6 +397,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (b.vol.endure && damage >= hpGet(b)) {
       b.vol.endure = false;
       feedback(side, { text: t('game.fx.endured') });
+      return hpGet(b) - 1;
+    }
+    if (damage >= hpGet(b) && heldItem(b) === FOCUS_BAND && Math.random() < FOCUS_BAND_CHANCE) {
+      feedback(side, { text: t('battle.fx.focusBand') });
       return hpGet(b) - 1;
     }
     return damage;
@@ -903,7 +919,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     $('battle-foe-info').innerHTML = `
       <span class="fighter-name">${player.dex.caught.includes(foe.mon.species)
         ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('battle.foe.caught')}" title="${t('battle.foe.caught')}" width="12" height="12">` : ''}<span>${species(foe.mon).display_name}${foe.mon.shiny ? ' ✨' : ''}</span>
-        <span class="muted">${lv(foe.mon.level)}</span>${statusBadge(foe.mon)}</span>
+        <span class="muted">${lv(foe.mon.level)}</span>${statusBadge(foe.mon)}${heldItem(foe) ? `<img class="held-icon" src="${data.items[foe.mon.held].image}" alt="" title="${
+          t('battle.foe.holding', { item: data.items[foe.mon.held].display_name })}" width="16" height="16">` : ''}</span>
       <span class="bar hp"><span id="foe-hp"></span></span>`;
   }
 
