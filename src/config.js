@@ -118,10 +118,10 @@ const CRIT_RATES = [1 / 16, 1 / 8, 1 / 4, 1 / 3, 1 / 2]; // por estágio de crí
 const MULTI_HITS = [2, 2, 2, 3, 3, 3, 4, 5]; // 2–5 acertos: 37,5% / 37,5% / 12,5% / 12,5%
 const OHKO_BASE_ACCURACY = 30;
 const OHKO_CHARGE_MULT = 1.25;
-// cura automática: o item carrega antes de ser usado (como um golpe): ITEM_CHARGE s no Nv. 1 de
-// treinador, ÷ (1 + nível / ITEM_CHARGE_LEVEL) — Nv. 50: metade; Nv. 100: um terço
-const ITEM_CHARGE = 3;
-const ITEM_CHARGE_LEVEL = 50;
+// cura automática: o item carrega antes de ser usado (como um golpe), em s: de ITEM_CHARGE_START no
+// Nv. 1 de treinador até ITEM_CHARGE_END no Nv. máximo, em linha reta (Nv. 50: ~5,3 s)
+const ITEM_CHARGE_START = 7.5;
+const ITEM_CHARGE_END = 3;
 const AUTO_HEAL_AT = 0.5;            // padrão da cura automática (HP abaixo de 50%); o jogador muda na batalha
 const AUTO_CATCH_DELAY = 0.5;        // s antes de cada bola da captura automática (÷ velocidade da batalha)
 const AUTO_CATCH_LEVEL = 25;         // captura automática: liberada a partir deste nível de treinador

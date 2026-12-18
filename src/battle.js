@@ -98,7 +98,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     player.party.forEach(calmPoison);
     chosen = null;
     log.length = 0; // batalha nova: o registro começa do zero
-    healT = null;
     drawHeader();
 
     // palco com o cenário: o selvagem na plataforma de cima, o do jogador na de baixo; ao
@@ -511,17 +510,16 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       && (firstUsable(player.potion_prefs, player.bag) || firstUsable(player.cure_prefs.filter((p) => POTIONS[p.item]), player.bag));
     return cure || potion ? { cure, potion } : null;
   }
-  // a cura automática não é na hora: precisando, carrega como um golpe (itemCharge, mais rápido
-  // com o nível do treinador e na velocidade da batalha) e só no fim usa. Parou de precisar
-  // (curou, trocou, desligou), a carga recomeça do zero na próxima vez
-  let healT = null;    // s até usar o item (null: nada carregando)
-  let healFull = 0;    // carga inteira (para a barrinha)
+  // a cura automática carrega como um golpe (itemCharge, mais rápido com o nível do treinador e
+  // na velocidade da batalha) e fica cheia esperando: na próxima vez que precisar, usa na hora e
+  // volta a carregar do zero. Desligada, a carga zera (religou: carrega de novo)
+  let healCharge = 0;  // s carregados (até itemCharge)
   function healTick(me, dt) {
-    if (!healPlan(me)) return void (healT = null);
-    if (healT == null) healT = healFull = itemCharge(tLevel());
-    healT -= dt;
-    if (healT > 0) return;
-    healT = null;
+    if (!player.auto.heal) return void (healCharge = 0);
+    const full = itemCharge(tLevel());
+    healCharge = Math.min(full, healCharge + dt);
+    if (healCharge < full || !healPlan(me)) return;
+    healCharge = 0;
     autoHeal(me);
   }
 
@@ -932,7 +930,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     const foe = queue[0];
     if (!foe) return; // acabou (cartão de vitória na tela): nada a desenhar
     const charge = $('battle-heal-charge'); // carga da cura automática
-    if (charge) charge.style.width = healT == null ? '0%' : pct(healFull - healT, healFull);
+    if (charge) charge.style.width = pct(healCharge, itemCharge(tLevel()));
     const max = myStats(me).hp;
     $('foe-hp').style.width = pct(foe.hp, foe.stats.hp);
     // o PS do que está lutando muda a cada golpe: só o card dele é atualizado
