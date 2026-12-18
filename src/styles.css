@@ -583,12 +583,18 @@ img, .walker { image-rendering: pixelated; }
 /* habilidade em duas linhas sempre: o nome e, embaixo, a descrição (numa linha; a dica tem o texto todo) */
 .sum-ability { margin: 0; display: grid; font-size: 13px; }
 .sum-ability > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* item segurado: no resumo (com o botão de tirar) e na escolha da mochila */
-.sum-held { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; }
-.sum-held img, .held-icon { image-rendering: pixelated; }
-.sum-take { width: 22px; height: 22px; padding: 0; display: grid; place-items: center; }
+/* 1ª linha do resumo: o nº da Pokédex e, no canto direito, o item segurado (com o botão de tirar) */
+.sum-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
+.sum-held { margin: 0; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.sum-held strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sum-held img, .held-slot img { flex: none; image-rendering: pixelated; }
+.sum-take { flex: none; width: 22px; height: 22px; padding: 0; display: grid; place-items: center; }
 .sum-take svg { width: 10px; height: 10px; fill: currentColor; }
-.held-icon { width: 14px; height: 14px; margin-left: 3px; vertical-align: -2px; }
+/* sem item: o espaço vazio dele, tracejado */
+.held-slot { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; }
+.held-slot:empty { border: 2px dashed var(--line); }
+/* no card da mochila: fixo no canto de cima à direita */
+.bag-mon-held { position: absolute; top: 4px; right: 4px; width: 16px; height: 16px; }
 .moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .moves li { display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: var(--tile); border-radius: 6px; font-size: 13px; }
 .mv-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -679,7 +685,7 @@ img, .walker { image-rendering: pixelated; }
 /* os 6 do time (3×2), cada um com o botão do item selecionado (Usar ou Segurar) */
 .bag-party { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .bag-mon {
-  min-width: 0; display: grid; justify-items: center; gap: 3px; padding: 6px 4px;
+  position: relative; min-width: 0; display: grid; justify-items: center; gap: 3px; padding: 6px 4px;
   background: var(--tile); border-radius: 8px; text-align: center;
 }
 .bag-mon.empty { background: transparent; border: 2px dashed var(--tile); min-height: 96px; }

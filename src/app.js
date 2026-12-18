@@ -1583,20 +1583,26 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const known = new Set(mon.moves.map((m) => m.name));
     const others = [...new Set([...lineMoves(p, mon.level, data), ...(mon.tm_moves ?? [])])].filter((n) => !known.has(n)); // + MTs/MOs
     const otherMoves = others.map((n) => moveLi(data.moves[n], `data-move="${n}" draggable="true" title="${t('app.team.dragOther')}"`)).join('');
+    // item segurado, no canto de cima à direita (sempre: sem item, o espaço vazio dele)
+    const heldIt = mon.held && data.items[mon.held];
+    const heldHtml = `<p class="sum-held"><span class="muted">${t('app.team.holding')}:</span>${heldIt
+      ? `<img src="${heldIt.image}" alt="" width="20" height="20"><strong>${heldIt.display_name}</strong>
+        <button type="button" class="pager-btn sum-take" data-act="take" title="${t('app.team.take')}" aria-label="${t('app.team.take')}">${RELEASE_ICON}</button>`
+      : `<span class="held-slot" role="img" title="${t('app.team.holdingNone')}" aria-label="${t('app.team.holdingNone')}"></span>`}</p>`;
     return {
       head: `<div class="sum-head t-head">
         <img class="sum-sprite" src="${mon.shiny ? p.images.shiny : p.images.front}" alt="" width="64" height="64">
         <div class="sum-id">
-          <span class="dex-no">${t('app.dexNo', { n: pad3(p.id) })}${mon.shiny ? ' · ✨' : ''}</span>
+          <div class="sum-top">
+            <span class="dex-no">${t('app.dexNo', { n: pad3(p.id) })}${mon.shiny ? ' · ✨' : ''}</span>
+            ${heldHtml}
+          </div>
           <strong class="sum-name">${mon.nickname || p.display_name} ${gender}</strong>
           <span class="types">${typeIcons(p.types)}</span>
           <span class="muted">${lvText(mon.level)} · ${nature?.display_name ?? ''}${statusBadge(mon)}</span>
           <span class="sum-cp"><strong>CP ${combatPower(mon, data)}</strong> ${starsHtml(ivStars(mon))}</span>
           ${xpBar(monCapped(mon, data, levelCap(player.location || data.kanto.start, null)), `${expPct}%`, t('app.team.exp', { exp: mon.exp, next: hi }))}
           <p class="sum-ability" title="${ability?.description ?? ''}"><strong>${ability?.display_name ?? mon.ability}</strong>${ability?.description ? `<span class="muted">${ability.description}</span>` : ''}</p>
-          ${mon.held ? `<p class="sum-held"><span class="muted">${t('app.team.holding')}:</span>
-            <img src="${data.items[mon.held].image}" alt="" width="20" height="20"><strong>${data.items[mon.held].display_name}</strong>
-            <button type="button" class="pager-btn sum-take" data-act="take" title="${t('app.team.take')}" aria-label="${t('app.team.take')}">${RELEASE_ICON}</button></p>` : ''}
         </div>
       </div>`,
       stats: `<div class="t-stats" role="group" aria-label="${t('app.team.stats')}">${statCells}</div>`,
@@ -1763,7 +1769,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       return `<li class="bag-mon${isAlive(m) ? '' : ' out'}" title="${tip}">
           <span class="picon" style="background-image:url(${sp.images.icon})"></span>
           <span class="bag-mon-name">${m.nickname || sp.display_name}${m.shiny ? ' ✨' : ''}</span>
-          <span class="bag-mon-lv">${lvText(m.level)}${statusBadge(m)}${heldIt ? `<img class="held-icon" src="${heldIt.image}" alt="" width="16" height="16">` : ''}</span>
+          <span class="held-slot bag-mon-held">${heldIt ? `<img src="${heldIt.image}" alt="" width="16" height="16">` : ''}</span>
+          <span class="bag-mon-lv">${lvText(m.level)}${statusBadge(m)}</span>
           <span class="bar hp"><span style="width:${Math.round((hp / max) * 100)}%"></span></span>
           ${it && usableItem(it) ? `<button type="button" class="btn bag-mon-use" data-use="${i}"${ok ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button>`
     : `<span class="btn bag-mon-use is-off" aria-hidden="true">${t('app.bag.use')}</span>`}</li>`;
