@@ -37,6 +37,7 @@ Object.assign(I18N.pt, {
   'html.about.disclaimer': 'Projeto de fã, sem fins de representação oficial.<br>Pokémon é marca registrada de Nintendo, Game Freak, Creatures e The Pokémon Company — não somos afiliados a eles.',
   'html.about.coffee': 'Gostou? Pague-me um café. ☕',
   'html.about.qrAlt': 'QR Code do Pix da Lunar Bits Tecnologia',
+  'html.about.keys': 'Aperte ? para ver os atalhos de teclado.',
   'html.about.scan': 'Aponte a câmera do app do banco · Pix',
   'html.about.copyPix': 'Copiar Pix',
   // rodapé: áudio e resetar
@@ -80,6 +81,7 @@ Object.assign(I18N.en, {
   'html.about.disclaimer': 'Fan project, not an official representation.<br>Pokémon is a registered trademark of Nintendo, Game Freak, Creatures and The Pokémon Company — we are not affiliated with them.',
   'html.about.coffee': 'Enjoyed it? Buy me a coffee ☕',
   'html.about.qrAlt': 'Lunar Bits Tecnologia Pix QR code',
+  'html.about.keys': 'Press ? to see the keyboard shortcuts.',
   'html.about.scan': "Point your bank app's camera · Pix",
   'html.about.copyPix': 'Copy Pix',
   'html.audio.group': 'Sound',

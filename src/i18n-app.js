@@ -1,5 +1,18 @@
 // textos de app.js em pt e en (ver i18n.js)
 Object.assign(I18N.pt, {
+  'keys.title': 'Atalhos de teclado',
+  'keys.menu': 'Menu: Mapa, Time, Mochila, Pokédex, Treinador, Sobre',
+  'keys.esc': 'Fecha o painel ou volta ao mapa',
+  'keys.help': 'Esta lista',
+  'keys.area': 'No painel do lugar: Curar, Loja, Presente, Troca, Batalhar',
+  'keys.leaders': 'Desafiar o Ginásio · a Liga',
+  'keys.space': 'Batalha: pular a apresentação / capturar',
+  'keys.spaceKey': 'Espaço',
+  'keys.moves': 'Batalha: ligar/desligar os golpes 1–4',
+  'keys.party': 'Batalha: trocar quem luta · Mochila: usar no Pokémon 1–6',
+  'keys.auto': 'Batalha: Auto Cura · Auto Captura',
+  'keys.speed': 'Batalha: velocidade',
+  'keys.arrows': 'Mochila: item e bolso · Time: Pokémon · Loja: Comprar/Vender',
   // comuns
   'app.lv': 'Nv. {n}',
   'app.lvRange': 'Nv. {min}–{max}',
@@ -242,6 +255,19 @@ Object.assign(I18N.pt, {
   'app.wipe.center': '{lost} voltando para o Centro Pokémon de {place}.',
 });
 Object.assign(I18N.en, {
+  'keys.title': 'Keyboard shortcuts',
+  'keys.menu': 'Menu: Map, Team, Bag, Pokédex, Trainer, About',
+  'keys.esc': 'Close the panel or go back to the map',
+  'keys.help': 'This list',
+  'keys.area': 'In a place panel: Heal, Shop, Gift, Trade, Battle',
+  'keys.leaders': 'Challenge the Gym · the League',
+  'keys.space': 'Battle: skip the intro / catch',
+  'keys.spaceKey': 'Space',
+  'keys.moves': 'Battle: turn moves 1–4 on/off',
+  'keys.party': 'Battle: switch who fights · Bag: use on Pokémon 1–6',
+  'keys.auto': 'Battle: Auto Heal · Auto Catch',
+  'keys.speed': 'Battle: speed',
+  'keys.arrows': 'Bag: item and pocket · Team: Pokémon · Shop: Buy/Sell',
   // comuns
   'app.lv': 'Lv. {n}',
   'app.lvRange': 'Lv. {min}–{max}',
