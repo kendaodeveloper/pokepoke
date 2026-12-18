@@ -989,6 +989,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // Poções e bolas fixas, com checkbox de habilitar e arrastar para definir a prioridade;
   // cura e captura automáticas ligam/desligam. Só muda com a mochila ou as preferências
   function drawFoot() {
+    // quantidade curta no selo sobre o ícone (999, 1k, 12k, 1M): o chip tem sempre a mesma largura
+    const qty = (n) => (n < 1e3 ? `${n}` : n < 1e6 ? `${Math.floor(n / 1e3)}k` : `${Math.floor(n / 1e6)}M`);
     const row = (kind, prefs) => prefs.map((p, i) => {
       const it = data.items[p.item];
       const n = player.bag[p.item] ?? 0;
@@ -996,7 +998,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       return `<li class="pref${p.on ? '' : ' off'}${n ? '' : ' empty'}" draggable="true" data-kind="${kind}" data-i="${i}"
         title="${it.display_name} ×${n} · ${t('battle.foot.drag')}">
         <input type="checkbox" data-pref="${kind}" data-i="${i}"${p.on ? ' checked' : ''} aria-label="${t('battle.foot.use', { item: it.display_name })}">
-        <img src="${it.image}" alt="" width="24" height="24"><span class="pref-qty">×${n}</span></li>`;
+        <span class="pref-pic"><img src="${it.image}" alt="" width="24" height="24"><span class="pref-qty">${qty(n)}</span></span></li>`;
     }).join('');
     const { heal, catch: auto, catchMode, healAt } = player.auto;
     const catchOpen = tLevel() >= AUTO_CATCH_LEVEL;

@@ -980,7 +980,8 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 /* botão | itens em ordem de prioridade | seletor (% de PS da cura / o que capturar) */
 .auto-row { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; }
 /* linha da cura: Poções | Full Heal | Revives, separados por um traço */
-.pref-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+/* sempre numa linha só (cura e captura); se não couber, rola na horizontal em vez de quebrar */
+.pref-groups { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .pref-groups > .prefs + .prefs { padding-left: 6px; border-left: 2px solid var(--tile); }
 .auto-row { padding: 2px 4px; border-radius: 6px; cursor: pointer; user-select: none; }
 .auto-row:hover { background: var(--tile); }
@@ -996,13 +997,17 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .auto-mode { flex: none; width: 100px; }
 .auto-mode select { padding: 6px 22px 6px 7px; font-size: 7px; }
 .auto-mode::after { right: 8px; }
-.prefs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px; }
+.prefs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; gap: 3px; flex: none; }
+.auto-row > .prefs { min-width: 0; overflow-x: auto; scrollbar-width: none; flex: initial; }
 .pref { display: flex; align-items: center; gap: 1px; padding: 2px 4px 2px 1px; background: var(--tile); border: 2px solid transparent; border-radius: 6px; cursor: grab; }
 .pref img { width: 20px; height: 20px; image-rendering: pixelated; }
 .pref input { margin: 0 2px; cursor: pointer; }
-.pref-qty { font: 7px var(--px); color: var(--muted); min-width: 3ch; }
+/* quantidade: selo no canto de baixo do ícone (não ocupa largura no chip) */
+.pref-pic { position: relative; display: block; flex: none; }
+.pref-qty { position: absolute; right: -3px; bottom: -3px; padding: 1px 2px; border-radius: 3px; background: var(--panel); font: 6px/1 var(--px); color: var(--ink); pointer-events: none; }
 .pref input { width: 12px; height: 12px; }
 .pref.off img, .pref.empty img { opacity: .35; filter: grayscale(1); }
+.pref.empty .pref-qty { color: var(--muted); }
 .pref.dragging { opacity: .4; }
 .pref.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; }
 /* no celular, o que foi pego com um toque (touch-tap.js) até tocar no destino */
