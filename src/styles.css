@@ -967,6 +967,9 @@ img, .walker { image-rendering: pixelated; }
 .team-card:hover:not(:disabled) { background: var(--tile-on); }
 .team-card.on { border-color: var(--accent); background: var(--tile-on); cursor: default; }
 .team-card.out { opacity: .4; filter: grayscale(1); cursor: not-allowed; }
+/* esperando para poder trocar (swapDelay): cinza, mas sem apagar como o desmaiado, e listrado */
+.team-card.wait { filter: grayscale(1); cursor: wait;
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--ink) 8%, transparent) 6px 12px); }
 .team-card:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); background: transparent; cursor: default; }
 

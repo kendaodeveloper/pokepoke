@@ -945,7 +945,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       // card compacto (6 numa linha): nome e PS vão na dica; no li também, porque o botão
       // desabilitado (quem luta, desmaiado) não mostra dica em alguns navegadores
       const tip = `${nameOf(m)}${m.shiny ? ' ✨' : ''} ${lv(m.level)} · ${t('battle.team.hp', { hp: hpOf(m), max })}${isAlive(m) ? (on ? ` ${t('battle.team.fighting')}` : ` · ${t(swapWait > 0 ? 'battle.team.wait' : 'battle.team.clickSwap')}`) : ` ${t('battle.team.fainted')}`}`;
-      return `<li class="team-slot" title="${tip}"><button type="button" class="team-card${on ? ' on' : ''}${isAlive(m) ? '' : ' out'}" data-swap="${m.uid}"
+      return `<li class="team-slot" title="${tip}"><button type="button" class="team-card${on ? ' on' : ''}${isAlive(m) ? (!on && swapWait > 0 ? ' wait' : '') : ' out'}" data-swap="${m.uid}"
         title="${tip}" aria-label="${tip}"${on || !isAlive(m) || swapWait > 0 ? ' disabled' : ''}>
         <span class="picon" style="background-image:url(${sp.images.icon})"></span>
         <span class="tc-name">${nameOf(m)}${m.shiny ? ' ✨' : ''}</span>
