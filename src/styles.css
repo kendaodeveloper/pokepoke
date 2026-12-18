@@ -579,7 +579,9 @@ img, .walker { image-rendering: pixelated; }
 .stats tr.up th, .stats tr.up td { color: #d1401f; }
 .stats tr.down th, .stats tr.down td { color: #3a7bd5; }
 /* habilidade embaixo da barra de exp: nome · descrição na mesma linha */
-.sum-ability { margin: 0; font-size: 13px; }
+/* habilidade em duas linhas sempre: o nome e, embaixo, a descrição (numa linha; a dica tem o texto todo) */
+.sum-ability { margin: 0; display: grid; font-size: 13px; }
+.sum-ability > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* item segurado: no resumo (com o botão de tirar) e na escolha da mochila */
 .sum-held { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; }
 .sum-held img, .held-icon { image-rendering: pixelated; }

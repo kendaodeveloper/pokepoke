@@ -1522,7 +1522,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           <span class="muted">${lvText(mon.level)} · ${nature?.display_name ?? ''}${statusBadge(mon)}</span>
           <span class="sum-cp"><strong>CP ${combatPower(mon, data)}</strong> ${starsHtml(ivStars(mon))}</span>
           ${xpBar(monCapped(mon, data, levelCap(player.location || data.kanto.start, null)), `${expPct}%`, t('app.team.exp', { exp: mon.exp, next: hi }))}
-          <p class="sum-ability"><strong>${ability?.display_name ?? mon.ability}</strong>${ability?.description ? ` <span class="muted">· ${ability.description}</span>` : ''}</p>
+          <p class="sum-ability" title="${ability?.description ?? ''}"><strong>${ability?.display_name ?? mon.ability}</strong>${ability?.description ? `<span class="muted">${ability.description}</span>` : ''}</p>
           ${mon.held ? `<p class="sum-held"><span class="muted">${t('app.team.holding')}:</span>
             <img src="${data.items[mon.held].image}" alt="" width="20" height="20"><strong>${data.items[mon.held].display_name}</strong>
             <button type="button" class="pager-btn sum-take" data-act="take" title="${t('app.team.take')}" aria-label="${t('app.team.take')}">${RELEASE_ICON}</button></p>` : ''}
