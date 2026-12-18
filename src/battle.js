@@ -225,6 +225,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     }
     if (!pre.skip) {
       att.vol.last = name; // Disable, Encore e Torment olham o último golpe
+      // selvagem que usa um golpe de fuga (Teleport) sai da batalha: vem o próximo
+      if (!att.isMe && !att.trainer && ESCAPE_MOVES.includes(name)) {
+        feedback(side, { text: `${data.moves[name].display_name}!`, move: true });
+        return wildFlees();
+      }
       const hit = { name, ...useMove(att, def, name, data) };
       if (hit.protected) feedback(other, { text: t('game.fx.protected') });
       const dealt = absorb(def, other, hit.damage);
@@ -310,6 +315,20 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // Roar/Whirlwind. Do jogador: o selvagem foge (sem XP, vem o próximo); o treinador manda o
   // próximo do time dele (se tiver). Do adversário: o jogador troca para outro de pé (se tiver)
+  // o selvagem da vez foge (Roar do jogador; Teleport/Roar/Whirlwind dele): sem XP, vem o próximo
+  function wildFlees() {
+    const foe = queue.shift();
+    queue.push(wild());
+    vols = {}; // é outra batalha, como ao derrotar um selvagem
+    field = {};
+    note(t('battle.log.fled', { name: foeName(foe) }));
+    playMonCry(queue[0].mon, species(queue[0].mon));
+    announce();
+    drawHeader();
+    drawField(true);
+    return 'swap';
+  }
+
   function roar(att, def) {
     if (att.isMe) {
       const foe = queue[0];
@@ -317,11 +336,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         const j = queue.findIndex((q, k) => k > 0 && q.trainer === foe.trainer);
         if (j < 0) return void feedback('foe', { text: t('battle.fx.failed') });
         [queue[0], queue[j]] = [queue[j], queue[0]];
-      } else {
-        queue.shift();
-        queue.push(wild());
-        note(t('battle.log.fled', { name: foeName(foe) }));
-      }
+      } else return wildFlees();
       playMonCry(queue[0].mon, species(queue[0].mon));
       announce();
       drawHeader();

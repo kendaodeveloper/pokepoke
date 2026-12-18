@@ -171,7 +171,10 @@ const WEATHER_RESIDUAL = 1 / 16;     // Hail (menos Gelo) e Sandstorm (menos Ped
 const INGRAIN_HEAL = 1 / 16;         // Ingrain: cura por vez
 const CURSE_RESIDUAL = 1 / 4;        // Curse de Fantasma e Nightmare: dano por vez
 const ATTRACT_SKIP = 0.5;            // Attract: chance de perder a vez
-const RETURN_POWER = 102;            // Return / Frustration: sem amizade no jogo, o poder máximo
+const RETURN_POWER = 102;
+// golpes de fuga: o selvagem que usa sai da batalha (vem o próximo, sem XP); do jogador ou de
+// treinador, não faz nada. (Roar/Whirlwind são outra coisa: forçam o alvo a fugir/trocar, ver applySpecial)
+const ESCAPE_MOVES = ['teleport'];            // Return / Frustration: sem amizade no jogo, o poder máximo
 // Magnitude: [poder, chance %]
 const MAGNITUDES = [[10, 5], [30, 10], [50, 20], [70, 30], [90, 20], [110, 10], [150, 5]];
 
