@@ -157,6 +157,9 @@ const SWAP_DELAY_END = 10;
 // bloqueados a batalha toda (ginásio e Liga: o Mapa também, até acabar)
 const LEAVE_DELAY_START = 30;
 const LEAVE_DELAY_END = 15;
+// Arena Trap: onde os selvagens a têm (Diglett e Dugtrio), sair demora este × mais
+const ARENA_TRAP_SECS = ['MAPSEC_DIGLETTS_CAVE'];
+const ARENA_TRAP_MULT = 2;
 const AUTO_HEAL_AT = 0.5;            // padrão da cura automática (HP abaixo de 50%); o jogador muda na batalha
 const AUTO_CATCH_DELAY = 0.5;        // s antes de cada bola da captura automática (÷ velocidade da batalha)
 const AUTO_CATCH_LEVEL = 25;         // captura automática: liberada a partir deste nível de treinador
@@ -195,11 +198,8 @@ const WEATHER_RESIDUAL = 1 / 16;     // Hail (menos Gelo) e Sandstorm (menos Ped
 const INGRAIN_HEAL = 1 / 16;         // Ingrain: cura por vez
 const CURSE_RESIDUAL = 1 / 4;        // Curse de Fantasma e Nightmare: dano por vez
 const ATTRACT_SKIP = 0.5;            // Attract: chance de perder a vez
-const RETURN_POWER = 102;
+const RETURN_POWER = 102;            // Return / Frustration: sem amizade no jogo, o poder máximo
 const LEARN_RULE_POWER = 80;         // ao aprender golpe: poder com que contam os de dano sem poder fixo (Seismic Toss, Low Kick…)
-// golpes de fuga: o selvagem que usa sai da batalha (vem o próximo, sem XP); do jogador ou de
-// treinador, não faz nada. (Roar/Whirlwind são outra coisa: forçam o alvo a fugir/trocar, ver applySpecial)
-const ESCAPE_MOVES = ['teleport'];            // Return / Frustration: sem amizade no jogo, o poder máximo
 // Magnitude: [poder, chance %]
 const MAGNITUDES = [[10, 5], [30, 10], [50, 20], [70, 30], [90, 20], [110, 10], [150, 5]];
 

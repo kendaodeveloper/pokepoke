@@ -278,11 +278,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     }
     if (!pre.skip) {
       att.vol.last = name; // Disable, Encore e Torment olham o último golpe
-      // selvagem que usa um golpe de fuga (Teleport) sai da batalha: vem o próximo
-      if (!att.isMe && !att.trainer && ESCAPE_MOVES.includes(name)) {
-        feedback(side, { text: `${data.moves[name].display_name}!`, move: true });
-        return wildFlees();
-      }
       // Sleep Talk / Metronome / Mirror Move: mostra o golpe que chamou e usa o chamado no lugar
       if (CALL_MOVES.includes(name)) {
         const called = callMove(att, def, name, data);
@@ -463,7 +458,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // Roar/Whirlwind. Do jogador: o selvagem foge (sem XP, vem o próximo); o treinador manda o
   // próximo do time dele (se tiver). Do adversário: o jogador troca para outro de pé (se tiver)
-  // o selvagem da vez foge (Roar do jogador; Teleport/Roar/Whirlwind dele): sem XP, vem o próximo
+  // o selvagem da vez sai (Roar/Whirlwind do jogador; ele mesmo nunca foge): sem XP, vem o próximo
   function wildFlees() {
     const foe = queue.shift();
     queue.push(wild());

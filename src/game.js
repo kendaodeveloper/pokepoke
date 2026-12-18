@@ -49,7 +49,8 @@ function shuffle(list, rng) {
 // multiplicador do tipo do golpe contra os tipos do defensor (×0, ×0.25 … ×4)
 const effectiveness = (moveType, defTypes, types) =>
   defTypes.reduce((x, t) => x * (types[moveType]?.[t] ?? 1), 1);
-// --- habilidades (3ª geração; as de fuga, PP e encontros não têm o que fazer aqui) ---
+// --- habilidades (3ª geração; as de PP e encontros não têm o que fazer aqui; Arena Trap: a espera
+// para sair do Diglett's Cave, ARENA_TRAP_SECS; Run Away e Magnet Pull: não existe fuga) ---
 // a da batalha: a copiada pelo Trace/Transform (vol.ability) ou a do Pokémon
 const abilityOf = (b) => b.vol?.ability ?? b.mon.ability;
 // status que cada habilidade impede
