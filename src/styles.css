@@ -296,6 +296,10 @@ img, .walker { image-rendering: pixelated; }
 @media (min-width: 721px) {
   .title p { max-width: calc(50% - 150px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+/* telas médias: o menu do centro encostaria no logo */
+@media (min-width: 721px) and (max-width: 860px) {
+  .title h1 { font-size: 20px; }
+}
 .side-btn {
   font: 8px/1.5 var(--px);
   color: var(--ink);
@@ -515,6 +519,18 @@ img, .walker { image-rendering: pixelated; }
 .moves.t-moves .mv-row { gap: 5px; padding: 4px 5px; }
 .t-others { grid-area: others; }
 .t-pc { grid-area: pc; }
+/* telas médias: três colunas não cabem (o nome e os status se sobrepõem); o PC desce para baixo
+   dos outros movimentos e a tela do Time rola, como no celular */
+@media (min-width: 721px) and (max-width: 900px) {
+  .team-body {
+    overflow-y: auto; grid-template-columns: minmax(0, 1fr) 150px; grid-template-rows: none; grid-auto-rows: max-content;
+    grid-template-areas: "head party" "st party" "mv-t party" "mv party" "others others" "pc pc";
+  }
+  .t-party-wrap { contain: none; }
+  .t-party { grid-template-rows: none; grid-auto-rows: 52px; }
+  .t-pc .slots.pc { flex: none; height: 100px; }
+  .t-others .moves-alt { flex: none; height: calc(2 * 50px + 6px + 2 * 6px); }
+}
 /* faixas embaixo (outros golpes e PC): colunas lado a lado, passadas pelas setas */
 .strip { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 .strip-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -1274,6 +1290,7 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .audio-btn svg { width: 16px; height: 16px; fill: currentColor; }
 .audio-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .audio-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow); }
+.audio-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
 /* desligado: ícone apagado e riscado */
 .audio-btn[aria-pressed="false"] { color: var(--muted); }
 .audio-btn[aria-pressed="false"]::after {

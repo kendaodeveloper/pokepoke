@@ -185,11 +185,13 @@ const DISABLE_TURNS = 4;             // Disable: o último golpe do alvo fica tr
 const ENCORE_TURNS = 3;              // Encore: o alvo repete o último golpe
 const WEATHER_TURNS = 10;            // Sunny Day, Rain Dance, Hail, Sandstorm
 const WEATHER_BOOST = 1.5;           // sol: Fogo ×1,5 e Água ×0,5; chuva: o contrário
+const WEATHER_NERF = 0.5;
 const WEATHER_RESIDUAL = 1 / 16;     // Hail (menos Gelo) e Sandstorm (menos Pedra/Terrestre/Aço) por vez
 const INGRAIN_HEAL = 1 / 16;         // Ingrain: cura por vez
 const CURSE_RESIDUAL = 1 / 4;        // Curse de Fantasma e Nightmare: dano por vez
 const ATTRACT_SKIP = 0.5;            // Attract: chance de perder a vez
 const RETURN_POWER = 102;
+const LEARN_RULE_POWER = 80;         // ao aprender golpe: poder com que contam os de dano sem poder fixo (Seismic Toss, Low Kick…)
 // golpes de fuga: o selvagem que usa sai da batalha (vem o próximo, sem XP); do jogador ou de
 // treinador, não faz nada. (Roar/Whirlwind são outra coisa: forçam o alvo a fugir/trocar, ver applySpecial)
 const ESCAPE_MOVES = ['teleport'];            // Return / Frustration: sem amizade no jogo, o poder máximo

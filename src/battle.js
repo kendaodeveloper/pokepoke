@@ -241,7 +241,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       const dealt = absorb(def, other, hit.damage);
       if (hit.damage > 0 && dealt === 0) hit.absorbed = true; // o substituto levou
       hit.damage = dealt;
-      if (hit.damage > 0) def.vol.lastHit = { damage: hit.damage, cls: data.moves[name]?.damage_class }; // Counter / Mirror Coat
+      // Counter / Mirror Coat devolvem só o último golpe recebido, uma vez: golpe sem dano não deixa nada
+      def.vol.lastHit = hit.damage > 0 ? { damage: hit.damage, cls: data.moves[name]?.damage_class } : null;
+      if (name === 'counter' || name === 'mirror-coat') att.vol.lastHit = null;
       hpSet(def, hpGet(def) - hit.damage);
       strike(side, hit);
       // Struggle: o próprio Pokémon perde parte do HP máximo
@@ -500,6 +502,12 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       note(t('battle.log.fainted', { name: yours(me) }), 'bad');
       autoRevive(me);
       if (active() && active() !== me) swapped(); // entrou outro
+    }
+    // venceu o último treinador: a vitória já fica salva, com o time curado e sem a trava (recarregar
+    // ou outra aba durante o cartão não conta como fuga nem perde a cura)
+    if (!queue.length) {
+      healParty(player.party);
+      player.battle_lock = null;
     }
     save();
     // treinador vencido: o cartão de vitória antes de seguir (próximo treinador ou fim da Liga)

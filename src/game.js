@@ -253,10 +253,12 @@ function attack(att, def, name, data, rng = Math.random) {
   const mv = data.moves[name];
   if (OHKO_MOVES.includes(name)) {
     const diff = att.mon.level - def.mon.level;
-    if (diff < 0 || rng() * 100 >= OHKO_BASE_ACCURACY + diff) return { damage: 0, miss: true, crit: false, eff: 1 };
+    if (diff < 0 || (!att.vol?.lockOn && rng() * 100 >= OHKO_BASE_ACCURACY + diff)) return { damage: 0, miss: true, crit: false, eff: 1 };
     if (effectiveness(mv.type, data.pokemon[def.mon.species].types, data.types) === 0) return { damage: 0, miss: false, crit: false, eff: 0 };
     return { damage: def.hp ?? def.mon.hp ?? def.stats.hp, miss: false, crit: false, eff: 1, ohko: true };
   }
+  // Dream Eater: só funciona com o alvo dormindo
+  if (name === 'dream-eater' && def.mon.status?.id !== 'slp') return { damage: 0, miss: false, crit: false, eff: 1, failed: true };
   if (!hits(mv, att, def, rng)) return { damage: 0, miss: true, crit: false, eff: 1 };
   const eff = effectiveness(mv.type, data.pokemon[def.mon.species].types, data.types);
   if (eff === 0) return { damage: 0, miss: false, crit: false, eff };
@@ -388,8 +390,8 @@ const SPECIAL_MOVES = ['belly-drum', 'focus-energy', 'haze', 'psych-up', 'refres
   'rain-dance', 'hail', 'sandstorm', 'pain-split', 'roar', 'whirlwind'];
 const WEATHERS = { 'sunny-day': 'sun', 'rain-dance': 'rain', hail: 'hail', sandstorm: 'sandstorm' };
 // multiplicador do clima no dano: sol (Fogo ↑, Água ↓) e chuva (o contrário)
-const weatherMult = (kind, type) => (kind === 'sun' ? (type === 'fire' ? WEATHER_BOOST : type === 'water' ? 1 / WEATHER_BOOST : 1)
-  : kind === 'rain' ? (type === 'water' ? WEATHER_BOOST : type === 'fire' ? 1 / WEATHER_BOOST : 1) : 1);
+const weatherMult = (kind, type) => (kind === 'sun' ? (type === 'fire' ? WEATHER_BOOST : type === 'water' ? WEATHER_NERF : 1)
+  : kind === 'rain' ? (type === 'water' ? WEATHER_BOOST : type === 'fire' ? WEATHER_NERF : 1) : 1);
 
 // tenta pôr o status `id` no lutador (falha se já tem um ou se o tipo é imune)
 function inflict(b, id, data, rng, fx = {}) {
@@ -424,7 +426,11 @@ function beforeMove(b, data, rng = Math.random, name = null) {
   const mv = name && data.moves[name];
   if (b.vol?.infatuated && rng() < ATTRACT_SKIP) return { skip: true, cured, text: t('game.skip.infatuated') };
   if (mv && b.vol?.taunt && !isDamaging(mv)) return { skip: true, cured, text: t('game.skip.taunt') };
-  if (mv && b.vol?.torment && b.vol.last === name) return { skip: true, cured, text: t('game.skip.torment') };
+  // Torment: não repete o golpe (o Struggle pode); quem perde a vez fica livre para usá-lo na próxima
+  if (mv && b.vol?.torment && b.vol.last === name && name !== STRUGGLE.name) {
+    b.vol.last = null;
+    return { skip: true, cured, text: t('game.skip.torment') };
+  }
   if (mv && b.vol?.disabled?.name === name) return { skip: true, cured, text: t('game.skip.disabled') };
   if (b.vol?.confused) {
     if (--b.vol.confused === 0) return { cured, unconfused: true };
@@ -813,6 +819,10 @@ function trainerExpAfter(exp, amount, growth, cap = MAX_LEVEL) {
 }
 
 // com menos de 4 golpes, aprende; com 4, um golpe de dano novo troca o mais fraco se for mais forte
+// poder para comparar ao aprender: o dos dados; Return/Frustration, o da regra; os outros sem poder
+// fixo (dano fixo, nocaute, Low Kick, Magnitude, Flail…) contam como LEARN_RULE_POWER
+const learnPower = (mv) => mv.power ?? (mv.name === 'return' || mv.name === 'frustration' ? RETURN_POWER
+  : isDamaging(mv) ? LEARN_RULE_POWER : 0);
 function learnMove(mon, name, data) {
   if (mon.moves.some((m) => m.name === name)) return false;
   const mv = data.moves[name];
@@ -823,14 +833,14 @@ function learnMove(mon, name, data) {
   }
   // sem vaga: sai primeiro um golpe que não faz nada (Splash, Teleport…)
   const useless = mon.moves.findIndex((m) => NO_EFFECT_MOVES.includes(m.name));
-  if (useless >= 0 && !NO_EFFECT_MOVES.includes(name)) {
+  if (useless >= 0 && (isDamaging(mv) || hasEffect(mv))) {
     mon.moves[useless] = entry;
     return true;
   }
   if (!isDamaging(mv)) return false;
-  const power = (m) => data.moves[m.name].power ?? 0;
+  const power = (m) => learnPower(data.moves[m.name]);
   const weakest = mon.moves.reduce((w, m, i) => (power(m) < power(mon.moves[w]) ? i : w), 0);
-  if (mv.power <= power(mon.moves[weakest])) return false;
+  if (learnPower(mv) <= power(mon.moves[weakest])) return false;
   mon.moves[weakest] = entry;
   return true;
 }
@@ -1080,7 +1090,7 @@ const gymLeader = (order, leaders) =>
 // o que falta para liberar a seção, em texto
 function lockReason(sec, player, data) {
   const out = [];
-  if (POSTGAME.includes(sec)) out.push(t('game.lock.champion'));
+  if (POSTGAME.includes(sec) && !player.champion) out.push(t('game.lock.champion'));
   const lv = trainerLevel(player.trainer_exp, data.growth);
   if (lv < townLevel(sec)) out.push(t('game.lock.level', { n: townLevel(sec) }));
   if (!POSTGAME.includes(sec) && !hasBadgeFor(sec, player)) out.push(t('game.lock.beat', { name: gymLeader(badgeFor(sec), data.leaders).name }));

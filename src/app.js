@@ -57,6 +57,8 @@ const GRID_GAP = 8;
 const $ = (id) => document.getElementById(id);
 const getJson = (path) => fetch(path).then((r) => r.json());
 const randInt = (n) => Math.floor(Math.random() * n);
+// texto digitado pelo jogador (apelido) dentro de innerHTML
+const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 function loadPlayer() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
@@ -1081,7 +1083,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     if ($('area').hidden || $('area').contains(e.target) || $('map').contains(e.target)) return;
     closeArea();
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('keys-help')?.open) closeArea(); }); // com a ajuda aberta, o Esc só fecha ela
 
   const levels = (min, max) => (min === max ? lvText(min) : t('app.lvRange', { min, max }));
   // chance igual em todas as versões (e áreas): "40%"; senão a faixa entre elas: "5–35%"
@@ -1312,6 +1314,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const mapBtn = buttons.find((b) => b.dataset.view === 'map');
     const lock = name === 'battle' ? loadPlayer().battle_lock : null;
     for (const b of buttons) b.disabled = name === 'battle';
+    $('toggle-lang').disabled = name === 'battle'; // trocar o idioma recarrega a página: na batalha, seria fugir
     mapBtn.title = t(name !== 'battle' ? 'html.menu.map' : lock?.trainer ? 'app.menu.leaveLocked' : 'app.menu.leaveWait');
     mapBtn.querySelector('.side-wait')?.remove();
     if (lock?.until) {
@@ -1977,7 +1980,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         <span class="view-title">${t('app.card.idNo', { n: String(player.trainer_no).padStart(5, '0') })}</span></div>
       <div class="card-body">
         <dl class="card-info">
-          <dt>${t('app.card.name')}</dt><dd>${player.nickname}</dd>
+          <dt>${t('app.card.name')}</dt><dd>${escapeHtml(player.nickname)}</dd>
           <dt>${t('app.card.money')}</dt><dd>₽ ${player.money.toLocaleString(LOCALE)}</dd>
           <dt>${t('app.card.dex')}</dt><dd>${player.dex.caught.length}</dd>
           <dt>${t('app.card.badges')}</dt><dd>${player.badges.length}/${BADGE_COUNT}</dd>
@@ -2190,13 +2193,33 @@ async function main() {
 
   let battle = null;
   const here = () => loadPlayer().location || kanto.start;
+  // cada aba tem um id, guardado na trava da batalha; a aba dona da trava responde (tabAlive) se
+  // ainda está aberta, para quem abre o jogo em outra aba não tratar isso como fuga
+  const TAB_ID = newId();
+  const tabs = 'BroadcastChannel' in window ? new BroadcastChannel('pokepoke.tabs') : null;
+  tabs?.addEventListener('message', (e) => {
+    if (e.data?.ping && e.data.ping === TAB_ID && loadPlayer().battle_lock?.tab === TAB_ID) tabs.postMessage({ pong: TAB_ID });
+  });
+  const tabAlive = (id) => new Promise((resolve) => {
+    if (!tabs || !id) return resolve(false);
+    const done = (ok) => {
+      clearTimeout(timer);
+      tabs.removeEventListener('message', onPong);
+      resolve(ok);
+    };
+    const onPong = (e) => { if (e.data?.pong === id) done(true); };
+    const timer = setTimeout(() => done(false), 300);
+    tabs.addEventListener('message', onPong);
+    tabs.postMessage({ ping: id });
+  });
   // trava da batalha, no save: até quando não dá para sair (selvagens: leaveDelay) ou, em ginásio e
   // Liga, até acabar. Sair antes (recarregar ou fechar a página) conta como o time todo desmaiado
-  const lockBattle = (p, trainer) => savePlayer({ ...p, battle_lock: trainer ? { trainer: true }
-    : { until: Date.now() + leaveDelay(trainerLevel(p.trainer_exp, data.growth)) * 1000 } });
+  const lockBattle = (p, trainer) => savePlayer({ ...p, battle_lock: trainer ? { trainer: true, tab: TAB_ID }
+    : { until: Date.now() + leaveDelay(trainerLevel(p.trainer_exp, data.growth)) * 1000, tab: TAB_ID } });
+  // só a aba dona solta a trava: a que parou porque outra aba começou uma batalha não mexe no save
   const unlockBattle = () => {
     const p = loadPlayer();
-    if (p.battle_lock) savePlayer({ ...p, battle_lock: null });
+    if (p.battle_lock?.tab === TAB_ID) savePlayer({ ...p, battle_lock: null });
   };
   const lockActive = (lock) => !!lock && (lock.trainer || Date.now() < lock.until);
   // chegou num lugar (moved) com Pokémon Center: vira o ponto de volta (curar é no botão
@@ -2309,12 +2332,15 @@ async function main() {
 
   const player = loadPlayer();
   const hasParty = player.party?.length && data.pokemon[player.party[0].species];
+  const lock = player.battle_lock;
+  // a batalha segue aberta em outra aba: abrir esta não é fugir (a de lá para, porque o save mudou)
+  const elsewhere = hasParty && lock && await tabAlive(lock.tab);
   // a página recarregou (ou fechou) no meio da batalha, antes de poder sair: conta como derrota
-  if (hasParty && lockActive(player.battle_lock)) {
+  if (hasParty && !elsewhere && lockActive(lock)) {
     startJourney();
     wipe(t('app.wipe.fled'));
   } else if (hasParty) {
-    if (player.battle_lock) savePlayer({ ...player, battle_lock: null }); // já podia sair: sem castigo
+    if (lock && !elsewhere) savePlayer({ ...player, battle_lock: null }); // já podia sair: sem castigo
     startJourney();
   }
   else if (player.id && player.nickname) showStep('starter');

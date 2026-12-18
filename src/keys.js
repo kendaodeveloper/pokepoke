@@ -50,7 +50,9 @@ const KEYS_HELP = [
 
   document.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
-    if (e.target.closest?.('input:not([type="checkbox"]), select, textarea') || $('keys-help')?.open) return;
+    // campos de texto ficam com as teclas; a barra de volume, só com as setas (e Home/End/PgUp/PgDn)
+    if (e.target.closest?.('input:not([type="checkbox"]):not([type="range"]), select, textarea') || $('keys-help')?.open) return;
+    if (e.target.type === 'range' && /^(Arrow|Home$|End$|Page)/.test(e.key)) return;
     if (!shown($('step-map'))) return; // telas de começo: só o Enter do apelido (app.js)
     const key = e.key.toLowerCase();
     const digit = /^Digit([1-6])$/.exec(e.code)?.[1];
