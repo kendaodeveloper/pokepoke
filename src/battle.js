@@ -321,6 +321,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         if (att.isMe) drawMe();
         else drawField(false);
       }
+      if (att.isMe && name === 'mimic' && !fx.failed) drawMe(); // o Mimic mostra o golpe copiado
       if (fx.flinch) { // o alvo perde a carga do golpe da vez
         def.cd.t = undefined;
         feedback(other, { text: t('battle.fx.flinched') });
@@ -979,16 +980,18 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // o Pokémon do jogador: sprite no palco e golpes (nome, nível, PS e XP ficam no card do time)
   function drawMe() {
     const me = active();
-    const sp = species(looks(me, vols[me.uid]));
-    const struggling = activeMoves(me, data)[0].name === STRUGGLE.name;
-    $('battle-me-img').src = backSprite(looks(me, vols[me.uid]));
+    const vol = vols[me.uid];
+    const tf = vol?.transform;
+    const sp = species(looks(me, vol));
+    const struggling = !tf && activeMoves(me, data)[0].name === STRUGGLE.name;
+    $('battle-me-img').src = backSprite(looks(me, vol));
     $('battle-me-img').style.setProperty('--pad', sp.sprite_pad.back);
     $('battle-me-img').alt = nameOf(me);
     // sempre 4 espaços de golpe (vazios: "—", sem clique) e, embaixo, uma linha fixa e
     // pequena que só mostra o Struggle quando não sobra golpe ligado e usável (o layout não mexe)
     const row = (m, i) => {
       if (!m) return '<li class="empty" aria-disabled="true"><span></span><span></span><span class="mv-name">—</span><span class="mv-stat">&nbsp;</span><span class="mv-acc">&nbsp;</span><span class="bar cd"></span></li>';
-      const mv = data.moves[m.name];
+      const mv = data.moves[slotMove({ vol }, m.name)]; // Mimic: mostra o golpe copiado
       // golpe com efeito ainda não implementado: bloqueado (cadeado no lugar do checkbox, nunca entra na sequência)
       if (!isUsableMove(mv)) {
         return `<li class="mv-toggle blocked" title="${t('battle.move.blocked', { move: mv.display_name })}" aria-disabled="true">
@@ -1006,7 +1009,17 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         <span class="mv-stat" title="${movePower(mv)}">${movePower(mv)}</span><span class="mv-acc">${moveAccuracy(mv)}</span>
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
     };
-    patchHtml($('battle-moves'), [0, 1, 2, 3].map((i) => row(me.moves[i], i)).join('') + `
+    // Transform: os golpes copiados, sempre ligados (não dá para desligar nem reordenar)
+    const copied = (m) => {
+      if (!m) return row(null);
+      const mv = data.moves[m.name];
+      return `<li class="mv-toggle copied${isDamaging(mv) ? '' : ' nodmg'}" title="${t('battle.move.copied')} · ${moveInfo(mv)}">
+        <input type="checkbox" checked disabled aria-label="${t('battle.move.copiedAria', { move: mv.display_name })}">
+        ${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
+        <span class="mv-stat" title="${movePower(mv)}">${movePower(mv)}</span><span class="mv-acc">${moveAccuracy(mv)}</span>
+        <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
+    };
+    patchHtml($('battle-moves'), [0, 1, 2, 3].map((i) => (tf ? copied(tf.moves[i]) : row(me.moves[i], i))).join('') + `
       <li class="struggle-row${struggling ? '' : ' idle'}" title="${t('battle.struggle.tip', { why: t(struggling ? 'battle.struggle.active' : 'battle.struggle.idle'), n: Math.round(STRUGGLE_RECOIL * 100) })}">
         ${STRUGGLE.display_name} <span class="bar cd"><span data-cd="${STRUGGLE.name}"></span></span></li>`);
     drawTeam();
@@ -1241,6 +1254,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   function toggleMove(i) {
     if (!queue.length) return; // a batalha acabou (cartão de vitória)
     const me = active();
+    if (vols[me.uid]?.transform) return; // transformado: os golpes são os copiados
     const m = me.moves[i];
     if (!m || !isUsableMove(data.moves[m.name])) return; // bloqueado: não liga nem desliga
     m.on = !isMoveOn(m);

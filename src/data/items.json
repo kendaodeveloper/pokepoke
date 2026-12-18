@@ -363,50 +363,6 @@
   "image": "assets/items/revival-herb.png"
  },
  {
-  "id": 38,
-  "name": "ether",
-  "display_name": "Ether",
-  "price": 1200,
-  "pocket": "items",
-  "category": "pp-recovery",
-  "effect": "Restores 10 PP for one move.",
-  "description": "Restores a selected move’s PP by 10 points for one POKéMON.",
-  "image": "assets/items/ether.png"
- },
- {
-  "id": 39,
-  "name": "max-ether",
-  "display_name": "Max Ether",
-  "price": 2000,
-  "pocket": "items",
-  "category": "pp-recovery",
-  "effect": "Restores PP to full for one move.",
-  "description": "Fully restores a selected move’s PP for one POKéMON.",
-  "image": "assets/items/max-ether.png"
- },
- {
-  "id": 40,
-  "name": "elixir",
-  "display_name": "Elixir",
-  "price": 3000,
-  "pocket": "items",
-  "category": "pp-recovery",
-  "effect": "Restores 10 PP for each move.",
-  "description": "Restores the PP of all moves for one POKéMON by 10 points each.",
-  "image": "assets/items/elixir.png"
- },
- {
-  "id": 41,
-  "name": "max-elixir",
-  "display_name": "Max Elixir",
-  "price": 4500,
-  "pocket": "items",
-  "category": "pp-recovery",
-  "effect": "Restores PP to full for each move.",
-  "description": "Fully restores the PP of all moves for one POKéMON.",
-  "image": "assets/items/max-elixir.png"
- },
- {
   "id": 42,
   "name": "lava-cookie",
   "display_name": "Lava Cookie",

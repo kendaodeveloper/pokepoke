@@ -31,7 +31,7 @@ GEN3_TYPES = ["normal", "fighting", "flying", "poison", "ground", "rock", "bug",
 GENERATIONS = ["generation-i", "generation-ii", "generation-iii", "generation-iv", "generation-v",
                "generation-vi", "generation-vii", "generation-viii", "generation-ix"]
 EVO_ITEMS = {"fire-stone", "water-stone", "thunder-stone", "leaf-stone", "moon-stone"}
-ITEM_CATEGORIES = {"healing", "status-cures", "revival", "pp-recovery"}
+ITEM_CATEGORIES = {"healing", "status-cures", "revival"}  # sem PP (Ether, Elixir): o PP não acaba no jogo
 RODS = {"old-rod", "good-rod", "super-rod"}  # vendidas nas lojas; liberam a pesca
 # efeito das pedras só com os 151 (o da PokéAPI cita Skitty, Munna, Pansear…)
 STONE_EFFECTS = {

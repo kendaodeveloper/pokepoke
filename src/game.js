@@ -206,7 +206,7 @@ function createPokemon(species, level, data, rng = Math.random, { shiny, shinyCh
     ability: pick(species.abilities, rng),
     ivs: Object.fromEntries(STAT_KEYS.map((k) => [k, Math.max(...Array.from({ length: ivRolls }, () => Math.floor(rng() * 32)))])),
     evs: Object.fromEntries(STAT_KEYS.map((k) => [k, 0])),
-    moves: pickMoves(species, level, data, rng).map((name) => ({ name, pp: data.moves[name].pp, on: true })),
+    moves: pickMoves(species, level, data, rng).map((name) => ({ name, on: true })),
     met_at: new Date().toISOString(),
   };
 }
@@ -1037,7 +1037,7 @@ const learnPower = (mv) => mv.power ?? (mv.name === 'return' || mv.name === 'fru
 function learnMove(mon, name, data) {
   if (mon.moves.some((m) => m.name === name)) return false;
   const mv = data.moves[name];
-  const entry = { name, pp: mv.pp, on: true };
+  const entry = { name, on: true };
   if (mon.moves.length < 4) {
     mon.moves.push(entry);
     return true;
