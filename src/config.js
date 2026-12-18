@@ -205,6 +205,24 @@ const TRADES = [
 
 // --- itens: cura, evolução, segurar, vitaminas ---------------------------------------------
 
+// MTs e MOs à venda (os principais golpes de dano de cada tipo): item → golpe. A MT se gasta ao
+// ensinar; a MO não (compra única, como item-chave). O golpe vai para os "outros movimentos"
+// do Pokémon (mon.tm_moves), de onde se arrasta para os 4 de batalha
+const MACHINES = {
+  tm01: 'focus-punch', tm02: 'dragon-claw', tm03: 'water-pulse', tm13: 'ice-beam', tm14: 'blizzard',
+  tm15: 'hyper-beam', tm19: 'giga-drain', tm22: 'solar-beam', tm23: 'iron-tail', tm24: 'thunderbolt',
+  tm25: 'thunder', tm26: 'earthquake', tm28: 'dig', tm29: 'psychic', tm30: 'shadow-ball', tm31: 'brick-break',
+  tm35: 'flamethrower', tm36: 'sludge-bomb', tm38: 'fire-blast', tm39: 'rock-tomb', tm40: 'aerial-ace',
+  tm46: 'thief', tm47: 'steel-wing',
+  hm01: 'cut', hm02: 'fly', hm03: 'surf', hm04: 'strength', hm06: 'rock-smash', hm07: 'waterfall',
+};
+// onde cada leva é vendida (e o preço): as fracas cedo, as fortes no fim
+const MACHINE_SHOPS = {
+  MAPSEC_VERMILION_CITY: { price: 2000, items: ['hm01', 'hm06', 'tm03', 'tm28', 'tm39', 'tm40', 'tm46'] },
+  MAPSEC_CELADON_CITY: { price: 5500, items: ['hm02', 'hm03', 'hm04', 'tm02', 'tm13', 'tm19', 'tm23', 'tm24', 'tm26', 'tm29',
+    'tm30', 'tm31', 'tm35', 'tm36', 'tm47'] },
+  MAPSEC_SAFFRON_CITY: { price: 7500, items: ['hm07', 'tm01', 'tm14', 'tm15', 'tm22', 'tm25', 'tm38'] },
+};
 const ITEM_MAX = 999999;             // máximo de cada item na mochila (comprando ou ganhando); item-chave: 1
 const POTIONS = {                    // HP curado por cada Potion (Infinity = enche)
   potion: 20, 'super-potion': 50, 'hyper-potion': 200, 'max-potion': Infinity, 'full-restore': Infinity,
@@ -280,6 +298,7 @@ const SHOP_PRICES = {                // sem preço no items.json
   'bicycle': 30000,                  // Cerulean (a Bike Shop do jogo); deixa as viagens no mapa mais rápidas
   'lucky-egg': 50000,                // Celadon (loja de departamentos), com os itens de tipo e as vitaminas
   ...Object.fromEntries(Object.keys(TYPE_ITEMS).map((n) => [n, 10000])),
+  ...Object.fromEntries(Object.values(MACHINE_SHOPS).flatMap(({ price, items }) => items.map((n) => [n, price]))),
   'master-ball': 999999,             // só no Platô Índigo, bem cara: é o atalho para os lendários
 };
 // o Full Heal (único remédio de status) em todas as lojas; o Revive a partir das finais
@@ -296,6 +315,7 @@ const SHOPS = {                      // estoque de cada Poké Mart, na progress�
   MAPSEC_INDIGO_PLATEAU: ['ultra-ball', 'master-ball', 'super-potion', 'hyper-potion', 'max-potion', 'full-restore', 'full-heal', 'revive', 'max-revive', 'rare-candy'],
 };
 // Pokémon à venda no Poké Mart (no lugar do prêmio do Game Corner); dá pra comprar vários
+for (const [sec, { items }] of Object.entries(MACHINE_SHOPS)) SHOPS[sec] = [...SHOPS[sec], ...items];
 const SHOP_MONS = {
   MAPSEC_CELADON_CITY: [{ id: 137, level: 18, price: 9999 }], // Porygon (9.999 fichas no jogo)
 };

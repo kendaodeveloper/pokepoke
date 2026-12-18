@@ -1063,22 +1063,22 @@ const VIEW_SUBTITLES = {
 const GAME_ITEMS = [...new Set([...Object.values(SHOPS).flat(), ...TREASURES.map((t) => t.item), ...Object.keys(STARTING_BAG), RARE_CANDY, ...BERRIES.map((b) => b.item)])];
 // itens que a mochila usa num Pokémon do time (botão Usar)
 const usableItem = (item) => !!(POTIONS[item.name] || REVIVES[item.name] || STATUS_CURES[item.name] || VITAMINS[item.name]
-  || item.name === RARE_CANDY || item.category === 'evolution' || isHoldItem(item.name));
+  || item.name === RARE_CANDY || item.category === 'evolution' || isHoldItem(item.name) || !!MACHINES[item.name]);
 // ordem na mochila: Poções, remédios de status, Revives e bolas como na batalha; tesouros do
 // mais barato ao mais caro; o resto (pedras, varas…) na ordem do jogo
 const BAG_ORDER = [DEFAULT_POTION_PREFS, DEFAULT_CURE_PREFS, DEFAULT_REVIVE_PREFS, DEFAULT_BALL_PREFS]
   .flatMap((prefs) => prefs.map((p) => p.item)).concat(BERRIES.map((b) => b.item), Object.keys(VITAMINS), RARE_CANDY,
-    LUCKY_EGG, Object.keys(TYPE_ITEMS), TREASURES.map((t) => t.item));
+    LUCKY_EGG, Object.keys(TYPE_ITEMS), TREASURES.map((t) => t.item), Object.keys(MACHINES).sort());
 // abas da mochila: o bolso "Itens" do jogo é separado por uso (cura — Poções, remédios e
 // Revives —, frutas, vitaminas, itens de segurar e evolução — pedras, Link Cable e Rare Candy)
 const BAG_POCKETS = {
   medicine: t('app.pocket.medicine'), berries: t('app.pocket.berries'), vitamins: t('app.pocket.vitamins'),
-  held: t('app.pocket.held'), evolution: t('app.pocket.evolution'),
+  held: t('app.pocket.held'), evolution: t('app.pocket.evolution'), machines: t('app.pocket.machines'),
   poke_balls: t('app.pocket.poke_balls'), key_items: t('app.pocket.key_items'), treasures: t('app.pocket.treasures'), items: t('app.pocket.items'),
 };
 const bagPocketOf = (item) => (isBerry(item.name) ? 'berries' : POTIONS[item.name] || STATUS_CURES[item.name] || REVIVES[item.name] ? 'medicine'
   : VITAMINS[item.name] ? 'vitamins' : isHoldItem(item.name) ? 'held'
-    : item.category === 'evolution' || item.name === RARE_CANDY ? 'evolution' : pocketOf(item));
+    : item.category === 'evolution' || item.name === RARE_CANDY ? 'evolution' : MACHINES[item.name] ? 'machines' : pocketOf(item));
 // STAT_KEYS vem do game.js
 const STAT_NAMES = Object.fromEntries(STAT_KEYS.map((k) => [k, t(`app.stat.${k}`)]));
 const STAT_SHORT = Object.fromEntries(STAT_KEYS.map((k) => [k, t(`app.statShort.${k}`)]));
@@ -1503,7 +1503,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       return moveLi(data.moves[m.name], `data-slot="${i}" draggable="true" title="${t('app.team.dragMove')}"`);
     }).join('');
     const known = new Set(mon.moves.map((m) => m.name));
-    const others = lineMoves(p, mon.level, data).filter((n) => !known.has(n));
+    const others = [...new Set([...lineMoves(p, mon.level, data), ...(mon.tm_moves ?? [])])].filter((n) => !known.has(n)); // + MTs/MOs
     const otherMoves = others.map((n) => moveLi(data.moves[n], `data-move="${n}" draggable="true" title="${t('app.team.dragOther')}"`)).join('');
     return {
       head: `<div class="sum-head t-head">
@@ -1712,6 +1712,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     if (res.revived != null) msgs.push(t('app.use.revived', { name, hp: res.revived }));
     if (res.cured) msgs.push(t('app.use.cured', { name, cure: STATUS[res.cured].cure }));
     if (res.stat) msgs.push(t('app.use.vitamin', { name, stat: STAT_NAMES[res.stat] }));
+    if (res.taught) msgs.push(t('app.use.taught', { name, move: data.moves[res.taught].display_name }));
     if (res.levels?.length) msgs.push(t('app.use.level', { name, level: mon.level }));
     for (const n of res.learned ?? []) msgs.push(t('app.use.learned', { name, move: data.moves[n].display_name }));
     if (res.evolved?.length) {

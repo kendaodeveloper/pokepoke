@@ -1,5 +1,7 @@
 // textos de app.js em pt e en (ver i18n.js)
 Object.assign(I18N.pt, {
+  'app.pocket.machines': 'MTs e MOs',
+  'app.use.taught': '{name} aprendeu {move}! Está em Outros movimentos, no Time.',
   'keys.title': 'Atalhos de teclado',
   'keys.menu': 'Menu: Mapa, Time, Mochila, Pokédex, Treinador, Sobre',
   'keys.esc': 'Fecha o painel ou volta ao mapa',
@@ -255,6 +257,8 @@ Object.assign(I18N.pt, {
   'app.wipe.center': '{lost} voltando para o Centro Pokémon de {place}.',
 });
 Object.assign(I18N.en, {
+  'app.pocket.machines': 'TMs & HMs',
+  'app.use.taught': '{name} learned {move}! It is in Other moves, on the Team screen.',
   'keys.title': 'Keyboard shortcuts',
   'keys.menu': 'Menu: Map, Team, Bag, Pokédex, Trainer, About',
   'keys.esc': 'Close the panel or go back to the map',

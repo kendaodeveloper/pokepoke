@@ -114,6 +114,9 @@ function lineMoves(species, level, data) {
   for (let sp = species; sp; sp = data.pokemon[sp.evolution?.from]) all.push(...learnableMoves(sp, level, data));
   return [...new Set(all)];
 }
+// golpes que o Pokémon tem à disposição: os 4 de batalha, os da linha até o nível e os de MT/MO
+const knowsMove = (mon, name, data) => mon.moves.some((m) => m.name === name)
+  || (mon.tm_moves ?? []).includes(name) || lineMoves(data.pokemon[mon.species], mon.level, data).includes(name);
 
 // até 4 golpes sorteados, primeiro entre os de dano
 function pickMoves(species, level, data, rng = Math.random) {
@@ -644,6 +647,8 @@ function canUseItem(name, mon, data, bag, trainerLv = 1) {
   if (REVIVES[name]) return !isAlive(mon);
   if (STATUS_CURES[name]) return isAlive(mon) && !!mon.status && STATUS_CURES[name].includes(mon.status.id);
   if (name === RARE_CANDY) return mon.level < MAX_LEVEL;
+  // MT/MO: a espécie aprende o golpe por máquina e ele ainda não está entre os golpes dele
+  if (MACHINES[name]) return data.pokemon[mon.species].learnset.tm.includes(MACHINES[name]) && !knowsMove(mon, MACHINES[name], data);
   if (VITAMINS[name]) {
     const evs = mon.evs ?? {};
     const total = STAT_KEYS.reduce((s, k) => s + (evs[k] ?? 0), 0);
@@ -685,6 +690,11 @@ function useItem(name, mon, data, bag, trainerLv = 1) {
     bag[name]--;
     const evos = autoEvolve(mon, data, trainerLv);
     return { levels, learned: [...learned, ...evos.flatMap((e) => e.learned)], evolved: evos.map((e) => e.id) };
+  }
+  if (MACHINES[name]) {
+    mon.tm_moves = [...(mon.tm_moves ?? []), MACHINES[name]];
+    if (!name.startsWith('hm')) bag[name]--; // a MO fica
+    return { taught: MACHINES[name] };
   }
   if (VITAMINS[name]) {
     const stat = VITAMINS[name];
@@ -745,7 +755,7 @@ function battleBg(sec, kind, trainer) {
 const priceOf = (item) => SHOP_PRICES[item.name] ?? item.price;
 const sellPrice = (item) => Math.floor(priceOf(item) * SELL_RATE);
 // item-chave (as varas): compra única, nunca se gasta
-const isKeyItem = (item) => item.pocket === 'key_items';
+const isKeyItem = (item) => item.pocket === 'key_items' || item.name.startsWith('hm'); // MO: compra única, não se gasta
 // tesouros (categoria loot) ficam num bolso próprio da mochila: são o que dá pra vender
 const pocketOf = (item) => (item.category === 'loot' ? 'treasures' : item.pocket);
 

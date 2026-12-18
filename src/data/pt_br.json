@@ -2081,6 +2081,151 @@
    "display_name": "Carbos",
    "effect": "Aumenta a base de Velocidade de um Pokémon (+10 EVs, até 100).",
    "description": "Um nutritivo que aumenta a Velocidade de um Pokémon."
+  },
+  "tm01": {
+   "display_name": "MT01 Soco Focado",
+   "description": "Um ataque executado por último. O usuário recua se for atingido antes.",
+   "effect": "Ensina Soco Focado a um Pokémon compatível."
+  },
+  "tm02": {
+   "display_name": "MT02 Garra de Dragão",
+   "description": "Garras enormes e afiadas agarram e cortam o oponente com rapidez e grande poder.",
+   "effect": "Ensina Garra de Dragão a um Pokémon compatível."
+  },
+  "tm03": {
+   "display_name": "MT03 Pulso d'Água",
+   "description": "Um ataque com uma rajada pulsante de água. Pode deixar o oponente em confusão.",
+   "effect": "Ensina Pulso d'Água a um Pokémon compatível."
+  },
+  "tm13": {
+   "display_name": "MT13 Raio Congelante",
+   "description": "Atinge o oponente com um raio gélido. Pode congelá-lo.",
+   "effect": "Ensina Raio Congelante a um Pokémon compatível."
+  },
+  "tm14": {
+   "display_name": "MT14 Nevasca",
+   "description": "Atinge o oponente com uma nevasca. Pode congelá-lo.",
+   "effect": "Ensina Nevasca a um Pokémon compatível."
+  },
+  "tm15": {
+   "display_name": "MT15 Hiper-raio",
+   "description": "Ataque devastador que obriga o usuário a descansar no turno seguinte.",
+   "effect": "Ensina Hiper-raio a um Pokémon compatível."
+  },
+  "tm19": {
+   "display_name": "MT19 Gigadreno",
+   "description": "Um ataque severo que absorve metade do dano causado para restaurar PS.",
+   "effect": "Ensina Gigadreno a um Pokémon compatível."
+  },
+  "tm22": {
+   "display_name": "MT22 Raio Solar",
+   "description": "Golpe de 2 turnos que dispara a energia absorvida no oponente no 2º turno.",
+   "effect": "Ensina Raio Solar a um Pokémon compatível."
+  },
+  "tm23": {
+   "display_name": "MT23 Cauda de Ferro",
+   "description": "Um ataque com uma cauda dura como aço. Pode reduzir a Defesa do oponente.",
+   "effect": "Ensina Cauda de Ferro a um Pokémon compatível."
+  },
+  "tm24": {
+   "display_name": "MT24 Relâmpago",
+   "description": "Um forte ataque elétrico que pode paralisar o oponente.",
+   "effect": "Ensina Relâmpago a um Pokémon compatível."
+  },
+  "tm25": {
+   "display_name": "MT25 Trovão",
+   "description": "Um ataque brutal de raio que pode paralisar o oponente.",
+   "effect": "Ensina Trovão a um Pokémon compatível."
+  },
+  "tm26": {
+   "display_name": "MT26 Terremoto",
+   "description": "Um terremoto que atinge todos os Pokémon na batalha, exceto o usuário.",
+   "effect": "Ensina Terremoto a um Pokémon compatível."
+  },
+  "tm28": {
+   "display_name": "MT28 Cavar",
+   "description": "Ataque que acerta no 2º turno. Também serve para sair de cavernas.",
+   "effect": "Ensina Cavar a um Pokémon compatível."
+  },
+  "tm29": {
+   "display_name": "MT29 Psíquico",
+   "description": "Um forte ataque telecinético. Pode reduzir a Defesa Especial do oponente.",
+   "effect": "Ensina Psíquico a um Pokémon compatível."
+  },
+  "tm30": {
+   "display_name": "MT30 Bola Sombria",
+   "description": "Uma bola sombria é arremessada no oponente. Pode reduzir sua Defesa Especial.",
+   "effect": "Ensina Bola Sombria a um Pokémon compatível."
+  },
+  "tm31": {
+   "display_name": "MT31 Quebra-telha",
+   "description": "Um ataque que também quebra barreiras como Tela de Luz e Reflexo.",
+   "effect": "Ensina Quebra-telha a um Pokémon compatível."
+  },
+  "tm35": {
+   "display_name": "MT35 Lança-chamas",
+   "description": "Queima o oponente com chamas intensas. Pode causar queimadura.",
+   "effect": "Ensina Lança-chamas a um Pokémon compatível."
+  },
+  "tm36": {
+   "display_name": "MT36 Bomba de Lodo",
+   "description": "Lodo imundo é arremessado no oponente. Pode causar envenenamento.",
+   "effect": "Ensina Bomba de Lodo a um Pokémon compatível."
+  },
+  "tm38": {
+   "display_name": "MT38 Rajada de Fogo",
+   "description": "Atinge o oponente com uma chama intensa. Pode causar queimadura.",
+   "effect": "Ensina Rajada de Fogo a um Pokémon compatível."
+  },
+  "tm39": {
+   "display_name": "MT39 Tumba de Rochas",
+   "description": "Rochas são arremessadas no oponente. Se acertar, reduz sua Velocidade.",
+   "effect": "Ensina Tumba de Rochas a um Pokémon compatível."
+  },
+  "tm40": {
+   "display_name": "MT40 Ás Aéreo",
+   "description": "Um ataque extremamente rápido contra um alvo. Não pode ser evitado.",
+   "effect": "Ensina Ás Aéreo a um Pokémon compatível."
+  },
+  "tm46": {
+   "display_name": "MT46 Ladrão",
+   "description": "Um ataque que pode tomar o item do oponente se o usuário não estiver segurando um.",
+   "effect": "Ensina Ladrão a um Pokémon compatível."
+  },
+  "tm47": {
+   "display_name": "MT47 Asa de Aço",
+   "description": "O oponente é atingido por asas de aço. Pode aumentar a Defesa do usuário.",
+   "effect": "Ensina Asa de Aço a um Pokémon compatível."
+  },
+  "hm01": {
+   "display_name": "MO01 Corte",
+   "description": "Um ataque básico. Pode ser usado para cortar árvores finas e mato.",
+   "effect": "Ensina Corte a um Pokémon compatível. Pode ser usada de novo."
+  },
+  "hm02": {
+   "display_name": "MO02 Voar",
+   "description": "Golpe de 2 turnos que acerta no 2º turno. Use para voar a qualquer cidade conhecida.",
+   "effect": "Ensina Voar a um Pokémon compatível. Pode ser usada de novo."
+  },
+  "hm03": {
+   "display_name": "MO03 Surfar",
+   "description": "Uma onda gigante quebra sobre o oponente. Também serve para atravessar a água.",
+   "effect": "Ensina Surfar a um Pokémon compatível. Pode ser usada de novo."
+  },
+  "hm04": {
+   "display_name": "MO04 Força",
+   "description": "Golpeia o oponente com força máxima. Também serve para mover pedregulhos.",
+   "effect": "Ensina Força a um Pokémon compatível. Pode ser usada de novo."
+  },
+  "hm06": {
+   "display_name": "MO06 Esmagamento de Pedra",
+   "description": "Um ataque que pode reduzir a Defesa. Também pode quebrar rochas rachadas.",
+   "effect": "Ensina Esmagamento de Pedra a um Pokémon compatível. Pode ser usada de novo."
+  },
+  "hm07": {
+   "display_name": "MO07 Cachoeira",
+   "description": "Uma investida poderosa. Também serve para subir cachoeiras.",
+   "effect": "Ensina Cachoeira a um Pokémon compatível. Pode ser usada de novo."
   }
  },
  "abilities": {
