@@ -380,6 +380,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   function defeat(me) {
     const foe = queue.shift();
+    // a barra do derrotado vai a zero já (o cartão de vitória entra antes do próximo quadro)
+    const foeBar = $('foe-hp');
+    if (foeBar) foeBar.style.width = '0%';
     const exp = Math.floor(expYield(species(foe.mon), foe.mon.level) * (foe.trainer ? TRAINER_EXP_MULT : 1));
     const before = tLevel();
     // uma linha por derrota com tudo o que veio dela; só o que é marcante ganha linha própria
