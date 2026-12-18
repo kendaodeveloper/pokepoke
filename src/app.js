@@ -958,7 +958,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       const ready = isUnlocked(sec, player, data.growth) && gymChallenge(sec, player, leaders);
       const why = !isUnlocked(sec, player, data.growth) ? t('app.area.locked') : t('app.leader.beatFirst', { name: gymLeader(l.order - 1, leaders)?.name });
       action = `<button type="button" class="leader-fight" data-gym="${sec}" title="${ready ? t('app.leader.challenge', { name: l.name }) : why}"
-        aria-label="${ready ? t('app.leader.challenge', { name: l.name }) : why}"${ready ? '' : ' disabled'}>${FIGHT_ICON}</button>`;
+        aria-label="${ready ? t('app.leader.challenge', { name: l.name }) : why}"${ready ? '' : ' disabled'}>${MEDAL_ICON}</button>`;
     }
     return `<li class="leader-card${done ? ' is-done' : ''}">
       <span class="leader-pic">${portraitHtml(tr)}</span>
@@ -1119,8 +1119,8 @@ const RELEASE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 
 const PURGE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6">'
   + '<path d="M4 10.5H1.5v-9h9V4"/><rect x="5.5" y="5.5" width="9" height="9" rx="1"/><path d="M8 8l4 4M12 8l-4 4"/></g></svg>';
 
-// desafiar o líder (as mesmas espadas do botão Batalhar)
-const FIGHT_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5l8.5 8.5M13.5 2.5L5 11M9.5 12.5l3-3M3.5 9.5l3 3M12 12l1.8 1.8M4 12l-1.8 1.8"/></svg>';
+// desafiar o líder de ginásio: uma medalha no traço dos ícones do painel (como o troféu da Liga)
+const MEDAL_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 1.5h7M4.5 1.5L7 6.3M11.5 1.5L9 6.3"/><circle cx="8" cy="10.3" r="4.2"/><circle cx="8" cy="10.3" r="1.8"/></svg>';
 const pad3 = (n) => String(n).padStart(3, '0');
 
 function setupMenu(trainers, data, onLeaveBattle, onShowMap) {

@@ -387,11 +387,11 @@ img, .walker { image-rendering: pixelated; }
 .leader-team { display: flex; flex-wrap: wrap; gap: 2px; }
 .leader-fight {
   flex: none; margin-left: auto; display: grid; place-items: center; width: 30px; height: 30px; padding: 0;
-  color: var(--ink); background: var(--panel); border: 3px solid var(--line); border-radius: 8px;
+  color: #fff; background: #8a4fbf; border: 3px solid var(--line); border-radius: 8px; /* o roxo do botão da Liga */
   box-shadow: 2px 2px 0 var(--shadow); cursor: pointer;
 }
-.leader-fight svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-.leader-fight:hover:not(:disabled) { background: var(--tile-on); }
+.leader-fight svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.leader-fight:hover:not(:disabled) { filter: brightness(1.15); }
 .leader-fight:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; filter: grayscale(1); }
 .leader-fight:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 .leader-done { flex: none; margin-left: auto; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #2e9d5b; color: #fff; font-size: 12px; font-weight: 700; }
