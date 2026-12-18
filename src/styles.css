@@ -374,7 +374,7 @@ img, .walker { image-rendering: pixelated; }
   border-radius: 10px;
   box-shadow: 4px 4px 0 var(--shadow);
 }
-.area-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 16px/1.5 var(--px); }
+.area-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 8px/1.5 var(--px); } /* título do mesmo tamanho do select (lugar com várias áreas) */
 .area-head .pager-btn { width: 30px; height: 30px; font-size: 12px; flex: none; }
 .area-head .area-select { flex: 1; min-width: 0; max-width: none; }
 .area-select { flex: none; max-width: 360px; }
@@ -1359,7 +1359,6 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   .card-info dd { font-size: 9px; }
   .badges { padding: 8px 4px; gap: 2px; }
   .badge img { width: 28px; height: 28px; }
-  .area-head { font-size: 8px; }
 }
 @media (max-height: 680px) {
   .starter .muted { display: none; }
