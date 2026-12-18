@@ -785,10 +785,14 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-shop').disabled = !open;
     $('area-shop').title = '';
     const gifts = giftsAt(selected.sec, p);
-    $('area-gift').hidden = !GIFTS.some((g) => g.sec === selected.sec && g.id !== p.starter);
+    // o presente que é o seu inicial (Bulbasaur em Cerulean, se começou com ele) aparece desabilitado
+    const here = GIFTS.filter((g) => g.sec === selected.sec);
+    const starterGift = here.find((g) => g.id === p.starter);
+    $('area-gift').hidden = !here.length;
     $('area-gift').disabled = !open || !gifts.length;
     $('area-gift').title = gifts.length ? gifts.map((g) => `${data.pokemon[g.id].display_name} ${lvText(g.level)}`).join(', ')
-      : t('app.area.giftDone');
+      : starterGift && !p.gifts.some((id) => here.some((g) => g.id === id)) ? t('app.area.giftStarter', { name: data.pokemon[starterGift.id].display_name })
+        : t('app.area.giftDone');
     const trades = tradesAt(selected.sec, p);
     $('area-trade').hidden = !TRADES.some((t) => t.sec === selected.sec);
     $('area-trade').disabled = !open || !trades.length;
