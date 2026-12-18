@@ -492,7 +492,7 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
       if (inflict(def, id, data, rng, fx)) out.status = id;
       else if (!isDamaging(mv)) out.failed = true;
     } else if (fx.ailment === 'confusion') {
-      if (!def.vol.confused) out.confused = !!(def.vol.confused = between(fx.min_turns ? [fx.min_turns, fx.max_turns] : CONFUSION_TURNS, rng) + 1);
+      if (!def.vol.confused && !def.vol.safeguard) out.confused = !!(def.vol.confused = between(fx.min_turns ? [fx.min_turns, fx.max_turns] : CONFUSION_TURNS, rng) + 1); // Safeguard: sem confusão
       else if (!isDamaging(mv)) out.failed = true;
     } else if (fx.ailment === 'trap') {
       if (!def.vol.trap) out.trapped = !!(def.vol.trap = between([fx.min_turns ?? 2, fx.max_turns ?? 5], rng));

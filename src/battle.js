@@ -225,7 +225,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       att.vol.last = name; // Disable, Encore e Torment olham o último golpe
       const hit = { name, ...useMove(att, def, name, data) };
       if (hit.protected) feedback(other, { text: t('game.fx.protected') });
-      hit.damage = absorb(def, other, hit.damage);
+      const dealt = absorb(def, other, hit.damage);
+      if (hit.damage > 0 && dealt === 0) hit.absorbed = true; // o substituto levou
+      hit.damage = dealt;
       if (hit.damage > 0) def.vol.lastHit = { damage: hit.damage, cls: data.moves[name]?.damage_class }; // Counter / Mirror Coat
       hpSet(def, hpGet(def) - hit.damage);
       strike(side, hit);
@@ -1048,6 +1050,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     replay(document.querySelector(`.${side}-img`), `lunge-${side}`);
     feedback(side, { text: `${data.moves[hit.name].display_name}!`, move: true });
     if (hit.idle || (hit.status && !hit.miss && hit.eff !== 0)) return; // status: o efeito aparece depois
+    if (hit.protected || hit.failed || hit.absorbed) return; // o aviso (Protegeu-se, Falhou, substituto) vem de act
     if (!hit.miss) typeBurst(document.querySelector(`.${target}-img`), data.moves[hit.name].type);
     if (hit.damage > 0) replay(document.querySelector(`.${target}-img`), 'shake');
     feedback(target, hit);
