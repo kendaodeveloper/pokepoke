@@ -2226,6 +2226,151 @@
    "display_name": "MO07 Cachoeira",
    "description": "Uma investida poderosa. Também serve para subir cachoeiras.",
    "effect": "Ensina Cachoeira a um Pokémon compatível. Pode ser usada de novo."
+  },
+  "hm05": {
+   "display_name": "MO05 Flash",
+   "description": "Um clarão que reduz a Precisão do oponente. Também ilumina cavernas.",
+   "effect": "Ensina Flash a um Pokémon compatível. Pode ser usada de novo."
+  },
+  "hm08": {
+   "display_name": "MO08 Mergulho",
+   "description": "O usuário mergulha no primeiro turno e ataca no turno seguinte.",
+   "effect": "Ensina Mergulho a um Pokémon compatível. Pode ser usada de novo."
+  },
+  "tm04": {
+   "display_name": "MT04 Mente Calma",
+   "description": "O usuário concentra a mente para aumentar o Ataque Especial e a Defesa Especial.",
+   "effect": "Ensina Mente Calma a um Pokémon compatível."
+  },
+  "tm05": {
+   "display_name": "MT05 Rugido",
+   "description": "Força o oponente a ser trocado por um aliado. Na natureza, a batalha termina.",
+   "effect": "Ensina Rugido a um Pokémon compatível."
+  },
+  "tm06": {
+   "display_name": "MT06 Tóxico",
+   "description": "Envenena gravemente o oponente. O dano do veneno piora a cada turno.",
+   "effect": "Ensina Tóxico a um Pokémon compatível."
+  },
+  "tm07": {
+   "display_name": "MT07 Granizo",
+   "description": "Uma chuva de granizo de cinco turnos fere todos os Pokémon, exceto os do tipo Gelo.",
+   "effect": "Ensina Granizo a um Pokémon compatível."
+  },
+  "tm08": {
+   "display_name": "MT08 Encorpar",
+   "description": "O usuário enrijece o corpo para aumentar o Ataque e a Defesa.",
+   "effect": "Ensina Encorpar a um Pokémon compatível."
+  },
+  "tm09": {
+   "display_name": "MT09 Semente Projétil",
+   "description": "O usuário dispara sementes no oponente. De duas a cinco sementes são disparadas.",
+   "effect": "Ensina Semente Projétil a um Pokémon compatível."
+  },
+  "tm10": {
+   "display_name": "MT10 Poder Oculto",
+   "description": "Um ataque cujo tipo e intensidade variam de acordo com o usuário.",
+   "effect": "Ensina Poder Oculto a um Pokémon compatível."
+  },
+  "tm11": {
+   "display_name": "MT11 Dia Ensolarado",
+   "description": "O sol arde por cinco turnos, fortalecendo golpes do tipo Fogo.",
+   "effect": "Ensina Dia Ensolarado a um Pokémon compatível."
+  },
+  "tm12": {
+   "display_name": "MT12 Provocação",
+   "description": "O oponente é provocado até ficar furioso e só poder usar golpes de ataque.",
+   "effect": "Ensina Provocação a um Pokémon compatível."
+  },
+  "tm16": {
+   "display_name": "MT16 Tela de Luz",
+   "description": "Uma parede de luz reduz o dano de ataques especiais por cinco turnos.",
+   "effect": "Ensina Tela de Luz a um Pokémon compatível."
+  },
+  "tm17": {
+   "display_name": "MT17 Proteção",
+   "description": "Permite que o usuário evite todos os ataques. Pode falhar se usado em sequência.",
+   "effect": "Ensina Proteção a um Pokémon compatível."
+  },
+  "tm18": {
+   "display_name": "MT18 Dança da Chuva",
+   "description": "Uma chuva forte cai por cinco turnos, fortalecendo golpes do tipo Água.",
+   "effect": "Ensina Dança da Chuva a um Pokémon compatível."
+  },
+  "tm20": {
+   "display_name": "MT20 Salvaguarda",
+   "description": "Protege a equipe do usuário de todos os problemas de status por cinco turnos.",
+   "effect": "Ensina Salvaguarda a um Pokémon compatível."
+  },
+  "tm21": {
+   "display_name": "MT21 Frustração",
+   "description": "Este ataque fica mais forte quanto menos o usuário gosta do seu Treinador.",
+   "effect": "Ensina Frustração a um Pokémon compatível."
+  },
+  "tm27": {
+   "display_name": "MT27 Retorno",
+   "description": "Este ataque fica mais forte quanto mais o usuário gosta do seu Treinador.",
+   "effect": "Ensina Retorno a um Pokémon compatível."
+  },
+  "tm32": {
+   "display_name": "MT32 Equipe Dupla",
+   "description": "O usuário cria cópias ilusórias de si mesmo para aumentar sua Evasão.",
+   "effect": "Ensina Equipe Dupla a um Pokémon compatível."
+  },
+  "tm33": {
+   "display_name": "MT33 Refletir",
+   "description": "Uma parede de luz reduz o dano de ataques físicos por cinco turnos.",
+   "effect": "Ensina Refletir a um Pokémon compatível."
+  },
+  "tm34": {
+   "display_name": "MT34 Onda de Choque",
+   "description": "Uma rápida descarga elétrica atinge o oponente. Não pode ser evitada.",
+   "effect": "Ensina Onda de Choque a um Pokémon compatível."
+  },
+  "tm37": {
+   "display_name": "MT37 Tempestade de Areia",
+   "description": "Uma tempestade de areia de 5 turnos que fere todos os tipos, exceto Pedra, Terrestre e Aço.",
+   "effect": "Ensina Tempestade de Areia a um Pokémon compatível."
+  },
+  "tm41": {
+   "display_name": "MT41 Tormento",
+   "description": "Enfurece o oponente, impedindo-o de usar o mesmo golpe em sequência.",
+   "effect": "Ensina Tormento a um Pokémon compatível."
+  },
+  "tm42": {
+   "display_name": "MT42 Fachada",
+   "description": "Um ataque que fica mais forte se o usuário estiver com queimadura, envenenamento ou paralisia.",
+   "effect": "Ensina Fachada a um Pokémon compatível."
+  },
+  "tm43": {
+   "display_name": "MT43 Poder Secreto",
+   "description": "Um ataque que pode ter um efeito adicional que varia com o terreno.",
+   "effect": "Ensina Poder Secreto a um Pokémon compatível."
+  },
+  "tm44": {
+   "display_name": "MT44 Descansar",
+   "description": "O usuário dorme por dois turnos para recuperar todos os PS e curar problemas de status.",
+   "effect": "Ensina Descansar a um Pokémon compatível."
+  },
+  "tm45": {
+   "display_name": "MT45 Atração",
+   "description": "Se for do gênero oposto, o oponente fica apaixonado e dificilmente ataca.",
+   "effect": "Ensina Atração a um Pokémon compatível."
+  },
+  "tm48": {
+   "display_name": "MT48 Troca de Habilidade",
+   "description": "O usuário usa seu poder psíquico para trocar de habilidade com o oponente.",
+   "effect": "Ensina Troca de Habilidade a um Pokémon compatível."
+  },
+  "tm49": {
+   "display_name": "MT49 Roubo",
+   "description": "Rouba os efeitos de golpes de cura ou de alteração de status do oponente.",
+   "effect": "Ensina Roubo a um Pokémon compatível."
+  },
+  "tm50": {
+   "display_name": "MT50 Superaquecimento",
+   "description": "Um ataque intenso que também reduz muito o Ataque Especial do usuário.",
+   "effect": "Ensina Superaquecimento a um Pokémon compatível."
   }
  },
  "abilities": {

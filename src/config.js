@@ -205,23 +205,48 @@ const TRADES = [
 
 // --- itens: cura, evolução, segurar, vitaminas ---------------------------------------------
 
-// MTs e MOs à venda (os principais golpes de dano de cada tipo): item → golpe. A MT se gasta ao
-// ensinar; a MO não (compra única, como item-chave). O golpe vai para os "outros movimentos"
-// do Pokémon (mon.tm_moves), de onde se arrasta para os 4 de batalha
+// MTs e MOs (todas as 50 + 8 do FireRed): item → golpe. A MT se gasta ao ensinar; a MO não
+// (compra única, como item-chave). O golpe vai para os "outros movimentos" do Pokémon
+// (mon.tm_moves), de onde se arrasta para os 4 de batalha. Golpes sem efeito implementado
+// (Protect, Reflect, clima…) aparecem bloqueados na batalha, como os aprendidos por nível
 const MACHINES = {
-  tm01: 'focus-punch', tm02: 'dragon-claw', tm03: 'water-pulse', tm13: 'ice-beam', tm14: 'blizzard',
-  tm15: 'hyper-beam', tm19: 'giga-drain', tm22: 'solar-beam', tm23: 'iron-tail', tm24: 'thunderbolt',
-  tm25: 'thunder', tm26: 'earthquake', tm28: 'dig', tm29: 'psychic', tm30: 'shadow-ball', tm31: 'brick-break',
-  tm35: 'flamethrower', tm36: 'sludge-bomb', tm38: 'fire-blast', tm39: 'rock-tomb', tm40: 'aerial-ace',
-  tm46: 'thief', tm47: 'steel-wing',
-  hm01: 'cut', hm02: 'fly', hm03: 'surf', hm04: 'strength', hm06: 'rock-smash', hm07: 'waterfall',
+  tm01: 'focus-punch', tm02: 'dragon-claw', tm03: 'water-pulse', tm04: 'calm-mind', tm05: 'roar',
+  tm06: 'toxic', tm07: 'hail', tm08: 'bulk-up', tm09: 'bullet-seed', tm10: 'hidden-power',
+  tm11: 'sunny-day', tm12: 'taunt', tm13: 'ice-beam', tm14: 'blizzard', tm15: 'hyper-beam',
+  tm16: 'light-screen', tm17: 'protect', tm18: 'rain-dance', tm19: 'giga-drain', tm20: 'safeguard',
+  tm21: 'frustration', tm22: 'solar-beam', tm23: 'iron-tail', tm24: 'thunderbolt', tm25: 'thunder',
+  tm26: 'earthquake', tm27: 'return', tm28: 'dig', tm29: 'psychic', tm30: 'shadow-ball',
+  tm31: 'brick-break', tm32: 'double-team', tm33: 'reflect', tm34: 'shock-wave', tm35: 'flamethrower',
+  tm36: 'sludge-bomb', tm37: 'sandstorm', tm38: 'fire-blast', tm39: 'rock-tomb', tm40: 'aerial-ace',
+  tm41: 'torment', tm42: 'facade', tm43: 'secret-power', tm44: 'rest', tm45: 'attract',
+  tm46: 'thief', tm47: 'steel-wing', tm48: 'skill-swap', tm49: 'snatch', tm50: 'overheat',
+  hm01: 'cut', hm02: 'fly', hm03: 'surf', hm04: 'strength', hm05: 'flash', hm06: 'rock-smash',
+  hm07: 'waterfall', hm08: 'dive',
 };
-// onde cada leva é vendida (e o preço): as fracas cedo, as fortes no fim
+// preço pela força do golpe: status e fracos, médios (60–80), fortes (90–100), os mais fortes (120+); MO
+const MACHINE_PRICES = {
+  2000: ['tm03', 'tm04', 'tm05', 'tm06', 'tm07', 'tm08', 'tm09', 'tm10', 'tm11', 'tm12', 'tm16', 'tm17', 'tm18', 'tm20',
+    'tm21', 'tm27', 'tm28', 'tm32', 'tm33', 'tm34', 'tm37', 'tm39', 'tm40', 'tm41', 'tm44', 'tm45', 'tm46', 'tm48', 'tm49'],
+  3500: ['tm02', 'tm19', 'tm30', 'tm31', 'tm42', 'tm43', 'tm47'],
+  5500: ['tm13', 'tm23', 'tm24', 'tm26', 'tm29', 'tm35', 'tm36'],
+  7500: ['tm01', 'tm14', 'tm15', 'tm22', 'tm25', 'tm38', 'tm50'],
+  3000: ['hm01', 'hm02', 'hm03', 'hm04', 'hm05', 'hm06', 'hm07', 'hm08'],
+};
+// onde cada uma é vendida: as fracas cedo, as fortes no fim; de preferência na cidade do tipo
+// (Rocha em Pewter, Água em Cerulean, Elétrico em Vermilion, Fantasma em Lavender, Planta em
+// Celadon, Veneno em Fuchsia, Psíquico em Saffron, Fogo em Cinnabar; as mais fortes no Índigo)
 const MACHINE_SHOPS = {
-  MAPSEC_VERMILION_CITY: { price: 2000, items: ['hm01', 'hm06', 'tm03', 'tm28', 'tm39', 'tm40', 'tm46'] },
-  MAPSEC_CELADON_CITY: { price: 5500, items: ['hm02', 'hm03', 'hm04', 'tm02', 'tm13', 'tm19', 'tm23', 'tm24', 'tm26', 'tm29',
-    'tm30', 'tm31', 'tm35', 'tm36', 'tm47'] },
-  MAPSEC_SAFFRON_CITY: { price: 7500, items: ['hm07', 'tm01', 'tm14', 'tm15', 'tm22', 'tm25', 'tm38'] },
+  MAPSEC_VIRIDIAN_CITY: ['tm10', 'tm17', 'tm45'],
+  MAPSEC_PEWTER_CITY: ['tm37', 'tm39', 'tm40'],
+  MAPSEC_CERULEAN_CITY: ['hm01', 'tm03', 'tm18', 'tm46'],
+  MAPSEC_VERMILION_CITY: ['hm05', 'hm06', 'tm28', 'tm32', 'tm34'],
+  MAPSEC_LAVENDER_TOWN: ['tm12', 'tm20', 'tm21', 'tm27', 'tm30', 'tm41', 'tm49'],
+  MAPSEC_CELADON_CITY: ['hm02', 'hm04', 'tm05', 'tm07', 'tm09', 'tm11', 'tm13', 'tm16', 'tm19', 'tm24', 'tm33', 'tm42',
+    'tm43', 'tm44'],
+  MAPSEC_FUCHSIA_CITY: ['hm03', 'tm06', 'tm23', 'tm31', 'tm36', 'tm47'],
+  MAPSEC_SAFFRON_CITY: ['tm01', 'tm02', 'tm04', 'tm08', 'tm29', 'tm48'],
+  MAPSEC_CINNABAR_ISLAND: ['tm35', 'tm38', 'tm50'],
+  MAPSEC_INDIGO_PLATEAU: ['hm07', 'hm08', 'tm14', 'tm15', 'tm22', 'tm25', 'tm26'],
 };
 const ITEM_MAX = 999999;             // máximo de cada item na mochila (comprando ou ganhando); item-chave: 1
 const POTIONS = {                    // HP curado por cada Potion (Infinity = enche)
@@ -298,7 +323,7 @@ const SHOP_PRICES = {                // sem preço no items.json
   'bicycle': 30000,                  // Cerulean (a Bike Shop do jogo); deixa as viagens no mapa mais rápidas
   'lucky-egg': 50000,                // Celadon (loja de departamentos), com os itens de tipo e as vitaminas
   ...Object.fromEntries(Object.keys(TYPE_ITEMS).map((n) => [n, 10000])),
-  ...Object.fromEntries(Object.values(MACHINE_SHOPS).flatMap(({ price, items }) => items.map((n) => [n, price]))),
+  ...Object.fromEntries(Object.entries(MACHINE_PRICES).flatMap(([price, items]) => items.map((n) => [n, Number(price)]))),
   'master-ball': 999999,             // só no Platô Índigo, bem cara: é o atalho para os lendários
 };
 // o Full Heal (único remédio de status) em todas as lojas; o Revive a partir das finais
@@ -315,7 +340,7 @@ const SHOPS = {                      // estoque de cada Poké Mart, na progress�
   MAPSEC_INDIGO_PLATEAU: ['ultra-ball', 'master-ball', 'super-potion', 'hyper-potion', 'max-potion', 'full-restore', 'full-heal', 'revive', 'max-revive', 'rare-candy'],
 };
 // Pokémon à venda no Poké Mart (no lugar do prêmio do Game Corner); dá pra comprar vários
-for (const [sec, { items }] of Object.entries(MACHINE_SHOPS)) SHOPS[sec] = [...SHOPS[sec], ...items];
+for (const [sec, items] of Object.entries(MACHINE_SHOPS)) SHOPS[sec] = [...SHOPS[sec], ...items]; // + MTs/MOs
 const SHOP_MONS = {
   MAPSEC_CELADON_CITY: [{ id: 137, level: 18, price: 9999 }], // Porygon (9.999 fichas no jogo)
 };
