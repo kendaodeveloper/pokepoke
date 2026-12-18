@@ -702,15 +702,17 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     return c && cellSecs(c[0], c[1]).includes(sec) ? c : kanto.sections[sec].cell;
   };
 
-  // cheat: CHEAT_CLICKS cliques seguidos no jogador (no mapa) dão o nível máximo de treinador e
-  // +CHEAT_ITEMS de cada item (item-chave e MO: 1), sem passar do máximo da mochila (addItem).
-  // Um clique em qualquer outro lugar zera a contagem
+  // cheat: CHEAT_CLICKS cliques seguidos no treinador do cabeçalho (com o mapa na tela) dão o nível
+  // máximo de treinador e +CHEAT_ITEMS de cada item (item-chave e MO: 1), sem passar do máximo da
+  // mochila (addItem). Um clique em qualquer outro lugar zera a contagem. Uma vez só por treinador (save)
   let cheatClicks = 0;
-  document.addEventListener('click', (e) => { if (e.target !== $('player')) cheatClicks = 0; }, true);
-  $('player').addEventListener('click', () => {
-    if (walking || ++cheatClicks < CHEAT_CLICKS) return;
+  document.addEventListener('click', (e) => { if (!e.target.closest('#hdr-trainer')) cheatClicks = 0; }, true);
+  $('hdr-trainer').addEventListener('click', () => {
+    if ($('view-map').hidden || walking || ++cheatClicks < CHEAT_CLICKS) return;
     cheatClicks = 0;
     const p = withProgress(loadPlayer());
+    if (p.cheated) return;
+    p.cheated = true;
     p.trainer_exp = Math.max(p.trainer_exp, data.growth[PLAYER_GROWTH][PLAYER_MAX_LEVEL - 1]);
     for (const name of Object.keys(data.items)) addItem(p.bag, name, CHEAT_ITEMS, data);
     savePlayer(p);
@@ -1173,6 +1175,7 @@ function withProgress(player) {
   p.trainer_exp ??= 0;
   p.gifts ??= []; // espécies já ganhas de presente (GIFTS)
   p.trades ??= []; // trocas já feitas (TRADES)
+  p.cheated ??= false; // já usou o cheat do cabeçalho (uma vez só)
   p.center ??= 'MAPSEC_PALLET_TOWN';
   // automáticos da batalha (healAt: fração do PS abaixo da qual a cura usa Poção) e a
   // prioridade de Poções, remédios de status, Revives e bolas
