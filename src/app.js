@@ -1948,13 +1948,17 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       const mv = MACHINES[item.name] && data.moves[MACHINES[item.name]];
       return mv ? `<p class="bag-move">${typeIcons([mv.type])}<span>${moveInfo(mv)}</span></p>` : '';
     };
-    $('bag-detail').innerHTML = `<div class="bag-info">${it
+    // mesmo item (usou ou segurou): a descrição fica onde estava, em vez de voltar ao topo
+    const oldInfo = $('bag-detail').querySelector('.bag-info');
+    const infoTop = oldInfo?.dataset.item === String(bagSel) ? oldInfo.scrollTop : 0;
+    $('bag-detail').innerHTML = `<div class="bag-info" data-item="${bagSel ?? ''}">${it
       ? `<div class="bag-title">${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
         <strong>${it.display_name}</strong></div><p>${it.description ?? ''}</p>${machineMove(it)}
         <p class="muted">${it.effect ?? ''}</p>${pocketOf(it) === 'treasures'
           ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it).toLocaleString(LOCALE) })}</p>` : priceOf(it) && !isBerry(it.name) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it).toLocaleString(LOCALE) })}</p>` : ''}${where}${evolves}`
       : `<p class="muted">${t('app.bag.pick')}</p>`}</div>
       <ul class="bag-party" aria-label="${t('app.team.party')}">${party}</ul>`;
+    $('bag-detail').querySelector('.bag-info').scrollTop = infoTop;
     $('bag-detail').querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => (hold ? holdOn : useOn)(Number(b.dataset.use))));
   }
 
