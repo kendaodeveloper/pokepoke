@@ -606,11 +606,13 @@ img, .walker { image-rendering: pixelated; }
 /* foto (no topo) e dados lado a lado; a habilidade, embaixo dos dois, na largura toda */
 .sum-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-start; }
 .sum-head > .sum-ability { flex-basis: 100%; }
-/* o brilho do shiny fica fixo no canto de cima à esquerda da foto */
-.sum-pic { position: relative; flex: none; display: flex; }
+/* moldura da foto; o sprite (3/4 dela) fica com o desenho no centro: --dx/--dy vêm do centerSprite.
+   O brilho do shiny fica fixo no canto de cima à esquerda */
+.sum-pic { position: relative; flex: none; display: grid; place-items: center; width: 128px; height: 128px; overflow: hidden;
+  background: radial-gradient(circle at 50% 70%, var(--tile-on), var(--tile) 70%); border-radius: 8px; }
 .sum-ball { position: absolute; right: 6px; bottom: 6px; image-rendering: pixelated; } /* a bola em que veio, no canto oposto ao brilho */
 .sum-pic.is-shiny::before { content: '✨'; position: absolute; left: 6px; top: 6px; z-index: 1; font-size: 16px; line-height: 1; pointer-events: none; }
-.sum-sprite { width: 128px; height: 128px; flex: none; background: radial-gradient(circle at 50% 70%, var(--tile-on), var(--tile) 70%); border-radius: 8px; }
+.sum-sprite { width: 96px; height: 96px; translate: var(--dx, 0) var(--dy, 0); }
 .sum-id { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .sum-name { font: 16px/1.5 var(--px); }
 .sum-id .types { justify-content: flex-start; }
@@ -1419,7 +1421,8 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
   /* botão do PC vira um selo no canto do slot */
   .slot-pc { top: 2px; right: 2px; translate: none; width: 18px; height: 18px; border-width: 1px; border-radius: 4px; }
   .slot-pc svg { width: 10px; height: 10px; }
-  .sum-sprite { width: 96px; height: 96px; }
+  .sum-pic { width: 96px; height: 96px; }
+  .sum-sprite { width: 64px; height: 64px; }
   .stats { font-size: 12px; }
   .dex-body, .bag-body { grid-template-columns: 1fr; }
   /* no celular o detalhe do Pokédex abre por cima da grade */

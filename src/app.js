@@ -1321,6 +1321,41 @@ function withProgress(player) {
 const PC_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v9H2zM4 4v5h8V4zM6 12h4v1h2v1H4v-1h2z"/></svg>';
 // ícone de X do botão de liberar um Pokémon do PC (duas barras cruzadas, preenchidas como o do PC)
 const RELEASE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2 8 6.5 12.5 2 14 3.5 9.5 8 14 12.5 12.5 14 8 9.5 3.5 14 2 12.5 6.5 8 2 3.5z"/></svg>';
+// centraliza o desenho do sprite (sem as bordas transparentes, que variam de um Pokémon para
+// outro) no lugar da imagem: --dx/--dy, em % do tamanho dela. O centro fica guardado por endereço
+const spriteCenters = {};
+function centerSprite(img) {
+  const apply = (c) => {
+    img.style.setProperty('--dx', `${(0.5 - c.x) * 100}%`);
+    img.style.setProperty('--dy', `${(0.5 - c.y) * 100}%`);
+  };
+  if (spriteCenters[img.src]) return apply(spriteCenters[img.src]);
+  const run = () => {
+    const { naturalWidth: w, naturalHeight: h } = img;
+    const cv = document.createElement('canvas');
+    cv.width = w;
+    cv.height = h;
+    const ctx = cv.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    let px;
+    try { px = ctx.getImageData(0, 0, w, h).data; } catch { return; } // (sem acesso aos pixels: fica como está)
+    let [x0, y0, x1, y1] = [w, h, -1, -1];
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        if (!px[(y * w + x) * 4 + 3]) continue;
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+        y0 = Math.min(y0, y);
+        y1 = Math.max(y1, y);
+      }
+    }
+    if (x1 < 0) return;
+    apply(spriteCenters[img.src] = { x: (x0 + x1 + 1) / 2 / w, y: (y0 + y1 + 1) / 2 / h });
+  };
+  if (img.complete && img.naturalWidth) run();
+  else img.addEventListener('load', run, { once: true });
+}
+
 // purge: duas cópias sobrepostas, com um X na da frente (tira os repetidos)
 const PURGE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6">'
   + '<path d="M4 10.5H1.5v-9h9V4"/><rect x="5.5" y="5.5" width="9" height="9" rx="1"/><path d="M8 8l4 4M12 8l-4 4"/></g></svg>';
@@ -1489,6 +1524,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       $('view-team').querySelector('.t-pc .slots').scrollLeft = 0; // outra ordem: volta ao começo
     });
     layoutStrips();
+    centerSprite($('view-team').querySelector('.sum-sprite'));
     for (const [key, sel] of [['pc', '.t-pc .slots'], ['others', '.t-others .moves']]) {
       const ul = $('view-team').querySelector(sel);
       ul.addEventListener('scroll', () => syncStrip(ul));
