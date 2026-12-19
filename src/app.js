@@ -2069,9 +2069,9 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         <img src="${g.badge_icon}" alt="${g.badge}" width="16" height="16"></li>`;
     }).join('');
     // conquistas: a Liga, a revanche dela, o treinador secreto (só a silhueta, mesmo vencido) e a
-    // Pokédex completa (só os normais: lendários e Mew não contam)
+    // Pokédex completa (os 151)
     const secretPic = trainers.find((x) => x.id === SECRET_TRAINER)?.front;
-    const dexDone = Object.values(data.pokemon).every((sp) => sp.legendary || player.dex.caught.includes(sp.id));
+    const dexDone = Object.values(data.pokemon).every((sp) => player.dex.caught.includes(sp.id));
     const feats = [
       { got: player.champion, icon: TROPHY_ICON, label: t('app.card.featLeague') },
       { got: player.league_rematch, icon: `<span class="feat-icon">${TROPHY_ICON}<span class="btn-num">2</span></span>`, label: t('app.card.featRematch') },
