@@ -170,6 +170,8 @@ const AUTO_CATCH_LEVEL = 25;         // captura automática: liberada a partir d
 // nível de treinador que libera cada uma
 const BATTLE_SPEEDS = [{ x: 1, level: 1 }, { x: 2, level: 50 }, { x: 3, level: 75 }];
 const MAX_GRAYS = 5;
+// bola dos Pokémon que não foram capturados (inicial, presentes, trocas, comprados): a Poké Ball, como nos jogos
+const GIVEN_BALL = 'poke-ball';
 const BATTLE_LOG_SIZE = 100;        // acontecimentos guardados no log lateral da batalha
 const QUEUE_SIZE = 4; // selvagem ativo + 3 esperando
 const INTRO_MS = 3000; // apresentação de cada treinador (ginásio, Elite 4, Campeão) antes da luta

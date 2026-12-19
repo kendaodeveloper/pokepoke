@@ -463,7 +463,7 @@ function setupStarter(data, onChosen) {
     if (!selected) return;
     sound.sfx('click');
     const player = loadPlayer();
-    player.party = [{ ...createPokemon(data.pokemon[selected], STARTER_LEVEL, data), gift: true }];
+    player.party = [{ ...createPokemon(data.pokemon[selected], STARTER_LEVEL, data), gift: true, ball: GIVEN_BALL }];
     player.starter = selected;
     player.dex = { caught: [], shiny: [] };
     markCaught(player.dex, player.party[0]);
@@ -731,6 +731,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       if (p.pc.length >= PC_MAX) { lost++; continue; }
       const mon = createPokemon(data.pokemon[id], MAX_LEVEL, data, Math.random, { shiny: true });
       mon.ivs = Object.fromEntries(STAT_KEYS.map((k) => [k, 31])); // 5 estrelas
+      mon.ball = GIVEN_BALL;
       p.pc.push(mon);
       markCaught(p.dex, mon);
     }
@@ -1042,7 +1043,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const got = [];
     for (const g of giftsAt(sec, p)) {
       if (!hasRoom(p)) break;
-      const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString(), gift: true };
+      const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString(), gift: true, ball: GIVEN_BALL };
       const toParty = p.party.length < PARTY_SIZE;
       (toParty ? p.party : p.pc).push(mon);
       markCaught(p.dex, mon);
@@ -1079,7 +1080,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       if (i < 0) continue;
       const old = p.party[i];
       takeItem(old, p.bag, data); // o que segurava fica com o jogador
-      const mon = { ...createPokemon(data.pokemon[tr.get], old.level, data), nickname: tr.nickname, met_at: new Date().toISOString(), gift: true };
+      const mon = { ...createPokemon(data.pokemon[tr.get], old.level, data), nickname: tr.nickname, met_at: new Date().toISOString(), gift: true, ball: GIVEN_BALL };
       p.party[i] = mon;
       fresh.add(mon.uid);
       markCaught(p.dex, mon);
@@ -1735,13 +1736,15 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const otherMoves = others.map((n) => moveLi(data.moves[n], `data-move="${n}" draggable="true" title="${t('app.team.dragOther')}"`)).join('');
     // item segurado, no canto de cima à direita (sempre: sem item, o espaço vazio dele)
     const heldIt = mon.held && data.items[mon.held];
+    const ballIt = mon.ball && data.items[mon.ball]; // a bola em que veio, no canto de baixo à direita da foto
     const heldHtml = `<p class="sum-held">${heldIt
       ? `<img src="${heldIt.image}" alt="${heldIt.display_name}" title="${heldIt.display_name}" width="20" height="20">
         <button type="button" class="pager-btn sum-take" data-act="take" title="${t('app.team.take')}" aria-label="${t('app.team.take')}">${RELEASE_ICON}</button>`
       : `<span class="held-slot" role="img" title="${t('app.team.holdingNone')}" aria-label="${t('app.team.holdingNone')}"></span>`}</p>`;
     return {
       head: `<div class="sum-head t-head">
-        <span class="sum-pic${mon.shiny ? ' is-shiny' : ''}"><img class="sum-sprite" src="${mon.shiny ? p.images.shiny : p.images.front}" alt="" width="64" height="64"></span>
+        <span class="sum-pic${mon.shiny ? ' is-shiny' : ''}"><img class="sum-sprite" src="${mon.shiny ? p.images.shiny : p.images.front}" alt="" width="64" height="64">${ballIt
+          ? `<img class="sum-ball" src="${ballIt.image}" alt="${ballIt.display_name}" title="${ballIt.display_name}" width="20" height="20">` : ''}</span>
         <div class="sum-id">
           <div class="sum-top">
             <span class="dex-no">${t('app.dexNo', { n: pad3(p.id) })}</span>
@@ -2151,7 +2154,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const first = !player.dex.caught.includes(id); // 1ª vez com a espécie: fanfarra
     let toPc = 0;
     for (let i = 0; i < qty; i++) {
-      const mon = { ...createPokemon(data.pokemon[id], offer.level, data), met_at: new Date().toISOString() };
+      const mon = { ...createPokemon(data.pokemon[id], offer.level, data), met_at: new Date().toISOString(), ball: GIVEN_BALL };
       if (player.party.length < PARTY_SIZE) player.party.push(mon);
       else { player.pc.push(mon); toPc++; }
       markCaught(player.dex, mon);
