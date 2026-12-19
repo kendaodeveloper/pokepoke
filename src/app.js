@@ -828,12 +828,26 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const p = withProgress(loadPlayer());
     secretTown.hidden = secretEl.hidden = secretBtn.hidden = !p.league_rematch;
     secretEl.classList.toggle('is-done', p.secret_beaten);
-    // cidades com desafio disponível agora (o próximo ginásio liberado, ou a Liga aberta e ainda
-    // sem o título): piscam no mapa
-    const ready = (sec) => isUnlocked(sec, p, data.growth)
-      && (!!gymChallenge(sec, p, leaders) || (!p.champion && leagueOpen(sec, p, leaders, data.growth)));
-    const open = new Set(Object.keys(leaders).filter(ready));
-    for (const c of cells) c.classList.toggle('challenge', c.dataset.secs.split(' ').some((s) => open.has(s)));
+    // piscam no mapa os lugares com o próximo passo da jornada: o próximo ginásio, uma MO que a
+    // jornada exige à venda, a Liga aberta (o título e depois a revanche) e, por fim, o treinador
+    // secreto. Ficam verdes os liberados sem mais nada a fazer: sem líder a vencer, presente,
+    // troca ou MO pendente e com todos os selvagens dali na Pokédex
+    const caught = new Set(p.dex.caught);
+    const ready = (sec) => isUnlocked(sec, p, data.growth) && (!!gymChallenge(sec, p, leaders)
+      || hmsToBuy(sec, p).length > 0 || leagueNext(sec, p, leaders, data.growth));
+    const done = (sec) => isUnlocked(sec, p, data.growth) && !hmsToBuy(sec, p).length
+      && !(leaders[sec] || []).some((l) => (l.role === 'gym' ? !p.badges.includes(l.order) : !p.league_rematch))
+      && !giftsAt(sec, p).length && !tradesAt(sec, p).length && wildSpecies(sec, encounters).every((id) => caught.has(id));
+    const secs = Object.keys(kanto.sections);
+    const open = new Set(secs.filter(ready));
+    const finished = new Set(secs.filter(done));
+    for (const c of cells) {
+      const cs = c.dataset.secs.split(' ');
+      c.classList.toggle('challenge', cs.some((s) => open.has(s)));
+      c.classList.toggle('is-clear', cs.every((s) => finished.has(s)));
+    }
+    secretBtn.classList.toggle('challenge', p.league_rematch && !p.secret_beaten);
+    secretBtn.classList.toggle('is-clear', p.secret_beaten);
     for (const { el, l: base } of leaderEls) {
       const l = rivalFor(base, p, trainers);
       // o campeão depende do treinador do jogador: troca o sprite se mudou
@@ -928,6 +942,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-fight').hidden = false;
     $('area-fight').disabled = false;
     $('area-fight').classList.replace('btn-fight', 'btn-gym'); // roxo, como a Liga e os ginásios
+    $('area-fight').classList.toggle('is-due', !p.secret_beaten); // o último desafio: pisca até vencer
     $('area-fight').title = t('app.leader.challenge', { name: '?' });
   }
 
@@ -958,6 +973,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     // Batalhar só aparece onde existem selvagens; desabilitado se o lugar está bloqueado ou se
     // só dá para pescar e falta a vara
     $('area-fight').classList.replace('btn-gym', 'btn-fight'); // (o do lugar secreto é roxo)
+    $('area-fight').classList.remove('is-due');
     $('area-fight').hidden = !wild && !needsRod;
     $('area-fight').disabled = !open || !wild;
     $('area-fight').title = !open ? t('app.area.locked') : needsRod ? t('app.area.needRod', { items: missing }) : '';
@@ -969,6 +985,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-shop').hidden = !SHOPS[selected.sec];
     $('area-shop').disabled = !open;
     $('area-shop').title = '';
+    $('area-shop').classList.toggle('is-due', open && hmsToBuy(selected.sec, p).length > 0); // MO que a jornada exige
     const gifts = giftsAt(selected.sec, p);
     // o presente que é o seu inicial (Bulbasaur em Cerulean, se começou com ele) aparece desabilitado
     const here = GIFTS.filter((g) => g.sec === selected.sec);
@@ -998,6 +1015,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     if (league) {
       const ready = leagueOpen(selected.sec, p, leaders, data.growth);
       btn.disabled = !open || !ready;
+      btn.classList.toggle('is-due', open && leagueNext(selected.sec, p, leaders, data.growth)); // o título, depois a revanche
       btn.title = ready ? t(p.champion ? 'app.area.rematchE4' : 'app.area.challengeE4')
         : t('app.area.leagueNeeds', { lv: LEAGUE_LEVEL, n: p.badges.length });
     }
@@ -1157,7 +1175,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       const sec = Object.keys(leaders).find((k) => leaders[k].includes(base));
       const ready = isUnlocked(sec, player, data.growth) && gymChallenge(sec, player, leaders);
       const why = !isUnlocked(sec, player, data.growth) ? t('app.area.locked') : t('app.leader.beatFirst', { name: gymLeader(l.order - 1, leaders)?.name });
-      action = `<button type="button" class="leader-fight" data-gym="${sec}" title="${ready ? t('app.leader.challenge', { name: l.name }) : why}"
+      action = `<button type="button" class="leader-fight${ready ? ' is-due' : ''}" data-gym="${sec}" title="${ready ? t('app.leader.challenge', { name: l.name }) : why}"
         aria-label="${ready ? t('app.leader.challenge', { name: l.name }) : why}"${ready ? '' : ' disabled'}>${MEDAL_ICON}</button>`;
     }
     return `<li class="leader-card${done ? ' is-done' : ''}">
@@ -2050,12 +2068,15 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       return `<li class="badge${got ? '' : ' missing'}" title="${g.badge} · ${g.name}${got ? '' : t('app.card.missing')}">
         <img src="${g.badge_icon}" alt="${g.badge}" width="16" height="16"></li>`;
     }).join('');
-    // conquistas: a Liga, a revanche dela e o treinador secreto (só a silhueta, mesmo vencido)
+    // conquistas: a Liga, a revanche dela, o treinador secreto (só a silhueta, mesmo vencido) e a
+    // Pokédex completa (só os normais: lendários e Mew não contam)
     const secretPic = trainers.find((x) => x.id === SECRET_TRAINER)?.front;
+    const dexDone = Object.values(data.pokemon).every((sp) => sp.legendary || player.dex.caught.includes(sp.id));
     const feats = [
       { got: player.champion, icon: TROPHY_ICON, label: t('app.card.featLeague') },
       { got: player.league_rematch, icon: `<span class="feat-icon">${TROPHY_ICON}<span class="btn-num">2</span></span>`, label: t('app.card.featRematch') },
       { got: player.secret_beaten, icon: secretPic ? `<img class="silhouette" src="${secretPic}" alt="" width="32" height="32">` : '?', label: '?' },
+      { got: dexDone, icon: `<img src="${data.items['poke-ball'].image}" alt="" width="32" height="32">`, label: t('app.card.featDex') },
     ].map(({ got, icon, label }) => `<li class="feat${got ? '' : ' missing'}" title="${label}${got ? '' : t('app.card.notYet')}">
         ${icon}<span>${label}</span></li>`).join('');
     $('view-trainer').innerHTML = `
@@ -2090,6 +2111,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const sec = player.location || data.kanto.start;
     const stock = SHOPS[sec] || [];
     const owned = (name) => player.bag[name] ?? 0;
+    const due = hmsToBuy(sec, player); // MOs que a jornada exige: a linha pisca até comprar
     // Pokémon à venda (SHOP_MONS) entram como linhas `mon-<id>`, depois dos itens
     const monsOwned = (id) => [...player.party, ...player.pc].filter((m) => m.species === id).length;
     const rows = shopTab === 'buy'
@@ -2136,7 +2158,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         const none = shopTab === 'sell' && !max; // tesouro que não tem: aparece apagado
         const full = shopTab === 'buy' && !mon && !had && max <= 0; // já tem o máximo
         const can = shopTab === 'sell' ? !none : total <= player.money && !had && !full;
-        return `<li class="shop-row${none ? ' none' : ''}">
+        return `<li class="shop-row${none ? ' none' : ''}${shopTab === 'buy' && due.includes(name) ? ' is-due' : ''}">
           ${mon ? `<span class="picon" style="background-image:url(${sp.images.icon})"></span>` : `<img src="${it.image}" alt="" width="24" height="24">`}
           <span class="shop-name">${mon ? `${sp.display_name} ${lvText(mon.level)}` : it.display_name}<small class="muted">₽ ${price.toLocaleString(LOCALE)} · ${mon
             ? t('app.shop.ownedMons', { n: monsOwned(mon.id) }) : t('app.shop.inBag', { n: owned(name).toLocaleString(LOCALE) })}</small></span>

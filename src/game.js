@@ -1475,3 +1475,14 @@ const rematchTeam = (team) => team.map((m) => ({ ...m, level: Math.min(MAX_LEVEL
 const leagueOpen = (sec, player, leaders, growth) =>
   (leaders[sec] || []).some((l) => l.role === 'elite_four') && player.badges.length >= 8 &&
   trainerLevel(player.trainer_exp, growth) >= LEAGUE_LEVEL;
+// a Liga aberta e ainda com o que vencer: o título e, depois dele, a revanche
+const leagueNext = (sec, player, leaders, growth) => !player.league_rematch && leagueOpen(sec, player, leaders, growth);
+
+// MOs que a jornada exige (as de HM_FROM_BADGE e HM_GATES) que a Loja da seção vende e faltam na mochila
+const PROGRESS_HMS = [...Object.keys(HM_FROM_BADGE), ...Object.keys(HM_GATES)];
+const hmsToBuy = (sec, player) => (MACHINE_SHOPS[sec] ?? []).filter((hm) => PROGRESS_HMS.includes(hm) && !(player.bag[hm] > 0));
+
+// espécies selvagens da seção: as das tabelas (com qualquer vara), os raros e o lendário dela
+const wildSpecies = (sec, encounters) => [...new Set([...wildTable(sec, encounters).map((w) => w.id),
+  ...RARE_WILDS.filter((r) => r.secs.includes(sec)).map((r) => r.id),
+  ...Object.keys(LEGENDARY_HOMES).filter((id) => LEGENDARY_HOMES[id] === sec).map(Number)])];

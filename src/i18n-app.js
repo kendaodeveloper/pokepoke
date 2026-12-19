@@ -227,6 +227,7 @@ Object.assign(I18N.pt, {
   'app.card.feats': 'Conquistas',
   'app.card.featLeague': 'Liga Pokémon',
   'app.card.featRematch': 'Revanche da Liga',
+  'app.card.featDex': 'Pokédex completa',
   'app.card.notYet': ' (ainda não)',
   'app.card.hof': 'Hall da Fama',
   // loja
@@ -512,6 +513,7 @@ Object.assign(I18N.en, {
   'app.card.feats': 'Achievements',
   'app.card.featLeague': 'Pokémon League',
   'app.card.featRematch': 'League Rematch',
+  'app.card.featDex': 'Pokédex complete',
   'app.card.notYet': ' (not yet)',
   'app.card.hof': 'Hall of Fame',
   // loja
