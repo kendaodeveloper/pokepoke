@@ -2220,7 +2220,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         // Máx. (e limite do +): comprando, o que o dinheiro paga só deste item (até encher a mochila, mínimo 1);
         // vendendo, tudo o que tem. Se o dinheiro baixou (comprou noutra linha), a quantidade
         // escolhida desce até o novo Máx.
-        const top = shopTab === 'buy' ? Math.max(1, Math.min(max, Math.floor(player.money / price))) : max;
+        const top = shopTab === 'buy' ? Math.max(1, Math.min(max, price ? Math.floor(player.money / price) : max)) : max; // grátis: só o limite
         const qty = Math.min(shopQty[name] ?? 1, top);
         if (shopQty[name] > top) shopQty[name] = Math.max(1, top);
         const total = price * qty;
@@ -2240,7 +2240,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
               aria-label="${t('app.shop.maxAria', { n: top })}"${qty === top ? ' disabled' : ''}>${t('app.shop.max')}</button>
           </span>
           <button type="button" class="btn" data-deal="${name}" data-qty="${qty}"${can ? '' : ' disabled'}>
-            ${had ? t('app.shop.owned') : full ? t('app.shop.full') : t(shopTab === 'buy' ? 'app.shop.buyFor' : 'app.shop.sellFor', { total: total.toLocaleString(LOCALE) })}</button>
+            ${had ? t('app.shop.owned') : full ? t('app.shop.full') : shopTab === 'buy' && !total ? t('app.shop.free') // a Bicicleta, com o vale
+    : t(shopTab === 'buy' ? 'app.shop.buyFor' : 'app.shop.sellFor', { total: total.toLocaleString(LOCALE) })}</button>
         </li>`;
       }).join('') : `<li class="muted">${shopTab === 'buy' ? t('app.shop.none') : t('app.shop.noTreasure')}</li>`}</ul>`;
     const view = $('view-shop');
