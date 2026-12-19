@@ -1974,9 +1974,11 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const player = withProgress(loadPlayer());
     const { bag, money } = player;
     // "Outros" só aparece se tiver algo nele
+    const ready = evoItemsReady(player, data); // piscam até usar: a aba, o item e o Usar de quem evolui numa espécie nova
+    const readyPockets = new Set(ready.map((n) => bagPocketOf(data.items[n])));
     const used = new Set([...GAME_ITEMS, ...Object.keys(bag).filter((n) => bag[n] > 0)].filter((n) => data.items[n]).map((n) => bagPocketOf(data.items[n])));
     $('bag-pockets').innerHTML = Object.entries(BAG_POCKETS).filter(([k]) => used.has(k)).map(([k, label]) =>
-      `<button type="button" class="tab" role="tab" data-pocket="${k}" aria-selected="${k === pocket}">${label}</button>`).join('')
+      `<button type="button" class="tab${readyPockets.has(k) ? ' is-due' : ''}" role="tab" data-pocket="${k}" aria-selected="${k === pocket}">${label}</button>`).join('')
       // o dinheiro no fim da linha das abas
       + `<span class="view-title bag-money" title="${t('app.bag.money')}">₽ ${money.toLocaleString(LOCALE)}</span>`;
     $('bag-pockets').querySelectorAll('[data-pocket]').forEach((b) => b.addEventListener('click', () => {
@@ -1994,7 +1996,6 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         return rank(a) - rank(b);
       });
     if (!names.includes(bagSel)) bagSel = null;
-    const ready = evoItemsReady(player, data); // piscam até usar: o item e o Usar de quem evolui numa espécie nova
     $('bag-list').innerHTML = names.map((name) => {
       const it = data.items[name];
       const qty = bag[name] ?? 0;
