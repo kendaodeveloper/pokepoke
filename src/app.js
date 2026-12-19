@@ -1458,9 +1458,10 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           <button type="button" class="pager-btn" data-scroll="1" aria-label="${t('app.strip.next')}">›</button></span></div>
         ${list}</div>`;
     // o redesenho troca as listas: guarda onde cada faixa estava (a dos golpes volta ao
-    // começo quando muda o Pokémon)
+    // começo quando muda o Pokémon) e a rolagem da tela (telas médias e celular: ela rola inteira)
     const was = (sel) => $('view-team').querySelector(sel)?.scrollLeft ?? 0;
-    const keep = { pc: was('.t-pc .slots'), others: mon.uid === teamUid ? was('.t-others .moves') : 0 };
+    const keep = { pc: was('.t-pc .slots'), others: mon.uid === teamUid ? was('.t-others .moves') : 0,
+      body: $('view-team').querySelector('.team-body')?.scrollTop ?? 0 };
     teamUid = mon.uid;
     $('view-team').innerHTML = `
       <div class="team-body">
@@ -1494,6 +1495,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       ul.scrollLeft = keep[key];
       syncStrip(ul);
     }
+    $('view-team').querySelector('.team-body').scrollTop = keep.body;
   }
   let teamUid = null;
 
