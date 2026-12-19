@@ -1148,6 +1148,9 @@ const isNewCatch = (mon, dex) => !dex.caught.includes(mon.species) || (mon.shiny
 const giftsAt = (sec, player) =>
   GIFTS.filter((g) => g.sec === sec && g.id !== player.starter && !player.gifts.includes(g.id));
 
+// presentes pendentes de espécies que ainda não estão na Pokédex
+const newGifts = (sec, player) => giftsAt(sec, player).filter((g) => !player.dex.caught.includes(g.id));
+
 // trocas da seção ainda não feitas
 const tradesAt = (sec, player) => TRADES.filter((t) => t.sec === sec && !player.trades.includes(t.id));
 

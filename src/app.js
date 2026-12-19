@@ -829,15 +829,16 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     secretTown.hidden = secretEl.hidden = secretBtn.hidden = !p.league_rematch;
     secretEl.classList.toggle('is-done', p.secret_beaten);
     // piscam no mapa os lugares com o próximo passo da jornada: o próximo ginásio, uma MO que a
-    // jornada exige à venda, a Liga aberta (o título e depois a revanche) e, por fim, o treinador
-    // secreto. Ficam verdes os liberados sem mais nada a fazer: sem líder a vencer, presente,
-    // troca ou MO pendente e com todos os selvagens dali na Pokédex
+    // jornada exige à venda, um presente de espécie fora da Pokédex, a Liga aberta (o título e
+    // depois a revanche) e, por fim, o treinador secreto. Ficam verdes os liberados sem mais nada a
+    // fazer: sem líder a vencer, presente ou MO pendente, sem troca que dê uma espécie nova e com
+    // todos os selvagens dali na Pokédex
     const caught = new Set(p.dex.caught);
     const ready = (sec) => isUnlocked(sec, p, data.growth) && (!!gymChallenge(sec, p, leaders)
-      || hmsToBuy(sec, p).length > 0 || leagueNext(sec, p, leaders, data.growth));
+      || hmsToBuy(sec, p).length > 0 || newGifts(sec, p).length > 0 || leagueNext(sec, p, leaders, data.growth));
     const done = (sec) => isUnlocked(sec, p, data.growth) && !hmsToBuy(sec, p).length
       && !(leaders[sec] || []).some((l) => (l.role === 'gym' ? !p.badges.includes(l.order) : !p.league_rematch))
-      && !giftsAt(sec, p).length && !tradesAt(sec, p).length && wildSpecies(sec, encounters).every((id) => caught.has(id));
+      && !giftsAt(sec, p).length && !tradesAt(sec, p).some((tr) => !caught.has(tr.get)) && wildSpecies(sec, encounters).every((id) => caught.has(id));
     const secs = Object.keys(kanto.sections);
     const open = new Set(secs.filter(ready));
     const finished = new Set(secs.filter(done));
@@ -992,6 +993,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const starterGift = here.find((g) => g.id === p.starter);
     $('area-gift').hidden = !here.length;
     $('area-gift').disabled = !open || !gifts.length;
+    $('area-gift').classList.toggle('is-due', open && newGifts(selected.sec, p).length > 0); // espécie que falta na Pokédex
     $('area-gift').title = gifts.length ? gifts.map((g) => `${data.pokemon[g.id].display_name} ${lvText(g.level)}`).join(', ')
       : starterGift && !p.gifts.some((id) => here.some((g) => g.id === id)) ? t('app.area.giftStarter', { name: data.pokemon[starterGift.id].display_name })
         : t('app.area.giftDone');
@@ -1074,6 +1076,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     playCry(CAUGHT_SOUND);
     toast(t('app.toast.gotGift', { list: got.join(', ') }) + (giftsAt(sec, p).length ? t('app.toast.giftRestPcFull') : ''), 'good');
     refreshArea(); // sem presentes, o botão desabilita; a lista marca os novos como capturados
+    drawLeaders(); // o lugar para de piscar (ou fica verde)
   });
   // trocas do lugar: o 1º do time da espécie pedida sai e o recebido entra no mesmo lugar,
   // com o mesmo nível; sem nenhum dos pedidos no time, só avisa
@@ -1112,6 +1115,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     toast(t('app.toast.traded', { list: done.join(t('app.join.and')) })
       + (missing.length ? tn(missing.length, 'app.toast.tradeRestOne', 'app.toast.tradeRestMany', { need }) : ''), 'good');
     refreshArea(); // sem trocas pendentes, o botão desabilita; a lista marca os novos como capturados
+    drawLeaders(); // o lugar para de piscar (ou fica verde)
   });
   $('area-gym').addEventListener('click', () => {
     closeArea();
