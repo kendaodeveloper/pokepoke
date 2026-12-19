@@ -1388,10 +1388,12 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   const cpOf = (m) => combatPower(m, data);
   // o mais forte de cada espécie: o de maior CP; empatado (o CP tem piso), o de maior nível e depois mais estrelas
   const stronger = (a, b) => (cpOf(a) - cpOf(b) || a.level - b.level || ivStars(a) - ivStars(b)) > 0;
+  // o de maior CP de cada espécie é escolhido entre os normais: os shiny já ficam todos, então
+  // não contam (senão um shiny mais forte levaria todos os normais da espécie)
   function purgeList(player) {
     const best = {};
     for (const m of [...player.party, ...player.pc]) {
-      if (!best[m.species] || stronger(m, best[m.species])) best[m.species] = m;
+      if (!m.shiny && (!best[m.species] || stronger(m, best[m.species]))) best[m.species] = m;
     }
     return player.pc.filter((m) => !m.shiny && !m.gift && best[m.species] !== m);
   }

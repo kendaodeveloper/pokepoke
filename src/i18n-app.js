@@ -178,8 +178,8 @@ Object.assign(I18N.pt, {
   'app.pc.name': 'Nome (A–Z)',
   'app.pc.shiny': 'Só brilhantes ✨',
   'app.pc.sortLabel': 'Mostrar os outros Pokémon por',
-  'app.pc.purgeOne': 'Purgar: liberar {n} repetido mais fraco (fica o de maior CP de cada espécie, os brilhantes e os presentes)',
-  'app.pc.purgeMany': 'Purgar: liberar {n} repetidos mais fracos (fica o de maior CP de cada espécie, os brilhantes e os presentes)',
+  'app.pc.purgeOne': 'Purgar: liberar {n} repetido mais fraco (fica o normal de maior CP de cada espécie, os brilhantes e os presentes)',
+  'app.pc.purgeMany': 'Purgar: liberar {n} repetidos mais fracos (fica o normal de maior CP de cada espécie, os brilhantes e os presentes)',
   'app.pc.purgeNone': 'Nada para purgar: nenhum repetido mais fraco',
   'app.pc.purgeAria': 'Purgar repetidos mais fracos',
   'app.pc.noneFilter': 'Nenhum com esse filtro.',
@@ -245,7 +245,7 @@ Object.assign(I18N.pt, {
   // confirmações
   'app.confirm.purgeOne': 'Liberar {n} Pokémon repetido mais fraco do PC?',
   'app.confirm.purgeMany': 'Liberar {n} Pokémon repetidos mais fracos do PC?',
-  'app.confirm.purgeKeep': 'Ficam o de maior CP de cada espécie, todos os brilhantes e os presentes/trocas. Não dá para desfazer.',
+  'app.confirm.purgeKeep': 'Ficam o normal de maior CP de cada espécie, todos os brilhantes e os presentes/trocas. Não dá para desfazer.',
   'app.confirm.release': 'Liberar {name} (Nv. {lv})? Não dá para desfazer.',
   'app.confirm.reset': 'Resetar o jogo? Seu treinador, seus Pokémon e todo o progresso serão apagados.',
   // avisos
@@ -458,8 +458,8 @@ Object.assign(I18N.en, {
   'app.pc.name': 'Name (A–Z)',
   'app.pc.shiny': 'Shiny only ✨',
   'app.pc.sortLabel': 'Show the other Pokémon by',
-  'app.pc.purgeOne': 'Purge: release {n} weaker duplicate (keeps the highest-CP one of each species, Shinies and gifts)',
-  'app.pc.purgeMany': 'Purge: release {n} weaker duplicates (keeps the highest-CP one of each species, Shinies and gifts)',
+  'app.pc.purgeOne': 'Purge: release {n} weaker duplicate (keeps the highest-CP non-Shiny of each species, Shinies and gifts)',
+  'app.pc.purgeMany': 'Purge: release {n} weaker duplicates (keeps the highest-CP non-Shiny of each species, Shinies and gifts)',
   'app.pc.purgeNone': 'Nothing to purge: no weaker duplicates',
   'app.pc.purgeAria': 'Purge weaker duplicates',
   'app.pc.noneFilter': 'None with this filter.',
@@ -525,7 +525,7 @@ Object.assign(I18N.en, {
   // confirmações
   'app.confirm.purgeOne': 'Release {n} weaker duplicate Pokémon from the PC?',
   'app.confirm.purgeMany': 'Release {n} weaker duplicate Pokémon from the PC?',
-  'app.confirm.purgeKeep': 'The highest-CP one of each species, all Shinies and gifts/trades are kept. This can\'t be undone.',
+  'app.confirm.purgeKeep': 'The highest-CP non-Shiny of each species, all Shinies and gifts/trades are kept. This can\'t be undone.',
   'app.confirm.release': 'Release {name} (Lv. {lv})? This can\'t be undone.',
   'app.confirm.reset': 'Reset the game? Your Trainer, your Pokémon and all progress will be erased.',
   // avisos
