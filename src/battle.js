@@ -73,8 +73,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   const myStats = (mon) => statsOf(mon, data, tLevel());
   const hpOf = (mon) => mon.hp ?? myStats(mon).hp;
   let chosen = null; // uid escolhido pelo jogador para lutar (senão, o 1º de pé)
-  // espera para trocar de novo (s; swapDelay): começa quando entra outro do time (troca, desmaio,
-  // Roar do adversário); até zerar, os cards do time ficam desabilitados
+  // espera para trocar de novo (s; swapDelay): começa quando entra outro do time (troca ou Roar do
+  // adversário; desmaio não); até zerar, os cards do time ficam desabilitados
   let swapWait = 0;
   let swapTotal = 0;
   const swapped = () => { swapWait = swapTotal = swapDelay(tLevel()); };
@@ -664,8 +664,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // o golpe que derrubou o adversário também pode ter derrubado quem usou (recuo do Struggle)
     if (!isAlive(me)) {
       note(t('battle.log.fainted', { name: yours(me) }), 'bad');
-      benchFainted(me);
-      if (active()) swapped(); // entrou outro
+      benchFainted(me); // entra outro, sem reiniciar a espera da troca
     }
     // venceu o último treinador: a vitória já fica salva, com o time curado e sem a trava (recarregar
     // ou outra aba durante o cartão não conta como fuga nem perde a cura)
@@ -703,8 +702,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       stop();
       return onWipe(queue[0].trainer?.name ?? null);
     }
-    swapped(); // entrou outro
-    drawMe();
+    drawMe(); // entrou outro, sem reiniciar a espera da troca
     drawBars();
   }
 

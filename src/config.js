@@ -147,7 +147,7 @@ const CHARGE_MOVE_MULT = 2;          // golpes de 2 turnos (Fly, Dig, Solar Beam
 // Nv. 1 de treinador até ITEM_CHARGE_END no Nv. máximo, em linha reta (Nv. 50: ~7,5 s)
 const ITEM_CHARGE_START = 10;
 const ITEM_CHARGE_END = 5;
-// troca no time: depois que entra outro Pokémon (troca do jogador, desmaio ou Roar do adversário), o
+// troca no time: depois que entra outro Pokémon (troca do jogador ou Roar do adversário; desmaio não), o
 // jogador espera para trocar de novo, em s: de SWAP_DELAY_START no Nv. 1 de treinador até
 // SWAP_DELAY_END no Nv. máximo, em linha reta (Nv. 50: ~12,5 s)
 const SWAP_DELAY_START = 15;
