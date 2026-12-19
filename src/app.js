@@ -829,13 +829,13 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     secretTown.hidden = secretEl.hidden = secretBtn.hidden = !p.league_rematch;
     secretEl.classList.toggle('is-done', p.secret_beaten);
     // piscam no mapa os lugares com o próximo passo da jornada: o próximo ginásio, uma MO que a
-    // jornada exige à venda, um presente de espécie fora da Pokédex, a Liga aberta (o título e
-    // depois a revanche) e, por fim, o treinador secreto. Ficam verdes os liberados sem mais nada a
+    // jornada exige à venda, um presente ou uma troca (já possível) de espécie fora da Pokédex, a
+    // Liga aberta (o título e depois a revanche) e, por fim, o treinador secreto. Ficam verdes os liberados sem mais nada a
     // fazer: sem líder a vencer, presente ou MO pendente, sem troca que dê uma espécie nova e com
     // todos os selvagens e os Pokémon à venda dali na Pokédex
     const caught = new Set(p.dex.caught);
     const ready = (sec) => isUnlocked(sec, p, data.growth) && (!!gymChallenge(sec, p, leaders)
-      || hmsToBuy(sec, p).length > 0 || newGifts(sec, p).length > 0 || leagueNext(sec, p, leaders, data.growth));
+      || hmsToBuy(sec, p).length > 0 || newGifts(sec, p).length > 0 || newTrades(sec, p).length > 0 || leagueNext(sec, p, leaders, data.growth));
     const done = (sec) => isUnlocked(sec, p, data.growth) && !hmsToBuy(sec, p).length
       && !(leaders[sec] || []).some((l) => (l.role === 'gym' ? !p.badges.includes(l.order) : !p.league_rematch))
       && !giftsAt(sec, p).length && !tradesAt(sec, p).some((tr) => !caught.has(tr.get)) && [...wildSpecies(sec, encounters), ...(SHOP_MONS[sec] ?? []).map((m) => m.id)].every((id) => caught.has(id));
@@ -1000,6 +1000,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const trades = tradesAt(selected.sec, p);
     $('area-trade').hidden = !TRADES.some((t) => t.sec === selected.sec);
     $('area-trade').disabled = !open || !trades.length;
+    $('area-trade').classList.toggle('is-due', open && newTrades(selected.sec, p).length > 0); // espécie que falta na Pokédex
     $('area-trade').title = trades.length ? trades.map((t) => `${data.pokemon[t.give].display_name} → ${data.pokemon[t.get].display_name}`).join(', ')
       : t('app.area.tradeDone');
     const list = leaders[selected.sec] || [];
@@ -1078,15 +1079,21 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     refreshArea(); // sem presentes, o botão desabilita; a lista marca os novos como capturados
     drawLeaders(); // o lugar para de piscar (ou fica verde)
   });
-  // trocas do lugar: o 1º do time da espécie pedida sai e o recebido entra no mesmo lugar,
-  // com o mesmo nível; sem nenhum dos pedidos no time, só avisa
+  // trocas do lugar: o 1º da espécie pedida (do time e, se não houver, do PC) sai e o recebido entra no mesmo lugar,
+  // com o mesmo nível; sem nenhum dos pedidos no time nem no PC, só avisa
   $('area-trade').addEventListener('click', () => {
     const sec = selected.sec;
     const name = (id) => data.pokemon[id].display_name;
     // (sem os recebidos nesta mesma troca: na Rota 5, o Nidoran♂ que chegou não volta na outra)
-    const inParty = (p, t, fresh = new Set()) => p.party.findIndex((m) => m.species === t.give && !fresh.has(m.uid));
+    const findGive = (p, t, fresh = new Set()) => {
+      for (const list of [p.party, p.pc]) {
+        const i = list.findIndex((m) => m.species === t.give && !fresh.has(m.uid));
+        if (i >= 0) return { list, i };
+      }
+      return null;
+    };
     const pending = tradesAt(sec, withProgress(loadPlayer()));
-    const missing = pending.filter((t) => inParty(withProgress(loadPlayer()), t) < 0);
+    const missing = pending.filter((t) => !findGive(withProgress(loadPlayer()), t));
     // "um Raichu, um Venonat ou um Ponyta"
     const need = missing.map((tr) => t('app.trade.one', { name: name(tr.give) })).join(', ')
       .replace(/, ([^,]*)$/, `${t('app.join.or')}$1`);
@@ -1098,13 +1105,13 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const done = [];
     const fresh = new Set(); // uids recebidos agora
     for (const tr of pending) {
-      const i = inParty(p, tr, fresh);
-      if (i < 0) continue;
-      const old = p.party[i];
+      const at = findGive(p, tr, fresh);
+      if (!at) continue;
+      const old = at.list[at.i];
       takeItem(old, p.bag, data); // o que segurava fica com o jogador
       const mon = { ...createPokemon(data.pokemon[tr.get], old.level, data), nickname: tr.nickname, met_at: new Date().toISOString(),
         met: { how: 'trade', sec: p.location || data.kanto.start }, gift: true, ball: GIVEN_BALL };
-      p.party[i] = mon;
+      at.list[at.i] = mon;
       fresh.add(mon.uid);
       markCaught(p.dex, mon);
       p.trades.push(tr.id);

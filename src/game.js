@@ -1153,6 +1153,9 @@ const newGifts = (sec, player) => giftsAt(sec, player).filter((g) => !player.dex
 
 // trocas da seção ainda não feitas
 const tradesAt = (sec, player) => TRADES.filter((t) => t.sec === sec && !player.trades.includes(t.id));
+// trocas pendentes que dão uma espécie fora da Pokédex e que o jogador já pode fazer (tem o pedido no time ou no PC)
+const newTrades = (sec, player) => tradesAt(sec, player).filter((t) => !player.dex.caught.includes(t.get)
+  && [...player.party, ...player.pc].some((m) => m.species === t.give));
 
 function markCaught(dex, mon) {
   if (!dex.caught.includes(mon.species)) dex.caught.push(mon.species);
