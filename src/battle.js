@@ -485,7 +485,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     playMonCry(queue[0].mon, species(queue[0].mon));
     announce();
     drawHeader();
-    drawField(true);
+    drawField(true, false); // quem fugiu não vai para os cinzas
     return 'swap';
   }
 
@@ -503,7 +503,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       playMonCry(queue[0].mon, species(queue[0].mon));
       announce();
       drawHeader();
-      drawField(true);
+      drawField(true, false); // quem foi trocado não vai para os cinzas
       return 'swap';
     }
     const others = player.party.filter((m) => m !== def.mon && isAlive(m));
@@ -957,7 +957,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   const hideFoe = (off) => {
     for (const id of ['battle-foe', 'battle-foe-info', 'battle-queue']) $(id).style.visibility = off ? 'hidden' : '';
   };
-  function drawField(fresh) {
+  // `grayIn`: um derrotado acabou de ir para os cinzas (anima a entrada do último); quem fugiu ou
+  // foi trocado (Roar, Teleport) não vai, então ali só anima a entrada do adversário novo
+  function drawField(fresh, grayIn = fresh) {
     hideFoe(false);
     const foe = queue[0];
     // duas camadas do mesmo cenário: ele inteiro na base e, atrás, a 1ª linha (o céu, de uma
@@ -973,7 +975,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     // próximos da fila: os selvagens, ou só os do treinador da vez (na Liga, não os dos próximos)
     $('battle-queue').innerHTML = queue.slice(1).filter((w) => w.trainer === foe.trainer).map((w) =>
       `<li><img src="${sprite(w.mon)}" alt="" width="32" height="32"></li>`).join('');
-    drawGrays(fresh ? grays[grays.length - 1]?.mon.uid : null);
+    drawGrays(grayIn ? grays[grays.length - 1]?.mon.uid : null);
   }
 
   // caixinha do selvagem: pokébola (espécie já capturada), nome, brilho, nível e, no fim à
