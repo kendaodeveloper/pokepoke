@@ -1433,7 +1433,9 @@ const battleBg = (sec, kind, trainer) => `assets/battle/${battleBgName(sec, kind
 
 // --- loja, tesouros e Potions ---
 
-const priceOf = (item) => SHOP_PRICES[item.name] ?? item.price;
+// `player`: a Bicicleta fica por BIKE_VOUCHER_PRICE depois da insígnia BIKE_VOUCHER_BADGE
+const priceOf = (item, player = null) => (item.name === 'bicycle' && player?.badges.includes(BIKE_VOUCHER_BADGE)
+  ? BIKE_VOUCHER_PRICE : SHOP_PRICES[item.name] ?? item.price);
 const sellPrice = (item) => Math.floor(priceOf(item) * SELL_RATE);
 // item-chave (as varas): compra única, nunca se gasta
 const isKeyItem = (item) => item.pocket === 'key_items' || item.name.startsWith('hm'); // MO: compra única, não se gasta

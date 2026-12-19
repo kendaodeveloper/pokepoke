@@ -250,6 +250,10 @@ const RARE_WILDS = [
 
 // item-chave que vem junto com a insígnia nº (no FRLG, o ajudante do Oak entrega os tênis depois do Brock)
 const BADGE_ITEMS = { 1: 'running-shoes' };
+// a Bicicleta sai de graça depois desta insígnia, a do ginásio de Vermilion (no jogo, o vale do
+// Fã-Clube de Vermilion troca por ela na loja de Cerulean)
+const BIKE_VOUCHER_BADGE = 3;
+const BIKE_VOUCHER_PRICE = 0;
 
 // presentes do jogo: ganhos ao chegar no lugar pela 1ª vez. Os iniciais não escolhidos
 // vêm como no Yellow; Hitmonlee e Hitmonchan, e os três fósseis, todos (no jogo, um só)

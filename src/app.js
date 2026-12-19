@@ -2079,7 +2079,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       ? `<div class="bag-title">${it.image ? `<img src="${it.image}" alt="" width="24" height="24" class="bag-icon">` : ''}
         <strong>${it.display_name}</strong></div><p>${it.description ?? ''}</p>${machineMove(it)}
         <p class="muted">${it.effect ?? ''}</p>${pocketOf(it) === 'treasures'
-          ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it).toLocaleString(LOCALE) })}</p>` : priceOf(it) && !isBerry(it.name) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it).toLocaleString(LOCALE) })}</p>` : ''}${where}${evolves}`
+          ? `<p class="muted">${t('app.bag.sell', { price: sellPrice(it).toLocaleString(LOCALE) })}</p>` : priceOf(it, player) && !isBerry(it.name) ? `<p class="muted">${t('app.bag.price', { price: priceOf(it, player).toLocaleString(LOCALE) })}</p>` : ''}${where}${evolves}`
       : `<p class="muted">${t('app.bag.pick')}</p>`}</div>
       <ul class="bag-party" aria-label="${t('app.team.party')}">${party}</ul>`;
     $('bag-detail').querySelector('.bag-info').scrollTop = infoTop;
@@ -2186,7 +2186,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const monsOwned = (id) => [...player.party, ...player.pc].filter((m) => m.species === id).length;
     const rows = shopTab === 'buy'
       // até o máximo da mochila (ITEM_MAX; item-chave: 1), descontado o que já tem
-      ? [...stock.map((name) => ({ name, price: priceOf(data.items[name]), max: (isKeyItem(data.items[name]) ? 1 : ITEM_MAX) - owned(name) })),
+      ? [...stock.map((name) => ({ name, price: priceOf(data.items[name], player), max: (isKeyItem(data.items[name]) ? 1 : ITEM_MAX) - owned(name) })),
         ...(SHOP_MONS[sec] || []).map((m) => ({ name: `mon-${m.id}`, price: m.price, max: 99, mon: m }))]
       // vender: sempre os tesouros que os selvagens soltam (os que não tem ficam apagados), mais
       // qualquer outro tesouro que esteja na mochila
@@ -2279,11 +2279,11 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const it = data.items[name];
     if (shopTab === 'buy') {
       if (isKeyItem(it) && player.bag[name] > 0) return;
-      const cost = priceOf(it) * qty;
+      const cost = priceOf(it, player) * qty;
       if (cost > player.money) return;
       qty = addItem(player.bag, name, qty, data); // não passa do máximo
       if (!qty) return;
-      player.money -= priceOf(it) * qty;
+      player.money -= priceOf(it, player) * qty;
       toast(t('app.toast.bought', { qty, name: it.display_name }), 'good');
     } else {
       qty = Math.min(qty, player.bag[name] ?? 0);
