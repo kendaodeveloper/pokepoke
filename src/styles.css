@@ -355,11 +355,14 @@ img, .walker { image-rendering: pixelated; }
    linha da Loja piscam em dourado, como a cidade */
 .btn.is-due:not(:disabled), .leader-fight.is-due:not(:disabled) { animation: due .7s ease-in-out infinite alternate; }
 @keyframes due { to { box-shadow: 2px 2px 0 var(--shadow), 0 0 0 3px rgba(255, 213, 74, .9); filter: brightness(1.2); } }
-.shop-row.is-due { animation: due-row .9s ease-in-out infinite alternate; }
+.side-btn.is-due:not(:disabled) { animation: due-side .7s ease-in-out infinite alternate; }
+@keyframes due-side { to { box-shadow: 3px 3px 0 var(--shadow), 0 0 0 3px rgba(255, 213, 74, .9); } }
+.shop-row.is-due, .bag-item.is-due { animation: due-row .9s ease-in-out infinite alternate; }
 @keyframes due-row { to { background: rgba(255, 213, 74, .55); } }
 @media (prefers-reduced-motion: reduce) {
   .btn.is-due:not(:disabled), .leader-fight.is-due:not(:disabled) { animation: none; box-shadow: 2px 2px 0 var(--shadow), 0 0 0 3px rgba(255, 213, 74, .9); }
-  .shop-row.is-due { animation: none; background: rgba(255, 213, 74, .4); }
+  .side-btn.is-due:not(:disabled) { animation: none; box-shadow: 3px 3px 0 var(--shadow), 0 0 0 3px rgba(255, 213, 74, .9); }
+  .shop-row.is-due, .bag-item.is-due { animation: none; background: rgba(255, 213, 74, .4); }
 }
 /* áreas bloqueadas: escurecidas por uma forma só, por baixo das células */
 .locks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

@@ -1095,7 +1095,7 @@ const nextChain = (chain, mon) => (chain?.species === mon.species ? { species: m
 
 // `chain`: a sequência de capturas do jogador (player.chain), que aumenta o shiny e os IVs da espécie dela
 // `shift`: níveis a mais ou a menos (Illuminate / Stench); não mexe nos lendários e raros, de nível fixo
-// Os lendários (e o Mew) só aparecem com o treinador (`maxLevel`) no nível deles ou acima
+// Os lendários (e o Mew) e os raros só aparecem com o treinador (`maxLevel`) no nível deles ou acima
 function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null, chain = null, shift = 0) {
   const all = wildTable(sec, data.encounters, bag);
   if (!all.length) return null;
@@ -1107,7 +1107,7 @@ function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null,
   let id = null;
   let level;
   if (home && maxLevel >= LEGENDARY_LEVELS[home] && rng() < LEGENDARY_CHANCE) id = Number(home);
-  else if (rare && rng() < rare.chance) [id, level] = [rare.id, rare.level];
+  else if (rare && maxLevel >= rare.level && rng() < rare.chance) [id, level] = [rare.id, rare.level];
   else if (maxLevel >= LEGENDARY_LEVELS[MEW_ID] && rng() < MEW_CHANCE) id = MEW_ID;
   level ??= LEGENDARY_LEVELS[id];
   if (!id) {
@@ -1157,6 +1157,9 @@ const tradesAt = (sec, player) => TRADES.filter((t) => t.sec === sec && !player.
 // trocas pendentes que dão uma espécie fora da Pokédex e que o jogador já pode fazer (tem o pedido no time ou no PC)
 const newTrades = (sec, player) => tradesAt(sec, player).filter((t) => !player.dex.caught.includes(t.get)
   && [...player.party, ...player.pc].some((m) => m.species === t.give));
+
+// a bola com mais chance que o jogador tem (lendários e o Mew: a tentativa é uma só)
+const bestBall = (bag) => Object.keys(BALL_BONUS).filter((b) => bag[b] > 0).sort((a, b) => BALL_BONUS[b] - BALL_BONUS[a])[0] ?? null;
 
 function markCaught(dex, mon) {
   if (!dex.caught.includes(mon.species)) dex.caught.push(mon.species);
@@ -1264,6 +1267,10 @@ function evolutionOptions(mon, species, bag) {
     return bag[item] > 0 ? [{ id: e.id, item }] : [];
   });
 }
+
+// itens de evolução da mochila que evoluem alguém do time numa espécie fora da Pokédex
+const evoItemsReady = (player, data) => [...new Set(player.party.flatMap((m) => evolutionOptions(m, data.pokemon[m.species], player.bag)
+  .filter((o) => !player.dex.caught.includes(o.id)).map((o) => o.item)))];
 
 // mantém IVs, nature, golpes, shiny, nível e XP; HP atual proporcional; gasta o item
 // Ao evoluir, aprende os golpes da forma nova do nível atual e os de "nível 1" dela (os de

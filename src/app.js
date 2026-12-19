@@ -64,8 +64,12 @@ function loadPlayer() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
 }
 
+// chamado depois de cada save (o menu atualiza o aviso da Mochila)
+let afterSave = null;
 function savePlayer(player) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(player)); return true; } catch { return false; }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(player)); } catch { return false; }
+  afterSave?.(player);
+  return true;
 }
 
 function showStep(name) {
@@ -565,7 +569,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       }
     }
     for (const c of cells) c.classList.toggle('is-hover', lit.has(c));
-    hovered = btn ? btn.dataset.secs.split(' ').map(secName).join(' · ') : '';
+    hovered = btn ? btn.dataset.secs.split(' ') : null;
     drawSubtitle();
   }
 
@@ -574,12 +578,21 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     return t('app.map.here', { place: atSecret(p) ? '?' : secName(p.location || kanto.start) });
   };
   // no mapa, o subtítulo do cabeçalho diz onde o jogador está e, com o mouse num lugar, qual é
-  let hovered = '';
+  let hovered = null; // seções da célula sob o mouse
+  // por que cada lugar pisca (textos) e os que não têm mais nada a fazer: calculados em drawLeaders
+  let dueWhy = new Map();
+  let clearSecs = new Set();
+  // o lugar sob o mouse: o nome e por que pisca (ou que está tudo feito)
+  const hoverText = (secs) => {
+    const name = secs.map(secName).join(' · ');
+    const why = secs.flatMap((s) => dueWhy.get(s) ?? []);
+    return why.length ? `${name} · ${why.join(' · ')}` : secs.every((s) => clearSecs.has(s)) ? `${name} · ${t('app.due.clear')}` : name;
+  };
   let walking = null; // andando até outro lugar (walk): o nome dele
   let travelMode = 'walk'; // como está indo: 'walk', 'bike' (Bicicleta), 'surf' (no mar) ou 'fly' (MO02 Voar)
   const drawSubtitle = () => {
     if ($('view-map').hidden) return;
-    $('subtitle').textContent = walking ? t({ fly: 'app.map.flying', bike: 'app.map.biking', surf: 'app.map.surfing' }[travelMode] ?? 'app.map.going', { place: walking }) : `${here()} · ${hovered || t('app.map.pick')}`; // sem lugar sob o mouse: o convite
+    $('subtitle').textContent = walking ? t({ fly: 'app.map.flying', bike: 'app.map.biking', surf: 'app.map.surfing' }[travelMode] ?? 'app.map.going', { place: walking }) : `${here()} · ${hovered ? hoverText(hovered) : t('app.map.pick')}`; // sem lugar sob o mouse: o convite
   };
 
   const trainerById = (id) => trainers.find((x) => x.id === id) || trainers.find((x) => x.id === DEFAULT_TRAINER);
@@ -834,14 +847,29 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     // liberados sem mais nada a fazer: sem líder a vencer nem nada a comprar, sem presente ou troca
     // que dê uma espécie nova e com todos os selvagens dali na Pokédex
     const caught = new Set(p.dex.caught);
-    const ready = (sec) => isUnlocked(sec, p, data.growth) && (!!gymChallenge(sec, p, leaders)
-      || shopDue(sec, p, data).length > 0 || newGifts(sec, p).length > 0 || newTrades(sec, p).length > 0 || leagueNext(sec, p, leaders, data.growth));
+    const names = (ids) => ids.map((id) => data.pokemon[id].display_name).join(', ');
+    // os motivos de piscar (vazio: não pisca), para o subtítulo com o mouse em cima
+    const why = (sec) => {
+      if (!isUnlocked(sec, p, data.growth)) return [];
+      const out = [];
+      const gym = gymChallenge(sec, p, leaders);
+      if (gym) out.push(t('app.due.gym', { name: gym.name }));
+      if (leagueNext(sec, p, leaders, data.growth)) out.push(t(p.champion ? 'app.due.rematch' : 'app.due.league'));
+      const buy = shopDue(sec, p, data);
+      if (buy.length) out.push(t('app.due.buy', { items: buy.map((n) => (n.startsWith('mon-') ? data.pokemon[n.slice(4)].display_name : data.items[n].display_name)).join(', ') }));
+      const gifts = newGifts(sec, p);
+      if (gifts.length) out.push(t('app.due.gift', { names: names(gifts.map((g) => g.id)) }));
+      const trades = newTrades(sec, p);
+      if (trades.length) out.push(t('app.due.trade', { names: names(trades.map((tr) => tr.get)) }));
+      return out;
+    };
     const done = (sec) => isUnlocked(sec, p, data.growth) && !shopDue(sec, p, data).length
       && !(leaders[sec] || []).some((l) => (l.role === 'gym' ? !p.badges.includes(l.order) : !p.league_rematch))
       && !newGifts(sec, p).length && !tradesAt(sec, p).some((tr) => !caught.has(tr.get)) && wildSpecies(sec, encounters).every((id) => caught.has(id));
     const secs = Object.keys(kanto.sections);
-    const open = new Set(secs.filter(ready));
-    const finished = new Set(secs.filter(done));
+    dueWhy = new Map(secs.map((s) => [s, why(s)]));
+    const open = new Set(secs.filter((s) => dueWhy.get(s).length));
+    const finished = clearSecs = new Set(secs.filter(done));
     for (const c of cells) {
       const cs = c.dataset.secs.split(' ');
       c.classList.toggle('challenge', cs.some((s) => open.has(s)));
@@ -1155,11 +1183,12 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   const chanceTitle = (c) =>
     Object.entries(c).map(([v, x]) => `${VERSION_TAGS[v]} ${x}%`).join(' · ');
   let caughtIds = new Set(); // espécies da Pokédex do jogador, atualizado a cada renderArea
-  // `missing`: o que falta para ele aparecer (a vara de pesca); deixa o card cinza
+  // `missing`: o que falta para ele aparecer (a vara de pesca, o nível do treinador), já como o
+  // sufixo da dica; deixa o card cinza
   const monHtml = (id, line1, line2, hint, where = [], missing = null) => {
     const p = data.pokemon[id];
     const caught = caughtIds.has(id);
-    return `<li class="mon${missing ? ' off' : ''}" title="${p.display_name}${caught ? t('app.mon.caughtSuffix') : ''}${missing ? t('app.mon.needsSuffix', { item: missing }) : ''}">
+    return `<li class="mon${missing ? ' off' : ''}" title="${p.display_name}${caught ? t('app.mon.caughtSuffix') : ''}${missing ?? ''}">
       <span class="picon" style="background-image:url(${p.images.icon})"></span>
       <span class="mon-name">${p.display_name}${caught ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('app.mon.caught')}" width="12" height="12">` : ''}</span>
       <span class="mon-info"${hint ? ` title="${hint}"` : ''}><span class="nw">${line1}</span>${line2 ? ` · <span class="nw">${line2}</span>` : ''}</span>
@@ -1220,8 +1249,9 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   };
 
   function renderArea({ sec, areas, special }) {
-    const { dex, bag } = withProgress(loadPlayer());
+    const { dex, bag, trainer_exp: exp } = withProgress(loadPlayer());
     caughtIds = new Set(dex.caught);
+    const tLv = trainerLevel(exp, data.growth);
     const groups = [];
     const list = leaders[sec];
     if (list) {
@@ -1232,7 +1262,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     for (const [key, label] of Object.entries(METHODS)) {
       const mons = mergeMons(areas, key);
       if (!mons.length) continue;
-      const missing = hasRodFor(key, bag) ? null : data.items[RODS[key]].display_name;
+      const missing = hasRodFor(key, bag) ? null : t('app.mon.needsSuffix', { item: data.items[RODS[key]].display_name });
       groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) => monHtml(m.id, levels(m.min, m.max),
         chance(m.chances.map(([, c]) => c)),
         m.chances.map(([area, c]) => (multi ? `${area}: ` : '') + chanceTitle(c)).join('\n'),
@@ -1246,8 +1276,16 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     // trocas: as do FireRed (TRADES) no lugar das do Red/Blue/Yellow que vêm nos dados
     const trades = TRADES.filter((t) => t.sec === sec)
       .map((tr) => monHtml(tr.get, SPECIAL_METHODS['npc-trade'], data.pokemon[tr.give].display_name));
+    // lendários, o Mew e os raros: só aparecem com o treinador no nível deles (ver rollWild)
+    const minLv = (s) => (['gift', 'shop', 'npc-trade'].includes(s.method) ? 0
+      : LEGENDARY_LEVELS[s.id] ?? RARE_WILDS.find((r) => r.id === s.id && r.secs.includes(sec))?.level ?? 0);
     const others = [...special.filter((s) => s.method !== 'npc-trade').map(sold), ...rares]
-      .map((s) => monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, lvText(s.level)));
+      .map((s) => {
+        const lv = minLv(s);
+        const early = tLv < lv;
+        return monHtml(s.id, SPECIAL_METHODS[s.method] || s.method, early ? t('app.mon.trainerLv', { lv }) : lvText(s.level),
+          '', [], early ? t('app.mon.trainerLvSuffix', { lv }) : null);
+      });
     if (trades.length || others.length) {
       groups.push(`<h3>${t('app.area.special')}</h3><ul class="mons">${[...others, ...trades].join('')}</ul>`);
     }
@@ -1437,6 +1475,10 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     if (!quiet) sound.sfx('menu'); // o mesmo som para todas as opções do menu
   }
   for (const b of buttons) b.addEventListener('click', () => showView(b.dataset.view));
+  // a Mochila pisca enquanto tiver pedra ou Link Cable que evolui alguém do time numa espécie fora da Pokédex
+  const bagBtn = buttons.find((b) => b.dataset.view === 'bag');
+  afterSave = (p) => bagBtn.classList.toggle('is-due', evoItemsReady(withProgress(p), data).length > 0);
+  afterSave(loadPlayer());
   // Sobre: copiar o Pix copia e cola (o mesmo código do QR)
   $('about-pix').addEventListener('click', async () => {
     try {
@@ -1952,11 +1994,12 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         return rank(a) - rank(b);
       });
     if (!names.includes(bagSel)) bagSel = null;
+    const ready = evoItemsReady(player, data); // piscam até usar: o item e o Usar de quem evolui numa espécie nova
     $('bag-list').innerHTML = names.map((name) => {
       const it = data.items[name];
       const qty = bag[name] ?? 0;
       const mv = MACHINES[name] && data.moves[MACHINES[name]]; // MT/MO: o tipo do golpe antes do nome
-      return `<li><button type="button" class="bag-item${qty ? '' : ' none'}" data-item="${name}" aria-pressed="${name === bagSel}">
+      return `<li><button type="button" class="bag-item${qty ? '' : ' none'}${ready.includes(name) ? ' is-due' : ''}" data-item="${name}" aria-pressed="${name === bagSel}">
           ${it.image ? `<img src="${it.image}" alt="" width="24" height="24">` : '<span></span>'}
           <span class="bag-name">${mv ? typeIcons([mv.type]) : ''}${it.display_name}</span><span class="bag-qty">×${qty.toLocaleString(LOCALE)}</span></button></li>`;
     }).join('');
@@ -1996,6 +2039,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       const max = statsOf(m, data, tLv).hp;
       const hp = m.hp ?? max;
       const ok = usable && (hold ? m.held !== bagSel : canUseItem(bagSel, m, data, bag, tLv));
+      const due = ok && evolutionOptions(m, sp, bag).some((o) => o.item === bagSel && !player.dex.caught.includes(o.id));
       const heldIt = m.held && data.items[m.held];
       const why = !it || !usableItem(it) ? '' : !usable ? '' : ok ? '' : ` · ${t(hold ? 'app.bag.alreadyHolds' : 'app.bag.cantUse')}`;
       const tip = `${m.nickname || sp.display_name} ${lvText(m.level)} · ${t('app.bag.hp', { hp, max })}${heldIt ? ` · ${t('app.team.holding')}: ${heldIt.display_name}` : ''}${why}`;
@@ -2005,7 +2049,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
           <span class="held-slot bag-mon-held">${heldIt ? `<img src="${heldIt.image}" alt="" width="16" height="16">` : ''}</span>
           <span class="bag-mon-lv">${lvText(m.level)}${statusBadge(m)}</span>
           <span class="bar hp"><span style="width:${Math.round((hp / max) * 100)}%"></span></span>
-          ${it && usableItem(it) ? `<button type="button" class="btn bag-mon-use" data-use="${i}"${ok ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button>`
+          ${it && usableItem(it) ? `<button type="button" class="btn bag-mon-use${due ? ' is-due' : ''}" data-use="${i}"${ok ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button>`
     : `<span class="btn bag-mon-use is-off" aria-hidden="true">${t('app.bag.use')}</span>`}</li>`;
     }).join('');
     // MT/MO: o golpe que ensina — tipo, poder (ou Status) com o efeito, e precisão
@@ -2098,7 +2142,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         <dl class="card-info">
           <dt>${t('app.card.name')}</dt><dd>${escapeHtml(player.nickname)}</dd>
           <dt>${t('app.card.money')}</dt><dd>₽ ${player.money.toLocaleString(LOCALE)}</dd>
-          <dt>${t('app.card.dex')}</dt><dd>${player.dex.caught.length}</dd>
+          <dt>${t('app.card.dex')}</dt><dd>${player.dex.caught.length}/${Object.keys(data.pokemon).length}</dd>
           <dt>${t('app.card.badges')}</dt><dd>${player.badges.length}/${BADGE_COUNT}</dd>
           <dt>${t('app.card.since')}</dt><dd>${since}</dd>
         </dl>

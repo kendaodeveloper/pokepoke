@@ -715,6 +715,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // sem chain, não pega nada: espera o jogador capturar um à mão para começar)
   const wantsCatch = (mon) => autoCatchOn() && (player.auto.catchMode === 'all'
     || (player.auto.catchMode === 'chain' ? player.chain?.n > 0 && player.chain.species === mon.species : isNewCatch(mon, player.dex)));
+  // lendários e o Mew: a melhor bola da mochila (a tentativa é uma só); os outros, a da prioridade
+  const ballFor = (mon) => (species(mon).legendary ? bestBall(player.bag) : firstUsable(player.ball_prefs, player.bag));
   function autoCatch() {
     if (catching || !autoCatchOn() || !hasRoom(player)) return; // PC cheio: a captura automática para
     const next = grays.find((g) => wantsCatch(g.mon));
@@ -722,7 +724,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     catching = true;
     setTimeout(() => {
       catching = false;
-      if (!raf || !firstUsable(player.ball_prefs, player.bag)) return;
+      if (!raf || !ballFor(next.mon)) return;
       // o escolhido pode ter saído da lista (capturado à mão ou empurrado por um novo):
       // nesse caso segue para o próximo pendente em vez de parar até a próxima derrota
       if (grays.includes(next) && wantsCatch(next.mon)) capture(next.mon.uid);
@@ -733,8 +735,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // gasta a 1ª bola habilitada (na ordem de prioridade) que o jogador tem
   function capture(uid) {
     const i = grays.findIndex((g) => g.mon.uid === uid);
-    const ball = firstUsable(player.ball_prefs, player.bag);
-    if (i < 0 || !ball) return;
+    const ball = i >= 0 && ballFor(grays[i].mon);
+    if (!ball) return;
     if (!hasRoom(player)) return toast(t('battle.toast.pcFull', { max: PC_MAX }), 'bad');
     const { mon } = grays[i];
     grays.splice(i, 1);
@@ -992,8 +994,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   function drawGrays(newUid) {
     // sobrepostos: cada um mostra só o sprite e o botão com a bola; nome e nível no tooltip
-    const ball = firstUsable(player.ball_prefs, player.bag);
-    const icon = data.items[ball ?? 'poke-ball'].image;
     // posição de cada um antes do redesenho: quem continua na lista desliza (sprite + bola) até o
     // lugar novo, em vez de pular (quando um sai ou é capturado, os outros andam)
     const box = $('battle-grays');
@@ -1011,6 +1011,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     box.querySelectorAll('.gray[data-uid]').forEach((li) => li.remove());
     box.insertAdjacentHTML('beforeend', grays.map((g) => {
       const label = `${species(g.mon).display_name} · ${lv(g.mon.level)}`;
+      const ball = ballFor(g.mon);
+      const icon = data.items[ball ?? 'poke-ball'].image;
       return `<li class="gray${g.mon.uid === newUid ? ' is-new' : ''}" data-uid="${g.mon.uid}" title="${label}">
         <img src="${sprite(g.mon)}" alt="${label}" width="48" height="48">
         <button type="button" class="gray-catch${isNewCatch(g.mon, player.dex) ? ' is-wanted' : ''}" data-catch="${g.mon.uid}" aria-label="${t('battle.grays.catch', { label })}"${ball && hasRoom(player) ? '' : ' disabled'}${hasRoom(player) ? '' : ` title="${t('battle.grays.pcFull', { max: PC_MAX })}"`}>
