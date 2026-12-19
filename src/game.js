@@ -969,7 +969,7 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
       if (blocked) return fail();
       out.roar = true;
       return out;
-    case 'teleport': // a batalha decide: o selvagem sai, contra treinador falha
+    case 'teleport': // a batalha decide: só o selvagem foge
       out.teleport = true;
       return out;
     case 'mud-sport':

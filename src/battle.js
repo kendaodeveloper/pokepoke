@@ -422,10 +422,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         drawFoeInfo();
       }
       if (fx.roar && hpGet(def) > 0) return roar(att, def);
-      if (fx.teleport) { // Teleport: numa batalha de selvagem, o selvagem sai (sem XP); contra treinador falha
-        if (!queue[0].trainer) return wildFlees();
-        feedback(side, { text: t('battle.fx.failed') });
-      }
+      // Teleport: só o selvagem foge com ele (sem XP); do jogador ou do treinador não faz nada
+      if (fx.teleport && !att.isMe && !att.trainer) return wildFlees();
     }
     if (hpGet(att) > 0 && hpGet(def) > 0) {
       for (const r of afterMove(att, att.stats.hp, data)) {
@@ -477,7 +475,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // Roar/Whirlwind. Do jogador: o selvagem foge (sem XP, vem o próximo); o treinador manda o
   // próximo do time dele (se tiver). Do adversário: o jogador troca para outro de pé (se tiver)
-  // o selvagem da vez sai (Roar/Whirlwind do jogador, Teleport de qualquer lado): sem XP, vem o próximo
+  // o selvagem da vez sai (Roar/Whirlwind do jogador, Teleport dele mesmo): sem XP, vem o próximo
   function wildFlees() {
     const foe = queue.shift();
     queue.push(wild());
