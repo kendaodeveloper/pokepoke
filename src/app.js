@@ -1741,19 +1741,19 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       : `<span class="held-slot" role="img" title="${t('app.team.holdingNone')}" aria-label="${t('app.team.holdingNone')}"></span>`}</p>`;
     return {
       head: `<div class="sum-head t-head">
-        <img class="sum-sprite" src="${mon.shiny ? p.images.shiny : p.images.front}" alt="" width="64" height="64">
+        <span class="sum-pic${mon.shiny ? ' is-shiny' : ''}"><img class="sum-sprite" src="${mon.shiny ? p.images.shiny : p.images.front}" alt="" width="64" height="64"></span>
         <div class="sum-id">
           <div class="sum-top">
             <span class="dex-no">${t('app.dexNo', { n: pad3(p.id) })}</span>
             ${heldHtml}
           </div>
-          <strong class="sum-name">${mon.nickname || p.display_name}${mon.shiny ? ' ✨' : ''} ${gender}</strong>
+          <strong class="sum-name">${mon.nickname || p.display_name} ${gender}</strong>
           <span class="types">${typeIcons(p.types)}</span>
           <span class="muted">${lvText(mon.level)} · ${nature?.display_name ?? ''}${statusBadge(mon)}</span>
           <span class="sum-cp"><strong>CP ${combatPower(mon, data)}</strong> ${starsHtml(ivStars(mon))}</span>
           ${xpBar(monCapped(mon, data, levelCap(player.location || data.kanto.start, null)), `${expPct}%`, t('app.team.exp', { exp: mon.exp, next: hi }))}
-          <p class="sum-ability" title="${abilityText}"><strong>${ability?.display_name ?? mon.ability}</strong>${abilityText ? `<span class="muted">${abilityText}</span>` : ''}</p>
         </div>
+        <p class="sum-ability" title="${abilityText}"><strong>${ability?.display_name ?? mon.ability}</strong>${abilityText ? `<span class="muted">${abilityText}</span>` : ''}</p>
       </div>`,
       stats: `<div class="t-stats" role="group" aria-label="${t('app.team.stats')}">${statCells}</div>`,
       moves: `<ul class="moves t-moves">${moves}</ul>`,
