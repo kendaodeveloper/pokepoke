@@ -301,7 +301,7 @@ const isMoveOn = (m) => m.on ?? true;
 // PP (nunca acaba), trocar passando efeitos (só o jogador troca), Spikes (quase sem entradas),
 // e os que dependem de turnos (Imprison, Snatch)
 const NO_EFFECT_MOVES = [
-  'splash', 'teleport', 'mean-look', 'block', 'helping-hand', 'follow-me', 'trick', 'recycle',
+  'splash', 'mean-look', 'block', 'helping-hand', 'follow-me', 'trick', 'recycle',
   'spite', 'grudge', 'baton-pass', 'spikes', 'imprison', 'snatch',
 ];
 const isUsableMove = (mv) => isDamaging(mv) || hasEffect(mv) || NO_EFFECT_MOVES.includes(mv.name);
@@ -317,7 +317,7 @@ const foeMoves = (mon, data) => {
 };
 
 // golpe sem dano: os de status/atributos/cura (hasEffect) testam a precisão (se miram o
-// adversário); os outros (Splash, Teleport…) gastam a vez sem fazer nada
+// adversário); os outros (Splash, Mean Look…) gastam a vez sem fazer nada
 function useMove(att, def, name, data, rng = Math.random) {
   const mv = data.moves[name];
   // Protect/Detect do alvo: bloqueia o próximo golpe que mira nele
@@ -469,7 +469,7 @@ const sportMult = (att, def, type) => ((type === 'electric' && (att.vol?.mudSpor
 // --- status e efeitos dos golpes ---
 //
 // FALTA IMPLEMENTAR (o resto dos golpes dos 151 já funciona):
-// - Liberados sem efeito: os de NO_EFFECT_MOVES (Splash, Teleport, Imprison, Role Play…)
+// - Liberados sem efeito: os de NO_EFFECT_MOVES (Splash, Imprison, Role Play…)
 //   (os de efeito próprio estão em SPECIAL_MOVES / applySpecial; poder por regra em POWER_RULES;
 //   Endeavor, Counter e Mirror Coat em FIXED_DAMAGE. Simplificações: Reflect/Light Screen/Safeguard/
 //   Mist valem para quem usou, não para o time; Protect bloqueia o próximo golpe; Return e
@@ -567,7 +567,7 @@ const hasEffect = (mv) => mv.name === 'rest' || !!AILMENT_LABELS[mv.effects?.ail
 const SPECIAL_MOVES = ['belly-drum', 'focus-energy', 'haze', 'psych-up', 'refresh', 'aromatherapy', 'curse',
   'mind-reader', 'lock-on', 'mist', 'yawn', 'ingrain', 'nightmare', 'endure', 'protect', 'detect', 'attract',
   'reflect', 'light-screen', 'safeguard', 'taunt', 'torment', 'disable', 'encore', 'substitute', 'sunny-day',
-  'rain-dance', 'hail', 'sandstorm', 'roar', 'whirlwind', 'mud-sport', 'water-sport', 'foresight', 'odor-sleuth',
+  'rain-dance', 'hail', 'sandstorm', 'roar', 'whirlwind', 'teleport', 'mud-sport', 'water-sport', 'foresight', 'odor-sleuth',
   'camouflage', 'conversion', 'conversion-2', 'transform', 'mimic', 'perish-song', 'destiny-bond', 'role-play', 'skill-swap'];
 const WEATHERS = { 'sunny-day': 'sun', 'rain-dance': 'rain', hail: 'hail', sandstorm: 'sandstorm' };
 // cura (% do PS máximo) que depende do clima: sol 2/3, outro clima 1/4, sem clima 1/2
@@ -816,7 +816,7 @@ function synchronize(holder, other, id, data, rng, out) {
 
 // golpes de efeito próprio (SPECIAL_MOVES). Mexe nos lutadores (vol, field) na hora; o que é
 // PS ou time fica para a batalha: { stages, fx: [{ who: 'att'|'def', text }], recoil,
-// partyCure, cured, roar, failed }
+// partyCure, cured, roar, teleport, failed }
 function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
   const out = { stages: [], fx: [] };
   const a = att.vol;
@@ -968,6 +968,9 @@ function applySpecial(att, def, name, data, maxHpAtt, hp, rng) {
     case 'whirlwind':
       if (blocked) return fail();
       out.roar = true;
+      return out;
+    case 'teleport': // a batalha decide: o selvagem sai, contra treinador falha
+      out.teleport = true;
       return out;
     case 'mud-sport':
     case 'water-sport': {
@@ -1188,7 +1191,7 @@ function learnMove(mon, name, data) {
     mon.moves.push(entry);
     return true;
   }
-  // sem vaga: sai primeiro um golpe que não faz nada (Splash, Teleport…)
+  // sem vaga: sai primeiro um golpe que não faz nada (Splash, Mean Look…)
   const useless = mon.moves.findIndex((m) => NO_EFFECT_MOVES.includes(m.name));
   if (useless >= 0 && (isDamaging(mv) || hasEffect(mv))) {
     mon.moves[useless] = entry;
