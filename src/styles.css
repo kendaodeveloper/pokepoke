@@ -734,6 +734,9 @@ img, .walker { image-rendering: pixelated; }
 /* MT/MO: o tipo do golpe antes do nome, com largura fixa para os nomes ficarem alinhados */
 .bag-name .type-badge { min-width: 64px; margin-right: 6px; }
 .bag-item img, .bag-icon { width: 24px; height: 24px; image-rendering: pixelated; }
+/* o Tênis de Corrida é 28×28 (o desenho inteiro não cabe em 24): no espaço de 24, aumentado na
+   mesma proporção para sair no tamanho natural, sem espremer; transborda 2px de cada lado */
+img[src$="/running-shoes.png"] { scale: calc(28 / 24); }
 .bag-qty { font: 8px var(--px); color: var(--muted); }
 /* painel da direita: em cima a descrição (no centro, como na Pokédex); embaixo o time */
 .bag-detail { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; }

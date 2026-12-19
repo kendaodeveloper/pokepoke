@@ -1626,5 +1626,16 @@
   "effect": "Travel across the map faster.",
   "description": "A folding bicycle that allows faster movement than walking.",
   "image": "assets/items/bicycle.png"
+ },
+ {
+  "id": 428,
+  "name": "running-shoes",
+  "display_name": "Running Shoes",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "gameplay",
+  "effect": "Travel across the map faster than walking.",
+  "description": "A pair of sneakers for running faster than walking.",
+  "image": "assets/items/running-shoes.png"
  }
 ]

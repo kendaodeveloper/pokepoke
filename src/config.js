@@ -248,6 +248,9 @@ const RARE_WILDS = [
 
 // --- presentes e trocas --------------------------------------------------------------------
 
+// item-chave que vem junto com a insígnia nº (no FRLG, o ajudante do Oak entrega os tênis depois do Brock)
+const BADGE_ITEMS = { 1: 'running-shoes' };
+
 // presentes do jogo: ganhos ao chegar no lugar pela 1ª vez. Os iniciais não escolhidos
 // vêm como no Yellow; Hitmonlee e Hitmonchan, e os três fósseis, todos (no jogo, um só)
 const GIFTS = [
@@ -262,6 +265,10 @@ const GIFTS = [
   { sec: 'MAPSEC_CINNABAR_ISLAND', id: 138, level: 30 }, // fósseis, revividos no laboratório
   { sec: 'MAPSEC_CINNABAR_ISLAND', id: 140, level: 30 },
   { sec: 'MAPSEC_CINNABAR_ISLAND', id: 142, level: 30 },
+  // itens-chave, como no FRLG: as varas dos pescadores de Vermilion, Fuchsia e da Rota 12
+  { sec: 'MAPSEC_VERMILION_CITY', item: 'old-rod' },
+  { sec: 'MAPSEC_FUCHSIA_CITY', item: 'good-rod' },
+  { sec: 'MAPSEC_ROUTE_12', item: 'super-rod' },
 ];
 // trocas de FireRed e LeafGreen juntas: `give` sai do time, `get` entra no lugar dele, com o mesmo
 // nível e o apelido do NPC. Onde as versões diferem (Rotas 5, 11 e 18), as duas trocas existem
@@ -406,9 +413,9 @@ const RARE_CANDY_CHANCE = 1 / 500;   // chance de um selvagem derrotado soltar u
 
 const SELL_RATE = 0.5;               // a loja paga metade do preço
 const SHOP_PRICES = {                // sem preço no items.json
-  'moon-stone': 2100, 'link-cable': 2100, 'old-rod': 1000, 'good-rod': 5000, 'super-rod': 15000,
+  'moon-stone': 2100, 'link-cable': 2100,
+  'bicycle': 7500,                   // Cerulean (a Bike Shop do jogo); deixa as viagens no mapa mais rápidas
   'safari-ball': 800,                // vendida em Fuchsia (Safari Zone); vale em qualquer lugar, 1,75× (entre a Great e a Ultra)
-  'bicycle': 8000,                  // Cerulean (a Bike Shop do jogo); deixa as viagens no mapa mais rápidas
   'lucky-egg': 50000,                // Celadon (loja de departamentos), com os itens de tipo e as vitaminas
   ...Object.fromEntries(Object.keys(TYPE_ITEMS).map((n) => [n, 10000])),
   ...Object.fromEntries(Object.entries(MACHINE_PRICES).flatMap(([price, items]) => items.map((n) => [n, Number(price)]))),
@@ -420,8 +427,8 @@ const STOCK_2 = ['poke-ball', 'great-ball', 'potion', 'super-potion', 'full-heal
 const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potion', 'hyper-potion', 'full-heal', 'revive'];
 const SHOPS = {                      // estoque de cada Poké Mart, na progressão do jogo
   MAPSEC_VIRIDIAN_CITY: STOCK_1, MAPSEC_PEWTER_CITY: STOCK_1,
-  MAPSEC_CERULEAN_CITY: [...STOCK_2, 'bicycle'], MAPSEC_VERMILION_CITY: [...STOCK_2, 'old-rod'], MAPSEC_LAVENDER_TOWN: STOCK_2,
-  MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'good-rod', 'safari-ball'], MAPSEC_SAFFRON_CITY: [...STOCK_3, 'super-rod'],
+  MAPSEC_CERULEAN_CITY: [...STOCK_2, 'bicycle'], MAPSEC_VERMILION_CITY: STOCK_2, MAPSEC_LAVENDER_TOWN: STOCK_2,
+  MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'safari-ball'], MAPSEC_SAFFRON_CITY: STOCK_3,
   MAPSEC_CINNABAR_ISLAND: STOCK_3,
   MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable',
     ...Object.keys(VITAMINS), 'lucky-egg', ...Object.keys(TYPE_ITEMS)],
@@ -454,6 +461,7 @@ const CENTERS = [                    // seções que curam o time e viram ponto 
 // em cima e embaixo); com a MO02 Voar, vai em linha reta. A demora é por célula
 const TRAVEL_MS_PER_CELL = {
   walk: 300,
+  run: 200,                          // com o Tênis de Corrida na mochila
   bike: 120,                         // com a Bicicleta na mochila
   surf: 200,                         // nas células de mar (SURF_SECS), com ou sem a Bicicleta
   fly: 50,                           // com a MO02 Voar na mochila (a mais rápida)

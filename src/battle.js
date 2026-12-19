@@ -618,7 +618,15 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
         const tr = foe.trainer;
         const prize = foe.mon.level * (tr.role === 'champion' || tr.role === 'secret' ? CHAMPION_PRIZE_PER_LEVEL : PRIZE_PER_LEVEL);
         player.money += prize;
-        if (tr.role === 'gym' && !player.badges.includes(tr.order)) player.badges.push(tr.order);
+        if (tr.role === 'gym' && !player.badges.includes(tr.order)) {
+          player.badges.push(tr.order);
+          // item-chave que vem com a insígnia (os tênis, depois do Brock)
+          const gift = BADGE_ITEMS[tr.order];
+          if (gift && addItem(player.bag, gift, 1, data)) {
+            infos.push(t('battle.log.badgeItem', { item: data.items[gift].display_name }));
+            toast(t('battle.log.badgeItem', { item: data.items[gift].display_name }), 'good');
+          }
+        }
         if (tr.role === 'champion' && tr.rematch) player.league_rematch = true; // conquista: revanche da Liga
         if (tr.role === 'secret') player.secret_beaten = true; // conquista: o treinador secreto
         // Campeão vencido: o título e o Hall da Fama já ficam salvos (sair durante o cartão não perde)

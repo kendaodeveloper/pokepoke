@@ -595,10 +595,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     return why.length ? `${name} · ${why.join(' · ')}` : secs.every((s) => clearSecs.has(s)) ? `${name} · ${t('app.due.clear')}` : name;
   };
   let walking = null; // andando até outro lugar (walk): o nome dele
-  let travelMode = 'walk'; // como está indo: 'walk', 'bike' (Bicicleta), 'surf' (no mar) ou 'fly' (MO02 Voar)
+  let travelMode = 'walk'; // como está indo: 'walk', 'run' (Tênis de Corrida), 'bike' (Bicicleta), 'surf' (no mar) ou 'fly' (MO02 Voar)
   const drawSubtitle = () => {
     if ($('view-map').hidden) return;
-    $('subtitle').textContent = walking ? t({ fly: 'app.map.flying', bike: 'app.map.biking', surf: 'app.map.surfing' }[travelMode] ?? 'app.map.going', { place: walking }) : `${here()} · ${hovered ? hoverText(hovered) : t('app.map.pick')}`; // sem lugar sob o mouse: o convite
+    $('subtitle').textContent = walking ? t({ fly: 'app.map.flying', bike: 'app.map.biking', run: 'app.map.running', surf: 'app.map.surfing' }[travelMode] ?? 'app.map.going', { place: walking }) : `${here()} · ${hovered ? hoverText(hovered) : t('app.map.pick')}`; // sem lugar sob o mouse: o convite
   };
 
   const trainerById = (id) => trainers.find((x) => x.id === id) || trainers.find((x) => x.id === DEFAULT_TRAINER);
@@ -651,7 +651,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   function legs(from, to, p) {
     const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
     if (p.bag.hm02 > 0) return [{ to, dir: [dx, dy], ms: Math.round(Math.hypot(dx, dy) * TRAVEL_MS_PER_CELL.fly), mode: 'fly' }];
-    const land = p.bag.bicycle > 0 ? 'bike' : 'walk';
+    const land = p.bag.bicycle > 0 ? 'bike' : p.bag['running-shoes'] > 0 ? 'run' : 'walk';
     const out = [];
     const path = route(from, to, p);
     for (let i = 1; i < path.length; i++) {
@@ -869,7 +869,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       const buy = shopDue(sec, p, data);
       if (buy.length) out.push(t('app.due.buy', { items: buy.map((n) => (n.startsWith('mon-') ? data.pokemon[n.slice(4)].display_name : data.items[n].display_name)).join(', ') }));
       const gifts = newGifts(sec, p);
-      if (gifts.length) out.push(t('app.due.gift', { names: names(gifts.map((g) => g.id)) }));
+      if (gifts.length) out.push(t('app.due.gift', { names: gifts.map((g) => (g.item ? data.items[g.item] : data.pokemon[g.id]).display_name).join(', ') }));
       const trades = newTrades(sec, p);
       if (trades.length) out.push(t('app.due.trade', { names: names(trades.map((tr) => tr.get)) }));
       return out;
@@ -1025,15 +1025,15 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-shop').hidden = !SHOPS[selected.sec];
     $('area-shop').disabled = !open;
     $('area-shop').title = '';
-    $('area-shop').classList.toggle('is-due', open && shopDue(selected.sec, p, data).length > 0); // MO, vara, pedra ou Pokémon que falta
+    $('area-shop').classList.toggle('is-due', open && shopDue(selected.sec, p, data).length > 0); // MO, pedra ou Pokémon que falta
     const gifts = giftsAt(selected.sec, p);
     // o presente que é o seu inicial (Bulbasaur em Cerulean, se começou com ele) aparece desabilitado
     const here = GIFTS.filter((g) => g.sec === selected.sec);
     const starterGift = here.find((g) => g.id === p.starter);
     $('area-gift').hidden = !here.length;
     $('area-gift').disabled = !open || !gifts.length;
-    $('area-gift').classList.toggle('is-due', open && newGifts(selected.sec, p).length > 0); // espécie que falta na Pokédex
-    $('area-gift').title = gifts.length ? gifts.map((g) => `${data.pokemon[g.id].display_name} ${lvText(g.level)}`).join(', ')
+    $('area-gift').classList.toggle('is-due', open && newGifts(selected.sec, p).length > 0); // item-chave ou espécie que falta na Pokédex
+    $('area-gift').title = gifts.length ? gifts.map((g) => (g.item ? data.items[g.item].display_name : `${data.pokemon[g.id].display_name} ${lvText(g.level)}`)).join(', ')
       : starterGift && !p.gifts.some((id) => here.some((g) => g.id === id)) ? t('app.area.giftStarter', { name: data.pokemon[starterGift.id].display_name })
         : t('app.area.giftDone');
     const trades = tradesAt(selected.sec, p);
@@ -1103,6 +1103,11 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     // sem vaga (time e PC cheios), o presente que não coube fica para depois
     const got = [];
     for (const g of giftsAt(sec, p)) {
+      if (g.item) { // item-chave: vai para a mochila (sempre cabe)
+        addItem(p.bag, g.item, 1, data);
+        got.push(data.items[g.item].display_name);
+        continue;
+      }
       if (!hasRoom(p)) break;
       const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString(), met: { how: 'gift', sec }, gift: true, ball: GIVEN_BALL };
       const toParty = p.party.length < PARTY_SIZE;
@@ -2024,7 +2029,11 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const shopList = shops.length === Object.keys(SHOPS).length ? t('app.bag.allShops')
       : shops.map((sec) => data.kanto.sections[sec].name).join(', ');
     // o Rare Candy é vendido (Índigo) e também cai dos selvagens: mostra os dois
-    const where = (shops.length ? `<p class="muted"><strong>${t('app.bag.whereBuy')}</strong> ${shopList}</p>`
+    const gift = it && GIFTS.find((g) => g.item === bagSel); // itens-chave de presente (as varas)
+    const badgeItem = Object.keys(BADGE_ITEMS).find((n) => BADGE_ITEMS[n] === bagSel); // os tênis, com a insígnia
+    const where = (gift ? `<p class="muted"><strong>${t('app.bag.whereGift')}</strong> ${data.kanto.sections[gift.sec].name}</p>` : '')
+      + (badgeItem ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.afterBadge', { name: gymLeader(Number(badgeItem), data.leaders).name })}</p>` : '')
+      + (shops.length ? `<p class="muted"><strong>${t('app.bag.whereBuy')}</strong> ${shopList}</p>`
       : treasure ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.dropped')}${treasure.min > 1 ? t('app.bag.fromLv', { lv: treasure.min }) : ''}</p>` : '')
       + (bagSel === RARE_CANDY ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.droppedRare')}</p>` : '');
     // pedra de evolução / Link Cable (no lugar da troca): quem evolui com ele, "de → para"

@@ -32,7 +32,7 @@ GENERATIONS = ["generation-i", "generation-ii", "generation-iii", "generation-iv
                "generation-vi", "generation-vii", "generation-viii", "generation-ix"]
 EVO_ITEMS = {"fire-stone", "water-stone", "thunder-stone", "leaf-stone", "moon-stone"}
 ITEM_CATEGORIES = {"healing", "status-cures", "revival"}  # sem PP (Ether, Elixir): o PP não acaba no jogo
-RODS = {"old-rod", "good-rod", "super-rod"}  # vendidas nas lojas; liberam a pesca
+RODS = {"old-rod", "good-rod", "super-rod"}  # presentes (GIFTS); liberam a pesca
 # efeito das pedras só com os 151 (o da PokéAPI cita Skitty, Munna, Pansear…)
 STONE_EFFECTS = {
     "moon-stone": "Evolves a Clefairy into Clefable, a Jigglypuff into Wigglytuff, a Nidorina into Nidoqueen, or a Nidorino into Nidoking.",
@@ -329,6 +329,13 @@ def main():
         "category": "evolution", "effect": "Evolves Pokémon that only evolve by trading.",
         "description": "A link cable. Certain POKéMON evolve when connected to it.",
         "image": copy("assets/images/items/itemfinder.png", "assets/items/link-cable.png"),
+    })
+    # Running Shoes: no FRLG não são item da mochila; aqui são um item-chave (vêm com a insígnia do Brock)
+    items.append({
+        "id": 428, "name": "running-shoes", "display_name": "Running Shoes", "price": 0, "pocket": "key_items",
+        "category": "gameplay", "effect": "Travel across the map faster than walking.",
+        "description": "A pair of sneakers for running faster than walking.",
+        "image": copy("assets/images/items/running-shoes.png", "assets/items/running-shoes.png"),
     })
 
     abilities = []

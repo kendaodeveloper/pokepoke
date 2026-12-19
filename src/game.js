@@ -1145,12 +1145,13 @@ const firstUsable = (prefs, bag) => prefs.find((p) => p.on && bag[p.item] > 0)?.
 // "novo" para a captura automática: espécie fora da Pokédex ou shiny que ainda não tem
 const isNewCatch = (mon, dex) => !dex.caught.includes(mon.species) || (mon.shiny && !dex.shiny.includes(mon.species));
 
-// presentes da seção que o jogador ainda não ganhou (o inicial dele não vem de novo)
-const giftsAt = (sec, player) =>
-  GIFTS.filter((g) => g.sec === sec && g.id !== player.starter && !player.gifts.includes(g.id));
+// presentes da seção que o jogador ainda não ganhou (o inicial dele não vem de novo); itens-chave
+// (`item`): enquanto não estão na mochila
+const giftsAt = (sec, player) => GIFTS.filter((g) => g.sec === sec && (g.item
+  ? !(player.bag[g.item] > 0) : g.id !== player.starter && !player.gifts.includes(g.id)));
 
-// presentes pendentes de espécies que ainda não estão na Pokédex
-const newGifts = (sec, player) => giftsAt(sec, player).filter((g) => !player.dex.caught.includes(g.id));
+// presentes pendentes que valem a ida: itens-chave e espécies que ainda não estão na Pokédex
+const newGifts = (sec, player) => giftsAt(sec, player).filter((g) => g.item || !player.dex.caught.includes(g.id));
 
 // trocas da seção ainda não feitas
 const tradesAt = (sec, player) => TRADES.filter((t) => t.sec === sec && !player.trades.includes(t.id));
@@ -1514,25 +1515,17 @@ const PROGRESS_HMS = [...Object.keys(HM_FROM_BADGE), ...Object.keys(HM_GATES)];
 const hmsToBuy = (sec, player) => (MACHINE_SHOPS[sec] ?? []).filter((hm) => PROGRESS_HMS.includes(hm) && !(player.bag[hm] > 0));
 
 // linhas da Loja da seção que piscam (e a cidade com elas) até comprar: as MOs que a jornada exige,
-// a vara que traria uma espécie fora da Pokédex (selvagem de um lugar liberado que não dá para
-// encontrar com o que já tem), a pedra ou o Link Cable que evolui um Pokémon do time ou do PC numa
-// espécie fora da Pokédex e os Pokémon à venda que faltam nela (linhas `mon-<id>`)
+// a Bicicleta, a pedra ou o Link Cable que evolui um Pokémon do time ou do PC numa espécie fora da Pokédex e os
+// Pokémon à venda que faltam nela (linhas `mon-<id>`)
 function shopDue(sec, player, data) {
   const caught = new Set(player.dex.caught);
   const lacks = (name) => !(player.bag[name] > 0);
-  const rods = Object.values(RODS).filter((r) => !PROGRESS_HMS.includes(r) && (SHOPS[sec] ?? []).includes(r) && lacks(r));
-  let rodHelps = () => false;
-  if (rods.length) {
-    const open = Object.keys(data.encounters).filter((s) => isUnlocked(s, player, data.growth));
-    const wildWith = (bag) => new Set(open.flatMap((s) => wildTable(s, data.encounters, bag).map((w) => w.id)));
-    const now = wildWith(player.bag);
-    rodHelps = (rod) => [...wildWith({ ...player.bag, [rod]: 1 })].some((id) => !now.has(id) && !caught.has(id));
-  }
   const mons = [...player.party, ...player.pc];
   const evoHelps = (item) => mons.some((m) => data.pokemon[m.species].evolution.to.some((e) => e.trigger !== 'level-up'
     && (e.trigger === 'trade' ? TRADE_EVO_ITEM : e.item) === item && !caught.has(e.id)));
   const evoItems = (SHOPS[sec] ?? []).filter((n) => data.items[n]?.category === 'evolution' && lacks(n) && evoHelps(n));
-  return [...hmsToBuy(sec, player), ...rods.filter(rodHelps), ...evoItems,
+  const bike = (SHOPS[sec] ?? []).includes('bicycle') && lacks('bicycle') ? ['bicycle'] : [];
+  return [...hmsToBuy(sec, player), ...bike, ...evoItems,
     ...(SHOP_MONS[sec] ?? []).filter((m) => !caught.has(m.id)).map((m) => `mon-${m.id}`)];
 }
 
