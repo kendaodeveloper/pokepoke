@@ -350,7 +350,7 @@ img, .walker { image-rendering: pixelated; }
 @keyframes challenge { from { background: rgba(255, 213, 74, 0); } to { background: rgba(255, 213, 74, .75); } }
 @media (prefers-reduced-motion: reduce) { .cell.challenge:not(.is-open, .is-hover) { animation: none; background: rgba(255, 213, 74, .5); } }
 /* lugar sem mais nada a fazer: verde clarinho */
-.cell.is-clear:not(.is-open, .is-hover, .challenge) { background: rgba(60, 179, 113, .4); }
+.cell.is-clear:not(.is-open, .is-hover, .challenge) { background: rgba(60, 179, 113, .6); }
 /* o próximo passo da jornada (desafiar o ginásio, a Liga ou o secreto, comprar a MO): o botão e a
    linha da Loja piscam em dourado, como a cidade */
 .btn.is-due:not(:disabled), .leader-fight.is-due:not(:disabled) { animation: due .7s ease-in-out infinite alternate; }
