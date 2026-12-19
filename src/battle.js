@@ -779,10 +779,12 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       note(`${t('battle.log.caught', { name: logSpecies(mon), level: mon.level })}${toParty ? '' : ' (PC)'}`, 'good');
       toast(`${t('battle.toast.caught', { name: `${sp.display_name}${mon.shiny ? ' ✨' : ''}` })}${toParty ? '' : ` ${t('battle.toast.toPc')}`}`, 'good');
     } else note(t('battle.log.escaped', { name: t('battle.log.wildMon', { name: logSpecies(mon) }), level: mon.level }), 'bad');
-    // essa era a última bola (das habilitadas): a captura para até comprar mais
+    // essa era a última bola (das habilitadas): a captura para até comprar mais. Sobrando alguma
+    // desligada na prioridade (a Master Ball, por padrão), o aviso diz isso
     if (!firstUsable(player.ball_prefs, player.bag)) {
-      note(t('battle.log.noBalls'), 'bad');
-      toast(t('battle.toast.noBalls'), 'bad');
+      const off = Object.keys(BALL_BONUS).some((b) => player.bag[b] > 0) ? 'Off' : '';
+      note(t(`battle.log.noBalls${off}`), 'bad');
+      toast(t(`battle.toast.noBalls${off}`), 'bad');
     }
     save();
     drawGrays(null);

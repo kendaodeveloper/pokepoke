@@ -57,6 +57,7 @@ Object.assign(I18N.pt, {
   'battle.log.badgeItem': 'Ganhou {item}!',
   'battle.log.capped': 'Time e treinador no Nv. máx. daqui ({n}): a XP acabou nesta área',
   'battle.log.noBalls': 'Acabaram as Poké Bolas: a captura parou',
+  'battle.log.noBallsOff': 'Acabaram as bolas habilitadas: a captura parou',
   'battle.move.copied': 'Copiado pelo Transform',
   'battle.move.copiedAria': '{move} (copiado pelo Transform)',
   'battle.fx.destinyBond': 'Levou junto!',
@@ -76,6 +77,7 @@ Object.assign(I18N.pt, {
   'battle.toast.pcFull': 'PC cheio ({max} Pokémon): libere alguns para capturar mais.',
   'battle.toast.capped': 'Time e treinador chegaram ao Nv. máx. daqui ({n}): procure outra área para ganhar XP.',
   'battle.toast.noBalls': 'Acabaram as Poké Bolas: compre mais na Loja para continuar capturando.',
+  'battle.toast.noBallsOff': 'Acabaram as bolas habilitadas: ligue outra na prioridade de bolas ou compre mais na Loja.',
   'battle.toast.caught': '{name} capturado!',
   'battle.toast.toPc': 'Foi para o PC.',
   // derrotados (cinzas)
@@ -181,6 +183,7 @@ Object.assign(I18N.en, {
   'battle.log.badgeItem': 'Received {item}!',
   'battle.log.capped': 'Team and trainer at the max Lv. here ({n}): no more XP in this area',
   'battle.log.noBalls': 'Out of Poké Balls: catching stopped',
+  'battle.log.noBallsOff': 'Out of enabled balls: catching stopped',
   'battle.move.copied': 'Copied by Transform',
   'battle.move.copiedAria': '{move} (copied by Transform)',
   'battle.fx.destinyBond': 'Took its foe down!',
@@ -200,6 +203,7 @@ Object.assign(I18N.en, {
   'battle.toast.pcFull': 'PC full ({max} Pokémon): release some to catch more.',
   'battle.toast.capped': 'Team and trainer reached the max Lv. here ({n}): find another area to gain XP.',
   'battle.toast.noBalls': 'Out of Poké Balls: buy more at the Shop to keep catching.',
+  'battle.toast.noBallsOff': 'Out of enabled balls: turn another one on in the ball priority or buy more at the Shop.',
   'battle.toast.caught': '{name} caught!',
   'battle.toast.toPc': 'Sent to the PC.',
   // derrotados (cinzas)

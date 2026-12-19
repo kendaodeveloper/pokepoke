@@ -2230,7 +2230,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         const can = shopTab === 'sell' ? !none : total <= player.money && !had && !full;
         return `<li class="shop-row${none ? ' none' : ''}${shopTab === 'buy' && due.includes(name) ? ' is-due' : ''}">
           ${mon ? `<span class="picon" style="background-image:url(${sp.images.icon})"></span>` : `<img src="${it.image}" alt="" width="24" height="24">`}
-          <span class="shop-name">${mon ? `${sp.display_name} ${lvText(mon.level)}` : it.display_name}<small class="muted">₽ ${price.toLocaleString(LOCALE)} · ${mon
+          <span class="shop-name">${mon ? `${sp.display_name} ${lvText(mon.level)}` : it.display_name}<small class="muted">${price ? `₽ ${price.toLocaleString(LOCALE)}` : t('app.shop.freeTag')} · ${mon
             ? t('app.shop.ownedMons', { n: monsOwned(mon.id) }) : t('app.shop.inBag', { n: owned(name).toLocaleString(LOCALE) })}</small></span>
           <span class="stepper">
             <button type="button" class="pager-btn" data-step="-1" data-item="${name}" aria-label="${t('app.shop.less')}"${qty <= 1 ? ' disabled' : ''}>−</button>
