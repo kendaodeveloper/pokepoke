@@ -832,13 +832,13 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     // jornada exige à venda, um presente de espécie fora da Pokédex, a Liga aberta (o título e
     // depois a revanche) e, por fim, o treinador secreto. Ficam verdes os liberados sem mais nada a
     // fazer: sem líder a vencer, presente ou MO pendente, sem troca que dê uma espécie nova e com
-    // todos os selvagens dali na Pokédex
+    // todos os selvagens e os Pokémon à venda dali na Pokédex
     const caught = new Set(p.dex.caught);
     const ready = (sec) => isUnlocked(sec, p, data.growth) && (!!gymChallenge(sec, p, leaders)
       || hmsToBuy(sec, p).length > 0 || newGifts(sec, p).length > 0 || leagueNext(sec, p, leaders, data.growth));
     const done = (sec) => isUnlocked(sec, p, data.growth) && !hmsToBuy(sec, p).length
       && !(leaders[sec] || []).some((l) => (l.role === 'gym' ? !p.badges.includes(l.order) : !p.league_rematch))
-      && !giftsAt(sec, p).length && !tradesAt(sec, p).some((tr) => !caught.has(tr.get)) && wildSpecies(sec, encounters).every((id) => caught.has(id));
+      && !giftsAt(sec, p).length && !tradesAt(sec, p).some((tr) => !caught.has(tr.get)) && [...wildSpecies(sec, encounters), ...(SHOP_MONS[sec] ?? []).map((m) => m.id)].every((id) => caught.has(id));
     const secs = Object.keys(kanto.sections);
     const open = new Set(secs.filter(ready));
     const finished = new Set(secs.filter(done));
