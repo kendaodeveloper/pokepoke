@@ -744,7 +744,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     tried = { mon, ok }; // o próximo desenho dos cinzas anima: o Pokémon some e a bola, com ✓ verde ou ✗ vermelho, desce, para e some
     if (ok) {
       // chega com o PS cheio e sem status (como numa Poké Ball de verdade, sem o desgaste da luta)
-      const caught = { ...mon, met_at: new Date().toISOString(), ball }; // a bola que pegou (aparece na foto, na tela de time)
+      const caught = { ...mon, met_at: new Date().toISOString(), met: { how: 'caught', sec }, ball }; // como e onde veio e a bola (na foto, na tela de time)
       delete caught.hp;
       delete caught.status;
       const toParty = player.party.length < PARTY_SIZE;
