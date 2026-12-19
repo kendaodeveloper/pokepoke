@@ -54,6 +54,8 @@ Object.assign(I18N.pt, {
   'battle.fx.knockedOff': '{item} derrubado!',
   'battle.log.stole': 'Roubou {item} de {name}',
   'battle.log.pickup': '{name} achou {item}',
+  'battle.log.capped': 'Time e treinador no Nv. máx. daqui ({n}): a XP acabou nesta área',
+  'battle.log.noBalls': 'Acabaram as Poké Bolas: a captura parou',
   'battle.move.copied': 'Copiado pelo Transform',
   'battle.move.copiedAria': '{move} (copiado pelo Transform)',
   'battle.fx.destinyBond': 'Levou junto!',
@@ -71,6 +73,8 @@ Object.assign(I18N.pt, {
   'battle.residual.seed': 'Semente Sanguessuga',
   // avisos
   'battle.toast.pcFull': 'PC cheio ({max} Pokémon): libere alguns para capturar mais.',
+  'battle.toast.capped': 'Time e treinador chegaram ao Nv. máx. daqui ({n}): procure outra área para ganhar XP.',
+  'battle.toast.noBalls': 'Acabaram as Poké Bolas: compre mais na Loja para continuar capturando.',
   'battle.toast.caught': '{name} capturado!',
   'battle.toast.toPc': 'Foi para o PC.',
   // derrotados (cinzas)
@@ -173,6 +177,8 @@ Object.assign(I18N.en, {
   'battle.fx.knockedOff': '{item} knocked off!',
   'battle.log.stole': 'Stole {item} from {name}',
   'battle.log.pickup': '{name} found {item}',
+  'battle.log.capped': 'Team and trainer at the max Lv. here ({n}): no more XP in this area',
+  'battle.log.noBalls': 'Out of Poké Balls: catching stopped',
   'battle.move.copied': 'Copied by Transform',
   'battle.move.copiedAria': '{move} (copied by Transform)',
   'battle.fx.destinyBond': 'Took its foe down!',
@@ -190,6 +196,8 @@ Object.assign(I18N.en, {
   'battle.residual.seed': 'Leech Seed',
   // avisos
   'battle.toast.pcFull': 'PC full ({max} Pokémon): release some to catch more.',
+  'battle.toast.capped': 'Team and trainer reached the max Lv. here ({n}): find another area to gain XP.',
+  'battle.toast.noBalls': 'Out of Poké Balls: buy more at the Shop to keep catching.',
   'battle.toast.caught': '{name} caught!',
   'battle.toast.toPc': 'Sent to the PC.',
   // derrotados (cinzas)

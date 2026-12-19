@@ -580,6 +580,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     let evolvedNow = false;
     let beaten = null; // treinador vencido agora (o último Pokémon dele): { tr, prize }
     const infos = []; // fora da batalha (cidade liberada): linhas em azul
+    // todos do time e o treinador no limite de nível da área (selvagens): avisa só quando isso acontece agora
+    const cap = levelCap(sec, trainers);
+    const allCapped = () => !trainers && cap < MAX_LEVEL && player.party.every((m) => monCapped(m, data, cap))
+      && trainerCapped(player.trainer_exp, data.growth, cap);
+    const cappedBefore = allCapped();
     for (const m of player.party) {
       // quem derrubou ganha a XP mesmo se desmaiou junto (recuo do Struggle)
       if (!isAlive(m) && m !== me) continue;
@@ -661,6 +666,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     }
     note(parts, good ? 'good' : '');
     for (const n of big) note(n, 'good');
+    if (!cappedBefore && allCapped()) {
+      infos.push(t('battle.log.capped', { n: cap }));
+      toast(t('battle.toast.capped', { n: cap }));
+    }
     for (const n of infos) note(n, 'info');
     if (evolvedNow && !beaten) playCry(EVOLVED_SOUND); // (vencendo um treinador, a fanfarra dele já toca)
     // o golpe que derrubou o adversário também pode ter derrubado quem usou (recuo do Struggle)
@@ -762,6 +771,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       note(`${t('battle.log.caught', { name: logSpecies(mon), level: mon.level })}${toParty ? '' : ' (PC)'}`, 'good');
       toast(`${t('battle.toast.caught', { name: `${sp.display_name}${mon.shiny ? ' ✨' : ''}` })}${toParty ? '' : ` ${t('battle.toast.toPc')}`}`, 'good');
     } else note(t('battle.log.escaped', { name: t('battle.log.wildMon', { name: logSpecies(mon) }), level: mon.level }), 'bad');
+    // essa era a última bola (das habilitadas): a captura para até comprar mais
+    if (!firstUsable(player.ball_prefs, player.bag)) {
+      note(t('battle.log.noBalls'), 'bad');
+      toast(t('battle.toast.noBalls'), 'bad');
+    }
     save();
     drawGrays(null);
     drawMe();

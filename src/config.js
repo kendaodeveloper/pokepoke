@@ -408,7 +408,7 @@ const SELL_RATE = 0.5;               // a loja paga metade do preço
 const SHOP_PRICES = {                // sem preço no items.json
   'moon-stone': 2100, 'link-cable': 2100, 'old-rod': 1000, 'good-rod': 5000, 'super-rod': 15000,
   'safari-ball': 800,                // vendida em Fuchsia (Safari Zone); vale em qualquer lugar, 1,75× (entre a Great e a Ultra)
-  'bicycle': 30000,                  // Cerulean (a Bike Shop do jogo); deixa as viagens no mapa mais rápidas
+  'bicycle': 8000,                  // Cerulean (a Bike Shop do jogo); deixa as viagens no mapa mais rápidas
   'lucky-egg': 50000,                // Celadon (loja de departamentos), com os itens de tipo e as vitaminas
   ...Object.fromEntries(Object.keys(TYPE_ITEMS).map((n) => [n, 10000])),
   ...Object.fromEntries(Object.entries(MACHINE_PRICES).flatMap(([price, items]) => items.map((n) => [n, Number(price)]))),
