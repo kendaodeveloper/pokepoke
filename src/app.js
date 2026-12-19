@@ -2544,4 +2544,4 @@ async function main() {
   else showStep('trainer');
 }
 
-main().catch(() => { $('status').textContent = t('app.loadFailed'); });
+main().catch(() => { $('step-trainer').hidden = false; $('status').textContent = t('app.loadFailed'); });
