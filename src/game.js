@@ -1095,6 +1095,7 @@ const nextChain = (chain, mon) => (chain?.species === mon.species ? { species: m
 
 // `chain`: a sequência de capturas do jogador (player.chain), que aumenta o shiny e os IVs da espécie dela
 // `shift`: níveis a mais ou a menos (Illuminate / Stench); não mexe nos lendários e raros, de nível fixo
+// Os lendários (e o Mew) só aparecem com o treinador (`maxLevel`) no nível deles ou acima
 function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null, chain = null, shift = 0) {
   const all = wildTable(sec, data.encounters, bag);
   if (!all.length) return null;
@@ -1105,9 +1106,9 @@ function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null,
   const rare = RARE_WILDS.find((r) => r.secs.includes(sec));
   let id = null;
   let level;
-  if (home && rng() < LEGENDARY_CHANCE) id = Number(home);
+  if (home && maxLevel >= LEGENDARY_LEVELS[home] && rng() < LEGENDARY_CHANCE) id = Number(home);
   else if (rare && rng() < rare.chance) [id, level] = [rare.id, rare.level];
-  else if (rng() < MEW_CHANCE) id = MEW_ID;
+  else if (maxLevel >= LEGENDARY_LEVELS[MEW_ID] && rng() < MEW_CHANCE) id = MEW_ID;
   level ??= LEGENDARY_LEVELS[id];
   if (!id) {
     // a espécie da chain pesa mais (CHAIN_ENCOUNTER_STEP por captura)
@@ -1487,6 +1488,29 @@ const leagueNext = (sec, player, leaders, growth) => !player.league_rematch && l
 // MOs que a jornada exige (as de HM_FROM_BADGE e HM_GATES) que a Loja da seção vende e faltam na mochila
 const PROGRESS_HMS = [...Object.keys(HM_FROM_BADGE), ...Object.keys(HM_GATES)];
 const hmsToBuy = (sec, player) => (MACHINE_SHOPS[sec] ?? []).filter((hm) => PROGRESS_HMS.includes(hm) && !(player.bag[hm] > 0));
+
+// linhas da Loja da seção que piscam (e a cidade com elas) até comprar: as MOs que a jornada exige,
+// a vara que traria uma espécie fora da Pokédex (selvagem de um lugar liberado que não dá para
+// encontrar com o que já tem), a pedra ou o Link Cable que evolui um Pokémon do time ou do PC numa
+// espécie fora da Pokédex e os Pokémon à venda que faltam nela (linhas `mon-<id>`)
+function shopDue(sec, player, data) {
+  const caught = new Set(player.dex.caught);
+  const lacks = (name) => !(player.bag[name] > 0);
+  const rods = Object.values(RODS).filter((r) => !PROGRESS_HMS.includes(r) && (SHOPS[sec] ?? []).includes(r) && lacks(r));
+  let rodHelps = () => false;
+  if (rods.length) {
+    const open = Object.keys(data.encounters).filter((s) => isUnlocked(s, player, data.growth));
+    const wildWith = (bag) => new Set(open.flatMap((s) => wildTable(s, data.encounters, bag).map((w) => w.id)));
+    const now = wildWith(player.bag);
+    rodHelps = (rod) => [...wildWith({ ...player.bag, [rod]: 1 })].some((id) => !now.has(id) && !caught.has(id));
+  }
+  const mons = [...player.party, ...player.pc];
+  const evoHelps = (item) => mons.some((m) => data.pokemon[m.species].evolution.to.some((e) => e.trigger !== 'level-up'
+    && (e.trigger === 'trade' ? TRADE_EVO_ITEM : e.item) === item && !caught.has(e.id)));
+  const evoItems = (SHOPS[sec] ?? []).filter((n) => data.items[n]?.category === 'evolution' && lacks(n) && evoHelps(n));
+  return [...hmsToBuy(sec, player), ...rods.filter(rodHelps), ...evoItems,
+    ...(SHOP_MONS[sec] ?? []).filter((m) => !caught.has(m.id)).map((m) => `mon-${m.id}`)];
+}
 
 // espécies selvagens da seção: as das tabelas (com qualquer vara), os raros e o lendário dela
 const wildSpecies = (sec, encounters) => [...new Set([...wildTable(sec, encounters).map((w) => w.id),

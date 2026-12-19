@@ -828,17 +828,17 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const p = withProgress(loadPlayer());
     secretTown.hidden = secretEl.hidden = secretBtn.hidden = !p.league_rematch;
     secretEl.classList.toggle('is-done', p.secret_beaten);
-    // piscam no mapa os lugares com o próximo passo da jornada: o próximo ginásio, uma MO que a
-    // jornada exige à venda, um presente ou uma troca (já possível) de espécie fora da Pokédex, a
-    // Liga aberta (o título e depois a revanche) e, por fim, o treinador secreto. Ficam verdes os liberados sem mais nada a
-    // fazer: sem líder a vencer, presente ou MO pendente, sem troca que dê uma espécie nova e com
-    // todos os selvagens e os Pokémon à venda dali na Pokédex
+    // piscam no mapa os lugares com o próximo passo da jornada: o próximo ginásio, algo a comprar
+    // na Loja (shopDue), um presente ou uma troca (já possível) de espécie fora da Pokédex, a Liga
+    // aberta (o título e depois a revanche) e, por fim, o treinador secreto. Ficam verdes os
+    // liberados sem mais nada a fazer: sem líder a vencer nem nada a comprar, sem presente ou troca
+    // que dê uma espécie nova e com todos os selvagens dali na Pokédex
     const caught = new Set(p.dex.caught);
     const ready = (sec) => isUnlocked(sec, p, data.growth) && (!!gymChallenge(sec, p, leaders)
-      || hmsToBuy(sec, p).length > 0 || newGifts(sec, p).length > 0 || newTrades(sec, p).length > 0 || leagueNext(sec, p, leaders, data.growth));
-    const done = (sec) => isUnlocked(sec, p, data.growth) && !hmsToBuy(sec, p).length
+      || shopDue(sec, p, data).length > 0 || newGifts(sec, p).length > 0 || newTrades(sec, p).length > 0 || leagueNext(sec, p, leaders, data.growth));
+    const done = (sec) => isUnlocked(sec, p, data.growth) && !shopDue(sec, p, data).length
       && !(leaders[sec] || []).some((l) => (l.role === 'gym' ? !p.badges.includes(l.order) : !p.league_rematch))
-      && !giftsAt(sec, p).length && !tradesAt(sec, p).some((tr) => !caught.has(tr.get)) && [...wildSpecies(sec, encounters), ...(SHOP_MONS[sec] ?? []).map((m) => m.id)].every((id) => caught.has(id));
+      && !newGifts(sec, p).length && !tradesAt(sec, p).some((tr) => !caught.has(tr.get)) && wildSpecies(sec, encounters).every((id) => caught.has(id));
     const secs = Object.keys(kanto.sections);
     const open = new Set(secs.filter(ready));
     const finished = new Set(secs.filter(done));
@@ -986,7 +986,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-shop').hidden = !SHOPS[selected.sec];
     $('area-shop').disabled = !open;
     $('area-shop').title = '';
-    $('area-shop').classList.toggle('is-due', open && hmsToBuy(selected.sec, p).length > 0); // MO que a jornada exige
+    $('area-shop').classList.toggle('is-due', open && shopDue(selected.sec, p, data).length > 0); // MO, vara, pedra ou Pokémon que falta
     const gifts = giftsAt(selected.sec, p);
     // o presente que é o seu inicial (Bulbasaur em Cerulean, se começou com ele) aparece desabilitado
     const here = GIFTS.filter((g) => g.sec === selected.sec);
@@ -2122,7 +2122,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const sec = player.location || data.kanto.start;
     const stock = SHOPS[sec] || [];
     const owned = (name) => player.bag[name] ?? 0;
-    const due = hmsToBuy(sec, player); // MOs que a jornada exige: a linha pisca até comprar
+    const due = shopDue(sec, player, data); // o que a jornada ou a Pokédex pedem: a linha pisca até comprar
     // Pokémon à venda (SHOP_MONS) entram como linhas `mon-<id>`, depois dos itens
     const monsOwned = (id) => [...player.party, ...player.pc].filter((m) => m.species === id).length;
     const rows = shopTab === 'buy'
