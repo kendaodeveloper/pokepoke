@@ -2061,6 +2061,15 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         .map((name) => ({ name, price: sellPrice(data.items[name]), max: owned(name) }));
     const sellAll = rows.reduce((s, r) => s + r.price * r.max, 0);
     $('subtitle').textContent = t('app.shop.subtitle', { place: data.kanto.sections[sec].name }); // no cabeçalho
+    // o redesenho troca a lista inteira: na mesma aba, a rolagem (da lista e da página) e o foco
+    // (o botão clicado: −, +, Máx., comprar) voltam para onde estavam, em vez de subir tudo
+    const oldList = $('view-shop').querySelector('.shop-list');
+    const sameTab = oldList?.dataset.tab === shopTab;
+    const listTop = sameTab ? oldList.scrollTop : 0;
+    const pageTop = window.scrollY;
+    const focused = sameTab && document.activeElement?.closest('#view-shop [data-item], #view-shop [data-deal]');
+    const focusSel = focused && (focused.dataset.step ? `[data-step="${focused.dataset.step}"][data-item="${focused.dataset.item}"]`
+      : focused.dataset.qtyMax ? `[data-qty-max][data-item="${focused.dataset.item}"]` : `[data-deal="${focused.dataset.deal}"]`);
     // abas à esquerda, o dinheiro no centro e o "Vender tudo" à direita
     $('view-shop').innerHTML = `
       <div class="shop-bar">
@@ -2071,7 +2080,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         <span class="view-title shop-money" title="${t('app.shop.yourMoney')}">₽ ${player.money.toLocaleString(LOCALE)}</span>
         <span class="shop-right">${shopTab === 'sell' ? `<button type="button" class="btn btn-ghost shop-all" data-sell-all${sellAll ? '' : ' disabled'}>${t('app.shop.sellAll', { total: sellAll.toLocaleString(LOCALE) })}</button>` : ''}</span>
       </div>
-      <ul class="shop-list">${rows.length ? rows.map(({ name, price, max, mon }) => {
+      <ul class="shop-list" data-tab="${shopTab}">${rows.length ? rows.map(({ name, price, max, mon }) => {
         const it = mon ? null : data.items[name];
         const sp = mon && data.pokemon[mon.id];
         // Máx. (e limite do +): comprando, o que o dinheiro paga só deste item (até encher a mochila, mínimo 1);
@@ -2101,6 +2110,11 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         </li>`;
       }).join('') : `<li class="muted">${shopTab === 'buy' ? t('app.shop.none') : t('app.shop.noTreasure')}</li>`}</ul>`;
     const view = $('view-shop');
+    view.querySelector('.shop-list').scrollTop = listTop;
+    if (sameTab) window.scrollTo(0, pageTop);
+    const refocus = focusSel && view.querySelector(focusSel);
+    // (o − e o + ficam desabilitados no limite: aí o foco vai para o botão de comprar/vender da linha)
+    if (refocus) (refocus.disabled ? refocus.closest('li')?.querySelector('[data-deal]') : refocus)?.focus({ preventScroll: true });
     view.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
       shopTab = b.dataset.tab;
       sound.sfx('click');
