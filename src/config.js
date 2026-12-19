@@ -119,7 +119,8 @@ const RED_RIVAL_FOR = [...EVIL_TRAINERS, 'rival_late'];
 // --- time e PC -----------------------------------------------------------------------------
 
 const PARTY_SIZE = 6;
-const PC_MAX = 9999;                 // vagas do PC: com o time e o PC cheios, nada mais entra
+const PC_MAX = 3000;                 // vagas do PC: com o time e o PC cheios, nada mais entra (~500 caracteres por
+                                     // Pokémon no save: mais que isso arrisca estourar a cota do localStorage)
 
 // --- batalha -------------------------------------------------------------------------------
 
@@ -130,7 +131,11 @@ const PRIZE_PER_LEVEL = 100;         // prêmio = nível do último Pokémon do 
 const CHAMPION_PRIZE_PER_LEVEL = 200;
 const PAY_DAY_PER_LEVEL = 5;         // Pay Day do jogador: ₽ = nível de quem usa × isto, na hora
 const PICKUP_CHANCE = 0.1;           // Pickup: chance de cada Pokémon do time com ela achar um item a cada selvagem derrotado
-const PICKUP_ITEMS = ['super-potion', 'full-heal', 'ultra-ball', 'rare-candy', 'full-restore', 'revive', 'nugget', 'protein'];
+// Pickup: [nível mínimo de quem achou, item]; sorteia entre os PICKUP_WINDOW últimos que o nível já alcança
+// (como no Emerald, a lista anda com o nível). Só o Meowth tem Pickup, e ele evolui no 28: vai até o 27
+const PICKUP_ITEMS = [[1, 'potion'], [1, 'poke-ball'], [5, 'full-heal'], [10, 'super-potion'], [10, 'great-ball'],
+  [15, 'revive'], [20, 'ultra-ball'], [20, 'hyper-potion'], [22, 'nugget'], [25, 'full-restore'], [27, 'rare-candy'], [27, 'protein']];
+const PICKUP_WINDOW = 6;
 const COOLDOWN_PER_PP = 48;          // recarga do golpe em s = COOLDOWN_PER_PP / pp (o multiplicador geral do tempo dos golpes)
 const SPEED_COOLDOWN = 200;          // recarga ÷ (1 + spe / SPEED_COOLDOWN)
 const WILD_COOLDOWN_MULT = 1.5;      // selvagens atacam mais devagar (líderes e Elite 4, não)

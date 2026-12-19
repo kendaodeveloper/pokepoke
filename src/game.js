@@ -1154,12 +1154,29 @@ const newGifts = (sec, player) => giftsAt(sec, player).filter((g) => !player.dex
 
 // trocas da seção ainda não feitas
 const tradesAt = (sec, player) => TRADES.filter((t) => t.sec === sec && !player.trades.includes(t.id));
-// trocas pendentes que dão uma espécie fora da Pokédex e que o jogador já pode fazer (tem o pedido no time ou no PC)
-const newTrades = (sec, player) => tradesAt(sec, player).filter((t) => !player.dex.caught.includes(t.get)
-  && [...player.party, ...player.pc].some((m) => m.species === t.give));
+// quem sai numa troca: o mais fraco da espécie pedida (menos ★, depois menor nível), nunca um shiny;
+// no empate, o do PC (o time fica como está). { list, i } ou null. `skip`: uids que não podem sair
+function tradeCandidate(player, species, skip = new Set()) {
+  let best = null;
+  for (const list of [player.pc, player.party]) {
+    list.forEach((m, i) => {
+      if (m.species !== species || m.shiny || skip.has(m.uid)) return;
+      const rank = ivStars(m) * 1000 + m.level;
+      if (!best || rank < best.rank) best = { list, i, rank };
+    });
+  }
+  return best && { list: best.list, i: best.i };
+}
 
-// a bola com mais chance que o jogador tem (lendários e o Mew: a tentativa é uma só)
-const bestBall = (bag) => Object.keys(BALL_BONUS).filter((b) => bag[b] > 0).sort((a, b) => BALL_BONUS[b] - BALL_BONUS[a])[0] ?? null;
+// trocas pendentes que dão uma espécie fora da Pokédex e que o jogador já pode fazer (tem o pedido, não shiny, no time ou no PC)
+const newTrades = (sec, player) => tradesAt(sec, player).filter((t) => !player.dex.caught.includes(t.get) && tradeCandidate(player, t.give));
+
+// a bola com mais chance entre as habilitadas que o jogador tem (lendários e o Mew: a tentativa é uma só)
+const bestBall = (prefs, bag) => prefs.filter((p) => p.on && bag[p.item] > 0).map((p) => p.item)
+  .sort((a, b) => (BALL_BONUS[b] ?? 1) - (BALL_BONUS[a] ?? 1))[0] ?? null;
+
+// item que o Pickup acha, pelo nível de quem tem a habilidade (ver PICKUP_ITEMS)
+const pickupItem = (level, rng) => pick(PICKUP_ITEMS.filter(([min]) => level >= min).slice(-PICKUP_WINDOW), rng)[1];
 
 function markCaught(dex, mon) {
   if (!dex.caught.includes(mon.species)) dex.caught.push(mon.species);

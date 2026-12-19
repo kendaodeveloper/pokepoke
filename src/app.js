@@ -66,8 +66,14 @@ function loadPlayer() {
 
 // chamado depois de cada save (o menu atualiza o aviso da Mochila)
 let afterSave = null;
+let saveFailedAt = 0;
 function savePlayer(player) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(player)); } catch { return false; }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(player)); } catch {
+    // sem espaço (ou armazenamento bloqueado): avisa, no máximo uma vez por minuto (a batalha salva a cada evento)
+    if (Date.now() - saveFailedAt > 60000) toast(t('app.toast.saveFailed'), 'bad');
+    saveFailedAt = Date.now();
+    return false;
+  }
   afterSave?.(player);
   return true;
 }
@@ -632,7 +638,12 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const from = playerCell(p);
     const to = [Number(btn.dataset.cx), Number(btn.dataset.cy)];
     if (!sec || (to[0] === from[0] && to[1] === from[1])) return openArea(secs, btn);
-    walk(legs(from, to, p), secName(sec)).then(() => openArea(secs, btn));
+    walk(legs(from, to, p), secName(sec)).then(() => {
+      if (!$('view-map').hidden) return openArea(secs, btn);
+      // foi para outra tela no caminho: chega sem abrir o painel nem trocar a música
+      const q = withProgress(loadPlayer());
+      savePlayer({ ...q, location: sec, cell: to, center: CENTERS.includes(sec) ? sec : q.center });
+    });
   }
 
   // trechos da viagem: [{ to, dir: [dx, dy], ms, mode }]. Com a MO02 Voar, um só, em linha reta;
@@ -1107,19 +1118,13 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     refreshArea(); // sem presentes, o botão desabilita; a lista marca os novos como capturados
     drawLeaders(); // o lugar para de piscar (ou fica verde)
   });
-  // trocas do lugar: o 1º da espécie pedida (do time e, se não houver, do PC) sai e o recebido entra no mesmo lugar,
+  // trocas do lugar: o mais fraco da espécie pedida, não shiny (tradeCandidate), sai e o recebido entra no mesmo lugar,
   // com o mesmo nível; sem nenhum dos pedidos no time nem no PC, só avisa
   $('area-trade').addEventListener('click', () => {
     const sec = selected.sec;
     const name = (id) => data.pokemon[id].display_name;
     // (sem os recebidos nesta mesma troca: na Rota 5, o Nidoran♂ que chegou não volta na outra)
-    const findGive = (p, t, fresh = new Set()) => {
-      for (const list of [p.party, p.pc]) {
-        const i = list.findIndex((m) => m.species === t.give && !fresh.has(m.uid));
-        if (i >= 0) return { list, i };
-      }
-      return null;
-    };
+    const findGive = (p, t, fresh = new Set()) => tradeCandidate(p, t.give, fresh);
     const pending = tradesAt(sec, withProgress(loadPlayer()));
     const missing = pending.filter((t) => !findGive(withProgress(loadPlayer()), t));
     // "um Raichu, um Venonat ou um Ponyta"

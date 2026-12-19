@@ -190,6 +190,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     if (e.key !== STORAGE_KEY || !raf) return;
     cancelAnimationFrame(raf);
     raf = null;
+    clearTimeout(intro); // o cartão (de vitória) aberto não fecha mais: nada de onVictory sobre o save de lá
+    intro = null;
     onElsewhere();
   });
 
@@ -643,7 +645,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       // Pickup: cada um do time com ela pode achar um item
       for (const m of player.party) {
         if (m.ability !== 'pickup' || !isAlive(m) || Math.random() >= PICKUP_CHANCE) continue;
-        const item = pick(PICKUP_ITEMS, Math.random);
+        const item = pickupItem(m.level, Math.random);
         if (addItem(player.bag, item, 1, data)) parts.push(t('battle.log.pickup', { name: nameOf(m), item: data.items[item].display_name }));
       }
       const treasure = rollTreasure(foe.mon.level);
@@ -716,7 +718,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   const wantsCatch = (mon) => autoCatchOn() && (player.auto.catchMode === 'all'
     || (player.auto.catchMode === 'chain' ? player.chain?.n > 0 && player.chain.species === mon.species : isNewCatch(mon, player.dex)));
   // lendários e o Mew: a melhor bola da mochila (a tentativa é uma só); os outros, a da prioridade
-  const ballFor = (mon) => (species(mon).legendary ? bestBall(player.bag) : firstUsable(player.ball_prefs, player.bag));
+  const ballFor = (mon) => (species(mon).legendary ? bestBall(player.ball_prefs, player.bag) : firstUsable(player.ball_prefs, player.bag));
   function autoCatch() {
     if (catching || !autoCatchOn() || !hasRoom(player)) return; // PC cheio: a captura automática para
     const next = grays.find((g) => wantsCatch(g.mon));
