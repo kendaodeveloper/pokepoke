@@ -607,8 +607,9 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     el.style.top = pct(gy + cy * cell + cell / 2 + 1 - el.dataset.sh, mapH);
   }
 
-  // clicar num lugar: o jogador vai até ele e, ao chegar, abre o painel. Lugar bloqueado, ou onde
-  // ele já está, abre na hora. Andando, outro clique no mapa não conta
+  // clicar num lugar: o jogador vai até ele e, ao chegar, abre o painel (outra célula da área onde
+  // ele já está também: anda até ela). Lugar bloqueado, ou a célula onde ele está, abre na hora.
+  // Andando, outro clique no mapa não conta
   function go(secs, btn) {
     if (walking) return;
     const p = withProgress(loadPlayer());
@@ -616,7 +617,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const sec = secs.includes(at) ? at : secs.find((s) => isUnlocked(s, p, data.growth));
     const from = playerCell(p);
     const to = [Number(btn.dataset.cx), Number(btn.dataset.cy)];
-    if (!sec || (sec === at && !atSecret(p)) || (to[0] === from[0] && to[1] === from[1])) return openArea(secs, btn);
+    if (!sec || (to[0] === from[0] && to[1] === from[1])) return openArea(secs, btn);
     walk(legs(from, to, p), secName(sec)).then(() => openArea(secs, btn));
   }
 
@@ -1001,12 +1002,17 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     footTips();
   }
   // viaja para a área aberta, se estiver liberada e o jogador não estiver nela (chegar num
-  // lugar com centro já cura: onArrive)
+  // lugar com centro já cura: onArrive). Já nela, só guarda a célula (andou para outra da mesma área)
   function travel() {
     const sec = selected.sec;
     const p = withProgress(loadPlayer());
-    if (((p.location || kanto.start) === sec && !atSecret(p)) || !isUnlocked(sec, p, data.growth)) return;
-    savePlayer({ ...p, location: sec, cell: [Number(openCell.dataset.cx), Number(openCell.dataset.cy)] });
+    if (!isUnlocked(sec, p, data.growth)) return;
+    const cell = [Number(openCell.dataset.cx), Number(openCell.dataset.cy)];
+    if ((p.location || kanto.start) === sec && !atSecret(p)) {
+      if (cellSecs(cell[0], cell[1]).includes(sec)) savePlayer({ ...p, cell });
+      return;
+    }
+    savePlayer({ ...p, location: sec, cell });
     placePlayer();
     onArrive(sec, { fight: false, moved: true });
   }
